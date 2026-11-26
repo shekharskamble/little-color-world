@@ -49,7 +49,7 @@ extra() {
     41) echo "--keep 571,368,31 --keep 455,372,30 --keep 721,544,24 --keep 810,545,23 --keep 698,185,18 --keep 767,193,18 --keep 183,496,18 --keep 196,602,16 --keep 586,128,11 --keep 256,475,17" ;;  # planetary_system
     42) echo "--keep 567,382,202 --keep 205,388,59 --keep 214,568,59 --keep 196,277,37" ;;  # moon_flag
     44) echo "--keep 306,315,33 --keep 509,482,24 --keep 259,549,19 --keep 520,674,18 --keep 95,349,14 --keep 748,617,14 --keep 302,462,13 --keep 722,231,12 --keep 356,615,12 --keep 205,308,24 --keep 308,310,25 --keep 510,477,20 --keep 430,483,19 --keep 521,669,18 --keep 452,681,18" ;;  # meteor_shower
-    45) echo "--keep 412,427,369 --keep 314,104,20 --keep 514,52,19 --keep 516,718,19 --keep 848,277,18 --keep 845,494,18 --keep 423,120,26 --keep 602,125,28 --keep 274,211,30 --keep 749,220,34 --keep 802,385,35 --keep 750,549,33 --keep 599,647,29" ;;  # solar_eclipse (and the solid rays)
+    45) echo "--erase 412,427 --keep 412,427,369 --keep 314,104,20 --keep 514,52,19 --keep 516,718,19 --keep 848,277,18 --keep 845,494,18 --keep 423,120,26 --keep 602,125,28 --keep 274,211,30 --keep 749,220,34 --keep 802,385,35 --keep 750,549,33 --keep 599,647,29" ;;  # solar_eclipse (and the solid rays); the black moon is removed, leaving its outer circle to colour (owner 2026-11-26)
     46) echo "--width 60 --keep 250,144,23 --keep 838,574,23 --keep 242,624,19 --keep 716,107,18 --keep 958,354,17" ;;  # black_hole: the thick swirl arms are the drawing, so nothing is trimmed
     47) echo "--keep 874,249,25 --keep 678,50,21 --keep 172,604,21 --keep 134,324,18 --keep 746,642,18 --keep 323,77,17 --keep 905,291,15 --keep 211,643,15" ;;  # cosmic_swirl
     48) echo "--keep 572,343,40" ;;  # rocket_star

@@ -15,7 +15,7 @@ The output (page coordinates, filled black shapes with holes, like the clipart) 
 (tools/insects/uniform_all.sh), which the pack's generator reads. Dev-only: needs rsvg-convert and Python with numpy, scipy, scikit-image
 and pillow (e.g. a throwaway venv); the app never runs this.
 
-  python uniform_lines.py <in.svg> <out.svg> [--width 10.5] [--line x1,y1,x2,y2 ...]
+  python uniform_lines.py <in.svg> <out.svg> [--width 10.5] [--line x1,y1,x2,y2 ...] [--erase x,y ...]
 """
 import argparse
 import io
@@ -82,6 +82,8 @@ def main() -> None:
     ap.add_argument('--keep', action='append', default=[], help='x,y,r in page units: the drawn shape there (an eye) '
                     'is kept exactly as drawn within r')
     ap.add_argument('--line', action='append', default=[], help='extra line x1,y1,x2,y2 in page units')
+    ap.add_argument('--erase', action='append', default=[], help='x,y in page units: the separate solid shape there '
+                    '(a black disc, with its shines) is removed, leaving the lines around it')
     a = ap.parse_args()
 
     ink = place(a.src) < 128
@@ -92,6 +94,11 @@ def main() -> None:
             x1, y1, x2, y2 = (float(v) * K for v in spec.split(','))
             d.line([(x1, y1), (x2, y2)], fill=0, width=int(a.width * K))
         ink = np.asarray(img) < 128
+    for spec in a.erase:
+        # The whole piece of ink there goes (it must not touch the lines around it).
+        x, y = (float(v) * K for v in spec.split(','))
+        pieces, _ = ndimage.label(ink)
+        ink &= pieces != pieces[int(y), int(x)]
 
     # Solid blobs: what survives an opening with a disk wider than any line.
     # (An opening, computed with distance transforms: pixels within r of a point at least r deep inside the ink.)

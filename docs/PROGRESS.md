@@ -1512,3 +1512,17 @@ Not seen on a device yet: it needs a native rebuild (`npx expo run:ios`, or the 
 **Changed:** the owner said the bottom of the Steam Train looked crowded. The original drawing's cowcatcher has six plain solid bars; the converter had opened each into an outlined slot with its own tiny colour area (11 small parts in a thin strip). `tools/vehicles/generate.ts` now passes `keepSpots` for this page, so the bars stay solid black as drawn and the cowcatcher is one area to colour. A per-vehicle `rename` keeps the buffer beam as `part-2` and the cowcatcher as `part-3` (their size order swapped). `vehicle-steam-train-01` is now version 2, 20 regions; the removed ids `small-2`…`small-11` were the slots, so a saved coloring loses only those.
 
 **Verified:** preview and debug preview checked against the source; typecheck and lint clean; 1016/1016 tests; 640/640 pages valid. Manual check needed on the iPad: open Vehicles, then Steam Train.
+
+## 2026-11-26: Solar Eclipse moon is colourable
+
+**Changed:** the owner asked to remove the solid black moon on the Space Solar Eclipse page (`orbit-solar-eclipse`) and keep only its outer circle, to colour. `tools/art/uniform_lines.py` has a new `--erase x,y` option: the separate piece of ink at that point (here the black disc with its shines) is removed, leaving the lines around it. `tools/space/thin_all.sh` uses it for source 45; the rest of the drawing is kept as before. (A first try that turned the disc into a second, inner circle was dropped at the owner's request.) Re-imported with `--allow-removed`: the dropped region ids only existed in that uncommitted first try.
+
+**Verified:** re-imported with 0 errors (3 fillable regions: moon, sun, background); colour-filled preview checked by eye: one clean outer circle, no leftover marks. Typecheck ok, lint ok, 1016/1016 tests, 640/640 pages valid.
+
+## 2026-11-26: Confetti when a picture is finished
+
+**Changed:** the owner asked to replace the whole-picture star shower on the colouring screen ("looks ugly") with a confetti Lottie animation they supplied (`~/Downloads/coloring_celebration.json`, LottieFiles "ConfettiAnimation"). It plays with Skia's built-in Lottie player (Skottie, part of `@shopify/react-native-skia`), so no new dependency was added: `lottie-react-native` was asked for, but it would add a native package, and lottie-ios also skips this file's spin expressions and its Fill effects (the triangles would come out white). `src/features/coloring/Confetti.tsx` plays it once over the screen, scaled to cover, and takes no touches; `ColoringScreen` starts it on the child's own fill that completes the picture (as the shower did). With reduced motion the finish is only the haptic. The per-fill star pops are unchanged; the trace and photo screens still use the star shower. The file's After Effects spin expressions are baked into keyframes by `tools/art/bake-lottie.ts` into `assets/animations/coloring-confetti.json`.
+
+**Verified:** typecheck ok, lint ok, 1016/1016 tests. On the iPad simulator with a temporary auto-play (reverted): ribbons sweep in, confetti falls over the whole screen and clears after about 5 s.
+
+**Open:** the animation's licence (LottieFiles) is not recorded yet.

@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
-import { Image, StyleSheet, View, useWindowDimensions } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -27,7 +27,8 @@ import { ToyButton } from "@/ui/ToyButton";
 import { colors, radius, size } from "@/ui/tokens";
 
 import { CelebrationLayer, type Celebration } from "./Celebration";
-import { popStars, showerStars } from "./celebrationStars";
+import { popStars } from "./celebrationStars";
+import { ConfettiLayer } from "./Confetti";
 import { ColoringCanvas } from "./ColoringCanvas";
 import { Palette, type Tool } from "./Palette";
 import { BRUSH_WIDTH, INITIAL_TOOL, PENCIL_WIDTH, bucketFill, finishFor, strokePen } from "./swatches";
@@ -40,7 +41,6 @@ const CARD_LIP = size.lip;
 const POP_MS = 1000;
 /** Top-bar buttons: big, and each its own bright colour so a child can tell them apart without reading. */
 const TOP_BUTTON = size.touchPrimary;
-const SHOWER_MS = 2600;
 // Metro bundles images through require.
 const CAMERA_PICTURE = require("../../../assets/images/camera.png");
 
@@ -74,14 +74,14 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
 
   const required = useMemo(() => requiredRegionIds(page), [page]);
   const reduceMotion = useReducedMotion();
-  const screen = useWindowDimensions();
   const [pops, setPops] = useState<Celebration[]>([]);
-  const [shower, setShower] = useState<Celebration[]>([]);
+  // The whole-picture confetti (owner 2026-11-26: the star shower "looks ugly"); a new key plays it again.
+  const [confetti, setConfetti] = useState<number | null>(null);
   const donePop = useCallback(
     (key: number) => setPops((p) => p.filter((c) => c.key !== key)),
     [],
   );
-  const doneShower = useCallback(() => setShower([]), []);
+  const doneConfetti = useCallback(() => setConfetti(null), []);
 
   // Stars are painted with whatever the child just used: a colour, pattern, rainbow, gloss or glitter.
   const pop = (at: { x: number; y: number }, fill: FillStyle) =>
@@ -103,20 +103,15 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
     }
     const fill = bucketFill(finishFor(tool, "bucket"), tool);
     dispatch({ type: "fill", regionId, fill });
-    // Every fill (and brush stroke) gets a star pop; finishing the whole picture gets the big shower. It fires only on the
+    // Every fill (and brush stroke) gets a star pop; finishing the whole picture gets the confetti. It fires only on the
     // child's own fill that completes it, never on load, undo or redo.
     pop(at, fill);
     const finished =
       !isComplete(state.fills, required) &&
       isComplete({ ...state.fills, [regionId]: fill }, required);
     if (finished) {
-      setShower([
-        {
-          key: nextKey++,
-          stars: showerStars(screen.width, screen.height, reduceMotion, fill),
-          duration: SHOWER_MS,
-        },
-      ]);
+      // Confetti is all motion, so with reduced motion the finish is only the haptic.
+      if (!reduceMotion) setConfetti(nextKey++);
       haptic.success();
     } else {
       haptic.light();
@@ -157,7 +152,7 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
       scenery="sky"
       // A slimmer bottom margin than other screens, so the picture gets the room.
       bottomPadding={8}
-      overlay={<CelebrationLayer items={shower} onDone={doneShower} />}
+      overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}
     >
       <View style={styles.topBar}>
         <IconButton
