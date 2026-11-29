@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { getPage } from '@/content/registry';
-import { getTrace, TRACE_FRAME, TRACE_SETS } from '@/content/traces';
+import { listTraces } from '@/content/traces';
 import type { Artwork } from '@/engine/coloring/history';
 import { restoreTrace } from '@/engine/tracing/trace';
 import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
@@ -15,14 +15,22 @@ import { CatalogCard } from '@/ui/CatalogCard';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
+import { PickerGrid } from '@/ui/PickerGrid';
 
-/** Trace and Color: pick a set (ABC, abc, 123, Shapes). */
-export default function TraceSets() {
+const ACCENT = '#4C8DF0';
+/** Bundled content: the same list for the app's lifetime. */
+const ITEMS = listTraces('pictures');
+
+/**
+ * Trace: pick a picture to trace round (owner 2026-11-29: pictures instead of letters; the letter, number and shape
+ * sets are kept under /trace/set but not linked). Each card shows the child's colouring and their tracing so far;
+ * finished tracings carry a check.
+ */
+export default function TracePictures() {
   const db = useSQLiteContext();
-  const [progress, setProgress] = useState<Record<string, Artwork>>({});
   const [traces, setTraces] = useState<ReadonlyMap<string, SavedTrace>>(new Map());
+  const [progress, setProgress] = useState<Record<string, Artwork>>({});
 
-  // Each set's cover shows the child's work on that item (coloring and tracing ink), like the theme picker's covers.
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
@@ -30,14 +38,13 @@ export default function TraceSets() {
         .then((saved) => !cancelled && setTraces(saved))
         .catch((e: unknown) => console.warn('Could not load tracings', e));
       Promise.all(
-        TRACE_SETS.map(async (set) => {
-          const pageId = getTrace(set.cover)?.colorPageId ?? set.cover;
-          const saved = await findInProgressColoring(db, pageId);
-          return [pageId, { fills: saved?.fills ?? {}, strokes: saved?.strokes ?? [] }] as const;
+        ITEMS.map(async (item) => {
+          const saved = await findInProgressColoring(db, item.colorPageId);
+          return [item.colorPageId, { fills: saved?.fills ?? {}, strokes: saved?.strokes ?? [] }] as const;
         }),
       )
         .then((entries) => !cancelled && setProgress(Object.fromEntries(entries)))
-        .catch((e: unknown) => console.warn('Could not load cover progress', e));
+        .catch((e: unknown) => console.warn('Could not load progress', e));
       return () => {
         cancelled = true;
       };
@@ -48,21 +55,22 @@ export default function TraceSets() {
     <Screen>
       <View style={styles.header}>
         <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/')} />
-        <RainbowTitle subtitle="Pick something to trace" subtitleFontSize={34} />
+        <RainbowTitle subtitle="Pick a picture to trace" subtitleFontSize={34} />
         <View style={styles.headerSpacer} />
       </View>
-      <View style={styles.grid}>
-        {TRACE_SETS.map((set) => {
-          const cover = getTrace(set.cover);
-          const page = cover && getPage(cover.colorPageId);
-          const saved = cover && traces.get(cover.id);
-          const traced = cover && saved && restoreTrace(traceGeometry(cover).tracks, saved.state, saved.completed);
+      <PickerGrid>
+        {ITEMS.map((item) => {
+          const page = getPage(item.colorPageId);
+          const saved = traces.get(item.id);
+          const traced = saved && restoreTrace(traceGeometry(item).tracks, saved.state, saved.completed);
           return (
             <CatalogCard
-              key={set.id}
-              label={set.title}
-              accent={set.color}
-              onPress={() => router.push({ pathname: '/trace/set/[set]', params: { set: set.id } })}
+              key={item.id}
+              label={item.title}
+              hideLabel
+              accent={ACCENT}
+              done={saved?.completed ?? false}
+              onPress={() => router.push({ pathname: '/trace/[itemId]', params: { itemId: item.id } })}
               style={styles.card}
             >
               {page ? (
@@ -70,24 +78,22 @@ export default function TraceSets() {
                   page={page}
                   fills={progress[page.id]?.fills}
                   strokes={progress[page.id]?.strokes}
-                  // One scale for every cover, each centred in its card.
-                  frame={TRACE_FRAME}
-                  overlay={cover && traced ? <TraceInk item={cover} state={traced} /> : undefined}
+                  fit="content"
+                  overlay={traced ? <TraceInk item={item} state={traced} /> : undefined}
                   style={styles.thumb}
                 />
               ) : undefined}
             </CatalogCard>
           );
         })}
-      </View>
+      </PickerGrid>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
-  grid: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center', justifyContent: 'center', gap: 48, paddingBottom: 24 },
-  card: { width: '40%', aspectRatio: 1.6 },
+  card: { width: '100%', height: '100%' },
   thumb: { flex: 1, alignSelf: 'stretch' },
 });

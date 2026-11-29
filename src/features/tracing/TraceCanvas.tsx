@@ -17,6 +17,9 @@ import { TraceInk } from './TraceInk';
 
 /** Look of the lead dot and the worksheet lines, in page units. */
 const START_DOT = 34;
+/** The lead dot round a picture's outline: smaller, to match its finer line. */
+const START_DOT_PICTURE = 22;
+const FADE_MS = 900;
 const GUIDE_COLOR = '#D9CFE6';
 const GUIDE_WIDTH = 4;
 const START_COLOR = '#3DBE6B';
@@ -28,13 +31,19 @@ type Props = {
   state: TraceState;
   /** A finger moved from `from` (null on touch-down) to `to`, in page units; `at` is the finger in canvas points. */
   onMove: (from: Point | null, to: Point, at: Point) => void;
+  /** Finished: a picture's drawing shows in full instead of faintly. */
+  done?: boolean;
 };
 
+/** How strongly a picture shows while its outline is being traced: enough to see what it is. */
+const PICTURE_GHOST = 0.3;
+
 /**
- * The letter as a pale chunky shape, a dotted line along each stroke still to trace, crayon ink along what is traced,
- * and a pulsing dot with an arrow leading the way along the stroke being traced.
+ * The letter as a pale chunky shape (or a picture, faint until its outline is traced), a dotted line along each stroke
+ * still to trace, crayon ink along what is traced, and a pulsing dot with an arrow leading the way along the stroke
+ * being traced.
  */
-export function TraceCanvas({ item, page, tracks, state, onMove }: Props) {
+export function TraceCanvas({ item, page, tracks, state, onMove, done = false }: Props) {
   const skia = useSkiaPage(page);
   const guides = useMemo(
     () => item.guides.map((g) => ({ dashed: g.dashed, path: Skia.Path.MakeFromSVGString(`M40 ${g.y} H${page.viewBox[2] - 40}`)! })),
@@ -69,6 +78,14 @@ export function TraceCanvas({ item, page, tracks, state, onMove }: Props) {
     },
   });
 
+  // A picture is faint while its outline is traced, and fades in fully when it is done.
+  const isPicture = item.set === 'pictures';
+  const picture = useSharedValue(isPicture && !done ? PICTURE_GHOST : 1);
+  const still = useReducedMotion();
+  useEffect(() => {
+    picture.set(withTiming(isPicture && !done ? PICTURE_GHOST : 1, { duration: still ? 0 : FADE_MS }));
+  }, [done, isPicture, picture, still]);
+
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   const current = tracks[state.stroke];
 
@@ -77,21 +94,23 @@ export function TraceCanvas({ item, page, tracks, state, onMove }: Props) {
       <View style={styles.fill} onLayout={onLayout} accessibilityLabel={`Trace ${item.title}`}>
         {box.w > 0 && (
           <Canvas style={{ width: box.w, height: box.h }}>
-            <PageArtwork
-              page={page}
-              skia={skia}
-              fills={{}}
-              transform={transform}
-              // Worksheet lines run behind the letter, as on paper.
-              underlay={guides.map((g, i) => (
-                <Path key={i} path={g.path} style="stroke" strokeWidth={GUIDE_WIDTH} strokeCap="round" color={GUIDE_COLOR}>
-                  {g.dashed && <DashPathEffect intervals={[24, 18]} />}
-                </Path>
-              ))}
-            />
+            <Group opacity={picture}>
+              <PageArtwork
+                page={page}
+                skia={skia}
+                fills={{}}
+                transform={transform}
+                // Worksheet lines run behind the letter, as on paper.
+                underlay={guides.map((g, i) => (
+                  <Path key={i} path={g.path} style="stroke" strokeWidth={GUIDE_WIDTH} strokeCap="round" color={GUIDE_COLOR}>
+                    {g.dashed && <DashPathEffect intervals={[24, 18]} />}
+                  </Path>
+                ))}
+              />
+            </Group>
             <Group transform={[{ translateX: transform.tx }, { translateY: transform.ty }, { scale: transform.scale }]}>
               <TraceInk item={item} state={state} dots />
-              {current && <LeadDot track={current} progress={state.progress} />}
+              {current && <LeadDot track={current} progress={state.progress} size={item.set === 'pictures' ? START_DOT_PICTURE : START_DOT} />}
             </Group>
           </Canvas>
         )}
@@ -104,30 +123,31 @@ export function TraceCanvas({ item, page, tracks, state, onMove }: Props) {
  * A gently pulsing green dot with a white arrow pointing the way: at the start of the stroke to trace next, then at the
  * end of the ink, leading the finger along.
  */
-function LeadDot({ track, progress }: { track: Track; progress: number }) {
+function LeadDot({ track, progress, size }: { track: Track; progress: number; size: number }) {
+  const k = size / START_DOT;
   const at = pointAt(track, progress);
   const dir = directionAt(track, progress);
   const arrow = useMemo(() => {
     // A shaft with an arrowhead: a lone triangle reads as a "play" sign at some angles.
-    const tip = { x: at.x + dir.x * 20, y: at.y + dir.y * 20 };
-    const tail = { x: at.x - dir.x * 20, y: at.y - dir.y * 20 };
-    const head = { x: tip.x - dir.x * 14, y: tip.y - dir.y * 14 };
-    const side = { x: -dir.y * 13, y: dir.x * 13 };
+    const tip = { x: at.x + dir.x * 20 * k, y: at.y + dir.y * 20 * k };
+    const tail = { x: at.x - dir.x * 20 * k, y: at.y - dir.y * 20 * k };
+    const head = { x: tip.x - dir.x * 14 * k, y: tip.y - dir.y * 14 * k };
+    const side = { x: -dir.y * 13 * k, y: dir.x * 13 * k };
     return Skia.Path.MakeFromSVGString(
       `M${tail.x} ${tail.y} L${tip.x} ${tip.y} M${head.x + side.x} ${head.y + side.y} L${tip.x} ${tip.y} L${head.x - side.x} ${head.y - side.y}`,
     )!;
-  }, [at.x, at.y, dir.x, dir.y]);
+  }, [at.x, at.y, dir.x, dir.y, k]);
   const still = useReducedMotion();
   const pulse = useSharedValue(0);
   useEffect(() => {
     if (!still) pulse.set(withRepeat(withTiming(1, { duration: 700 }), -1, true));
   }, [pulse, still]);
-  const halo = useDerivedValue(() => START_DOT + 10 + pulse.get() * 12);
+  const halo = useDerivedValue(() => size + (10 + pulse.get() * 12) * k);
   return (
     <Group>
       <Circle cx={at.x} cy={at.y} r={halo} color={START_COLOR} opacity={0.3} />
-      <Circle cx={at.x} cy={at.y} r={START_DOT} color={START_COLOR} />
-      <Path path={arrow} style="stroke" strokeWidth={8} strokeCap="round" strokeJoin="round" color="#FFFFFF" />
+      <Circle cx={at.x} cy={at.y} r={size} color={START_COLOR} />
+      <Path path={arrow} style="stroke" strokeWidth={8 * k} strokeCap="round" strokeJoin="round" color="#FFFFFF" />
     </Group>
   );
 }

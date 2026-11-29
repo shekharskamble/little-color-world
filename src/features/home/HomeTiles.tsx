@@ -6,11 +6,12 @@ import { getDotsItem } from '@/content/dots';
 import { getNumberItem } from '@/content/numbers';
 import { getPage } from '@/content/registry';
 import { getRevealItem } from '@/content/reveal';
-import { getTrace, TRACE_FRAME } from '@/content/traces';
+import { getTrace } from '@/content/traces';
 import { referenceFills, savedLabels } from '@/engine/colorByNumber/colorByNumber';
 import type { FillMap } from '@/engine/coloring/history';
 import { revealFills } from '@/engine/reveal/reveal';
 import { DotsThumbnail } from '@/features/dots/DotsThumbnail';
+import { PairsPeek, PuzzlePeek, ShadowPeek } from '@/features/home/GamePeeks';
 import { NumberLabels } from '@/features/numbers/NumberLabels';
 import { RevealCover } from '@/features/reveal/RevealCover';
 import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
@@ -19,7 +20,7 @@ import { roundedFont } from '@/ui/tokens';
 
 /** The pictures the tiles peek at. */
 const COLOR_PEEK = 'number-unicorn-wings';
-const TRACE_PEEK = 'trace-upper-a';
+const TRACE_PEEK = 'trace-picture-dino-15';
 const NUMBER_PEEK = 'number-mama-duck';
 /** Left white with their numbers showing on the Color by Number peek: the two ducklings and their wings. */
 const NUMBER_PEEK_OPEN = ['part-2', 'part-3', 'part-4', 'part-5'];
@@ -37,13 +38,18 @@ const PASTELS = {
   lilac: { face: '#E6DCFF', edge: '#C6B3F5', text: '#6B45C9' },
   mint: { face: '#D3F3E6', edge: '#9EDDC4', text: '#1F8A6C' },
   peach: { face: '#FFE2D3', edge: '#F7BBA0', text: '#C4572E' },
+  aqua: { face: '#D3EFF3', edge: '#98D3DD', text: '#1D7A87' },
+  lemon: { face: '#FFF1C4', edge: '#F0D27A', text: '#9A6A00' },
+  lime: { face: '#E4F4CC', edge: '#BCDD8C', text: '#4A7A12' },
 } as const;
 
 /** The original tile (owner 2026-11-28: "keep the original button size"): 320 wide, its picture 236 tall. */
 const TILE = 320;
 const PICTURE = 236 / 320;
-const GAP = 36;
-const ROW_GAP = 28;
+const GAP = 28;
+const ROW_GAP = 24;
+/** Tiles per row: eight activities in two rows of four (owner 2026-11-29: fit all modes, smaller tiles are fine). */
+const PER_ROW = 4;
 /** A tile's height beyond its picture: frame padding, border and the word. */
 const CHROME = 74;
 /** Screen height taken by the title, the gap under it and the screen's padding. */
@@ -52,10 +58,11 @@ const ABOVE = 210;
 const SIDE = 64;
 
 /**
- * Home's activities as tiles (docs/UX.md "Home"), each a sneak peek of what's inside: a coloured-in picture, a letter
- * half traced, a picture half coloured with its numbers showing on the top row; a picture half rubbed out of a blank
- * page and dots half joined, centred under them. Owner 2026-11-28: no icons, no button lip, lighter colours, the
- * original tile size. Tiles shrink only on a screen too short for two rows of full-size ones.
+ * Home's eight activities as tiles in two rows of four (docs/UX.md "Home"), each a sneak peek of what's inside: a
+ * coloured-in picture, a picture's outline half traced, a picture half coloured with its numbers showing, a picture half rubbed
+ * out of its cover; dots half joined, a shadow beside its picture, a puzzle piece sliding out, a matched pair of
+ * cards. Owner 2026-11-28: no icons, no button lip, lighter colours. Tiles are as big as the screen allows, at most the
+ * original 320 points.
  */
 export function HomeTiles() {
   const color = colorPeek();
@@ -65,7 +72,7 @@ export function HomeTiles() {
   const dots = dotsPeek();
   const { width, height } = useWindowDimensions();
   const fitsHeight = (height - ABOVE - ROW_GAP - CHROME * 2) / (PICTURE * 2);
-  const fitsWidth = (width - SIDE * 2 - GAP * 2) / 3;
+  const fitsWidth = (width - SIDE * 2 - GAP * (PER_ROW - 1)) / PER_ROW;
   const tile = Math.floor(Math.min(TILE, fitsHeight, fitsWidth));
 
   return (
@@ -76,12 +83,7 @@ export function HomeTiles() {
         </Tile>
         <Tile label="Trace" pastel="blue" width={tile} onPress={() => router.push('/trace')}>
           {trace && (
-            <PageThumbnail
-              page={trace.page}
-              frame={TRACE_FRAME}
-              overlay={<TraceInk item={trace.item} state={trace.state} dots />}
-              style={styles.peek}
-            />
+            <PageThumbnail page={trace.page} fit="content" overlay={<TraceInk item={trace.item} state={trace.state} dots />} style={styles.peek} />
           )}
         </Tile>
         <Tile label="Color by Number" pastel="lilac" width={tile} onPress={() => router.push('/numbers')}>
@@ -95,8 +97,6 @@ export function HomeTiles() {
             />
           )}
         </Tile>
-      </View>
-      <View style={styles.row}>
         <Tile label="Magic Reveal" pastel="mint" width={tile} onPress={() => router.push('/reveal')}>
           {reveal && (
             <PageThumbnail
@@ -108,8 +108,19 @@ export function HomeTiles() {
             />
           )}
         </Tile>
+      </View>
+      <View style={styles.row}>
         <Tile label="Dot to Dot" pastel="peach" width={tile} onPress={() => router.push('/dots')}>
           {dots && <DotsThumbnail dots={dots.dots} page={dots.page} joined={DOTS_PEEK_JOINED} style={styles.peek} />}
+        </Tile>
+        <Tile label="Shadow Match" pastel="aqua" width={tile} onPress={() => router.push('/shadow')}>
+          <ShadowPeek />
+        </Tile>
+        <Tile label="Puzzle" pastel="lemon" width={tile} onPress={() => router.push('/puzzle')}>
+          <PuzzlePeek />
+        </Tile>
+        <Tile label="Memory Pairs" pastel="lime" width={tile} onPress={() => router.push('/pairs')}>
+          <PairsPeek />
         </Tile>
       </View>
     </View>

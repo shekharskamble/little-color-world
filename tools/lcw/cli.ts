@@ -6,6 +6,7 @@
 //   npm run lcw -- index
 //   npm run lcw -- number pick <pageId> | add <file.json> | validate | candidates   (Color by Number, tools/lcw/number.ts)
 //   npm run lcw -- dots add <numberItemId> [count] | redo | validate   (Dot to Dot, tools/lcw/dots.ts)
+//   npm run lcw -- trace add <pageId...> | redo   (picture tracing, tools/lcw/trace.ts)
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
@@ -18,6 +19,7 @@ import { numberCommand, NumberUsageError } from './number';
 import { packCommand, PackUsageError } from './pack';
 import { renderPreviews } from './preview';
 import { exportSvg, importSvg } from './svgPage';
+import { traceCommand, TraceUsageError } from './trace';
 
 const ROOT = resolve(__dirname, '../..');
 const PAGES_DIR = join(ROOT, 'content/pages');
@@ -34,6 +36,7 @@ async function main(argv: string[]): Promise<number> {
   if (group === 'pack') return packCommand(command, positional.slice(2), flags);
   if (group === 'number') return numberCommand(command, positional.slice(2));
   if (group === 'dots') return dotsCommand(command, positional.slice(2));
+  if (group === 'trace') return traceCommand(command, positional.slice(2));
   if (group !== 'page') throw new UsageError('Unknown command');
   switch (command) {
     case 'import':
@@ -255,6 +258,8 @@ main(process.argv.slice(2)).then(
       console.error(`${e.message}\n\nUsage: npm run lcw -- pack keygen | pack build <packId> --version <n> (--theme <id> | --pages a,b) | pack manifest | pack serve`);
     } else if (e instanceof NumberUsageError) {
       console.error(`${e.message}\n\nUsage: npm run lcw -- number pick <pageId> | number add <file.json> | number validate | number candidates`);
+    } else if (e instanceof TraceUsageError) {
+      console.error(`${e.message}\n\nUsage: npm run lcw -- trace add <pageId...> | trace redo`);
     } else if (e instanceof DotsUsageError) {
       console.error(`${e.message}\n\nUsage: npm run lcw -- dots add <numberItemId> [count] | dots redo | dots validate`);
     } else if (e instanceof UsageError) {

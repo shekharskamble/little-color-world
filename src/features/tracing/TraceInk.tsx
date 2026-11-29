@@ -6,11 +6,16 @@ import type { TraceState } from '@/engine/tracing/trace';
 import { trackFromSubpath, type Track } from '@/engine/tracing/track';
 import { STAR_COLORS } from '@/features/coloring/celebrationStars';
 
-/** Look of the guide, in page units. */
-const DOT_SIZE = 16;
-const DOT_GAP = 34;
-const INK_WIDTH = 44;
+/** Look of the guide, in page units: chunky for letters, finer round a picture's outline (owner 2026-11-29: too thick). */
+const LOOK = {
+  letters: { dot: 16, gap: 34, ink: 44 },
+  pictures: { dot: 9, gap: 22, ink: 16 },
+} as const;
 const DOT_COLOR = '#8A7F94';
+
+export function traceLook(item: TraceItem) {
+  return item.set === 'pictures' ? LOOK.pictures : LOOK.letters;
+}
 
 /** Each item's measured strokes and Skia paths, built once and shared by the picker and the tracing screen. */
 const cache = new Map<string, { tracks: Track[]; paths: SkPath[] }>();
@@ -39,6 +44,7 @@ export function inkColor(item: TraceItem): string {
 export function TraceInk({ item, state, dots = false }: { item: TraceItem; state: TraceState; dots?: boolean }) {
   const { tracks, paths } = traceGeometry(item);
   const ink = inkColor(item);
+  const look = traceLook(item);
   return (
     <Group>
       {paths.map((path, i) => {
@@ -47,11 +53,13 @@ export function TraceInk({ item, state, dots = false }: { item: TraceItem; state
         return (
           <Group key={i}>
             {dots && done < 1 && (
-              <Path path={path} start={done} end={1} style="stroke" strokeWidth={DOT_SIZE} strokeCap="round" color={DOT_COLOR}>
-                <DashPathEffect intervals={[0.01, DOT_GAP]} />
+              <Path path={path} start={done} end={1} style="stroke" strokeWidth={look.dot} strokeCap="round" color={DOT_COLOR}>
+                <DashPathEffect intervals={[0.01, look.gap]} />
               </Path>
             )}
-            {done > 0 && <Path path={path} start={0} end={done} style="stroke" strokeWidth={INK_WIDTH} strokeCap="round" strokeJoin="round" color={ink} />}
+            {done > 0 && (
+              <Path path={path} start={0} end={done} style="stroke" strokeWidth={look.ink} strokeCap="round" strokeJoin="round" color={ink} />
+            )}
           </Group>
         );
       })}

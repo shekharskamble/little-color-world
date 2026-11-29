@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AppState, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { AppState, StyleSheet, Text, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import type { ColoringPage } from '@/content/schema/page';
@@ -11,7 +11,8 @@ import { createAutosaver } from '@/engine/autosave';
 import type { Point } from '@/engine/geometry/path';
 import { isTraceDone, restoreTrace, START, traceMove, type TraceState } from '@/engine/tracing/trace';
 import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
-import { popStars, showerStars } from '@/features/coloring/celebrationStars';
+import { popStars } from '@/features/coloring/celebrationStars';
+import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { loadTrace, saveTrace } from '@/persistence/tracingRepository';
 import { Icon } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
@@ -24,7 +25,6 @@ import { TraceCanvas } from './TraceCanvas';
 import { inkColor, traceGeometry } from './TraceInk';
 
 const POP_MS = 1000;
-const SHOWER_MS = 2600;
 /** Tracing changes many times a second; it is saved this long after the finger stops, and on leaving. */
 const AUTOSAVE_DELAY_MS = 600;
 
@@ -93,11 +93,10 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
   );
 
   const still = useReducedMotion();
-  const screen = useWindowDimensions();
   const [pops, setPops] = useState<Celebration[]>([]);
-  const [shower, setShower] = useState<Celebration[]>([]);
+  const [confetti, setConfetti] = useState<number | null>(null);
   const donePop = useCallback((key: number) => setPops((p) => p.filter((c) => c.key !== key)), []);
-  const doneShower = useCallback(() => setShower([]), []);
+  const doneConfetti = useCallback(() => setConfetti(null), []);
 
   const onMove = (from: Point | null, to: Point, at: Point) => {
     if (!ready) return;
@@ -108,7 +107,8 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
     // Each finished stroke pops stars where the finger is; the last one also gets the shower.
     setPops((p) => [...p, { key: nextKey++, stars: popStars(at.x, at.y, still, inkFill), duration: POP_MS }]);
     if (isTraceDone(next, tracks)) {
-      setShower([{ key: nextKey++, stars: showerStars(screen.width, screen.height, still, inkFill), duration: SHOWER_MS }]);
+      // The same finish as the other activities: confetti over the screen (owner 2026-11-29: the old star shower).
+      if (!still) setConfetti(nextKey++);
       haptic.success();
       // Saved straight away, so the picker's check is there even if they leave at once.
       void saver.flush();
@@ -118,40 +118,59 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
   };
 
   return (
-    <Screen scenery="sky" bottomPadding={8} overlay={<CelebrationLayer items={shower} onDone={doneShower} />}>
+    <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
       <View style={styles.topBar}>
         <IconButton
           icon="back"
           tone="blue"
           accessibilityLabel="Back"
           diameter={size.touchPrimary}
-          onPress={() => router.dismissTo({ pathname: '/trace/set/[set]', params: { set: item.set } })}
+          onPress={() =>
+            item.set === 'pictures' ? router.dismissTo('/trace') : router.dismissTo({ pathname: '/trace/set/[set]', params: { set: item.set } })
+          }
         />
-        <RainbowTitle title={item.title} />
-        <IconButton
-          icon="reset"
-          tone="teal"
-          diameter={size.touchPrimary}
-          accessibilityLabel="Trace again"
-          disabled={state.stroke === 0 && state.progress === 0}
-          onPress={() => update(START)}
-        />
+        <View style={styles.title} pointerEvents="none">
+          <RainbowTitle title={item.title} />
+        </View>
+        <View style={styles.actions}>
+          {done && (
+            <ToyButton
+              tone="green"
+              accessibilityLabel="Now color it"
+              lip={8}
+              onPress={() => router.push({ pathname: '/color/[pageId]', params: { pageId: item.colorPageId } })}
+              style={styles.colorIt}
+              contentStyle={styles.colorItFace}
+            >
+              <Icon name="palette" size={36} color={tones.green.icon} strokeWidth={4.5} />
+              <Text style={styles.colorItText}>Color it!</Text>
+            </ToyButton>
+          )}
+          <IconButton
+            icon="reset"
+            tone="teal"
+            diameter={size.touchPrimary}
+            accessibilityLabel="Trace again"
+            disabled={state.stroke === 0 && state.progress === 0}
+            onPress={() => update(START)}
+          />
+        </View>
       </View>
       <View style={styles.card}>
-        <TraceCanvas item={item} page={page} tracks={tracks} state={state} onMove={onMove} />
+        <TraceCanvas item={item} page={page} tracks={tracks} state={state} onMove={onMove} done={done} />
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
-          <ToyButton
-            tone="green"
-            accessibilityLabel="Now color it"
-            lip={10}
-            onPress={() => router.push({ pathname: '/color/[pageId]', params: { pageId: item.colorPageId } })}
-            style={styles.colorIt}
-            contentStyle={styles.colorItFace}
-          >
-            <Icon name="palette" size={48} color={tones.green.icon} strokeWidth={4.5} />
-            <Text style={styles.colorItText}>Color it!</Text>
-          </ToyButton>
+          <View style={styles.finish}>
+            <IconButton
+              icon="check"
+              tone="green"
+              accessibilityLabel="All done"
+              diameter={96}
+              onPress={() =>
+                item.set === 'pictures' ? router.dismissTo('/trace') : router.dismissTo({ pathname: '/trace/set/[set]', params: { set: item.set } })
+              }
+            />
+          </View>
         )}
       </View>
     </Screen>
@@ -161,7 +180,11 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
 const styles = StyleSheet.create({
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
-  colorIt: { position: 'absolute', right: 32, bottom: 32, height: 104, minWidth: 300 },
-  colorItFace: { flexDirection: 'row', gap: 16, paddingHorizontal: 40 },
-  colorItText: { fontFamily: roundedFont, fontSize: 38, fontWeight: '900', color: colors.bgCard },
+  title: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  // Inside the canvas, bottom right (owner 2026-11-29); "Color it!" is up in the top bar.
+  finish: { position: 'absolute', right: 24, bottom: 24 },
+  colorIt: { height: size.touchPrimary },
+  colorItFace: { flexDirection: 'row', gap: 10, paddingHorizontal: 26 },
+  colorItText: { fontFamily: roundedFont, fontSize: 28, fontWeight: '900', color: colors.bgCard },
 });

@@ -6,7 +6,7 @@
 //   --only upper-a,shape-                         limits the pages written or imported (content/trace.json is always whole)
 // Letters and numbers use school "ball and stick" print with the usual stroke order and direction. Each glyph is
 // drawn at any x and centred on the page afterwards; heights follow the handwriting lines below.
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import CanvasKitInit, { type CanvasKit } from 'canvaskit-wasm';
@@ -25,15 +25,16 @@ const DESC = 700;
  * Thickness of the colourable letter; the tracing tolerance (56) is about half of it. Lowercase is thinner, so its
  * bowls keep a hole you can see and colour (e, s, a).
  */
-const THICKNESS: Record<TraceSet, number> = { uppercase: 104, lowercase: 88, numbers: 104, shapes: 104 };
+/** `pictures` are made by `npm run lcw -- trace add` from a picture's outline, not here. */
+const THICKNESS: Record<Exclude<TraceSet, 'pictures'>, number> = { uppercase: 104, lowercase: 88, numbers: 104, shapes: 104 };
 /** Lowercase bowls fill the space between the middle line and the baseline: radius and centre line. */
 const R = (B - MID) / 2;
 const BOWL = MID + R;
 
-type Glyph = { slug: string; set: TraceSet; title: string; strokes: string[] };
+type Glyph = { slug: string; set: Exclude<TraceSet, 'pictures'>; title: string; strokes: string[] };
 
 /** Worksheet lines behind each set: top line and baseline, plus the dashed middle line for lowercase. */
-const GUIDES: Record<TraceSet, TraceItem['guides']> = {
+const GUIDES: Record<Exclude<TraceSet, 'pictures'>, TraceItem['guides']> = {
   uppercase: [{ y: T, dashed: false }, { y: B, dashed: false }],
   lowercase: [{ y: T, dashed: false }, { y: MID, dashed: true }, { y: B, dashed: false }],
   numbers: [{ y: T, dashed: false }, { y: B, dashed: false }],
@@ -249,7 +250,9 @@ async function main() {
       lines: [],
     });
   }
-  writeFileSync(join(ROOT, 'content/trace.json'), `${JSON.stringify(items, null, 2)}\n`);
+  // Picture tracings come from `npm run lcw -- trace add`; keep them.
+  const pictures = (JSON.parse(readFileSync(join(ROOT, 'content/trace.json'), 'utf8')) as { set?: string }[]).filter((i) => i.set === 'pictures');
+  writeFileSync(join(ROOT, 'content/trace.json'), `${JSON.stringify([...items, ...pictures], null, 2)}\n`);
   console.log(`wrote content/trace.json (${items.length} items)`);
   writePages(pages, join(ROOT, 'art/svg/tracing'), 'tracing', { theme: 'Tracing', generator: 'tools/tracing/generate.ts' });
 }

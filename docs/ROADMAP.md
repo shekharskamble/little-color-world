@@ -72,6 +72,12 @@ Trace and Color (guided paths, tolerance, positive feedback), Free Drawing (brus
 | 4.MR3 ✅ 2026-11-28 | Magic Reveal gets its own 24 pictures with hand-picked colours (content/reveal.json), shown blank in the list; Dot to Dot saves only finished pictures | Content tests + screenshots |
 | 4.MR4 / 4.DD3 | Owner tries both on a real iPad with a child; decide whether to add more Dot to Dot pictures | Owner feedback |
 
+**Picture games (owner request 2026-11-29).**
+| # | Milestone | Done when |
+|---|---|---|
+| 4.PG1 ✅ 2026-11-29 | Shadow Match, Memory Pairs and Picture Puzzle, each with a Home tile; Home in two rows of four | Engine tests (dealing, matching, snapping) + screenshots on the iPad simulator |
+| 4.PG2 | Owner plays all three by touch (dragging and flipping were not tried here); decide sizes (Shadow Match 3 pictures, Memory 4 pairs) and whether to offer harder levels | Owner feedback |
+
 ## Phase 5: Remote content
 Manifest + pack format, signed manifest, downloader with staging, checksums, and validation, atomic install, registry merge, New Pictures screen, publishing CLI. Requires a hosting decision.
 

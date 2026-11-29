@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { listDotsItems } from '@/content/dots';
 import { getNumberItem } from '@/content/numbers';
@@ -14,6 +14,7 @@ import { CatalogCard } from '@/ui/CatalogCard';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
+import { PickerGrid } from '@/ui/PickerGrid';
 
 const ACCENT = '#F28C6B';
 
@@ -45,7 +46,7 @@ export default function DotsPictures() {
         <RainbowTitle subtitle="Pick some dots to join" subtitleFontSize={34} />
         <View style={styles.headerSpacer} />
       </View>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.grid}>
+      <PickerGrid>
         {items.map((item) => {
           const page = getPage(item.pageId);
           const finished = progress.get(item.id)?.completed ?? false;
@@ -68,7 +69,7 @@ export default function DotsPictures() {
             </CatalogCard>
           );
         })}
-      </ScrollView>
+      </PickerGrid>
     </Screen>
   );
 }
@@ -76,17 +77,6 @@ export default function DotsPictures() {
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
-  scroll: { flex: 1 },
-  grid: {
-    flexGrow: 1,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 32,
-    alignContent: 'center',
-    justifyContent: 'center',
-    paddingTop: 16,
-    paddingBottom: 32,
-  },
-  card: { width: '27%', aspectRatio: 4 / 3 },
+  card: { width: '100%', height: '100%' },
   thumb: { flex: 1, alignSelf: 'stretch' },
 });

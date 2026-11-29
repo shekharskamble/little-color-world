@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { listThemes } from '@/content/registry';
-import { CatalogPager } from '@/features/catalog/CatalogPager';
+import { CatalogGrid } from '@/features/catalog/CatalogGrid';
 import { newFirst, useContentRevision, useNewBadges } from '@/features/content-updates/newBadges';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
@@ -22,12 +22,12 @@ export default function ThemeSelection() {
         <RainbowTitle subtitle="Pick something fun to color" subtitleFontSize={34} />
         <View style={styles.headerSpacer} />
       </View>
-      <CatalogPager themes={themes} newThemeIds={badges.themes} />
+      <CatalogGrid themes={themes} newThemeIds={badges.themes} />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
 });

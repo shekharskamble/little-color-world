@@ -1,7 +1,7 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { getTheme, listPages } from '@/content/registry';
 import type { Artwork } from '@/engine/coloring/history';
@@ -14,6 +14,7 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { colors, roundedFont } from '@/ui/tokens';
+import { PickerGrid } from '@/ui/PickerGrid';
 
 export default function PageSelection() {
   const { themeId } = useLocalSearchParams<{ themeId: string }>();
@@ -67,7 +68,7 @@ export default function PageSelection() {
         </View>
       ) : (
         // Scrolls once a theme has more than two rows (Shapes has 30 pages).
-        <ScrollView style={styles.scroll} contentContainerStyle={styles.grid}>
+        <PickerGrid share={0.29}>
           {pages.map((p) => (
             <CatalogCard
               key={p.id}
@@ -85,7 +86,7 @@ export default function PageSelection() {
               <PageThumbnail page={p} fills={progress[p.id]?.fills} strokes={progress[p.id]?.strokes} fit="cover" style={styles.thumb} />
             </CatalogCard>
           ))}
-        </ScrollView>
+        </PickerGrid>
       )}
     </Screen>
   );
@@ -94,9 +95,7 @@ export default function PageSelection() {
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
-  scroll: { flex: 1 },
-  grid: { flexGrow: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 32, alignContent: 'center', justifyContent: 'center', paddingTop: 8, paddingBottom: 32 },
-  card: { width: '29%', aspectRatio: 4 / 3 },
+  card: { width: '100%', height: '100%' },
   thumb: { flex: 1, alignSelf: 'stretch' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 20, paddingBottom: 48 },
   emptyText: { fontFamily: roundedFont, fontSize: 24, fontWeight: '800', color: colors.inkSoft },

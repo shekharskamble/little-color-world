@@ -21,13 +21,14 @@ A calm, premium, offline-first coloring and creative activity app for children a
 
 ## Core activities
 1. **Tap to Color:** tap a region to fill it with the selected solid color, gradient, pattern, or texture.
-2. **Trace and Color:** follow guided paths for letters, numbers, shapes, and simple drawings, then color the result.
+2. **Trace and Color:** follow the dotted outline round a picture, then color it (owner 2026-11-29; letters, numbers and shapes are kept but hidden).
 3. **Free Drawing:** finger drawing with brushes, crayon effects, sizes, stroke eraser, and undo/redo.
 4. **My Creations:** gallery of saved and in-progress artwork.
 5. **Stickers:** gentle, non-competitive rewards collected in a personal album.
 6. **Color by Number** (planned, owner decision 2026-11-26): a picture with a number in each part and a coloured reference picture; the child fills each part with the paint that has its number. Plain colours only, tap to fill, no grading (see docs/UX.md "Color by Number").
 7. **Magic Reveal** (built 2026-11-28, owner request): a blank colouring page; rubbing a finger over it paints the picture's colours in. Its own pictures, kept a surprise. No precision needed, so it suits the youngest (see docs/UX.md "Magic Reveal").
 8. **Dot to Dot** (built 2026-11-28, owner request): numbered dots round a picture's outline, joined in order by dragging or tapping; closing the shape shows the picture in colour, then it can be coloured (see docs/UX.md "Dot to Dot").
+9. **Shadow Match, Memory Pairs and Picture Puzzle** (built 2026-11-29, owner request): picture games with the Color by Number pictures: drag pictures onto their shadows, find matching card pairs, put a picture back together from 4–9 pieces (see docs/UX.md "Picture games").
 
 ## Non-goals (explicit)
 - Leaderboards, daily streaks, timers, forced progression, loot-box-style rewards.

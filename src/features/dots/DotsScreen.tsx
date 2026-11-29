@@ -108,26 +108,39 @@ export function DotsScreen({ item, colours, page }: { item: DotsItem; colours: N
     <Screen scenery="sky" bottomPadding={8} overlay={<CelebrationLayer items={shower} onDone={doneShower} />}>
       <View style={styles.topBar}>
         <IconButton icon="back" tone="blue" accessibilityLabel="Back" diameter={size.touchPrimary} onPress={() => router.dismissTo('/dots')} />
-        <RainbowTitle title={done ? page.title : 'Dot to Dot'} subtitle={done ? undefined : 'Join the dots: 1, 2, 3…'} />
-        <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} accessibilityLabel="Start again" disabled={joined === 1} onPress={again} />
+        <View style={styles.title} pointerEvents="none">
+          <RainbowTitle title={done ? page.title : 'Dot to Dot'} subtitle={done ? undefined : 'Join the dots: 1, 2, 3…'} />
+        </View>
+        <View style={styles.actions}>
+          {done && (
+            <ToyButton
+              tone="green"
+              accessibilityLabel="Now color it"
+              lip={8}
+              onPress={() => router.push({ pathname: '/color/[pageId]', params: { pageId: page.id } })}
+              style={styles.colorIt}
+              contentStyle={styles.colorItFace}
+            >
+              <Icon name="palette" size={36} color={tones.green.icon} strokeWidth={4.5} />
+              <Text style={styles.colorItText}>Color it!</Text>
+            </ToyButton>
+          )}
+          <IconButton
+            icon="reset"
+            tone="teal"
+            diameter={size.touchPrimary}
+            accessibilityLabel="Start again"
+            disabled={joined === 1}
+            onPress={again}
+          />
+        </View>
       </View>
       <View style={styles.card}>
         <DotsCanvas page={page} dots={dots} joined={joined} fills={fills} shown={shown} onMove={onMove} />
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
-            <IconButton icon="check" tone="green" accessibilityLabel="All done" diameter={104} onPress={() => router.dismissTo('/dots')} />
-            <ToyButton
-              tone="green"
-              accessibilityLabel="Now color it"
-              lip={10}
-              onPress={() => router.push({ pathname: '/color/[pageId]', params: { pageId: page.id } })}
-              style={styles.colorIt}
-              contentStyle={styles.colorItFace}
-            >
-              <Icon name="palette" size={48} color={tones.green.icon} strokeWidth={4.5} />
-              <Text style={styles.colorItText}>Color it!</Text>
-            </ToyButton>
+            <IconButton icon="check" tone="green" accessibilityLabel="All done" diameter={96} onPress={() => router.dismissTo('/dots')} />
           </View>
         )}
       </View>
@@ -138,8 +151,11 @@ export function DotsScreen({ item, colours, page }: { item: DotsItem; colours: N
 const styles = StyleSheet.create({
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
-  finish: { position: 'absolute', right: 32, bottom: 32, flexDirection: 'row', alignItems: 'center', gap: 20 },
-  colorIt: { height: 104, minWidth: 300 },
-  colorItFace: { flexDirection: 'row', gap: 16, paddingHorizontal: 40 },
-  colorItText: { fontFamily: roundedFont, fontSize: 38, fontWeight: '900', color: colors.bgCard },
+  title: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  // Inside the canvas, bottom right (owner 2026-11-29); "Color it!" is up in the top bar.
+  finish: { position: 'absolute', right: 24, bottom: 24 },
+  colorIt: { height: size.touchPrimary },
+  colorItFace: { flexDirection: 'row', gap: 10, paddingHorizontal: 26 },
+  colorItText: { fontFamily: roundedFont, fontSize: 28, fontWeight: '900', color: colors.bgCard },
 });

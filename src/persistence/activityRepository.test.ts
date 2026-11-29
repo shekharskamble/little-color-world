@@ -1,6 +1,6 @@
 /** @jest-environment node */
 import { openTestDatabase } from '../test-utils/nodeSqlite';
-import { loadAllDots, loadDots, loadReveal, loadReveals, saveDots, saveReveal } from './activityRepository';
+import { loadAllDots, loadDots, loadPuzzles, loadReveal, loadReveals, saveDots, savePuzzleDone, saveReveal } from './activityRepository';
 import { migrate } from './migrations';
 
 async function freshDb() {
@@ -49,5 +49,13 @@ describe('activity progress', () => {
       `INSERT INTO activity_progress (activity, item_id, item_version, state_json, completed, updated_at) VALUES ('dots', 'dots-earth', 1, 'nope', 0, 1)`,
     );
     expect(await loadDots(db, 'dots-earth', 1)).toEqual({ state: null, completed: false });
+  });
+
+  it('saves a finished puzzle with its piece count', async () => {
+    const db = await freshDb();
+    await savePuzzleDone(db, 'number-rocket', 1, 6);
+    await savePuzzleDone(db, 'number-rocket', 1, 9);
+    const all = await loadPuzzles(db, new Map([['number-rocket', 1]]));
+    expect(all.get('number-rocket')).toEqual({ state: { pieces: 9 }, completed: true });
   });
 });

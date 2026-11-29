@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { getPage } from '@/content/registry';
 import { listRevealItems } from '@/content/reveal';
@@ -13,6 +13,7 @@ import { CatalogCard } from '@/ui/CatalogCard';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
+import { PickerGrid } from '@/ui/PickerGrid';
 
 const ACCENT = '#5FC4A8';
 const NO_RUBS: readonly Rub[] = [];
@@ -47,7 +48,7 @@ export default function RevealPictures() {
         <RainbowTitle subtitle="Pick a picture to uncover" subtitleFontSize={34} />
         <View style={styles.headerSpacer} />
       </View>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.grid}>
+      <PickerGrid>
         {items.map((item) => {
           const page = getPage(item.pageId);
           return (
@@ -68,7 +69,7 @@ export default function RevealPictures() {
             </CatalogCard>
           );
         })}
-      </ScrollView>
+      </PickerGrid>
     </Screen>
   );
 }
@@ -76,17 +77,6 @@ export default function RevealPictures() {
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
-  scroll: { flex: 1 },
-  grid: {
-    flexGrow: 1,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 32,
-    alignContent: 'center',
-    justifyContent: 'center',
-    paddingTop: 16,
-    paddingBottom: 32,
-  },
-  card: { width: '27%', aspectRatio: 4 / 3 },
+  card: { width: '100%', height: '100%' },
   thumb: { flex: 1, alignSelf: 'stretch' },
 });

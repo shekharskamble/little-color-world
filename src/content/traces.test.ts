@@ -13,7 +13,9 @@ describe('bundled trace items', () => {
 
   it.each(allTraces().map((i) => [i.id, i] as const))('%s lies on its coloring page', (_id, item) => {
     const page = getPage(item.colorPageId);
-    expect(page?.themeId).toBe('tracing');
+    // Letters, numbers and shapes have their own pages; pictures trace an ordinary coloring page.
+    if (item.set === 'pictures') expect(page?.themeId).not.toBe('tracing');
+    else expect(page?.themeId).toBe('tracing');
     expect(validateTrace(item, page ?? undefined).issues).toEqual([]);
   });
 

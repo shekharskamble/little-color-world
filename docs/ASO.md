@@ -136,22 +136,61 @@ Apple may read the text in screenshots for search; the headlines repeat the main
 - **Ratings:** ratings drive ranking. A Kids-category app may not show a rating prompt to children (guideline 1.3), so ask for a rating only behind the parental gate, once a Parents area exists (Phase 4 onward).
 - **Updates:** each new theme is a reason to update the promotional text (no new review needed) and the What's New text.
 
-## Notes for App Review (resubmission after the 4.3 rejection)
-Paste into App Review Information → Notes, and use it to answer the reviewer's questions in Resolution Center. The parts marked **Owner** are facts only the owner can give.
+## Notes for App Review (second resubmission after the 4.3 rejection, drafted 2026-11-29)
+Resubmit a **new build** (Apple: if significant changes were made, resubmit rather than only reply), with screenshots and the preview video updated to show the new activities, and paste this into App Review Information → Notes and the Resolution Center reply. Parts marked **Owner** are facts only the owner can give. Owner facts so far: TestFlight set up with the owner's 5-year-old as tester; all artwork licences acquired (owner, 2026-11-29).
 ```
-Little Color World is a paid, offline creative-learning app for children aged 2 to 5, with no ads, accounts, purchases or data collection.
+1. What the app does and the problem it solves
+Little Color World is an offline creative play app for children aged 2 to 5, built around eight activities that all use the same library of pictures in different ways:
+- Color: tap a part of a picture to fill it with solid, glitter, pattern or rainbow paint, or use a brush that stays inside the lines. Undo/redo and autosave.
+- Trace: follow a dotted outline round a picture with a finger, guided by a moving start arrow, then color what you traced.
+- Color by Number: each part shows a number that matches a paint; parts with the chosen number glow softly so non-readers can match by colour.
+- Magic Reveal: a picture hidden under a blank page appears, sharp and in colour, wherever the child rubs.
+- Dot to Dot: join numbered dots round a picture's outline; the finished shape turns into the coloured picture.
+- Shadow Match: drag each picture onto its matching silhouette.
+- Picture Puzzle: rebuild a picture from 4, 6 or 9 pieces.
+- Memory Pairs: turn cards two at a time to find matching pictures.
+The problem it solves: toddler apps are usually free with ads, subscriptions and in-app purchases, or they have fail states, timers and text that 2-to-5-year-olds can't handle. This app gives young children varied, self-directed creative and early-skill play (fine-motor control, shape and colour matching, number recognition, visual memory) with no reading needed, nothing to lose and nothing to buy.
 
-Since the last review we added Trace and Color, built from scratch for this app: children trace 72 letters (A-Z, a-z), numbers (0-9) and shapes with a finger, following school stroke order and direction, guided by a moving start dot. Our own tracing engine accepts only forward progress along the current stroke, so it teaches the motion without any failure state. Each traced item then becomes a coloring picture. All letters, numbers and shapes are generated in code by us.
+2. Intended user
+Children aged 2 to 5 playing on an iPad, often on their own, and the parents who choose apps for them. Every activity works by tapping, rubbing or dragging, without reading. Nothing can be failed: a wrong colour still fills, a wrong drop slides back, a wrong pair turns back over, and every activity ends with a celebration. Parents are the buyers. They want a one-time purchase with no ads, no in-app purchases, no accounts, no tracking and no internet requirement.
 
-The coloring engine (region fills drawn with shaders, glitter, pattern and rainbow paints, a brush that stays inside the lines, undo/redo, autosave) is also our own code, not a template or app generator.
+3. Need or gap addressed
+- Business model: most coloring and early-learning apps for this age are free with ads or subscriptions. This is a single paid purchase with everything included, no ads and no purchases, and it collects no data (privacy label "Data Not Collected").
+- Built for under-5s: no reading, no timers, no scores, no fail states. Activities are tuned for small hands: generous touch tolerance in tracing and dot-joining, big snapping targets in puzzles, and a glow hint in Color by Number for children who can't read numbers yet.
+- One picture, many activities: the same picture can be traced, then colored; joined dot to dot, then colored; uncovered; matched to its shadow; or rebuilt as a puzzle. Coloring apps usually offer only coloring.
+- Fully offline: every activity works in airplane mode. The app makes only one network request (a check for new pictures when it opens) and sends nothing about the child or the device.
+- Our own technology, not a template: a region-based fill engine that can never paint over the lines, a tracing engine that rewards only forward progress along a path, outline extraction that generates the Dot to Dot dots, trace paths and shadows from each picture, and a rub-reveal engine.
 
-[Owner: who you are, and that you made the app yourself, not for a client.]
-[Owner: other apps on this developer account, if any.]
-[Owner: beta testing done, and one or two things testers said that changed the app.]
+4. Beta testing
+The app was beta tested through TestFlight on iPad with my five-year-old child, the app's target age, alongside my own testing on iPads of different sizes. [Owner: how long, roughly how often.] Changes made from this testing include:
+- Letter tracing looked odd and wasn't engaging, so Trace was rebuilt to follow the outlines of pictures instead.
+- The tracing line was too thick and covered the picture, so it was made much finer, with smaller guide dots.
+- Magic Reveal first showed the colours in its picture list, which spoiled the surprise. Each picture now stays hidden under a blurred cover, and Magic Reveal has its own pictures.
+- Magic Reveal finished at 85% uncovered, which felt too early, so it now finishes at 95%.
+- Children didn't notice that the picture lists scroll on large iPads, so the lists now show part of the next row and give a small scroll hint on opening.
+- The finish buttons covered the drawing, so they were moved clear of it.
+[Owner: keep only items that came out of this testing; add anything your child did or said that changed the app.]
+
+5. Standalone or suite
+[Owner: e.g. "It is a standalone product and the only app on this developer account."]
+
+6. Could it be an in-app purchase in another app on the account?
+[Owner: e.g. "No. There is no other app on this account."]
+
+7. Code or assets shared with other apps on the account
+[Owner: e.g. "No. This is the only app on the account; its code and content are not used in any other app."]
+
+8. Codebase, SDK or content shared with third-party apps
+Code: no template or app-generation service. The app is written by us in TypeScript on standard frameworks (React Native/Expo, Skia for drawing, SQLite for saving). The activity engines (region filling, tracing, number labels, outline extraction for dots/trace/shadows, rub reveal, puzzle and matching logic) and the content tools that turn line art into colorable pages are our own.
+Content: the line illustrations are licensed from independent illustrators, with licences or written permission covering use in this app. We convert each one with our own pipeline into colorable regions, and add our own data on top: hand-picked colour schemes, number placement, traced outlines, dot positions and silhouettes.
+
+9. Created for a client or third party?
+No. [Owner: your name] designed and built the app and publishes it under their own developer account. It was not made for a client and does not use a commercial template or app-generation service.
 ```
 
 ## Before submitting
-- [ ] **Owner:** confirm the clipart licences allow use in a paid app *and* in its marketing (art/PROVENANCE.md). The screenshots and video show this art.
+- [x] **Owner (2026-11-29):** all artwork licences acquired. Keep the licence texts and permissions on file (art/PROVENANCE.md still lists some packs as unconfirmed; update those rows with the new licences).
+- [ ] Re-shoot the screenshots and preview video to show the eight activities, not only colouring.
 - [ ] **Owner:** check that the name "Little Color World: Coloring" is free in App Store Connect (decision D9).
 - [ ] Re-shoot screenshots and the video if the coloring screen changes visibly before release.
 

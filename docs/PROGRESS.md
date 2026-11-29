@@ -1699,3 +1699,76 @@ The tiles have no lip; they shrink a little when pressed. The tile icons from th
 - **Pictures.** 21 more in content/reveal.json with colours picked for every part: elephant, raccoon, monkey, lamb, daisy, daffodil, dragonfly, moth (night sky), baby dino, long-neck dino, pancakes, cake slice, bubble tea, bat kitty, cauldron, fluffy monster, goldfish, sea snail, moon (night), teddy UFO (night), fire station. Still no birds while the near-duplicate removal is pending, and none of Color by Number's.
 
 **Verified:** all 21 rendered in colour and checked by eye; content tests (every part of each page coloured, none shared with Color by Number); typecheck ok, lint ok, 1316/1316 tests. Simulator screenshots: a part-rubbed ladybug (blurred shadow, sharp colour where rubbed; temporary starting rub removed again) and the list with blurred cards and the owner's finished ones in colour.
+
+## 2026-11-29: Birds near-duplicates removed (93 → 56)
+
+**Changed:** the owner confirmed removing the 37 near-duplicate Birds pages (each a close version of a kept one, e.g. budgie-buddies → parrot-pals kept, farm-goose → apron-goose kept): their page JSON, generated SVGs (`art/svg/birds/bird-*.svg`), entries in `tools/birds/generate.ts` (so regenerating does not bring them back) and rows in art/PROVENANCE.md. The source pack files (`art/svg/birds/pack/`) are kept. None was used by Color by Number, Dot to Dot, Magic Reveal or as a theme cover. Removed: bird-budgie-buddies, bird-farm-goose, bird-puddle-duckling, bird-hen-parade, bird-blossom-bird, bird-owl-wizard, bird-sleepy-twins, bird-cuddle-doves, bird-little-wizard-owl, bird-owl-friends, bird-moon-perch-owl, bird-waving-chick, bird-parrot-buddies, bird-halo-chick, bird-budgie-cuddle, bird-flying-angel, bird-tutu-swan, bird-mushroom-chick, bird-kissy-birds, bird-smiley-hug, bird-sleepy-pals, bird-big-hug, bird-flamingo-heart, bird-dozing-doves, bird-bonnet-sleeper, bird-kissing-birds, bird-hen-and-chicks-2, bird-cosy-bonnet, bird-praying-angel, bird-duck-walk, bird-worm-snack, bird-duckling-crew, bird-nest-watch, bird-cozy-hen, bird-heart-apron-goose, bird-nest-cuddle, bird-swan-ballet.
+
+**Verified:** `page validate` 696/696; index rebuilt (696 pages); typecheck ok, lint ok, 1279/1279 tests (37 fewer per-page tests). Saved colourings of removed pages, if any, are no longer reachable from the catalog.
+
+## 2026-11-29: Shadow Match, Memory Pairs and Picture Puzzle; Home with eight tiles
+
+**Changed:**
+- **Three picture games** (owner: "lets do top 3 picks"), all using the Color by Number pictures in their colours (`src/features/games/pictures.ts`; Magic Reveal's pictures are kept out so they stay a surprise). Pure logic with tests in `src/engine/games/games.ts` (shuffle/pick, drop targets, Shadow Match rounds, Memory dealing/flipping/settling, puzzle cells and snapping). A shared `Draggable` card (`src/features/games/Draggable.tsx`) follows the finger and glides home or back; `PictureView` / `ShadowView` draw a picture in colour or as a one-colour shadow.
+  - **Shadow Match** (`/shadow`): three shadows over three pictures in another order; drag each onto its shadow. Pictures from the Dot to Dot set (clear outlines).
+  - **Memory Pairs** (`/pairs`): four pairs face down; cards turn over with a narrow-and-widen flip; a wrong pair turns back after 1.1 s.
+  - **Picture Puzzle** (`/puzzle` list, `/puzzle/[itemId]`): 4, 6 or 9 rectangular pieces beside a board with a faint ghost of the picture; near enough snaps home. Finished puzzles are saved (`activity_progress`, activity `puzzle`, finished only) and ticked in the list.
+- **Home** now has eight tiles in two rows of four, sized to the screen (about 280 points on the 13" iPad); new pastels aqua, lemon and lime; peeks for the games in `src/features/home/GamePeeks.tsx` (a rocket's shadow beside the rocket, a puppy puzzle with a piece sliding out, two matching balloon cards and two face down).
+
+**Verified:** engine tests (9) and a repository test for finished puzzles; typecheck ok, lint ok, 1289/1289 tests. Simulator screenshots: Home with eight tiles; Shadow Match round (shadows over shuffled pictures); Memory Pairs dealt face down; the puzzle list; a 4-piece puzzle with the pieces side by side next to the board. Fixed on the way: puzzle pieces first piled into one overlapping column (the board now takes 52% of the width), and the star on card backs was small. **Not tried:** dragging and flipping by touch (no touch tool here); finishing a round, a pair set or a puzzle in the app.
+
+**Known:** Shadow Match and Memory Pairs rounds are random and not saved (no list, so no checks).
+
+## 2026-11-29: Checked on the iPad mini simulator
+
+**Verified:** the current build installed on the iPad mini (A17 Pro) simulator (1133 × 744 points, the shortest iPad screen) and every mode opened by link and screenshotted: Home (eight tiles in two rows), theme picker, a theme's pictures, a colouring page, Trace set list and a letter, Color by Number list and screen, Magic Reveal list and screen, Dot to Dot list and screen, Shadow Match, Memory Pairs, Puzzle list and a 4-piece puzzle. Everything fits, nothing overlaps or is cut off; no layout changes were needed. **Not tried:** playing by touch on the mini; the 10.2" iPad (1080 points wide) has no simulator installed here.
+
+## 2026-11-29: Picture Puzzle gets its own pictures
+
+**Changed:** Picture Puzzle no longer reuses the Color by Number pictures (owner: the two lists looked the same). New `content/puzzle.json` (same shape and checks as Magic Reveal's items; loader `src/content/puzzle.ts`, `puzzlePicture` / `puzzlePool` in `src/features/games/pictures.ts`): 24 pictures with colours picked for every part: pig with cupcake, cowboy pig, dotty sunflower, honeybee, train station, reindeer, bear with scarf, dump truck, two dinosaurs, ice-cream cup, broccoli, spider, mummy, one-eyed monster, horned fluff monster, starfish, seahorse, angelfish, rocket and planet-with-rocket (night sky), unicorn, school bus, tractor. None shared with Color by Number or Magic Reveal (tested). Home's Puzzle peek is now the pig with cupcake. Shadow Match and Memory Pairs still use the Color by Number pictures (random rounds, no list). Puzzles finished before this were saved under Color by Number ids and are ignored.
+
+**Verified:** all 24 rendered in colour and checked by eye (the tractor's ground and back tyre fixed); content tests (every part coloured, no shared pages, unique ids); typecheck ok, lint ok, 1316/1316 tests. Simulator: Home peek, the new puzzle list, the tractor puzzle.
+
+## 2026-11-29: Puzzle pieces packed beside the board
+
+**Fixed:** the waiting puzzle pieces were spread to the very top and bottom of the space, leaving an empty band between rows (owner report), and on the iPad mini they fell into one overlapping column. They now sit in a tidy block with 12-point gaps, centred beside the board; the board is at most half the width, so the block is always at least two pieces wide. Pieces only overlap if there isn't room.
+
+**Verified:** 4-piece Tractor puzzle screenshotted on the iPad mini and the 13" simulators (2 × 2 block, even gaps, no empty band); typecheck ok, lint ok, 1316/1316 tests. The 6- and 9-piece layouts were not screenshotted (the piece count is chosen in the app, not by link).
+
+## 2026-11-29: Trace traces pictures instead of letters
+
+**Changed:** owner decision: replace the letter, number and shape tracing with tracing round pictures. New set `pictures` in content/trace.json: 25 pictures not used by any other mode (highland cow, donut, fruit tart, cake slice, snack stick, firefly, koi, butterflyfish, grouper, guppy, two monsters, broom ghost, vampire, mummy, witch, reindeer, gingerbread chef, three dinosaurs, alien UFO, full moon, one-eyed alien, shop). Each outline is the picture's silhouette (from the Dot to Dot engine), cut to 120 points, smoothed (Chaikin, `src/engine/tracing/pictureStrokes.ts`) and split into 3–4 strokes of equal length, clockwise from the top; written by the new `npm run lcw -- trace add <pageId...> | redo` (tools/lcw/trace.ts). `validateTrace` lets a picture's strokes run along its outer ink (within 24 units of any part) instead of inside a colourable part. On the screen the picture is faint (30%) until traced, then full; "Color it!" opens it. `/trace` is now the picture list; the letter sets stay at `/trace/set/...`, unlinked; their content and pages are unchanged. Home's Trace peek is a half-traced dinosaur. `tools/tracing/generate.ts` keeps picture items when it rewrites content/trace.json.
+
+**Verified:** stroke helper tests (equal joined strokes all the way round, smoothing, stroke counts); every one of the 25 passes `validateTrace` against its page and can be finished by a wobbling finger (existing traces test); outlines previewed by eye before choosing (pictures with spindly legs, very thin bodies or grey fills left out); typecheck ok, lint ok, 1370/1370 tests. Simulator: Home peek, the picture list, the Spotty Long Neck trace screen (faint picture, dotted outline, lead arrow). **Not tried:** tracing a picture by finger here.
+
+**Note for the owner:** letter and number tracing was the "learning" feature added after the App Store 4.3 rejection (2026-11-14). It is hidden, not removed, so it can come back as a set if App Review asks.
+
+## 2026-11-29: Picture tracing restyled
+
+**Changed:** owner: tracing looked bad, too thick, with the old finish. Round a picture the crayon line is now 16 page units (was 44, sized for chunky letters), the dots 9 units every 22 (were 16 every 34), and the lead dot 22 with its arrow scaled to match (was 34); letters keep the old look (`traceLook` in TraceInk). The faint picture now fades in over 0.9 s when the outline is done. The finish matches the newer activities: confetti (was a star shower) and a big check back to the list beside "Color it!".
+
+**Verified:** simulator screenshots with two temporary saved tracings (removed again afterwards): Spotty Long Neck part-traced (fine pink line, small dots, small lead arrow) and Little Vampire finished (full picture, check and "Color it!"); typecheck ok, lint ok, 1370/1370 tests. The confetti and fade were not seen (they play on finishing by finger).
+
+## 2026-11-29: Finish buttons below the drawing (Trace, Dot to Dot)
+
+**Changed:** on finishing, the check and "Color it!" sat over the bottom right of the canvas and covered the picture (owner). They now appear in a row under the drawing card; the card gets a little shorter and the picture refits above them. Same change in Dot to Dot, which had the same overlap.
+
+**Verified:** simulator screenshots: Little Vampire traced (a temporary saved tracing, removed again) and the owner's finished Dot to Dot Earth, both with the buttons under the card and nothing covered; typecheck ok, lint ok, 1370/1370 tests.
+
+## 2026-11-29: "Color it!" in the top bar, check inside the canvas (Trace, Dot to Dot)
+
+**Changed:** owner: on finishing, "Color it!" now appears in the top bar beside the start-over button (top-bar height, 88 points), and the check sits inside the canvas at the bottom right (96 points). The title is centred on its own so the wider right side doesn't push it off centre. Replaces the row under the canvas from earlier today.
+
+**Verified:** simulator screenshots: Little Vampire traced (temporary saved tracing, removed again), the owner's finished Dot to Dot Earth, and an unfinished trace (no "Color it!" or check, title centred); typecheck ok, lint ok, 1370/1370 tests.
+
+## 2026-11-29: Theme picker as a plain scrolling grid
+
+**Changed:** owner: the theme picker loses its ▲ ▼ buttons and paging and matches the other pickers: a scrolling grid of cards 27% wide, 4:3, three across, each with its cover and name pill (NEW badges and the child's colouring on covers kept). New `src/features/catalog/CatalogGrid.tsx`; `CatalogPager.tsx`, `paging.ts` and its test, and the `up` / `down` icons are no longer used (left in place, to remove with the owner's OK).
+
+**Verified:** simulator screenshots on the 13" iPad and the iPad mini (three across, scrolls to the remaining themes); typecheck ok, lint ok, 1370/1370 tests.
+
+## 2026-11-29: Pickers show there is more to scroll
+
+**Changed:** owner: on the 13" iPad the 3 × 3 theme picker looked complete, so children might not find the rest. All seven pickers now use one grid, `src/ui/PickerGrid.tsx`: three across at the usual width, cards 4:3 but flatter on a tall screen (to 1.8:1) so about a third of the next row always shows at the bottom; on opening, a grid with more below glides down 70 points and back once (not with Reduce Motion). A first try sized cards by height alone and fitted four or five across with tiny, cut-off theme names on the iPad mini; dropped. A first nudge stayed scrolled down when the cards' layout settled mid-nudge; now it always returns to the top.
+
+**Verified:** simulator screenshots on the 13" iPad (themes, Animals, Color by Number, Puzzle: three across, next row peeking, back at the top after the nudge) and the iPad mini (themes, Animals); typecheck ok, lint ok, 1370/1370 tests. The nudge's motion itself was not watched (only its end state).

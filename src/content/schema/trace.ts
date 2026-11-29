@@ -1,6 +1,10 @@
 import { z } from 'zod';
 
-export const TraceSet = z.enum(['uppercase', 'lowercase', 'numbers', 'shapes']);
+/**
+ * `pictures`: a coloring page's own outline (owner 2026-11-29, now the whole of Trace); the letter, number and shape
+ * sets are kept but no longer shown.
+ */
+export const TraceSet = z.enum(['uppercase', 'lowercase', 'numbers', 'shapes', 'pictures']);
 
 export const TraceStroke = z.object({
   /** One open (or closed) subpath along the middle of the letter, drawn in handwriting direction. */
@@ -21,7 +25,7 @@ export const TraceItem = z.object({
   strokes: z.array(TraceStroke).min(1).max(8),
   /** Handwriting lines drawn faintly behind letters (y in page units; `dashed` for the middle line). None for shapes. */
   guides: z.array(z.object({ y: z.number(), dashed: z.boolean().default(false) })).max(4).default([]),
-  /** The coloring page opened after tracing; it must cover every stroke. */
+  /** The coloring page opened after tracing; it must cover every stroke (for pictures: run along its outline). */
   colorPageId: z.string().min(1),
 });
 

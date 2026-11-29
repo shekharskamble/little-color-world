@@ -7,10 +7,12 @@ import type { SqlDatabase } from './sql';
  * item reopens where they stopped, and whether they have ever finished it. `completed` stays set once reached, even if
  * they play the item again (as with tracing), so the picture list keeps its check.
  */
-export type ActivityId = 'reveal' | 'dots';
+export type ActivityId = 'reveal' | 'dots' | 'puzzle';
 
 /** Magic Reveal: the rubs so far, each page-unit points flattened as [x0, y0, x1, y1, …], whole numbers. */
 const RevealState = z.object({ v: z.literal(1), rubs: z.array(z.array(z.number())) });
+/** Picture Puzzle: finished pictures only; the state just says how many pieces it was done in. */
+const PuzzleState = z.object({ v: z.literal(1), pieces: z.number() });
 /** Dot to Dot: how many dots are joined. */
 const DotsState = z.object({ v: z.literal(1), joined: z.number() });
 
@@ -89,3 +91,14 @@ export function saveDots(db: SqlDatabase, itemId: string, version: number, progr
 }
 export const loadDots = (db: SqlDatabase, itemId: string, version: number) => load(db, 'dots', itemId, version, parseDots);
 export const loadAllDots = (db: SqlDatabase, versions: ReadonlyMap<string, number>) => loadAll(db, 'dots', versions, parseDots);
+
+export type PuzzleProgress = { pieces: number };
+const parsePuzzle = (raw: unknown): PuzzleProgress | null => {
+  const p = PuzzleState.safeParse(raw);
+  return p.success ? { pieces: p.data.pieces } : null;
+};
+/** Only a finished puzzle is saved (as with Dot to Dot): it gets a check in the list. */
+export function savePuzzleDone(db: SqlDatabase, itemId: string, version: number, pieces: number, now = Date.now()) {
+  return save(db, 'puzzle', itemId, version, { v: 1, pieces }, true, now);
+}
+export const loadPuzzles = (db: SqlDatabase, versions: ReadonlyMap<string, number>) => loadAll(db, 'puzzle', versions, parsePuzzle);
