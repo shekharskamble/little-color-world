@@ -24,76 +24,46 @@ import page_bird_angel_chick from '../../content/pages/bird-angel-chick.json';
 import page_bird_apron_goose from '../../content/pages/bird-apron-goose.json';
 import page_bird_ballerina_swan from '../../content/pages/bird-ballerina-swan.json';
 import page_bird_basket_quail from '../../content/pages/bird-basket-quail.json';
-import page_bird_big_hug from '../../content/pages/bird-big-hug.json';
 import page_bird_bird_hug from '../../content/pages/bird-bird-hug.json';
-import page_bird_blossom_bird from '../../content/pages/bird-blossom-bird.json';
 import page_bird_bonnet_bird from '../../content/pages/bird-bonnet-bird.json';
 import page_bird_bonnet_nap from '../../content/pages/bird-bonnet-nap.json';
-import page_bird_bonnet_sleeper from '../../content/pages/bird-bonnet-sleeper.json';
 import page_bird_branch_bonnet from '../../content/pages/bird-branch-bonnet.json';
 import page_bird_branch_pals from '../../content/pages/bird-branch-pals.json';
-import page_bird_budgie_buddies from '../../content/pages/bird-budgie-buddies.json';
-import page_bird_budgie_cuddle from '../../content/pages/bird-budgie-cuddle.json';
 import page_bird_budgie_friends from '../../content/pages/bird-budgie-friends.json';
 import page_bird_cherry_blossom_bird from '../../content/pages/bird-cherry-blossom-bird.json';
 import page_bird_cockatoo_pals from '../../content/pages/bird-cockatoo-pals.json';
-import page_bird_cosy_bonnet from '../../content/pages/bird-cosy-bonnet.json';
 import page_bird_cozy_doves from '../../content/pages/bird-cozy-doves.json';
-import page_bird_cozy_hen from '../../content/pages/bird-cozy-hen.json';
-import page_bird_cuddle_doves from '../../content/pages/bird-cuddle-doves.json';
 import page_bird_dancing_goose from '../../content/pages/bird-dancing-goose.json';
-import page_bird_dozing_doves from '../../content/pages/bird-dozing-doves.json';
 import page_bird_duck_apron from '../../content/pages/bird-duck-apron.json';
 import page_bird_duck_family from '../../content/pages/bird-duck-family.json';
-import page_bird_duck_walk from '../../content/pages/bird-duck-walk.json';
-import page_bird_duckling_crew from '../../content/pages/bird-duckling-crew.json';
 import page_bird_egg_nest from '../../content/pages/bird-egg-nest.json';
-import page_bird_farm_goose from '../../content/pages/bird-farm-goose.json';
 import page_bird_feeding_time from '../../content/pages/bird-feeding-time.json';
 import page_bird_flamingo_dance from '../../content/pages/bird-flamingo-dance.json';
-import page_bird_flamingo_heart from '../../content/pages/bird-flamingo-heart.json';
 import page_bird_flamingo_love from '../../content/pages/bird-flamingo-love.json';
 import page_bird_flower_birdie from '../../content/pages/bird-flower-birdie.json';
 import page_bird_flower_friends from '../../content/pages/bird-flower-friends.json';
-import page_bird_flying_angel from '../../content/pages/bird-flying-angel.json';
 import page_bird_flying_owl from '../../content/pages/bird-flying-owl.json';
-import page_bird_halo_chick from '../../content/pages/bird-halo-chick.json';
 import page_bird_happy_duckling from '../../content/pages/bird-happy-duckling.json';
-import page_bird_heart_apron_goose from '../../content/pages/bird-heart-apron-goose.json';
 import page_bird_heart_nest from '../../content/pages/bird-heart-nest.json';
-import page_bird_hen_and_chicks_2 from '../../content/pages/bird-hen-and-chicks-2.json';
 import page_bird_hen_and_chicks from '../../content/pages/bird-hen-and-chicks.json';
-import page_bird_hen_parade from '../../content/pages/bird-hen-parade.json';
 import page_bird_hen_walk from '../../content/pages/bird-hen-walk.json';
-import page_bird_kissing_birds from '../../content/pages/bird-kissing-birds.json';
 import page_bird_kissing_doves from '../../content/pages/bird-kissing-doves.json';
-import page_bird_kissy_birds from '../../content/pages/bird-kissy-birds.json';
 import page_bird_leaping_swan from '../../content/pages/bird-leaping-swan.json';
-import page_bird_little_wizard_owl from '../../content/pages/bird-little-wizard-owl.json';
 import page_bird_lovebirds from '../../content/pages/bird-lovebirds.json';
 import page_bird_mama_duck from '../../content/pages/bird-mama-duck.json';
 import page_bird_moon_owl from '../../content/pages/bird-moon-owl.json';
-import page_bird_moon_perch_owl from '../../content/pages/bird-moon-perch-owl.json';
 import page_bird_mother_hen from '../../content/pages/bird-mother-hen.json';
 import page_bird_mushroom_bird from '../../content/pages/bird-mushroom-bird.json';
 import page_bird_mushroom_buddy from '../../content/pages/bird-mushroom-buddy.json';
-import page_bird_mushroom_chick from '../../content/pages/bird-mushroom-chick.json';
 import page_bird_mushroom_hide from '../../content/pages/bird-mushroom-hide.json';
 import page_bird_mushroom_quail from '../../content/pages/bird-mushroom-quail.json';
-import page_bird_nest_cuddle from '../../content/pages/bird-nest-cuddle.json';
 import page_bird_nest_mama from '../../content/pages/bird-nest-mama.json';
 import page_bird_nest_of_chicks from '../../content/pages/bird-nest-of-chicks.json';
-import page_bird_nest_watch from '../../content/pages/bird-nest-watch.json';
-import page_bird_owl_friends from '../../content/pages/bird-owl-friends.json';
-import page_bird_owl_wizard from '../../content/pages/bird-owl-wizard.json';
-import page_bird_parrot_buddies from '../../content/pages/bird-parrot-buddies.json';
 import page_bird_parrot_hug from '../../content/pages/bird-parrot-hug.json';
 import page_bird_parrot_pals from '../../content/pages/bird-parrot-pals.json';
 import page_bird_peace_doves from '../../content/pages/bird-peace-doves.json';
 import page_bird_perching_owl from '../../content/pages/bird-perching-owl.json';
 import page_bird_polka_bonnet from '../../content/pages/bird-polka-bonnet.json';
-import page_bird_praying_angel from '../../content/pages/bird-praying-angel.json';
-import page_bird_puddle_duckling from '../../content/pages/bird-puddle-duckling.json';
 import page_bird_raincoat_duck from '../../content/pages/bird-raincoat-duck.json';
 import page_bird_rainy_duckling from '../../content/pages/bird-rainy-duckling.json';
 import page_bird_robin_eggs from '../../content/pages/bird-robin-eggs.json';
@@ -101,17 +71,10 @@ import page_bird_robin_nest from '../../content/pages/bird-robin-nest.json';
 import page_bird_scarf_goose from '../../content/pages/bird-scarf-goose.json';
 import page_bird_sitting_duckling from '../../content/pages/bird-sitting-duckling.json';
 import page_bird_sleepy_lovebirds from '../../content/pages/bird-sleepy-lovebirds.json';
-import page_bird_sleepy_pals from '../../content/pages/bird-sleepy-pals.json';
-import page_bird_sleepy_twins from '../../content/pages/bird-sleepy-twins.json';
-import page_bird_smiley_hug from '../../content/pages/bird-smiley-hug.json';
 import page_bird_snuggle_birds from '../../content/pages/bird-snuggle-birds.json';
-import page_bird_swan_ballet from '../../content/pages/bird-swan-ballet.json';
 import page_bird_swan_love from '../../content/pages/bird-swan-love.json';
-import page_bird_tutu_swan from '../../content/pages/bird-tutu-swan.json';
-import page_bird_waving_chick from '../../content/pages/bird-waving-chick.json';
 import page_bird_witch_owl from '../../content/pages/bird-witch-owl.json';
 import page_bird_witch_owlet from '../../content/pages/bird-witch-owlet.json';
-import page_bird_worm_snack from '../../content/pages/bird-worm-snack.json';
 import page_bloom_anemone from '../../content/pages/bloom-anemone.json';
 import page_bloom_babys_breath from '../../content/pages/bloom-babys-breath.json';
 import page_bloom_bellflower from '../../content/pages/bloom-bellflower.json';
@@ -759,76 +722,46 @@ export const BUNDLED_PAGES: Readonly<Record<string, unknown>> = {
   'bird-apron-goose': page_bird_apron_goose,
   'bird-ballerina-swan': page_bird_ballerina_swan,
   'bird-basket-quail': page_bird_basket_quail,
-  'bird-big-hug': page_bird_big_hug,
   'bird-bird-hug': page_bird_bird_hug,
-  'bird-blossom-bird': page_bird_blossom_bird,
   'bird-bonnet-bird': page_bird_bonnet_bird,
   'bird-bonnet-nap': page_bird_bonnet_nap,
-  'bird-bonnet-sleeper': page_bird_bonnet_sleeper,
   'bird-branch-bonnet': page_bird_branch_bonnet,
   'bird-branch-pals': page_bird_branch_pals,
-  'bird-budgie-buddies': page_bird_budgie_buddies,
-  'bird-budgie-cuddle': page_bird_budgie_cuddle,
   'bird-budgie-friends': page_bird_budgie_friends,
   'bird-cherry-blossom-bird': page_bird_cherry_blossom_bird,
   'bird-cockatoo-pals': page_bird_cockatoo_pals,
-  'bird-cosy-bonnet': page_bird_cosy_bonnet,
   'bird-cozy-doves': page_bird_cozy_doves,
-  'bird-cozy-hen': page_bird_cozy_hen,
-  'bird-cuddle-doves': page_bird_cuddle_doves,
   'bird-dancing-goose': page_bird_dancing_goose,
-  'bird-dozing-doves': page_bird_dozing_doves,
   'bird-duck-apron': page_bird_duck_apron,
   'bird-duck-family': page_bird_duck_family,
-  'bird-duck-walk': page_bird_duck_walk,
-  'bird-duckling-crew': page_bird_duckling_crew,
   'bird-egg-nest': page_bird_egg_nest,
-  'bird-farm-goose': page_bird_farm_goose,
   'bird-feeding-time': page_bird_feeding_time,
   'bird-flamingo-dance': page_bird_flamingo_dance,
-  'bird-flamingo-heart': page_bird_flamingo_heart,
   'bird-flamingo-love': page_bird_flamingo_love,
   'bird-flower-birdie': page_bird_flower_birdie,
   'bird-flower-friends': page_bird_flower_friends,
-  'bird-flying-angel': page_bird_flying_angel,
   'bird-flying-owl': page_bird_flying_owl,
-  'bird-halo-chick': page_bird_halo_chick,
   'bird-happy-duckling': page_bird_happy_duckling,
-  'bird-heart-apron-goose': page_bird_heart_apron_goose,
   'bird-heart-nest': page_bird_heart_nest,
-  'bird-hen-and-chicks-2': page_bird_hen_and_chicks_2,
   'bird-hen-and-chicks': page_bird_hen_and_chicks,
-  'bird-hen-parade': page_bird_hen_parade,
   'bird-hen-walk': page_bird_hen_walk,
-  'bird-kissing-birds': page_bird_kissing_birds,
   'bird-kissing-doves': page_bird_kissing_doves,
-  'bird-kissy-birds': page_bird_kissy_birds,
   'bird-leaping-swan': page_bird_leaping_swan,
-  'bird-little-wizard-owl': page_bird_little_wizard_owl,
   'bird-lovebirds': page_bird_lovebirds,
   'bird-mama-duck': page_bird_mama_duck,
   'bird-moon-owl': page_bird_moon_owl,
-  'bird-moon-perch-owl': page_bird_moon_perch_owl,
   'bird-mother-hen': page_bird_mother_hen,
   'bird-mushroom-bird': page_bird_mushroom_bird,
   'bird-mushroom-buddy': page_bird_mushroom_buddy,
-  'bird-mushroom-chick': page_bird_mushroom_chick,
   'bird-mushroom-hide': page_bird_mushroom_hide,
   'bird-mushroom-quail': page_bird_mushroom_quail,
-  'bird-nest-cuddle': page_bird_nest_cuddle,
   'bird-nest-mama': page_bird_nest_mama,
   'bird-nest-of-chicks': page_bird_nest_of_chicks,
-  'bird-nest-watch': page_bird_nest_watch,
-  'bird-owl-friends': page_bird_owl_friends,
-  'bird-owl-wizard': page_bird_owl_wizard,
-  'bird-parrot-buddies': page_bird_parrot_buddies,
   'bird-parrot-hug': page_bird_parrot_hug,
   'bird-parrot-pals': page_bird_parrot_pals,
   'bird-peace-doves': page_bird_peace_doves,
   'bird-perching-owl': page_bird_perching_owl,
   'bird-polka-bonnet': page_bird_polka_bonnet,
-  'bird-praying-angel': page_bird_praying_angel,
-  'bird-puddle-duckling': page_bird_puddle_duckling,
   'bird-raincoat-duck': page_bird_raincoat_duck,
   'bird-rainy-duckling': page_bird_rainy_duckling,
   'bird-robin-eggs': page_bird_robin_eggs,
@@ -836,17 +769,10 @@ export const BUNDLED_PAGES: Readonly<Record<string, unknown>> = {
   'bird-scarf-goose': page_bird_scarf_goose,
   'bird-sitting-duckling': page_bird_sitting_duckling,
   'bird-sleepy-lovebirds': page_bird_sleepy_lovebirds,
-  'bird-sleepy-pals': page_bird_sleepy_pals,
-  'bird-sleepy-twins': page_bird_sleepy_twins,
-  'bird-smiley-hug': page_bird_smiley_hug,
   'bird-snuggle-birds': page_bird_snuggle_birds,
-  'bird-swan-ballet': page_bird_swan_ballet,
   'bird-swan-love': page_bird_swan_love,
-  'bird-tutu-swan': page_bird_tutu_swan,
-  'bird-waving-chick': page_bird_waving_chick,
   'bird-witch-owl': page_bird_witch_owl,
   'bird-witch-owlet': page_bird_witch_owlet,
-  'bird-worm-snack': page_bird_worm_snack,
   'bloom-anemone': page_bloom_anemone,
   'bloom-babys-breath': page_bloom_babys_breath,
   'bloom-bellflower': page_bloom_bellflower,
