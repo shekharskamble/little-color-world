@@ -42,7 +42,18 @@ let nextKey = 1;
  * Only a finished picture is saved (owner 2026-11-28): it reopens as the coloured picture with a check, and keeps its
  * check in the list even if they start it again. An unfinished one starts fresh next time.
  */
-export function DotsScreen({ item, colours, page }: { item: DotsItem; colours: NumberItem; page: ColoringPage }) {
+export function DotsScreen({
+  item,
+  colours,
+  page,
+  demoJoined = null,
+}: {
+  item: DotsItem;
+  colours: NumberItem;
+  page: ColoringPage;
+  /** Screenshots only (src/features/games/demo.ts): start with this many dots joined. */
+  demoJoined?: number | null;
+}) {
   const db = useSQLiteContext();
   const dots = useMemo(() => item.dots.map(([x, y]) => ({ x, y })), [item]);
   // The picture on plain paper: its background colour would stop short of the canvas's margin, like a box.
@@ -50,7 +61,7 @@ export function DotsScreen({ item, colours, page }: { item: DotsItem; colours: N
     const { background: _, ...parts } = referenceFills(colours);
     return parts;
   }, [colours]);
-  const [joined, setJoined] = useState(1);
+  const [joined, setJoined] = useState(() => Math.min(demoJoined ?? 1, item.dots.length - 1));
   // Touches wait for the restore, so it can never overwrite fresh joining.
   const [ready, setReady] = useState(false);
   const done = isDotsDone(dots, joined);

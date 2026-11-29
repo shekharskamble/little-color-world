@@ -1,72 +1,112 @@
-# App Store listing and ASO (v1)
+# App Store listing and ASO
 
-Everything for the App Store Connect product page of v1: Tap to Color and Trace and Color (docs/ROADMAP.md "v1 scope"). Paste the text fields as they are; every limit was counted. Last updated 2026-11-23, after the first submission was rejected under guideline 4.3 (see "Notes for App Review").
+Everything for the App Store Connect product page. Paste the text fields as they are; every limit was counted. Rewritten 2026-11-29 for the eight-activity app (owner: lead with all the features and how much you get for a small price; no exact picture count, just a large library).
 
-**Rule for everything below:** describe only what v1 does. Free Drawing, My Creations, Stickers and New Pictures are not in v1, so they appear nowhere in the listing (App Review guideline 2.3.1 rejects metadata that shows features the app does not have).
+**Rules for everything below:** describe only what the app does today (guideline 2.3.1). Never name another app or brand (2.3.7); compare with "most apps for toddlers" in general instead. No prices in the text (the price differs by country and can change; "one small purchase" says it). No exact picture count ("hundreds of pictures"), so the text stays true as themes come and go.
 
 ## Positioning
-The toddler colouring space is crowded with free apps that earn from ads, subscriptions or in-app purchases. Parents search for the activity ("coloring", "toddler", "painting games"), then choose on trust and on how lovely the pictures look. So:
-- **Search:** put the strongest activity words in the name and subtitle, which weigh most in App Store search, and spend the keyword field on audience and theme words.
-- **Conversion:** screenshots lead with big, colourful finished pictures, then Trace and Color (the learning side parents look for, and what sets this app apart from tap-to-fill colouring books), then the paints (glitter, patterns, rainbows), and the last one closes on the parent promise: no ads, no in-app purchases, no tracking, works offline.
+Toddler colouring and learning apps are crowded, and nearly all of them are free to download and earn later: ads, weekly or yearly subscriptions, or pictures and games locked behind in-app purchases. Most also do one thing (colouring, or puzzles, or tracing). Little Color World's case is simple: **eight activities and a huge picture library for one small purchase, with nothing to unlock.**
+
+How it compares with what parents usually find in this category (general patterns, not any one app; for the listing and screenshots, never by name):
+
+| | Typical toddler coloring / learning app | Little Color World |
+|---|---|---|
+| Price model | Free download, then subscription, ads or paid unlocks | One small purchase, everything included forever |
+| Ads | Common in free apps | None, ever |
+| Activities | Usually one (coloring, or puzzles, or tracing) | Eight: color, trace, color by number, magic reveal, dot to dot, shadow match, puzzle, memory |
+| Pictures | A few free, the rest locked | Hundreds in 15 themes, all unlocked; new ones in free updates |
+| Paints | Plain colours; extras often paid | 69 colours, glitter, 8 patterns, 12 rainbow blends |
+| For under-5s | Often timers, scores or text to read | No timers, scores, failing or reading |
+| Privacy | Analytics and ad SDKs common | No accounts, no tracking, no data collected |
+| Offline | Often needs a connection | Everything works offline |
+
+- **Search:** the strongest activity words go in the name and subtitle, which weigh most; the keyword field carries the activity and audience words the name and subtitle don't.
+- **Conversion:** screenshots lead with a big, colourful finished picture, then one screenshot per standout activity (Magic Reveal, Dot to Dot, Color by Number, Puzzle), then the paints, and close on the parent promise with the "8 activities, nothing to buy" message. **To re-shoot** (the current set shows colouring only).
 
 ## English (U.S.): primary language
 
 | Field | Text | Length |
 |---|---|---|
 | Name | `Little Color World: Coloring` | 28/30 |
-| Subtitle | `Toddler ABC Tracing & Painting` | 30/30 |
-| Keywords | `preschool,kids,alphabet,letter,number,123,learn,drawing,glitter,unicorn,dinosaur,book,pages,2,3,4,5` | 99/100 |
-| Promotional text | `500 pictures to color and 72 letters, numbers and shapes to trace. Glitter, patterns and rainbow paints. No ads, no in-app purchases, no tracking.` | 146/170 |
+| Subtitle | `Toddler Games: Puzzle & Paint` | 29/30 |
+| Keywords | `book,pages,kids,baby,girls,preschool,learning,number,memory,matching,jigsaw,dot,unicorn,dinosaur` | 96/100 |
+| Promotional text | `8 activities in one: color, trace, color by number, magic reveal, dot to dot, shadow match, puzzles and memory. No ads, no subscriptions, no in-app purchases.` | 158/170 |
 
-Keyword field rules followed: commas without spaces; no word repeated from the name or subtitle (Apple already indexes those and combines words across all three fields, so "toddler" + "coloring" + "pages" also covers "toddler coloring pages"); singular forms only; no competitor or brand names (guideline 2.3.7); no "app" or "free". "Tracing", "ABC", "toddler" and "painting" are in the subtitle, so the keywords add "alphabet", "letter", "number" and "123" for the tracing searches ("alphabet tracing", "number tracing for kids"). The digits catch "2 year old games" and similar searches ("year" and "old" made way for the tracing words).
+Keyword field rules followed: commas without spaces; no word repeated from the name or subtitle; singular forms; no competitor or brand names (2.3.7); no "app" or "free". Apple combines words across the name, subtitle and keywords, so each keyword is picked for the searches it completes (revised 2026-11-29 after a second look):
+- **book, pages:** with "Coloring" in the name, "coloring book" and "coloring pages", the biggest searches in the category.
+- **kids, baby, girls, preschool, learning:** the audience words parents add ("baby games", "games for girls", "preschool learning games"); "toddler" is already in the subtitle.
+- **number:** with "Color", "color by number". **memory, matching:** "memory games", "matching games" ("matching", not "match", which parents don't type). **jigsaw:** with "Puzzle", "jigsaw puzzle for kids". **dot:** "dot to dot".
+- **unicorn, dinosaur:** the two most searched kids' themes.
+- Left out on purpose: "trace"/"tracing" (searchers want ABC tracing, which the app no longer shows), "drawing" (searchers want free drawing), single digits (they need "year" and "old" to be useful), "shadow" (pulls in unrelated games), "boys", "glitter", "connect" (no room; lower value).
 
-**Name:** "Little Color World" alone carries no search term. Adding ": Coloring" puts the main search word in the strongest field. If the owner prefers the bare brand, move "coloring" to the start of the subtitle ("Coloring for Toddlers & Kids", 28) and add "games,painting" to the keywords.
+**Name:** "Little Color World: Coloring" keeps the main search word in the strongest field. The promotional text can be changed at any time without a review; use it for seasonal themes (Halloween, Christmas) and new activities.
 
 ### Description
 ```
-Little Color World is a calm, joyful coloring book for little hands, made for ages 2 to 5.
+Eight playful activities, one huge picture library, and nothing else to buy. Little Color World is a calm, joyful creative world for little hands, made for ages 2 to 5.
 
-Tap a part of the picture and it fills with color. No lines to stay inside, no mess and no way to get it wrong, so even the youngest artists feel proud of every picture.
+Most apps for toddlers are free to download, then show ads, push a subscription or lock the best pictures. Little Color World is one small purchase that unlocks everything, forever: every activity, every picture and every new picture we add.
 
-TRACE AND COLOR
-Trace big letters, numbers and shapes with a finger: A to Z, a to z, 0 to 9, and ten shapes from circle to star. A friendly green dot shows where to start and leads the way, stroke by stroke, in the order children learn at school. There is no wrong move: off the line, the crayon simply waits. Every finished letter earns a shower of stars, then becomes a chunky picture to color in.
+8 ACTIVITIES IN ONE APP
 
-500 PICTURES IN 12 THEMES
-Animals, Dinosaurs, Unicorns, Insects, Sea Animals, Space, Christmas, Monsters, Vehicles, Food, Flowers and Buildings. Big, friendly drawings with chunky outlines that are easy to tap.
+COLOR
+Tap a part of the picture and it fills with color. No lines to stay inside and no way to get it wrong, so even the youngest artists feel proud of every picture.
 
-MAGICAL PAINTS
+TRACE
+Follow a dotted line around a picture with a finger. A friendly green arrow shows where to start and leads the way. Then color in the picture you traced.
+
+COLOR BY NUMBER
+Each part shows a number; each paint has a number. Pick a paint and its parts glow softly, so children who can't read numbers yet can still match by color.
+
+MAGIC REVEAL
+A picture hides under a blank page. Rub with a finger and it appears, bright and colorful, like magic.
+
+DOT TO DOT
+Join the numbered dots: 1, 2, 3... When the shape is closed, the picture fades in, ready to color.
+
+SHADOW MATCH
+Drag each picture onto its shadow. A gentle first puzzle for shapes and matching.
+
+PICTURE PUZZLE
+Put a picture back together from 4, 6 or 9 big pieces that snap into place.
+
+MEMORY PAIRS
+Turn over two cards at a time and find the pictures that match.
+
+A HUGE LIBRARY OF PICTURES
+Hundreds of pictures in 15 themes: Animals, Dinosaurs, Unicorns, Insects, Sea Animals, Birds, Space, Monsters, Vehicles, Construction, Buildings, Food, Flowers, Christmas and Halloween. Big, friendly drawings with chunky outlines that are easy to tap. New pictures are added in free updates.
+
+MAGICAL PAINTS AND TOOLS
 • 69 bright colors
 • Sparkly glitter
-• Fun patterns: hearts, stars, stripes, dots and more
+• 8 fun patterns: hearts, stars, stripes, dots and more
 • 12 dreamy rainbow blends
-
-TOOLS FOR LITTLE FINGERS
 • Paint bucket: one tap fills a whole part
 • Brush in three sizes, with paint that stays inside the lines
 • Pencil for small details
 • Eraser, plus undo and redo
 
-A CHEER FOR EVERY PICTURE
-Happy stars pop with every tap, and a shower of stars celebrates each finished picture.
+NO WRONG ANSWERS
+No timers, no scores, no failing. A wrong color still fills, a wrong move simply slides back, and every finished picture ends with stars and confetti.
 
 SAVE THEIR MASTERPIECES
-Tap the camera to save a picture to Photos. Unfinished pictures are saved automatically, so they can carry on later.
+Tap the camera to save a picture to Photos. Unfinished pictures are saved automatically, so children can carry on later.
 
 MADE FOR LITTLE ONES, TRUSTED BY PARENTS
-• No ads
-• No in-app purchases or subscriptions
+• No ads, ever
+• No subscriptions and no in-app purchases
 • No accounts, no tracking, no data collected
 • Works fully offline: perfect for car trips and flights
-• Links out of the app sit behind a grown-up gate
 • No reading needed
+• Links out of the app sit behind a grown-up gate
 
 Designed for iPad.
 ```
-(about 1,300 characters of the 4,000 allowed. The description does not affect search ranking; it is written for parents deciding to buy.)
+(about 2,668 characters of the 4,000 allowed. The description does not affect search ranking; it is written for parents deciding to buy, so it opens with the value: eight activities, nothing else to buy.)
 
-### What's New (version 1.0)
+### What's New (this version)
 ```
-Welcome to Little Color World! Trace letters, numbers and shapes, then color them in, plus 500 pictures to color in 12 themes, with glitter, patterns and rainbow paints.
+Little Color World now has 8 activities in one! New: Trace pictures, Color by Number, Magic Reveal, Dot to Dot, Shadow Match, Picture Puzzle and Memory Pairs, alongside coloring with hundreds of pictures in 15 themes. Still no ads, no subscriptions, no in-app purchases.
 ```
 
 ## Spanish (Mexico): second language, also searched in the U.S.
@@ -76,7 +116,7 @@ Third-party ASO guides consistently report that the U.S. App Store also indexes 
 |---|---|---|
 | Name | `Little Color World: Colorear` | 28/30 |
 | Subtitle | `Dibujos para pintar para niños` | 30/30 |
-| Keywords | `pintar,dibujos,niños,niñas,bebés,juegos,infantil,libro,colores,dinosaurios,unicornio,animales,arte` | 98/100 |
+| Keywords | `pintar,dibujos,niños,bebés,juegos,infantil,colores,rompecabezas,memoria,puntos,trazar,dinosaurios` | 97/100 |
 
 The app itself is in English, so end the Spanish description with "La app está en inglés y no necesita leer." (the app needs no reading). Screenshots can stay the English ones. **Owner:** have a Spanish speaker check the wording before publishing.
 
@@ -107,27 +147,40 @@ Only use pictures whose licence covers marketing (art/PROVENANCE.md). **Never sh
 
 | # | File | Headline | Line under it | Shows |
 |---|---|---|---|---|
-| 1 | 01-tap-to-color.png | Tap to color! | Big, happy pictures made for little hands | Sail Dino, coloured |
-| 2 | 02-trace.png | Trace letters and numbers | ABC, abc, 123 and shapes, with a guide to follow | B half traced: dotted guide, crayon ink, the green dot leading |
-| 3 | 03-themes.png | 500 pictures to color | Dinosaurs, unicorns, sea animals, space and more | Theme catalog, every cover coloured |
-| 4 | 04-glitter.png | Sparkly glitter paint | Make every picture shine | Flying Unicorn, glitter paints picked |
-| 5 | 05-patterns.png | Fun patterns | Hearts, stars, stripes, dots and more | Spotty Hugger, pattern paints picked |
-| 6 | 06-rainbows.png | Rainbow magic | Dreamy rainbow colors in one tap | Butterfly, rainbow paints picked |
-| 7 | 07-trace-color.png | Then color them in! | Every letter, number and shape becomes a picture | ABC grid, traced letters coloured with check stickers |
-| 8 | 08-brush.png | Paint stays inside the lines | Brush, pencil and eraser for little fingers | Orca, brush and its sizes |
-| 9 | 09-save.png | Save to Photos | Keep every masterpiece | Camera preview with ✓ |
-| 10 | 10-for-parents.png | Made for ages 2 to 5 | No ads · No in-app purchases · No tracking · Works offline | Home screen with both buttons |
+| 1 | 01-eight-activities.png | 8 activities in one app | Color, trace, puzzles, memory games and more | Home with all eight tiles |
+| 2 | 02-tap-to-color.png | Tap to color! | Hundreds of happy pictures for little hands | Sail Dino, coloured |
+| 3 | 03-library.png | A huge picture library | 15 themes, all included: dinosaurs, unicorns, space and more | Theme catalog, every cover coloured, next row peeking |
+| 4 | 04-color-by-number.png | Color by number | Matching paints glow, so no reading is needed | Flower Birdie, body coloured, numbers on the rest |
+| 5 | 05-magic-reveal.png | Magic reveal | Rub to uncover a hidden picture | Sea Turtle, upper half rubbed out of its blurred cover |
+| 6 | 06-dot-to-dot.png | Dot to dot | Join 1, 2, 3 to make a picture | Christmas tree, dots 1–8 joined |
+| 7 | 07-trace.png | Trace, then color | Follow the dotted line around each picture | Spotty Long Neck, outline mostly traced |
+| 8 | 08-puzzles.png | Picture puzzles | Big pieces that snap into place | Piglet and Cupcake, 2 of 4 pieces placed |
+| 9 | 09-memory.png | Memory & matching | Memory pairs and shadow match games | Memory Pairs, two pairs found |
+| 10 | 10-for-parents.png | Made for ages 2 to 5 | No ads · No in-app purchases · No tracking · Works offline | Flying Unicorn with glitter wings and rainbow mane |
 
-**2026-11-23:** 02, 07 and 10 were made new and 03 re-shot (its headline said 425); the others were renumbered. The old 07-celebrate and 09-dinosaurs are kept in `store/ios/retired/` (Apple allows 10).
+**2026-11-29:** the whole set was remade for the eight-activity app; the 2026-11-23 set is kept in `store/ios/retired/2026-11-23/`.
 
 Apple may read the text in screenshots for search; the headlines repeat the main search words (color, trace, letters, numbers, glitter, patterns, rainbow) for that reason too.
 
-## App preview video: iPad 13" (1600 × 1200)
-`store/ios/app-preview/app-preview-1600x1200.mp4`: 24.1 s, H.264 at a steady 30 fps, with stereo AAC audio at about 252 kbps, 48 kHz (Apple's spec: 15–30 s, at most 30 fps, stereo AAC). It is one take of real use: home → Let's Color → the coloured catalog → Dinosaurs → Baby Dino coloured part by part with rainbow paints → the last tap fills the background and the star shower plays. It shows colouring only, which is still accurate (it shows nothing the app lacks); a take that also traces a letter would show the new feature and needs taps sent to the Simulator, so it is left to the owner. Set the **poster frame** in App Store Connect to near the end (about 23 s), the finished dino in the star shower; the poster shows like a first screenshot.
+## App preview videos: iPad 13" (1600 × 1200)
+Three previews, remade 2026-11-29 from storyboards the owner chose (one clear story first, then two activity tours). Upload them in this order: only the **first autoplays**, muted, in search results, so it has to make sense with no sound. Each is H.264 at a steady 30 fps with stereo AAC 256 kbps, 48 kHz, under Apple's 30 s limit. The app's real screen sits in a rounded frame on the sunny background with a caption above it (the screenshots' style), shots crossfade and each video ends on the same end card (icon, name, "No ads · No in-app purchases · Works offline").
 
-**Music:** an original music-box lullaby composed in code for this video (`tools/store/music.py`): a waltz in C major at 90 bpm with a soft chord pad and a light reverb, quiet (peaks at −6 dB), fading in and out. It was written here, so there is no licence to clear. Its WAV is kept as `store/ios/app-preview/lullaby.wav`. Most people see previews muted; the music is for those who unmute.
+1. `store/ios/app-preview/1-color-1600x1200.mp4` (29.8 s), **"One picture, start to finish"**: Home, "Made for little hands" → the theme picker scrolled and Unicorns picked, "Hundreds of pictures to color" → the Winged Unicorn (unicorn-03) coloured tap by tap (candy body, rainbow mane and tail, lemonade background), "One tap fills it in" → coral glitter wings and confetti, "Every picture is a win!" → back to the Unicorns grid with the picture kept, "Saved to come back to". Poster frame: about 20 s (the finished unicorn).
+2. `store/ios/app-preview/2-activities-1600x1200.mp4` (29.8 s), **activity tour**: Home, "8 activities in one app" → Color by Number (the Crab finished, with its popup) → Magic Reveal (the Sea Turtle rubbed out, confetti) → Dot to Dot (the Rocket joined, fades in coloured) → Trace (Spotty Long Neck traced stroke by stroke, confetti).
+3. `store/ios/app-preview/3-games-1600x1200.mp4` (29.2 s), **games and value**: Picture Puzzle (Cowboy Piglet, 4 pieces) → Memory Pairs (one miss, then all four pairs) → Shadow Match (three pictures onto their shadows) → "Pay once. Everything included" over a slow scroll through the themes.
 
-**One edit in the video:** while recording, the iOS simulator sometimes stops redrawing in the middle of a screen fade and only finishes it at the next touch. In this take the fade from Home to the catalog stuck for 2 s. The app itself was not busy (a JavaScript heartbeat ran throughout, and each cover draws in 5–15 ms), and the same fade completes in under a second when the simulator is screenshotted instead of recorded. So those 2 s (3.3–5.3 s of the raw take) show the real, finished catalog screen (the 02-themes capture of the same state), faded in over 0.3 s. **Owner:** check that Let's Color → catalog is smooth on the iPad too.
+Every activity is played for real in a Release build, at a child's pace: each action gets a beat and each result is held before the next cut. Long actions are cut into two stretches under one caption rather than sped up. The previous single video (2026-11-29 morning, six activities in 29 s, too fast and stuttering) and its lullaby are kept in `store/ios/retired/2026-11-29/`; the 2026-11-23 colouring-only video in `store/ios/retired/2026-11-23/`.
+
+**Music:** an original, bouncy marimba tune composed in code (`tools/store/bouncy.py`, 120 bpm, no licence to clear), made exactly as long as each video so it fades out with it; `store/ios/app-preview/bouncy.wav` is a copy to listen to. The calm music-box lullaby (`tools/store/music.py`) is the alternative.
+
+**To re-shoot**, all in the **iPad (9th generation)** simulator (2160 × 1620, 4:3 like the 13" but 40% fewer pixels; on the 13" simulator the confetti stutters on camera) with a **Release build** (`npx expo run:ios --configuration Release`; debug builds stall on camera):
+1. Build the tools: `swiftc -O tools/store/tap.swift -o /tmp/tap` (taps and finger-like eased drags sent to the Simulator window; needs Accessibility access for the app running it, already granted on the owner's Mac) and `swiftc -O tools/store/preview.swift -o /tmp/preview`.
+2. Turn the Simulator to landscape. `SIM_SCREEN` is where it shows the iPad's screen, in Mac points: the window's AXGroup (`tell process "Simulator" to tell window 1 to get {role, position, size} of every UI element`), 2026-11-29 `564,136,688,516`. Approve the "Open in Little Color World?" prompt once.
+3. Seed the picture states into the app's database (app not running; see "How the screenshots and video were made"): video 1 needs unicorn-03 with only its tiny parts coloured, video 2 number-crab with its legs coloured.
+4. Start `xcrun simctl io <device> recordVideo --codec=h264 take.mp4`, run the take (`tools/store/take-1.sh`, `SIM_UDID=<device> tools/store/take-2.sh`, `SIM_UDID=<device> python3 tools/store/take-3.py`), stop the recording (Ctrl-C). Take 3 reads the screen to play: it matches loose puzzle pieces to the board's faint picture, remembers memory cards it has turned, and fits pictures to shadows by outline.
+5. Find the cut points (`preview frames take.mp4 <dir> 0.5` for stills; delete them afterwards, they are large), then `python3 tools/store/story.py <1|2|3> "<from-to,...>" <dir>` (captions and end card are in the script), `python3 tools/store/bouncy.py <dir>/music.wav <seconds it prints>` and `PREVIEW_TURN=left preview story take.mp4 out.mp4 <dir>/plan.json <dir>/music.wav`. 2026-11-29 cuts: video 1 `5.0-8.4,9.2-15.9,20.2-25.4,27.0-31.6,35.4-41.2,42.0-45.6`; video 2 `5.0-8.2,11.6-14.4,15.3-20.3,25.6-31.0,36.4-41.6,45.6-48.8,54.2-59.2`; video 3 `10.8-13.8,17.0-22.0,30.4-33.6,41.0-47.2,54.2-57.0,59.4-64.0,68.2-72.6`.
+6. Check it: `preview motion out.mp4 0.1` prints how much each tenth of a second changes; a run of zeros where something should move is a stuck stretch. The simulator's recorder drops frames when busy; `story` blends across gaps up to 0.4 s, longer ones (a still screen) are kept as they are.
+7. The takes save progress in the simulator: remove those rows afterwards (seeded rows have created_at 1).
 
 ## More ways to be seen
 - **Product Page Optimization** (App Store Connect): A/B test up to three other screenshot orders or icons. First test: screenshot 1 as the hero dino against the colourful catalog.
@@ -190,7 +243,7 @@ No. [Owner: your name] designed and built the app and publishes it under their o
 
 ## Before submitting
 - [x] **Owner (2026-11-29):** all artwork licences acquired. Keep the licence texts and permissions on file (art/PROVENANCE.md still lists some packs as unconfirmed; update those rows with the new licences).
-- [ ] Re-shoot the screenshots and preview video to show the eight activities, not only colouring.
+- [x] Re-shoot the screenshots and preview video to show the eight activities, not only colouring (2026-11-29: ten screenshots, three preview videos).
 - [ ] **Owner:** check that the name "Little Color World: Coloring" is free in App Store Connect (decision D9).
 - [ ] Re-shoot screenshots and the video if the coloring screen changes visibly before release.
 
@@ -198,8 +251,7 @@ No. [Owner: your name] designed and built the app and publishes it under their o
 Scripts are in `tools/store/`:
 1. `colors.json` lists the pictures and the colour of each part. `npx tsx tools/store/colorize.ts <out dir> tools/store/colors.json` renders a preview of each and writes `seed.json`: coloured artwork rows in the app's own save format. Small parts (spots, toes) take a darker shade of the part under them. Part names come from `npm run lcw -- page preview <id>` (the `.debug.png` labels each part).
 2. The rows go into the simulator app's database (`Documents/SQLite/little-color-world.db` in the app's data container, app not running). The app then shows them as the child's unfinished pictures: covers in the catalog and theme grids, and on the coloring screen.
-3. Screens are captured with `xcrun simctl io <device> screenshot` on the iPad Pro 13-inch (M4) simulator, which is natively 2752 × 2064; pictures open with the deep link `littlecolorworld://color/<pageId>`.
-4. `python3 tools/store/compose.py <raw dir> <out dir>` adds the headlines and the iPad frame (captions are in the script).
-5. The video is recorded with `xcrun simctl io <device> recordVideo --codec=h264` while taps are sent to the Simulator window (tap points per part from `npx tsx tools/store/points.ts <pageId>`). Check it for stuck fades: the recording only gets a frame when the screen changes, so look at still frames, not just gaps.
-6. Music: `python3 tools/store/music.py <out.wav> <seconds>` (match the video's length).
-7. Convert with `swiftc -O tools/store/preview.swift -o /tmp/preview && /tmp/preview make <in.mp4> <out.mp4> <start s> <end s> <music.wav> [still.png <from s> <to s>]` (no ffmpeg needed). The optional still covers a stuck fade.
+3. States the app doesn't save (Dot to Dot, Puzzle, Memory part done) come from a development-only `?demo=<n>` on the link (`src/features/games/demo.ts`): `dots/<id>?demo=8` (dots joined), `puzzle/<id>?demo=2` (pieces placed), `pairs?demo=2` (pairs found). Color by Number, Magic Reveal and Trace states are rows written into the database like the coloured pictures (Color by Number saves as page `number:<item id>`, Magic Reveal in `activity_progress`). Mark seeded rows (created_at 1) so they can be removed afterwards.
+4. Screens are captured with `xcrun simctl io <device> screenshot` on the iPad Pro 13-inch (M4) simulator, which is natively 2752 × 2064; pictures open with the deep link `littlecolorworld://color/<pageId>`.
+5. `python3 tools/store/compose.py <raw dir> <out dir>` adds the headlines and the iPad frame (captions are in the script).
+6. The videos: see "App preview videos" above (tap points per part from `npx tsx tools/store/points.ts <pageId>`). No ffmpeg is needed; `preview make` still joins plain stretches of a take without captions.

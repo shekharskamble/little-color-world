@@ -1772,3 +1772,39 @@ The tiles have no lip; they shrink a little when pressed. The tile icons from th
 **Changed:** owner: on the 13" iPad the 3 × 3 theme picker looked complete, so children might not find the rest. All seven pickers now use one grid, `src/ui/PickerGrid.tsx`: three across at the usual width, cards 4:3 but flatter on a tall screen (to 1.8:1) so about a third of the next row always shows at the bottom; on opening, a grid with more below glides down 70 points and back once (not with Reduce Motion). A first try sized cards by height alone and fitted four or five across with tiny, cut-off theme names on the iPad mini; dropped. A first nudge stayed scrolled down when the cards' layout settled mid-nudge; now it always returns to the top.
 
 **Verified:** simulator screenshots on the 13" iPad (themes, Animals, Color by Number, Puzzle: three across, next row peeking, back at the top after the nudge) and the iPad mini (themes, Animals); typecheck ok, lint ok, 1370/1370 tests. The nudge's motion itself was not watched (only its end state).
+
+## 2026-11-29: App Store screenshots and preview video remade
+
+**Changed:** the store media now show the eight-activity app (the old set showed colouring only).
+- **Screenshots** (`store/ios/ipad-13/`, 2752 × 2064, 10): 8 activities in one app (Home), Tap to color, A huge picture library (catalog, every cover coloured), Color by number, Magic reveal, Dot to dot, Trace then color, Picture puzzles, Memory & matching, Made for ages 2 to 5 (badges). Real simulator screens; states written into the simulator database (marked, removed afterwards) or started with a new development-only `?demo=<n>` link option (`src/features/games/demo.ts`: dots joined, puzzle pieces placed, memory pairs found; ignored in release builds). Captions in `tools/store/compose.py`. Old set in `store/ios/retired/2026-11-23/`.
+- **Preview video** (`store/ios/app-preview/`, 29.3 s, 1600 × 1200, 30 fps, lullaby music): Home → theme picker → colouring with rainbow and pattern paints → Magic Reveal → Dot to Dot → Puzzle → Memory, one real take driven by the new `tools/store/tap.swift` (taps and drags into the Simulator window) and `tools/store/take.sh`, cut with `tools/store/preview.swift` (now joins several stretches, and `PREVIEW_TURN=left` for a simulator turned the other way).
+- docs/ASO.md screenshot table, video section and how-to updated.
+
+**Verified:** every screenshot and video stretch looked at; the video checked frame by frame every 2 s (right way up, each activity finishing). The seeded and recorded progress was removed from the simulator afterwards (the owner's own games left as they were). Typecheck ok, lint ok, 1370/1370 tests.
+
+## 2026-11-29: Three storyboarded App Store preview videos
+
+**Changed:** owner: the first remade video was "jagged, looks stuck, too fast, and no one will understand it". After choosing from three storyboards, it is replaced by three previews (`store/ios/app-preview/`), each under 30 s:
+1. `1-color`: one picture, start to finish (Home → theme picker → the Winged Unicorn coloured tap by tap → confetti → kept in the Unicorns grid). This one autoplays in search, so it tells one simple story.
+2. `2-activities`: Color by Number, Magic Reveal, Dot to Dot and Trace, each played to the end.
+3. `3-games`: Picture Puzzle, Memory Pairs, Shadow Match, then "Pay once. Everything included" over the themes.
+
+Each shows the app in a rounded frame on the sunny background with a caption above it, crossfades between shots, and an end card. The music is a new original bouncy marimba tune composed in code (`tools/store/bouncy.py`) cut to each video's length.
+
+**Why the first one stuttered:** it was recorded from a debug build (JavaScript from the dev server), and on the 13" simulator, which at 2752 × 2064 can't keep up with Skia's confetti (pauses of 0.3–0.4 s). Now recorded from a Release build on an iPad (9th generation) simulator (4:3, 40% fewer pixels; confetti at 60 fps or more apart from a 0.25 s hitch when it first loads). `preview story` blends across short recorder gaps instead of holding a frame.
+
+**New tools** (`tools/store/`):
+- `story.py`: storyboards, captions, end card, plan.
+- `preview.swift`: new `story` (frame, captions, crossfades, end card, gap blending) and `motion` (finds stuck stretches without writing images) commands.
+- `tap.swift`: eased finger-like drags; `SIM_DEVICE` for other simulators.
+- `take-1.sh`, `take-2.sh`: scripted takes.
+- `take-3.py`: plays the shuffled games by reading the screen.
+
+The first single video and its lullaby moved to `store/ios/retired/2026-11-29/`. `take.sh` and `find.py` (the first video's take) are superseded, left in place to remove with the owner's OK. docs/ASO.md video section and re-shoot steps rewritten.
+
+**Verified:**
+- The owner watched video 1 (after the confetti fix) and all three ("I am happy").
+- Each checked with `preview motion` (no stuck stretch where something should move) and stills every 2 s.
+- Lengths 29.8, 29.8 and 29.2 s at 1600 × 1200.
+
+**Next:** upload the three videos in order with the screenshots, a new TestFlight build, then resubmit.

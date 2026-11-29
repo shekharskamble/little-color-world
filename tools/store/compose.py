@@ -16,16 +16,16 @@ RED, ORANGE, GREEN, BLUE, PURPLE, PINK = '#E8453C', '#FF8A1F', '#3DBE6B', '#3A7B
 
 # (file, raw screenshot, headline segments, subline). A segment is (text, colour).
 SHOTS = [
-    ('01-tap-to-color', 'dino-color', [('Tap to ', INK), ('color!', GREEN)], 'Big, happy pictures made for little hands'),
-    ('02-trace', 'trace-letter', [('Trace ', INK), ('letters', BLUE), (' and ', INK), ('numbers', ORANGE)], 'ABC, abc, 123 and shapes, with a guide to follow'),
-    ('03-themes', 'catalog', [('500 ', ORANGE), ('pictures to color', INK)], 'Dinosaurs, unicorns, sea animals, space and more'),
-    ('04-glitter', 'unicorn-glitter', [('Sparkly ', INK), ('glitter', PURPLE), (' paint', INK)], 'Make every picture shine'),
-    ('05-patterns', 'monster-pattern', [('Fun ', INK), ('patterns', PINK)], 'Hearts, stars, stripes, dots and more'),
-    ('06-rainbows', 'butterfly-rainbow', [('Rainbow', ORANGE), (' magic', INK)], 'Dreamy rainbow colors in one tap'),
-    ('07-trace-color', 'trace-abc', [('Then ', INK), ('color', GREEN), (' them in!', INK)], 'Every letter, number and shape becomes a picture'),
-    ('08-brush', 'orca-brush', [('Paint stays ', INK), ('inside the lines', BLUE)], 'Brush, pencil and eraser for little fingers'),
-    ('09-save', 'camera', [('Save to ', INK), ('Photos', GREEN)], 'Keep every masterpiece'),
-    ('10-for-parents', 'home', [('Made for ', INK), ('ages 2 to 5', PURPLE)], None),
+    ('01-eight-activities', 'home', [('8 activities', PURPLE), (' in one app', INK)], 'Color, trace, puzzles, memory games and more'),
+    ('02-tap-to-color', 'color', [('Tap to ', INK), ('color!', GREEN)], 'Hundreds of happy pictures for little hands'),
+    ('03-library', 'themes', [('A huge ', INK), ('picture library', ORANGE)], '15 themes, all included: dinosaurs, unicorns, space and more'),
+    ('04-color-by-number', 'number', [('Color ', INK), ('by number', BLUE)], 'Matching paints glow, so no reading is needed'),
+    ('05-magic-reveal', 'reveal', [('Magic ', PURPLE), ('reveal', INK)], 'Rub to uncover a hidden picture'),
+    ('06-dot-to-dot', 'dots', [('Dot', ORANGE), (' to ', INK), ('dot', ORANGE)], 'Join 1, 2, 3 to make a picture'),
+    ('07-trace', 'trace', [('Trace', BLUE), (', then color', INK)], 'Follow the dotted line around each picture'),
+    ('08-puzzles', 'puzzle', [('Picture ', INK), ('puzzles', RED)], 'Big pieces that snap into place'),
+    ('09-memory', 'pairs', [('Memory', PINK), (' & matching', INK)], 'Memory pairs and shadow match games'),
+    ('10-for-parents', 'unicorn', [('Made for ', INK), ('ages 2 to 5', PURPLE)], None),
 ]
 BADGES = ['No ads', 'No in-app purchases', 'No tracking', 'Works offline']
 

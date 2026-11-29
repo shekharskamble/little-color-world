@@ -43,12 +43,21 @@ let nextKey = 1;
  * stays where it was put. All in place: confetti, and a check back to the pictures. A finished puzzle is saved, so the
  * list can show its check.
  */
-export function PuzzleScreen({ item, picture }: { item: { id: string; version: number }; picture: ColouredPicture }) {
+export function PuzzleScreen({
+  item,
+  picture,
+  demoPlaced = null,
+}: {
+  item: { id: string; version: number };
+  picture: ColouredPicture;
+  /** Screenshots only (src/features/games/demo.ts): a 4-piece puzzle with this many pieces already in place. */
+  demoPlaced?: number | null;
+}) {
   const db = useSQLiteContext();
   const [pieces, setPieces] = useState<PuzzleSize>(4);
   const [deal, setDeal] = useState(0);
   const [area, setArea] = useState({ w: 0, h: 0 });
-  const [placed, setPlaced] = useState<ReadonlySet<number>>(new Set());
+  const [placed, setPlaced] = useState<ReadonlySet<number>>(() => new Set(Array.from({ length: Math.min(demoPlaced ?? 0, 3) }, (_, i) => i)));
   const [rest, setRest] = useState<ReadonlyMap<number, Point>>(new Map());
   const still = useReducedMotion();
   const [pops, setPops] = useState<Celebration[]>([]);

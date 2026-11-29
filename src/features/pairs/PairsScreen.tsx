@@ -38,8 +38,19 @@ let nextKey = 1;
  * face up with stars; a wrong pair turns back after a moment. No moves are counted. When all are found, confetti plays
  * and the arrow deals again. Nothing is saved.
  */
-export function PairsScreen() {
-  const [state, setState] = useState(() => dealMemory(picturePool(), PAIRS));
+export function PairsScreen({ demoFound = null }: { demoFound?: number | null }) {
+  const [state, setState] = useState(() => {
+    const dealt = dealMemory(picturePool(), PAIRS);
+    if (!demoFound) return dealt;
+    // Screenshots only (src/features/games/demo.ts): the first few pairs already found.
+    const found = new Set(
+      dealt.cards
+        .map((c) => c.picture)
+        .filter((p, i, all) => all.indexOf(p) === i)
+        .slice(0, Math.min(demoFound, PAIRS - 1)),
+    );
+    return { ...dealt, cards: dealt.cards.map((c) => (found.has(c.picture) ? { ...c, matched: true } : c)) };
+  });
   const [area, setArea] = useState({ w: 0, h: 0 });
   const still = useReducedMotion();
   const [pops, setPops] = useState<Celebration[]>([]);
