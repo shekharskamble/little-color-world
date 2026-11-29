@@ -34,8 +34,8 @@ const PILL_OVERHANG = 4;
 const SHADOW_MARGIN = 24;
 
 /**
- * Horizontally paged catalog: 3×3 cards per page, swipe or tap the big arrows. Arrows dim (rather than disappear) at
- * either end so the layout never jumps.
+ * Vertically paged catalog: 3×3 cards per page, swipe up and down or tap the big ▲ ▼ buttons at the bottom right
+ * (owner 2026-11-27). The buttons dim (rather than disappear) at either end so the layout never jumps.
  */
 export function CatalogPager({ themes, newThemeIds }: { themes: readonly Theme[]; newThemeIds?: ReadonlyMap<string, number> }) {
   const pages = useMemo(() => chunk(themes, CARDS_PER_PAGE), [themes]);
@@ -45,10 +45,10 @@ export function CatalogPager({ themes, newThemeIds }: { themes: readonly Theme[]
   const goTo = (target: number) => {
     const next = clampPage(target, pages.length);
     setPage(next);
-    scroller.current?.scrollTo({ x: next * viewport.width, animated: true });
+    scroller.current?.scrollTo({ y: next * viewport.height, animated: true });
   };
   const onSwipeEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    if (viewport.width > 0) setPage(clampPage(Math.round(e.nativeEvent.contentOffset.x / viewport.width), pages.length));
+    if (viewport.height > 0) setPage(clampPage(Math.round(e.nativeEvent.contentOffset.y / viewport.height), pages.length));
   };
   const onLayout = (e: LayoutChangeEvent) => setViewport({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height });
 
@@ -60,10 +60,9 @@ export function CatalogPager({ themes, newThemeIds }: { themes: readonly Theme[]
 
   return (
     <View style={styles.row}>
-      <IconButton icon="back" tone="orange" accessibilityLabel="Previous categories" disabled={page === 0} onPress={() => goTo(page - 1)} />
       <View style={styles.viewport} onLayout={onLayout}>
         {viewport.width > 0 && (
-          <ScrollView ref={scroller} horizontal pagingEnabled showsHorizontalScrollIndicator={false} onMomentumScrollEnd={onSwipeEnd}>
+          <ScrollView ref={scroller} pagingEnabled showsVerticalScrollIndicator={false} onMomentumScrollEnd={onSwipeEnd}>
             {pages.map((group, i) => (
               <View key={i} style={[styles.page, viewport]}>
                 <View style={[styles.grid, { width: gridWidth }]}>
@@ -76,7 +75,10 @@ export function CatalogPager({ themes, newThemeIds }: { themes: readonly Theme[]
           </ScrollView>
         )}
       </View>
-      <IconButton icon="next" tone="orange" accessibilityLabel="More categories" disabled={page >= pages.length - 1} onPress={() => goTo(page + 1)} />
+      <View style={styles.arrows}>
+        <IconButton icon="up" tone="orange" accessibilityLabel="Previous categories" disabled={page === 0} onPress={() => goTo(page - 1)} />
+        <IconButton icon="down" tone="orange" accessibilityLabel="More categories" disabled={page >= pages.length - 1} onPress={() => goTo(page + 1)} />
+      </View>
     </View>
   );
 }
@@ -116,7 +118,9 @@ function ThemeCard({ theme, width, isNew }: { theme: Theme; width: number; isNew
 }
 
 const styles = StyleSheet.create({
-  row: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 16, paddingBottom: 24 },
+  row: { flex: 1, flexDirection: 'row', gap: 16, paddingBottom: 24 },
+  // The ▲ ▼ buttons, stacked at the bottom right.
+  arrows: { justifyContent: 'flex-end', gap: 16 },
   viewport: { flex: 1, alignSelf: 'stretch' },
   page: { alignItems: 'center', justifyContent: 'center' },
   // Left-aligned so a part-filled row keeps the grid columns.

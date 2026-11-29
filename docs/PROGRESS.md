@@ -1526,3 +1526,176 @@ Not seen on a device yet: it needs a native rebuild (`npx expo run:ios`, or the 
 **Verified:** typecheck ok, lint ok, 1016/1016 tests. On the iPad simulator with a temporary auto-play (reverted): ribbons sweep in, confetti falls over the whole screen and clears after about 5 s.
 
 **Open:** the animation's licence (LottieFiles) is not recorded yet.
+
+## 2026-11-26: Color by Number, first version (one picture)
+
+**Changed:** the new activity planned in decision D12 (docs/ROADMAP.md, docs/UX.md "Color by Number").
+- **Data:** `content/numbers.json` (schema `src/content/schema/number.ts`, registry `src/content/numbers.ts`). An item points at an existing coloring page and gives a palette of 2–6 plain colours, a number for each part, and preset colours for parts too small for a number. `validateNumberItem` checks it against the page: every colourable part numbered or preset, every colour used, and room for each number (`MIN_LABEL_RADIUS` 18 page units).
+- **Engine** (`src/engine/colorByNumber/colorByNumber.ts`, pure): where each number goes (the roomiest visible spot, worked out from the shapes, so it never goes stale), the finished reference, the shown fills (presets, the pale tint on the picked number's empty parts, the child's fills), and "done" (every numbered part filled, any colour).
+- **Owner tool:** `npm run lcw -- number pick <pageId>` writes `art/number-picker/<pageId>.html` (git-ignored): click a colour then parts, edit up to 6 colours, see the numbers where the app puts them; parts too small for a number are marked and come pre-coloured. "Copy result", save it to a file, then `npm run lcw -- number add <file>` checks and saves it (bumping the version). `npm run lcw -- number validate` checks all items.
+- **App:** a third home button "Color by Number" (orange, new "12" icon), a picture list (`/numbers`, a picture shows the child's colours once started, else the finished picture; a check when done), and the screen (`/numbers/<id>`): tap to fill only, numbered paints, undo and start over, the finished picture top-right (tap to see it big), star pops per fill, and on the finishing tap the confetti plus a card with their picture beside the reference and a big ✓. A wrong colour still fills; nothing is graded. Progress autosaves as an ordinary colouring row saved as `number:<item id>` (`useColoringSession` takes a `saveAs` id), so it never mixes with free colouring of the same page and needs no database change.
+- **Shared code:** `ColoringCanvas` takes an `overlay` (drawn above the outline) for the numbers.
+- **First picture:** the Rocket (`number-rocket`, page `orbit-rocket`), 5 colours; colours chosen by Claude as a starting example for the owner to change in the picker.
+
+**Verified:** typecheck ok, lint ok, all tests pass (engine, validator and bundled-item tests added). On the iPad simulator: home tile, list and the Rocket screen (numbers in colour dots, the picked number's parts tinted, presets coloured, reference top-right); the finish card checked with a temporary forced state (reverted). Not checked: tapping through to the end in the simulator (no tap tool here); the finish logic is covered by tests.
+
+**Next:** the owner picks colours for the Rocket and the starter set (about 20–30 pictures with 5–15 big parts).
+
+## 2026-11-26: Color by Number shows plain numbers
+
+**Changed:** the owner found the numbers in coloured dots did not look good and asked for plain numbers inside the picture, like a printed worksheet. `NumberLabels` now draws each unfilled part's number in dark ink, in one size (see the next entry); the picker tool draws them the same way. The paints still show their number in their colour, and the picked number's parts still glow, so younger children can match by colour.
+
+**Verified:** typecheck ok, lint ok, all tests pass; checked on the iPad simulator (Rocket: plain numbers in every part, glow on the picked number's parts).
+
+## 2026-11-26: Color by Number numbers all one size; paint numbers outlined
+
+**Changed (owner):** every number on the picture is now one size (32 page units, like a printed worksheet), shrinking only for a part too narrow for it (`numberSize`: min(32, 1.6 × room); every numbered part has at least 18 of room). The paint buttons' numbers are all white with a thin ink outline, so they look the same on every colour; before, each picked white or ink by how dark its paint was, and only the Rocket's red came out white. The picker tool uses the same number size.
+
+**Verified:** typecheck ok, lint ok, all tests pass; checked on the iPad simulator (Rocket: even numbers on the picture; all five paints white with an outline).
+
+## 2026-11-26: Color by Number starter set (23 pictures, drafts)
+
+**Changed:**
+- `npm run lcw -- number candidates` lists the pictures that suit Color by Number, by theme: 5–15 parts with room for a number and at most 12 tiny (pre-coloured) parts, cleanest first, marking the ones already added. 247 of the bundled pictures qualify.
+- 22 more pictures added through `number add`, about two per theme, with colours drafted by Claude for the owner to adjust in the picker: Pumpkin Piggy, Ghost Kitty, Party Puppy, Shaggy Cow, Little Crest Dino, Dino Nest, Winged Unicorn, Caterpillar, Click Beetle, Crab, Stripy Fish, Saturn, Little Alien, Christmas Tree, Grumpy Fluff, Sailboat, Hot Air Balloon, Hot Dog, Tulip, Flower Bud, Clock Tower, Flatbed Truck (plus the Rocket). Each has 3–6 colours, a light numbered background, and tiny parts pre-coloured to suit (eyes ink, stems green, hat dots red, …). Cherry Pancakes was left out: the top of its stack is part of the page background.
+
+**Verified:** `npm run lcw -- number validate` 23/23; the finished pictures rendered together and checked by eye; typecheck ok, lint ok, 1051/1051 tests (each item is checked against its page).
+
+**Open:** owner review of the drafted colours (in the picker or in the app).
+
+## 2026-11-26: Color by Number pictures open quickly
+
+**Changed:** opening a Color by Number picture was slow (owner report). The screen searched each part's shape for the roomiest spot for its number every time it opened: 30–500 ms per picture on a Mac, and many times that on an iPad. The spots are now worked out once, when a picture is added (`npm run lcw -- number add`), and saved in the item (`labels`, [x, y, room]); the screen just reads them. `validateNumberItem` checks the saved spots still match the page (within 1 page unit), so `npm test` fails if a page's artwork changes without `npm run lcw -- number labels` (re-saves every item's spots, no version change). All 23 items have their spots saved.
+
+**Verified:** typecheck ok, lint ok, 1053/1053 tests (new: saved-spot round trip, out-of-date spot rejected); `number validate` 23/23. Simulator: Dino Nest (the slowest, about 0.5 s of searching on the Mac) is fully drawn within 0.4 s of tapping. Not checked on a real iPad.
+
+## 2026-11-26: Color by Number, 26 more pictures (49 in all)
+
+**Changed:** 26 more pictures from `number candidates`, about two more per theme, with colours drafted by Claude in the same way (3–6 plain colours, a light numbered background, tiny parts pre-coloured to suit): Spooky House, Pumpkin Ghost, Highland Calf, Little Bull, Pterodactyl, Sleepy T-Rex, a second Winged Unicorn, Stag Beetle, Shield Bug, Clam and Pearl, Betta Fish, Uranus, Earth, Wreath, Christmas Pudding, Buzzy Blob, Sleepy Blob, Speedboat, Snowmobile, Fruit Tart, Fizzy Drink, Carnation Bud, Tall Tulip, Factory, Warehouse, Pickup Truck. Holes inside a picture (the wreath's middle, the gap inside Uranus's ring, a truck window) share the background's number, so they match the sky around them. Each was added through `npm run lcw -- number add`, so its number spots are saved.
+
+**Verified:** `number validate` 49/49; the finished pictures rendered together and checked by eye; typecheck ok, lint ok, 1079/1079 tests.
+
+**Open:** owner review of the drafted colours.
+
+## 2026-11-27: Monsters and Unicorns licences
+
+**Changed:** the owner says they now have permission to use the Monsters and Unicorns packs in the app. `art/PROVENANCE.md` updated on all 54 rows (40 `monster-*`, 14 `unicorn-*`); the Unicorns rows no longer say "unclear for the app".
+
+**Update (owner, 2026-11-27):** the seller, Michael, gave the permission for both packs, and it covers App Store screenshots and the preview video. `art/PROVENANCE.md` updated. The permission text itself is not on file.
+
+## 2026-11-27: Birds theme
+
+**Changed:** a new Birds category (`birds`, 🐦, after Buildings), cover Flower Birdie. It has 30 pages, `bird-<name>`, from the owner's "kawaii-birds Bundle" (sources 1–30, `art/svg/birds/pack/`). The owner asked: "do not redraw do not modify eyes". So unlike Space and Flowers there is no line-trimming step: this pack's lines are already 8–9 page units wide, under the other packs' 10.5. Every line, eye and shine is used as drawn, and the white areas become colourable (`tools/birds/generate.ts`, addClipart smallParts, no background, big and centred). One outline was open: Angel Bird's lower tail feather stops short of the foot, which made the whole body background. `tools/birds/fix.sh` closes it with one short line (`--line`), with both eyes kept exactly as drawn (`--keep`). The licence PDF is kept as `art/svg/birds/pack/LICENSE-kawaii-birds.pdf` and recorded on all 30 rows of `art/PROVENANCE.md`.
+
+**Verified:** all 30 imported with 0 errors and 0 warnings; the region previews were checked by eye (every body, wing and accessory is its own colourable part, and eyes are unchanged); `page validate` 670/670; typecheck ok, lint ok, 1109/1109 tests.
+
+**Open:**
+- Licence: the owner says they have permission to use the Birds pack (2026-11-27); `art/PROVENANCE.md` updated on all 93 rows. The permission text is not on file.
+- Birds: 6 Color by Number pictures (2026-11-27).
+
+## 2026-11-27: Birds, the rest of the pack
+
+**Changed:** the other 63 sources (31–93) were added, so Birds now has 93 pages. Titles follow the drawings. Several are close variants of 1–30 (another witch owl, ballerina swan or bonnet bird), all kept as the owner asked for "the rest from the folder". As before, every line and eye is used as drawn; three lines are slightly over 10.5 (54, 72, 81 at 10.7–11.4) and were left as drawn. `tools/birds/fix.sh` now also handles:
+- 43 Cherry Blossom Bird: each wing's top stopped short of the head (the body was background), closed with two short lines.
+- 68 Scarf Goose: the wing's top and the tail's top feather stopped short of the back, closed with two short lines.
+- 59 Flower Friends: the outer outline ended 1.5 units short of its start (import refused "Subpath is not closed"), so each subpath just gets its closing `Z`.
+
+The eyes on the fixed pages are kept exactly as drawn (`--keep`). `art/PROVENANCE.md` has a row for each new page.
+
+- 67 Feeding Time: its woven nest made 81 regions (over the 80 allowed for age 4-5), so the bottom rows of straws are coloured as one region, `nest-bottom` (their lines are still drawn); 67 regions now.
+
+**Verified:** all 63 imported with 0 errors and region previews of every page checked by eye; `page validate` 733/733; typecheck ok, lint ok, 1172/1172 tests. The Birds list was opened in the simulator.
+
+**Fixed:** the Birds pages had been imported without `--title`/`--subtitle`, so their titles came from the page id ("Bird Angel Bird"); all 93 re-imported with the titles and subtitles from `tools/birds/generate.ts`.
+
+**Known:** Raincoat Duck's coat pocket is left white (the converter reads it as a shine), and Scarf Goose's back foot is open to the background. Both are small and left as drawn.
+
+## 2026-11-27: Theme picker scrolls up and down
+
+**Changed:** the theme picker (`CatalogPager`) now pages vertically instead of sideways, a full 3×3 page per swipe. The ◀ ▶ arrows on either side are replaced by ▲ ▼ buttons stacked at the bottom right, which still dim at the ends. New `up` and `down` icons in `src/ui/icons.ts`. docs/UX.md updated.
+
+**Verified:** in the iPad simulator, the first page shows nine categories with ▲ dimmed and ▼ active at the bottom right. Paging down by swipe or ▼ was not tried (no tap tool here). Typecheck ok, lint ok, tests below.
+
+**Open:** owner to confirm removing the 37 near-duplicate birds (list in the conversation, 2026-11-27); nothing was removed yet.
+
+## 2026-11-27: Color by Number, 6 Birds pictures (55 in all)
+
+**Changed:** six Birds pages added to `content/numbers.json` with `npm run lcw -- number add`: Mama Duck, Flamingo Love, Mother Hen, Flower Birdie, Kissing Doves and Sleepy Lovebirds (4–6 paints each, background last). Beaks, feet, cheeks, the flamingos' legs and bow, and the open mouths are too small for a number and are preset. None of the six is on the near-duplicate removal list.
+
+**Verified:** each item passed validation on `number add`; `number validate` 55/55; reference fills rendered and checked by eye. Typecheck ok, lint ok, 1178/1178 tests.
+
+**Known:** the right flamingo's thin standing leg is not a colourable part of the page, so it stays white (same as in free colouring).
+
+## 2026-11-28: Home sneak-peek tiles
+
+**Changed:** Home's three buttons are now picture tiles in a row that show a sneak peek of each activity, after the owner's reference (Fun Paint / Color Fill / Number Paint tiles). A first try with bright Toy Box tiles and drawn icons (palette, dotted A, 1 2 3) was rejected by the owner ("too bright", "icons look bad", the 1 2 3 wrong for Color by Number, no bottom lip), so:
+- **Color** (pastel pink): the pink Unicorn with Wings fully coloured (first Flower Birdie, but two bird covers sat side by side; then the Winged Unicorn, whose far eye sits half off its face and reads as a smudge at tile size) (the Color by Number item's reference colours).
+- **Trace** (pastel sky blue): the trace A with its first stroke and half the second traced, the rest still dots.
+- **Color by Number** (pastel lilac): Mama Duck coloured in except the two ducklings and their wings, which are white with their numbers showing. `NumberLabels` takes an optional `grow` so the numbers read at tile size (1.8×).
+The tiles have no lip; they shrink a little when pressed. The tile icons from the first try were removed again. `src/features/home/HomeTiles.tsx`; docs/UX.md updated.
+
+**Verified:** screenshots in the iPad Pro 13" simulator; all three previews draw, the numbers are readable, the label fits. Tile taps were not tried (no tap tool); the routes are unchanged. Typecheck ok, lint ok, 1178/1178 tests.
+
+## 2026-11-28: Magic Reveal and Dot to Dot
+
+**Changed:** two new activities, each with a home tile (Home now has five tiles in one row, sized to the screen), a picture list and a screen. Both use the Color by Number pictures' colours, so no new artwork.
+- **Magic Reveal** (`/reveal`, `src/features/reveal/`, engine `src/engine/reveal/reveal.ts`): every Color by Number picture (55) starts as a blank colouring page (white, with its lines and locked ink and eye parts); rubbing reveals its colours with soft edges. Progress is counted on a 32-unit grid over the drawing only; at 85% the cover fades, confetti plays and a check goes back. `Outline` is now exported from `PageArtwork` for the cover.
+- **Dot to Dot** (`/dots`, `src/features/dots/`, engine `src/engine/dots/dots.ts`): new content file `content/dots.json` (schema `src/content/schema/dots.ts`, checks `validateDotsItem`) written by the new `npm run lcw -- dots add <numberItemId> [count] | redo | validate`. The tool samples the picture on a 4-unit grid, closes gaps between parts, fills holes, keeps the biggest piece, traces its edge, and cuts it to the dots that matter most (Visvalingam), at least 70 units apart. 20 pictures with simple outlines were chosen by eye from a preview of all 55 (pictures with sea or ground under them, and spiky ones like the crab and factory, trace badly). Join by drag or tap within 52 units; the picture fades in on closing; "Color it!" opens its page.
+- Home peeks: a rocket with a rubbed band of colour; the Christmas tree's dots half joined over a ghost of the tree.
+
+**Verified:** engine tests (silhouette direction and corners, dot joining by drag, tap and fast swipe, never skipping, number placement; reveal cells, rubbing, finish), content tests (each of the 20 Dot to Dot items valid against its page and finishable by dragging dot to dot); typecheck ok, lint ok, 1230/1230 tests. In the iPad Pro 13" simulator, by screenshot: Home with five tiles; both picture lists; the Dot to Dot start (dots, numbers, pulsing next dot); the Magic Reveal blank page; and, with temporary starting states (removed again), a part-rubbed reveal, the finished reveal and the finished Dot to Dot. **Not tried:** real finger rubbing and dragging (no touch tool in the simulator here); the gestures are the same as Trace and Color's.
+
+**Fixed on the way:** the reveal cover first hid the lines of every picture: most pages draw their line work as locked ink parts, not as an outline, so the cover now draws locked parts too. Dot to Dot numbers at the page's top and bottom edge were cut off; the canvas has a 50-unit margin. The finished Dot to Dot picture is shown without its background colour, which stopped short of the margin like a box.
+
+**Known / stubbed:** neither activity saved progress at first; added the same day (next entry).
+
+## 2026-11-28: Saving and checks for Magic Reveal and Dot to Dot; Home in two rows
+
+**Changed:**
+- **Saving.** New table `activity_progress` (migration 3; the artwork table's `kind` check cannot be widened without rebuilding it), one row per activity and item: item version, state JSON, `completed` (never cleared once set, as with tracing), updated time. `src/persistence/activityRepository.ts`. Magic Reveal saves its rubs (points thinned to 6 units apart and rounded) and replays them on reopening (`replay` in the reveal engine); a finished one saves as finished with no rubs and reopens finished. Dot to Dot saves how many dots are joined. Progress saved for another version of an item is dropped, its check kept. Both screens save 600 ms after the finger stops, straight away on finishing, and when leaving or going to the background (`src/features/activityProgress.ts`); touches wait for the restore.
+- **Checks.** Both picture lists show a check on finished pictures; a started Dot to Dot card shows its joined lines.
+- **Home.** Back to two rows (owner): Color, Trace, Color by Number on top at the original 320-point tiles; Magic Reveal and Dot to Dot centred under them. Tiles shrink only if the screen is too short for two rows (about 300 points on the 10.2" iPad, 315 on the 11"); worked out from the screen size, only the 13" seen.
+
+**Verified:** repository tests (save and read back, rounding, finished kept when played again, other version's progress dropped with the check kept, per-activity listing, unreadable state) and a replay test; the migration test lists the new table; typecheck ok, lint ok, 1236/1236 tests. In the iPad Pro 13" simulator: Home in two rows at full size. The owner's own games in the simulator (Dot to Dot Earth and Hot Air Balloon, Magic Reveal Shaggy Cow, played to the end by touch) were saved as finished and show their checks in the lists, and Earth reopens finished with "Color it!". Test rows written into the simulator's database (removed again afterwards) showed a half-joined rocket card and a part-rubbed puppy restored with its rubs.
+
+## 2026-11-28: Magic Reveal's own pictures; Dot to Dot saves only finished pictures
+
+**Changed:**
+- **Magic Reveal pictures** (owner: the list showed the colours, "no fun", and the pictures were Color by Number's). New content file `content/reveal.json` (schema `src/content/schema/reveal.ts`, check `validateRevealItem`, loader `src/content/reveal.ts`): 24 pictures, one or two per theme (hamster, bunny, sunflower, tulip, butterfly, ladybug, bumblebee, house, castle, lighthouse, two dinosaurs, cupcake, donut, watermelon, witch ghost, wizard frog, bat monster, clownfish, turtle, squid, alien, UFO, unicorn), with a colour picked for every part from letter-labelled sheets (space pictures on a night sky). Birds left out while the near-duplicate removal is pending. The list shows each picture blank until it is finished, then in colour with a check. Home's peek is now the clownfish. `revealFills` in the reveal engine.
+- **Dot to Dot saving** (owner): only a finished picture is saved; it reopens as the coloured picture with a check (new, beside "Color it!") and its card shows the dots joined with a check. An unfinished one is not saved and starts fresh.
+
+**Verified:** content tests (each of the 24 colours every colourable part of its page and nothing else; no page shared with Color by Number; unique ids and pages); all 24 rendered in colour and checked by eye; typecheck ok, lint ok, 1263/1263 tests. Simulator screenshots: Home with the clownfish peek; the Magic Reveal list of blank pages.
+
+**Known:** Magic Reveal rows saved earlier for Color by Number ids (e.g. the owner's finished Shaggy Cow in the simulator) no longer match any picture and are ignored.
+
+## 2026-11-28: Magic Reveal finishes at 95%, no white side strips
+
+**Changed:** Magic Reveal now finishes when 95% of the drawing is uncovered (was 85%; owner: it finished when they felt 70–80% done). The page is 4:3 and the card wider, which left white strips beside the page; the picture's background colour now runs to the card's edges (PageArtwork `backgroundFrame`) and the white cover does too (`RevealCover` takes a `frame`, its lines stay clipped to the page), so rubbing a side shows the background like anywhere else.
+
+**Verified:** reveal engine tests still pass at 95% (three sweeps across a shape still finish it); typecheck ok, lint ok, 1263/1263 tests. Simulator screenshots with a temporary starting rub (removed again): the sunflower part-rubbed, with a rub down the left margin showing sky to the card's edge; the owner's finished Hamster coloured edge to edge.
+
+## 2026-11-28: Dot to Dot list shows finished pictures in colour
+
+**Changed:** a finished Dot to Dot card in the list now shows the final picture in colour with its check (owner), instead of the joined dots. Unfinished ones show the dots over a ghost of the picture. Saving was already finished-only and the finished screen already showed the coloured picture with a check and "Color it!".
+
+**Verified:** simulator screenshots: the list with the owner's three finished pictures (Earth, Hot Air Balloon, Little Alien) in colour with checks; finished Earth reopening coloured with the check and "Color it!". The database holds rows only for those three finished pictures. Typecheck ok, lint ok, 1263/1263 tests.
+
+## 2026-11-28: Smaller dots on Dot to Dot previews
+
+**Changed:** the dots on the Home tile and the Dot to Dot list cards are 55% of their old size (owner), so the numbers and the picture's ghost stand out. `DotsLayer` takes a `dotScale`; the game screen keeps full-size dots.
+
+**Verified:** simulator screenshots of Home and the Dot to Dot list; typecheck ok, lint ok, 1263/1263 tests.
+
+## 2026-11-29: 16 more Dot to Dot pictures (36 in all)
+
+**Changed:** added with `npm run lcw -- dots add` from Color by Number pictures not used yet (their colours show at the end): wreath, Uranus, warehouse (6 dots), shield bug (9), little crest dino, caterpillar, fruit tart, Christmas pudding, ghost kitty, grumpy fluff, sleepy T. rex, betta, flower birdie, unicorn with wings, party puppy, winged unicorn (12–14 dots each otherwise). Each was previewed with its outline joined and kept because it reads as its picture. Left out: pictures with sea or ground under them (sailboat, speedboat, snowmobile) and spiky outlines (crab, factory).
+
+**Verified:** `dots validate` 36/36; content tests (each valid against its page and finishable by dragging dot to dot); typecheck ok, lint ok, 1295/1295 tests; the Dot to Dot list in the simulator.
+
+## 2026-11-29: 21 more Magic Reveal pictures (45 in all); pictures hidden under a blur
+
+**Changed:**
+- **Hidden.** The cover no longer shows the picture's lines sharp: they are a faint (35%) blurred shadow (blur 14 page units on the page, 40 on the list's small cards so the shrunken shadow doesn't give the picture away). Rubbing shows the picture sharp and in colour. `RevealCover` draws the ghost lines inside its cover layer, so a rub clears them with the white; `blur` prop for cards. The list shows unfinished pictures as the cover; finished ones in colour with a check.
+- **Pictures.** 21 more in content/reveal.json with colours picked for every part: elephant, raccoon, monkey, lamb, daisy, daffodil, dragonfly, moth (night sky), baby dino, long-neck dino, pancakes, cake slice, bubble tea, bat kitty, cauldron, fluffy monster, goldfish, sea snail, moon (night), teddy UFO (night), fire station. Still no birds while the near-duplicate removal is pending, and none of Color by Number's.
+
+**Verified:** all 21 rendered in colour and checked by eye; content tests (every part of each page coloured, none shared with Color by Number); typecheck ok, lint ok, 1316/1316 tests. Simulator screenshots: a part-rubbed ladybug (blurred shadow, sharp colour where rubbed; temporary starting rub removed again) and the list with blurred cards and the owner's finished ones in colour.

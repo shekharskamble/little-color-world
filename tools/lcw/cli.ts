@@ -4,6 +4,8 @@
 //   npm run lcw -- page preview <id|file.json>
 //   npm run lcw -- page export-svg <id|file.json> [--out file.svg]
 //   npm run lcw -- index
+//   npm run lcw -- number pick <pageId> | add <file.json> | validate | candidates   (Color by Number, tools/lcw/number.ts)
+//   npm run lcw -- dots add <numberItemId> [count] | redo | validate   (Dot to Dot, tools/lcw/dots.ts)
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
@@ -11,6 +13,8 @@ import { basename, dirname, join, relative, resolve } from 'node:path';
 import { AgeBand, ColoringPage, Theme } from '../../src/content/schema/page';
 import { validatePage, type Issue } from '../../src/content/schema/validatePage';
 
+import { dotsCommand, DotsUsageError } from './dots';
+import { numberCommand, NumberUsageError } from './number';
 import { packCommand, PackUsageError } from './pack';
 import { renderPreviews } from './preview';
 import { exportSvg, importSvg } from './svgPage';
@@ -28,6 +32,8 @@ async function main(argv: string[]): Promise<number> {
   const [group, command, target] = positional;
   if (group === 'index') return writeIndex();
   if (group === 'pack') return packCommand(command, positional.slice(2), flags);
+  if (group === 'number') return numberCommand(command, positional.slice(2));
+  if (group === 'dots') return dotsCommand(command, positional.slice(2));
   if (group !== 'page') throw new UsageError('Unknown command');
   switch (command) {
     case 'import':
@@ -247,6 +253,10 @@ main(process.argv.slice(2)).then(
   (e: unknown) => {
     if (e instanceof PackUsageError) {
       console.error(`${e.message}\n\nUsage: npm run lcw -- pack keygen | pack build <packId> --version <n> (--theme <id> | --pages a,b) | pack manifest | pack serve`);
+    } else if (e instanceof NumberUsageError) {
+      console.error(`${e.message}\n\nUsage: npm run lcw -- number pick <pageId> | number add <file.json> | number validate | number candidates`);
+    } else if (e instanceof DotsUsageError) {
+      console.error(`${e.message}\n\nUsage: npm run lcw -- dots add <numberItemId> [count] | dots redo | dots validate`);
     } else if (e instanceof UsageError) {
       console.error(`${e.message}\n\nUsage: npm run lcw -- page import <file.svg> --theme <id> | page validate | page preview <id> | page export-svg <id> | index | pack …`);
     } else {

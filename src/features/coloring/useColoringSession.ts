@@ -14,9 +14,10 @@ const AUTOSAVE_DELAY_MS = 1500;
  * Coloring state for one page: restores unfinished artwork, applies edits via
  * the pure reducer, and autosaves (debounced, plus on blur/background/unmount).
  * `ready` is false until restore finishes; edits must wait for it so a restore
- * can never overwrite fresh taps.
+ * can never overwrite fresh taps. `saveAs` keeps another activity's colouring of
+ * the same page apart (Color by Number saves as `number:<item id>`).
  */
-export function useColoringSession(page: ColoringPage) {
+export function useColoringSession(page: ColoringPage, saveAs: string = page.id) {
   const db = useSQLiteContext();
   const [state, dispatch] = useReducer(coloringReducer, initialColoringState);
   const [ready, setReady] = useState(false);
@@ -28,7 +29,7 @@ export function useColoringSession(page: ColoringPage) {
 
   useEffect(() => {
     let cancelled = false;
-    findInProgressColoring(db, page.id)
+    findInProgressColoring(db, saveAs)
       .then((saved) => {
         if (cancelled || !saved) return;
         setArtwork({ id: saved.id, createdAt: saved.createdAt });
@@ -41,17 +42,17 @@ export function useColoringSession(page: ColoringPage) {
     return () => {
       cancelled = true;
     };
-  }, [db, page.id, fillable]);
+  }, [db, saveAs, fillable]);
 
   const saver = useMemo(
     () =>
       createAutosaver<Artwork>(
-        ({ fills, strokes }) => saveColoring(db, { ...artwork, pageId: page.id, pageVersion: page.version, fills, strokes }),
+        ({ fills, strokes }) => saveColoring(db, { ...artwork, pageId: saveAs, pageVersion: page.version, fills, strokes }),
         AUTOSAVE_DELAY_MS,
         (e) => console.warn('Autosave failed', e),
       ),
     // `artwork` only changes during restore, before editing is enabled.
-    [db, page.id, page.version, artwork],
+    [db, saveAs, page.version, artwork],
   );
 
   useEffect(() => {

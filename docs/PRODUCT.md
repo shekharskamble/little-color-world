@@ -25,6 +25,9 @@ A calm, premium, offline-first coloring and creative activity app for children a
 3. **Free Drawing:** finger drawing with brushes, crayon effects, sizes, stroke eraser, and undo/redo.
 4. **My Creations:** gallery of saved and in-progress artwork.
 5. **Stickers:** gentle, non-competitive rewards collected in a personal album.
+6. **Color by Number** (planned, owner decision 2026-11-26): a picture with a number in each part and a coloured reference picture; the child fills each part with the paint that has its number. Plain colours only, tap to fill, no grading (see docs/UX.md "Color by Number").
+7. **Magic Reveal** (built 2026-11-28, owner request): a blank colouring page; rubbing a finger over it paints the picture's colours in. Its own pictures, kept a surprise. No precision needed, so it suits the youngest (see docs/UX.md "Magic Reveal").
+8. **Dot to Dot** (built 2026-11-28, owner request): numbered dots round a picture's outline, joined in order by dragging or tapping; closing the shape shows the picture in colour, then it can be coloured (see docs/UX.md "Dot to Dot").
 
 ## Non-goals (explicit)
 - Leaderboards, daily streaks, timers, forced progression, loot-box-style rewards.

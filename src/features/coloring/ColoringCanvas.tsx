@@ -1,5 +1,5 @@
 import { Canvas } from '@shopify/react-native-skia';
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { GestureDetector, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 
@@ -34,11 +34,13 @@ type Props = {
   onRegionTap: (regionId: string, at: { x: number; y: number }) => void;
   /** `at` is where the finger lifted, in the canvas's own points. */
   onStroke: (stroke: Stroke, at: { x: number; y: number }) => void;
+  /** Drawn in page units above the outline (Color by Number's numbers). */
+  overlay?: ReactNode;
 };
 
 const round = (v: number) => Math.round(v * 10) / 10;
 
-export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, onRegionTap, onStroke }: Props) {
+export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, onRegionTap, onStroke, overlay }: Props) {
   const skia = useSkiaPage(page);
   const regions = useMemo(() => prepareRegions(page), [page]);
   const maxStroke = useMemo(() => Math.max(0, ...page.outline.map((o) => o.strokeWidth)), [page]);
@@ -144,7 +146,7 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
     <View style={styles.fill} onLayout={onLayout} accessibilityLabel={`${page.title} coloring page`}>
       {box.w > 0 && (
         <Canvas style={{ width: box.w, height: box.h }}>
-          <PageArtwork page={page} skia={skia} fills={fills} strokes={shown} transform={transform} />
+          <PageArtwork page={page} skia={skia} fills={fills} strokes={shown} transform={transform} overlay={overlay} />
         </Canvas>
       )}
     </View>

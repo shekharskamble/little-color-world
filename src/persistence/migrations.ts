@@ -44,6 +44,23 @@ export const MIGRATIONS: readonly Migration[] = [
         CREATE INDEX new_page_theme ON new_page (theme_id);
       `),
   },
+  {
+    // Progress in the short activities (Magic Reveal, Dot to Dot): one row per item, kept apart from artwork, whose
+    // `kind` check cannot be widened in SQLite without rebuilding the table.
+    version: 3,
+    up: (db) =>
+      db.execAsync(`
+        CREATE TABLE activity_progress (
+          activity TEXT NOT NULL,
+          item_id TEXT NOT NULL,
+          item_version INTEGER NOT NULL,
+          state_json TEXT NOT NULL,
+          completed INTEGER NOT NULL DEFAULT 0,
+          updated_at INTEGER NOT NULL,
+          PRIMARY KEY (activity, item_id)
+        );
+      `),
+  },
 ];
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1]!.version;

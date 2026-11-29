@@ -1,0 +1,145 @@
+import * as Haptics from 'expo-haptics';
+import { router } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+
+import type { DotsItem } from '@/content/schema/dots';
+import type { NumberItem } from '@/content/schema/number';
+import type { ColoringPage } from '@/content/schema/page';
+import { referenceFills } from '@/engine/colorByNumber/colorByNumber';
+import { connectMove, isDotsDone } from '@/engine/dots/dots';
+import type { Point } from '@/engine/geometry/path';
+import { useActivitySaver } from '@/features/activityProgress';
+import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
+import { popStars, showerStars } from '@/features/coloring/celebrationStars';
+import { loadDots, saveDots } from '@/persistence/activityRepository';
+import { Icon } from '@/ui/Icon';
+import { IconButton } from '@/ui/IconButton';
+import { RainbowTitle } from '@/ui/RainbowTitle';
+import { Screen } from '@/ui/Screen';
+import { ToyButton } from '@/ui/ToyButton';
+import { colors, radius, roundedFont, size, tones } from '@/ui/tokens';
+
+import { DotsCanvas } from './DotsCanvas';
+
+const POP_MS = 1000;
+const SHOWER_MS = 2600;
+const FADE_MS = 1200;
+
+// Most iPads have no haptic engine; the calls are harmless there.
+const haptic = {
+  light: () => void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}),
+  success: () => void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}),
+};
+
+let nextKey = 1;
+
+/**
+ * Dot to Dot (docs/UX.md): drag (or tap) from dot to dot in number order. Each joined dot pops stars; joining the last
+ * closes the shape, the picture fades in in colour with a star shower, and "Color it!" opens its coloring page.
+ * Only a finished picture is saved (owner 2026-11-28): it reopens as the coloured picture with a check, and keeps its
+ * check in the list even if they start it again. An unfinished one starts fresh next time.
+ */
+export function DotsScreen({ item, colours, page }: { item: DotsItem; colours: NumberItem; page: ColoringPage }) {
+  const db = useSQLiteContext();
+  const dots = useMemo(() => item.dots.map(([x, y]) => ({ x, y })), [item]);
+  // The picture on plain paper: its background colour would stop short of the canvas's margin, like a box.
+  const fills = useMemo(() => {
+    const { background: _, ...parts } = referenceFills(colours);
+    return parts;
+  }, [colours]);
+  const [joined, setJoined] = useState(1);
+  // Touches wait for the restore, so it can never overwrite fresh joining.
+  const [ready, setReady] = useState(false);
+  const done = isDotsDone(dots, joined);
+  const shown = useSharedValue(0);
+  const still = useReducedMotion();
+  const screen = useWindowDimensions();
+  const [pops, setPops] = useState<Celebration[]>([]);
+  const [shower, setShower] = useState<Celebration[]>([]);
+  const donePop = useCallback((key: number) => setPops((p) => p.filter((c) => c.key !== key)), []);
+  const doneShower = useCallback(() => setShower([]), []);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadDots(db, item.id, item.version)
+      .then((saved) => {
+        if (cancelled || !saved) return;
+        if (!saved.completed) return;
+        setJoined(dots.length);
+        shown.set(1);
+      })
+      .catch((e: unknown) => console.warn('Could not restore Dot to Dot', e))
+      .finally(() => !cancelled && setReady(true));
+    return () => {
+      cancelled = true;
+    };
+  }, [db, item.id, item.version, dots, shown]);
+
+  const save = useCallback((n: number) => saveDots(db, item.id, item.version, { joined: n }, true), [db, item.id, item.version]);
+  const saver = useActivitySaver(save, 'Dot to Dot');
+
+  const onMove = (from: Point | null, to: Point, at: Point) => {
+    if (done || !ready) return;
+    const next = connectMove(dots, joined, from, to);
+    if (next === joined) return;
+    setJoined(next);
+    setPops((p) => [...p, { key: nextKey++, stars: popStars(at.x, at.y, still), duration: POP_MS }]);
+    if (!isDotsDone(dots, next)) {
+      haptic.light();
+      return;
+    }
+    // Only a finished picture is saved, straight away, so the list's check is there even if they leave at once.
+    saver.schedule(next);
+    void saver.flush();
+    shown.set(withTiming(1, { duration: still ? 0 : FADE_MS }));
+    setShower([{ key: nextKey++, stars: showerStars(screen.width, screen.height, still), duration: SHOWER_MS }]);
+    haptic.success();
+  };
+
+  const again = () => {
+    setJoined(1);
+    shown.set(0);
+  };
+
+  return (
+    <Screen scenery="sky" bottomPadding={8} overlay={<CelebrationLayer items={shower} onDone={doneShower} />}>
+      <View style={styles.topBar}>
+        <IconButton icon="back" tone="blue" accessibilityLabel="Back" diameter={size.touchPrimary} onPress={() => router.dismissTo('/dots')} />
+        <RainbowTitle title={done ? page.title : 'Dot to Dot'} subtitle={done ? undefined : 'Join the dots: 1, 2, 3…'} />
+        <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} accessibilityLabel="Start again" disabled={joined === 1} onPress={again} />
+      </View>
+      <View style={styles.card}>
+        <DotsCanvas page={page} dots={dots} joined={joined} fills={fills} shown={shown} onMove={onMove} />
+        <CelebrationLayer items={pops} onDone={donePop} />
+        {done && (
+          <View style={styles.finish}>
+            <IconButton icon="check" tone="green" accessibilityLabel="All done" diameter={104} onPress={() => router.dismissTo('/dots')} />
+            <ToyButton
+              tone="green"
+              accessibilityLabel="Now color it"
+              lip={10}
+              onPress={() => router.push({ pathname: '/color/[pageId]', params: { pageId: page.id } })}
+              style={styles.colorIt}
+              contentStyle={styles.colorItFace}
+            >
+              <Icon name="palette" size={48} color={tones.green.icon} strokeWidth={4.5} />
+              <Text style={styles.colorItText}>Color it!</Text>
+            </ToyButton>
+          </View>
+        )}
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
+  card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
+  finish: { position: 'absolute', right: 32, bottom: 32, flexDirection: 'row', alignItems: 'center', gap: 20 },
+  colorIt: { height: 104, minWidth: 300 },
+  colorItFace: { flexDirection: 'row', gap: 16, paddingHorizontal: 40 },
+  colorItText: { fontFamily: roundedFont, fontSize: 38, fontWeight: '900', color: colors.bgCard },
+});

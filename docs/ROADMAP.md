@@ -55,6 +55,23 @@ Pipeline CLI (import, validate, preview, review), theme gallery, page selection,
 ## Phase 4: Activities and rewards
 Trace and Color (guided paths, tolerance, positive feedback), Free Drawing (brushes, crayon, sizes, stroke eraser, undo/redo, save), My Creations gallery + thumbnails, stickers + album, gentle achievements, completion celebration.
 
+**Color by Number (planned, D12).** Milestones, in order:
+| # | Milestone | Done when |
+|---|---|---|
+| 4.CN1 ✅ 2026-11-26 | Target colours in the page data: each numbered part gets a colour from a small per-page palette (4–6 plain colours); tiny parts are pre-coloured; a label point inside each part for its number | Schema + validator tests; one hand-picked page validates |
+| 4.CN2 ✅ 2026-11-26 | Colour-picking tool for the owner: pick a part's colour, see the finished picture, write it into the page | Owner picks colours for one page end to end |
+| 4.CN3 ✅ 2026-11-26 | Color by Number screen: plain numbers on the parts, 4–6 numbered paints, tap to fill, undo, reference picture (tap to enlarge), glow for the picked number, confetti + side-by-side on finish; autosave | Engine tests (matching, finish) + manual test on the iPad simulator |
+| 4.CN4 (tile ✅, 49 pictures drafted 2026-11-26, owner review pending) | Home tile and picture list; starter set of about 20–30 pages with hand-picked colours | Pages valid; owner review |
+
+**Magic Reveal and Dot to Dot (owner request 2026-11-28).** Both reuse the Color by Number pictures' colours, so they need no new artwork.
+| # | Milestone | Done when |
+|---|---|---|
+| 4.MR1 ✅ 2026-11-28 | Magic Reveal: home tile, picture list (first the Color by Number pictures; own pictures since 4.MR3), rub-to-reveal screen with soft edges, finish at 85% of the drawing uncovered, confetti | Engine tests (cells, rubbing, finish) + screenshots on the iPad simulator |
+| 4.DD1 ✅ 2026-11-28 | Dot to Dot: dots traced from each picture's silhouette by `npm run lcw -- dots add`, 20 pictures (10–14 dots), home tile, picture list with a ghost of each picture, join by drag or tap, picture fades in, "Color it!" | Engine + content tests (each item finishable) + screenshots on the iPad simulator |
+| 4.MR2 / 4.DD2 ✅ 2026-11-28 | Progress saved for both (owner: "saving and tick is needed"), checks on finished pictures in both lists; Home in two rows at the original tile size | Repository tests + finished games played by touch in the simulator show their checks |
+| 4.MR3 ✅ 2026-11-28 | Magic Reveal gets its own 24 pictures with hand-picked colours (content/reveal.json), shown blank in the list; Dot to Dot saves only finished pictures | Content tests + screenshots |
+| 4.MR4 / 4.DD3 | Owner tries both on a real iPad with a child; decide whether to add more Dot to Dot pictures | Owner feedback |
+
 ## Phase 5: Remote content
 Manifest + pack format, signed manifest, downloader with staging, checksums, and validation, atomic install, registry merge, New Pictures screen, publishing CLI. Requires a hosting decision.
 
@@ -77,3 +94,4 @@ Real-device profiling (lowest supported iPad), memory and launch-time budget, ac
 | D9 | Bundle identifier / app name availability on the App Store | `app.littlecolorworld.ios` (check availability) |
 | D11 | What is in v1? | ✅ **Decided 2026-11-03 (owner): Tap to Color only**, then add the other activities in updates. See "v1 scope" above. |
 | D10 | Saving a picture to Photos: parent-gated, or the child's choice? | ✅ **Decided 2026-11-02 (owner): no gate.** The child taps the camera, sees the preview and taps ✓ to save. iOS asks once for add-only Photos access (the app can never read the library). |
+| D12 | Color by Number: how is it scored, who is it for, where do the colours come from, where does it live? | ✅ **Decided 2026-11-26 (owner):** no grading (always-positive finish, a wrong colour still fills); for every age (plain numbers on the picture (first built in colour dots, changed 2026-11-26), matching parts glow softly once a paint is picked, no setting); colours hand-picked for a starter set of about 20–30 pictures; its own "Color by Number" home tile. See docs/UX.md "Color by Number". |

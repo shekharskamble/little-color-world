@@ -13,6 +13,7 @@
   { "id": "food", "title": "Food", "color": "#2BB3A3", "emoji": "🍩", "order": 11, "cover": "food-03" },
   { "id": "flowers", "title": "Flowers", "color": "#E2609A", "emoji": "🌷", "order": 12, "cover": "bloom-daisy" },
   { "id": "buildings", "title": "Buildings", "color": "#C9733F", "emoji": "🏠", "order": 13, "cover": "building-castle" },
+  { "id": "birds", "title": "Birds", "color": "#4FB3D9", "emoji": "🐦", "order": 14, "cover": "bird-flower-birdie" },
   { "id": "construction", "title": "Construction", "color": "#E8A317", "emoji": "🚧", "order": 16, "cover": "construction-cement-mixer" },
   { "id": "tracing", "title": "Trace and Color", "color": "#3DBE6B", "emoji": "✏️", "order": 15, "hidden": true }
 ]

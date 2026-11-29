@@ -118,7 +118,8 @@ export function PenLook({ stroke }: { stroke: Pick<Stroke, 'pen' | 'color' | 'wi
   }
 }
 
-const Outline = memo(function Outline({ page, skia }: { page: ColoringPage; skia: SkiaPage }) {
+/** The page's lines on their own, in page units (Magic Reveal draws them again above its cover). */
+export const Outline = memo(function Outline({ page, skia }: { page: ColoringPage; skia: SkiaPage }) {
   return (
     <Group>
       {skia.outline.map(({ path, spec }, i) => (
