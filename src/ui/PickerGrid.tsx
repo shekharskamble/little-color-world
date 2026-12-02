@@ -71,6 +71,7 @@ export function PickerGrid({ share = 0.27, labeled = false, children }: Props) {
       ref={scroller}
       style={styles.scroll}
       contentContainerStyle={styles.grid}
+      showsVerticalScrollIndicator={false}
       onLayout={onLayout}
       onContentSizeChange={(_, h) => setContentH(h)}
     >

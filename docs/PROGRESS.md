@@ -1808,3 +1808,62 @@ The first single video and its lullaby moved to `store/ios/retired/2026-11-29/`.
 - Lengths 29.8, 29.8 and 29.2 s at 1600 × 1200.
 
 **Next:** upload the three videos in order with the screenshots, a new TestFlight build, then resubmit.
+
+## 2026-12-01: Music theme, in every activity
+
+**Changed:** owner: a new Music theme from 30 potrace-traced SVGs (`~/Desktop/Little Color World/music/`), converted by the new `tools/music/generate.ts` (same as Buildings: no background, big and centred, every closed shape a part). Page ids `music-<name>`; theme order 17, cover the Drum. Music pictures added to each activity:
+- Color by Number (and so Memory Pairs): Drum, Maracas, Microphone, Headphones, Radio, Bell, Music Note. Thin parts (drumsticks, radio grille lines, microphone bands) are pre-coloured, because they're too small for a number.
+- Dot to Dot (and so Shadow Match): Bell, Music Note, Microphone.
+- Magic Reveal: Tambourine, Record, Piano. Picture Puzzle: Xylophone, Cassette, Record Player (each keeps its own pictures).
+- Trace: Saxophone, Lyre, Speaker.
+
+**Verified:** every page imports with 0 errors and 0 warnings, and a debug contact sheet shows no gaps. Simulator screenshots of the theme picker, Drum (Color by Number), Tambourine (Magic Reveal), Xylophone (Puzzle), Bell (Dot to Dot) and Saxophone (Trace). Typecheck ok, lint ok, 1425/1425 tests.
+
+**Known:** the note heads in Sheet Music and Music Folder stay white (not colourable). Owner has permission to use the pack (2026-12-01); seller and permission text still to file (art/PROVENANCE.md).
+
+## 2026-12-01: School theme, in every activity
+
+**Changed:** owner: a new School theme from 37 potrace-traced SVGs (`~/Desktop/Little Color World/school/`), converted by `tools/school/generate.ts` (same as Music). Page ids are `school-<name>`; the theme is order 18 with the Backpack as cover. School pictures added to each activity:
+- Color by Number (and so Memory Pairs): Backpack, Crayon, Glue, Paint Palette, Lunchbox, Magnifying Glass, Paintbrush.
+- Dot to Dot (and so Shadow Match): Crayon, Glue, Magnifying Glass.
+- Magic Reveal: School Bus, Clock, Flask.
+- Picture Puzzle: Microscope, Laptop, Tape.
+- Trace: Pencil, Scissors, Water Bottle.
+
+**Verified:** all 37 pages import with 0 errors and 0 warnings, and a debug contact sheet shows no gaps. Simulator screenshots of the theme picker, Paint Palette (Color by Number), Clock (Magic Reveal), Microscope (Puzzle), Magnifying Glass (Dot to Dot) and Scissors (Trace). Typecheck ok, lint ok, 1487/1487 tests.
+
+**Known:** owner has permission to use the pack (2026-12-01); seller and permission text still to file (art/PROVENANCE.md).
+
+## 2026-12-01: Baby Clothes theme, in every activity
+
+**Changed:** owner: a new Baby Clothes theme from 30 potrace-traced SVGs (`~/Desktop/Little Color World/Baby Clothes/`), converted by `tools/baby-clothes/generate.ts` (same as Music and School). Page ids are `clothes-<name>`; the theme id is `baby-clothes`, order 19, with the Onesie as cover. Baby Clothes pictures added to each activity:
+- Color by Number (and so Memory Pairs): Dress, Beanie, Sun Hat, Headband, Bow Tie, Mittens, Booties.
+- Dot to Dot (and so Shadow Match): Dress, Beanie, Sun Hat.
+- Magic Reveal: Tutu, Onesie, Raincoat.
+- Picture Puzzle: Hoodie, Cardigan, Shoes.
+- Trace: Bib, Pants, Sleep Sack.
+
+**Verified:** all 30 pages import with 0 errors and 0 warnings, and a debug contact sheet shows no gaps. Simulator screenshots of the theme picker, Mittens (Color by Number), Tutu (Magic Reveal), Hoodie (Puzzle), Dress (Dot to Dot) and Bib (Trace). Typecheck ok, lint ok, 1542/1542 tests.
+
+**Known:** owner has permission to use the pack (2026-12-01); seller and permission text still to file (art/PROVENANCE.md).
+
+## 2026-12-02: Website becomes a one-page showcase
+`site/index.html` was a support page; it is now the app's home page and still the Support URL:
+- **Top of the page:** the hero (icon, rainbow title, "pay once" line, promise pills) and Video 1.
+- **The app:** the 8 activities, a sideways gallery of the store screenshots, Videos 2 and 3, and the 18 themes.
+- **For parents:** the promises and the for-parents screenshot.
+- **Help:** the email button and the FAQ, now folded into expandable sections, at `#help`.
+- **Sharing:** Open Graph tags give a preview image when the link is shared.
+
+Media is in `site/media/` (about 19 MB):
+- **Videos:** re-encoded to 960x720 H.264 at about 5.7 MB each with the new `tools/store/webvideo.swift`. avconvert's presets stay around 19 MB.
+- **Posters:** frames at 22 s, 14 s and 14 s.
+- **Screenshots:** 1100 px JPEGs.
+- **Loading:** the videos load only when played (`preload="none"`), so the page itself stays light.
+
+**Verified:** headless Chrome screenshots at 1280 px and 500 px (Chrome's narrowest window), with no sideways scroll. The page uses no scripts and no trackers.
+
+**Known:**
+- The App Store button reads "Coming soon to the App Store" and is not a link. When the app is live, swap in the link and Apple's official badge; there is a comment in index.html.
+- The live site is the separate public repo; copy `site/` over (docs/ASO.md "Support and privacy URLs").
+- `privacy.html` must change before shipping the version with the per-launch picture check (decision D7). It still says the app never connects.

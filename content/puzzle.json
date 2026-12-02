@@ -737,5 +737,208 @@
    "small-4": "#9EA7B0",
    "small-5": "#9EA7B0"
   }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-music-xylophone",
+  "version": 1,
+  "order": 25,
+  "pageId": "music-xylophone",
+  "fills": {
+   "background": "#CFE8FF",
+   "part-1": "#E8453C",
+   "part-2": "#FF8A1F",
+   "part-3": "#FFC93C",
+   "part-4": "#3DBE6B",
+   "part-5": "#4CC9F0",
+   "part-6": "#E2B07A",
+   "part-9": "#E2B07A",
+   "part-10": "#E2B07A",
+   "part-11": "#E2B07A",
+   "part-7": "#FF6FB1",
+   "part-8": "#C7B8F5",
+   "small-1": "#FFF1C9",
+   "small-2": "#FFF1C9",
+   "small-3": "#FFF1C9",
+   "small-4": "#FFF1C9",
+   "small-5": "#FFF1C9",
+   "small-6": "#FFF1C9",
+   "small-7": "#FFF1C9",
+   "small-8": "#FFF1C9",
+   "small-9": "#FFF1C9",
+   "small-10": "#FFF1C9",
+   "small-11": "#FFF1C9",
+   "small-12": "#FFF1C9",
+   "small-13": "#FFF1C9",
+   "small-14": "#FFF1C9",
+   "small-15": "#FFF1C9",
+   "small-16": "#FFF1C9",
+   "small-17": "#FFF1C9",
+   "small-18": "#FFF1C9",
+   "small-19": "#FFF1C9",
+   "small-20": "#FFF1C9",
+   "small-21": "#FFF1C9"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-music-cassette",
+  "version": 1,
+  "order": 26,
+  "pageId": "music-cassette",
+  "fills": {
+   "background": "#CFF5E7",
+   "part-1": "#FF6FB1",
+   "part-2": "#FFF1C9",
+   "part-3": "#C7B8F5",
+   "part-4": "#4CC9F0",
+   "part-5": "#E2B07A",
+   "part-6": "#E2B07A",
+   "small-1": "#FFF1C9",
+   "small-2": "#FFF1C9",
+   "small-3": "#FFF1C9",
+   "small-4": "#FFF1C9",
+   "small-5": "#FFF1C9",
+   "small-6": "#FFF1C9",
+   "small-7": "#FFF1C9",
+   "small-8": "#FFF1C9",
+   "small-9": "#FFF1C9",
+   "small-10": "#FFF1C9",
+   "small-11": "#FFF1C9",
+   "small-12": "#FFF1C9",
+   "small-13": "#FFF1C9",
+   "small-14": "#FFF1C9",
+   "small-15": "#FFF1C9",
+   "small-16": "#FFF1C9",
+   "small-17": "#FFF1C9",
+   "small-18": "#FFF1C9",
+   "small-19": "#FFF1C9"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-music-turntable",
+  "version": 1,
+  "order": 27,
+  "pageId": "music-turntable",
+  "fills": {
+   "background": "#FFB3D1",
+   "part-1": "#4CC9F0",
+   "part-2": "#C7B8F5",
+   "part-3": "#FFC93C",
+   "part-4": "#E8453C",
+   "part-5": "#FFF1C9",
+   "part-6": "#FF6FB1",
+   "part-7": "#3DBE6B",
+   "part-8": "#FF8A1F",
+   "small-1": "#FFF1C9",
+   "small-2": "#FFF1C9"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-school-microscope",
+  "version": 1,
+  "order": 28,
+  "pageId": "school-microscope",
+  "fills": {
+   "background": "#CFE8FF",
+   "part-1": "#4CC9F0",
+   "part-2": "#C7B8F5",
+   "part-3": "#FFC93C",
+   "part-4": "#FF6FB1",
+   "part-5": "#E8453C",
+   "part-6": "#3DBE6B",
+   "part-7": "#FFF1C9",
+   "part-8": "#FF8A1F",
+   "part-9": "#E2B07A",
+   "small-1": "#FFF1C9"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-school-laptop",
+  "version": 1,
+  "order": 29,
+  "pageId": "school-laptop",
+  "fills": {
+   "background": "#CFF5E7",
+   "part-1": "#CFE8FF",
+   "part-2": "#C7B8F5",
+   "part-3": "#C7B8F5",
+   "part-4": "#FFF1C9",
+   "part-5": "#FF6FB1",
+   "part-6": "#4CC9F0"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-school-tape",
+  "version": 1,
+  "order": 30,
+  "pageId": "school-tape",
+  "fills": {
+   "background": "#FFB3D1",
+   "part-1": "#E8453C",
+   "part-2": "#FFC93C",
+   "part-3": "#FF8A1F",
+   "part-4": "#4CC9F0",
+   "part-5": "#FFF1C9",
+   "part-6": "#CFF5E7",
+   "part-7": "#C7B8F5"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-clothes-hoodie",
+  "version": 1,
+  "order": 31,
+  "pageId": "clothes-hoodie",
+  "fills": {
+   "background": "#FFF1C9",
+   "part-1": "#E8453C",
+   "part-2": "#FF8A1F",
+   "part-3": "#FFC93C",
+   "part-4": "#FF8A1F",
+   "part-5": "#FF8A1F",
+   "part-6": "#FF8A1F"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-clothes-cardigan",
+  "version": 1,
+  "order": 32,
+  "pageId": "clothes-cardigan",
+  "fills": {
+   "background": "#CFF5E7",
+   "part-1": "#C7B8F5",
+   "part-2": "#C7B8F5",
+   "part-3": "#FFF1C9",
+   "part-4": "#FF6FB1",
+   "part-5": "#FF6FB1",
+   "part-6": "#FF6FB1",
+   "part-7": "#FF6FB1",
+   "small-1": "#FFC93C",
+   "small-2": "#FFC93C"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-clothes-shoes",
+  "version": 1,
+  "order": 33,
+  "pageId": "clothes-shoes",
+  "fills": {
+   "background": "#CFE8FF",
+   "part-1": "#E8453C",
+   "part-2": "#E8453C",
+   "part-3": "#FFF1C9",
+   "part-4": "#FFF1C9",
+   "part-5": "#FFC93C",
+   "part-6": "#4CC9F0",
+   "part-7": "#FFC93C",
+   "part-8": "#FFF1C9"
+  }
  }
 ]

@@ -1028,5 +1028,174 @@
    "part-11": "#9EA7B0",
    "small-1": "#FFC93C"
   }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-music-tambourine",
+  "version": 1,
+  "order": 46,
+  "pageId": "music-tambourine",
+  "fills": {
+   "background": "#CFE8FF",
+   "part-1": "#E8453C",
+   "part-2": "#FFF1C9",
+   "part-3": "#FFC93C",
+   "part-4": "#FFC93C",
+   "part-5": "#FFC93C",
+   "part-6": "#FFC93C",
+   "part-7": "#FFC93C",
+   "part-8": "#FFC93C",
+   "part-9": "#FFC93C",
+   "part-10": "#FFC93C"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-music-record",
+  "version": 1,
+  "order": 47,
+  "pageId": "music-record",
+  "fills": {
+   "background": "#FFF1C9",
+   "part-1": "#C7B8F5",
+   "part-2": "#FF6FB1"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-music-piano",
+  "version": 1,
+  "order": 48,
+  "pageId": "music-piano",
+  "fills": {
+   "background": "#CFF5E7",
+   "part-1": "#4CC9F0",
+   "part-2": "#FFF1C9",
+   "part-3": "#E2B07A",
+   "part-4": "#E2B07A"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-school-school-bus",
+  "version": 1,
+  "order": 49,
+  "pageId": "school-school-bus",
+  "fills": {
+   "background": "#CFE8FF",
+   "part-1": "#FFC93C",
+   "part-2": "#FFC93C",
+   "part-3": "#4CC9F0",
+   "part-4": "#4CC9F0",
+   "part-8": "#FFF1C9",
+   "part-9": "#FFF1C9",
+   "part-10": "#FFF1C9",
+   "part-11": "#FFF1C9",
+   "part-5": "#E8453C",
+   "part-6": "#C7B8F5",
+   "part-7": "#C7B8F5",
+   "part-12": "#C7B8F5",
+   "part-13": "#E8453C",
+   "part-14": "#E8453C",
+   "part-15": "#FFF1C9",
+   "small-1": "#FFF1C9",
+   "small-2": "#FFF1C9",
+   "small-3": "#FFF1C9"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-school-clock",
+  "version": 1,
+  "order": 50,
+  "pageId": "school-clock",
+  "fills": {
+   "background": "#CFF5E7",
+   "part-1": "#E8453C",
+   "part-2": "#FFF1C9",
+   "part-3": "#4CC9F0",
+   "small-1": "#4CC9F0",
+   "small-2": "#4CC9F0",
+   "small-3": "#4CC9F0",
+   "small-4": "#4CC9F0"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-school-flask",
+  "version": 1,
+  "order": 51,
+  "pageId": "school-flask",
+  "fills": {
+   "background": "#FFB3D1",
+   "part-1": "#3DBE6B",
+   "part-2": "#CFE8FF",
+   "part-3": "#E2B07A"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-clothes-tutu",
+  "version": 1,
+  "order": 52,
+  "pageId": "clothes-tutu",
+  "fills": {
+   "background": "#CFE8FF",
+   "part-1": "#FFB3D1",
+   "part-2": "#FF6FB1",
+   "part-3": "#FFC93C",
+   "part-4": "#C7B8F5",
+   "part-5": "#C7B8F5",
+   "part-6": "#C7B8F5",
+   "part-7": "#C7B8F5",
+   "part-8": "#C7B8F5",
+   "part-9": "#C7B8F5",
+   "part-10": "#C7B8F5"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-clothes-onesie",
+  "version": 1,
+  "order": 53,
+  "pageId": "clothes-onesie",
+  "fills": {
+   "background": "#FFF1C9",
+   "part-1": "#4CC9F0",
+   "part-2": "#FFC93C",
+   "part-3": "#FFC93C",
+   "part-4": "#CFE8FF",
+   "part-5": "#FFC93C",
+   "part-6": "#CFE8FF",
+   "part-7": "#CFE8FF",
+   "part-8": "#FFC93C",
+   "part-9": "#FFC93C",
+   "small-1": "#FFF1C9"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-clothes-raincoat",
+  "version": 1,
+  "order": 54,
+  "pageId": "clothes-raincoat",
+  "fills": {
+   "background": "#CFE8FF",
+   "part-1": "#FFC93C",
+   "part-2": "#FFC93C",
+   "part-3": "#FFC93C",
+   "part-4": "#FFF1C9",
+   "part-5": "#FF8A1F",
+   "part-6": "#FF8A1F",
+   "part-7": "#FF8A1F",
+   "part-8": "#FF8A1F",
+   "part-9": "#FF8A1F",
+   "part-10": "#FF8A1F",
+   "part-11": "#FF8A1F",
+   "part-12": "#FF8A1F",
+   "small-1": "#4CC9F0",
+   "small-2": "#4CC9F0",
+   "small-3": "#4CC9F0"
+  }
  }
 ]

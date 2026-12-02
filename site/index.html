@@ -3,63 +3,172 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Little Color World Support</title>
-    <meta name="description" content="Help and contact for Little Color World, the coloring app for ages 2 to 5 on iPad." />
+    <title>Little Color World: Coloring for Toddlers on iPad</title>
+    <meta name="description" content="8 playful activities for ages 2 to 5 on iPad: color, trace, color by number, magic reveal, dot to dot, shadow match, puzzles and memory pairs. No ads, no subscriptions, no in-app purchases." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Little Color World: Coloring for Toddlers" />
+    <meta property="og:description" content="8 playful activities and hundreds of pictures for ages 2 to 5 on iPad. Pay once: no ads, no subscriptions, nothing to unlock." />
+    <meta property="og:image" content="https://littlecolorworld.app/media/01-eight-activities.jpg" />
+    <meta property="og:url" content="https://littlecolorworld.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="icon.png" />
+    <link rel="apple-touch-icon" href="icon.png" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main>
-      <header>
-        <img src="icon.png" alt="Little Color World app icon" />
+    <main class="wide">
+      <header class="hero">
+        <img class="app-icon" src="icon.png" alt="Little Color World app icon" width="112" height="112" />
         <h1 aria-label="Little Color World"><span>L</span><span>i</span><span>t</span><span>t</span><span>l</span><span>e</span> <span>C</span><span>o</span><span>l</span><span>o</span><span>r</span> <span>W</span><span>o</span><span>r</span><span>l</span><span>d</span></h1>
-        <p class="tagline">A calm, joyful coloring book for ages 2 to 5, on iPad</p>
+        <p class="lead">8 playful activities and hundreds of pictures for ages 2 to 5, on iPad.<br />Pay once, and everything is included.</p>
+        <!--
+          App Store link: when the app is live, replace this <span> with
+          <a class="store-button" href="https://apps.apple.com/app/idYOUR_APP_ID">Download on the App Store</a>
+          (App Store Connect → App Information → Apple ID). Apple's official badge can replace the text:
+          https://tools.applemarketingtools.com
+        -->
+        <span class="store-button" aria-disabled="true">Coming soon to the App Store</span>
         <ul class="promises">
           <li>No ads</li>
+          <li>No subscriptions</li>
           <li>No in-app purchases</li>
           <li>No data collected</li>
           <li>Works offline</li>
         </ul>
+        <figure class="hero-video">
+          <video controls playsinline preload="none" poster="media/1-color.jpg" width="960" height="720">
+            <source src="media/1-color.mp4" type="video/mp4" />
+          </video>
+        </figure>
       </header>
 
-      <section class="card">
+      <section class="block">
+        <h2>8 activities in one app</h2>
+        <p class="sub">Each one is gentle, joyful and made for little fingers. No reading needed.</p>
+        <ul class="activities">
+          <li><b>🎨 Color</b>Tap a part and it fills with color. No lines to stay inside, no way to get it wrong.</li>
+          <li><b>✏️ Trace</b>Follow a dotted line with a finger. A friendly arrow shows where to start.</li>
+          <li><b>🔢 Color by Number</b>Pick a paint and its parts glow softly, so even non-readers can match.</li>
+          <li><b>✨ Magic Reveal</b>Rub a blank page with a finger and a bright picture appears, like magic.</li>
+          <li><b>⭐ Dot to Dot</b>Join the numbered dots: 1, 2, 3… and the picture fades in, ready to color.</li>
+          <li><b>🌑 Shadow Match</b>Drag each picture onto its shadow. A first puzzle for shapes.</li>
+          <li><b>🧩 Picture Puzzle</b>Put a picture back together from 4, 6 or 9 big pieces that snap into place.</li>
+          <li><b>🃏 Memory Pairs</b>Turn over two cards at a time and find the pictures that match.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>Take a look</h2>
+        <div class="gallery" tabindex="0" aria-label="App screenshots, scroll sideways for more">
+          <img src="media/02-tap-to-color.jpg" alt="Tapping a part of a unicorn fills it with color" width="1100" height="825" loading="lazy" />
+          <img src="media/03-library.jpg" alt="The picture library with themes like Animals, Dinosaurs and Space" width="1100" height="825" loading="lazy" />
+          <img src="media/04-color-by-number.jpg" alt="Color by Number with a numbered picture and matching paints" width="1100" height="825" loading="lazy" />
+          <img src="media/05-magic-reveal.jpg" alt="Magic Reveal: rubbing uncovers a hidden picture" width="1100" height="825" loading="lazy" />
+          <img src="media/06-dot-to-dot.jpg" alt="Dot to Dot: joining numbered dots" width="1100" height="825" loading="lazy" />
+          <img src="media/07-trace.jpg" alt="Tracing a dotted outline with a finger" width="1100" height="825" loading="lazy" />
+          <img src="media/08-puzzles.jpg" alt="Picture Puzzle with big pieces" width="1100" height="825" loading="lazy" />
+          <img src="media/09-memory.jpg" alt="Memory Pairs card game" width="1100" height="825" loading="lazy" />
+        </div>
+        <p class="hint">Swipe or scroll sideways for more →</p>
+      </section>
+
+      <section class="block">
+        <h2>See it in action</h2>
+        <div class="videos">
+          <figure>
+            <video controls playsinline preload="none" poster="media/2-activities.jpg" width="960" height="720">
+              <source src="media/2-activities.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Color by number, magic reveal, dot to dot and trace</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" poster="media/3-games.jpg" width="960" height="720">
+              <source src="media/3-games.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Picture puzzles, memory pairs and shadow match</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Hundreds of pictures in 18 themes</h2>
+        <p class="sub">Big, friendly drawings with chunky outlines that are easy to tap. New pictures arrive in free updates.</p>
+        <ul class="themes">
+          <li>🎃 Halloween</li>
+          <li>🐘 Animals</li>
+          <li>🦕 Dinosaurs</li>
+          <li>🦄 Unicorns</li>
+          <li>🐞 Insects</li>
+          <li>🐬 Sea Animals</li>
+          <li>🚀 Space</li>
+          <li>🎄 Christmas</li>
+          <li>👾 Monsters</li>
+          <li>🚗 Vehicles</li>
+          <li>🍩 Food</li>
+          <li>🌷 Flowers</li>
+          <li>🏠 Buildings</li>
+          <li>🐦 Birds</li>
+          <li>🚧 Construction</li>
+          <li>🎵 Music</li>
+          <li>🎒 School</li>
+          <li>👶 Baby Clothes</li>
+        </ul>
+      </section>
+
+      <section class="block parents">
+        <div>
+          <h2>Made for little ones, trusted by parents</h2>
+          <ul class="checks">
+            <li><b>No ads, ever.</b> Nothing pops up and nothing tries to sell.</li>
+            <li><b>One small price.</b> No subscriptions, no in-app purchases, nothing locked.</li>
+            <li><b>No data collected.</b> No accounts, no tracking, no analytics.</li>
+            <li><b>Works fully offline.</b> Perfect for car trips and flights.</li>
+            <li><b>No wrong answers.</b> No timers, no scores, no failing. Every finished picture ends with stars and confetti.</li>
+            <li><b>Grown-up gate.</b> Links out of the app sit behind a question only adults can answer.</li>
+            <li><b>Saves their work.</b> Unfinished pictures are kept, and favorites can be saved to Photos.</li>
+          </ul>
+        </div>
+        <img src="media/10-for-parents.jpg" alt="Made for parents: no ads, no in-app purchases, no data collected" width="1100" height="825" loading="lazy" />
+      </section>
+
+      <section class="block narrow" id="help">
         <h2>Need help?</h2>
         <p>Questions, ideas or something not working? Send an email and you will get a reply, usually within two working days.</p>
         <a class="button" href="mailto:shekharskamble@gmail.com?subject=Little%20Color%20World%20support">shekharskamble@gmail.com</a>
-      </section>
 
-      <section class="card">
-        <h2>Questions parents ask</h2>
-
-        <h3>How do we save a picture?</h3>
-        <p>Tap the pink camera button at the top of the picture, then tap the big green tick. The picture is saved to the Photos app on your iPad.</p>
-
-        <h3>Saving says it can't reach Photos. What do I do?</h3>
-        <p>Photos access was turned off. Open the Settings app, tap <strong>Little Color World</strong>, then <strong>Photos</strong>, and choose <strong>Add Photos Only</strong>. The app can only add pictures; it can never see the photos already on your iPad.</p>
-
-        <h3>Will my child's pictures be lost if we close the app?</h3>
-        <p>No. Every picture is saved on the iPad as your child colors, so they can carry on later. Deleting the app also deletes these pictures, so save favorites to Photos first.</p>
-
-        <h3>Can my child undo a mistake?</h3>
-        <p>Yes. The orange arrow undoes the last change and the purple arrow brings it back. The eraser clears paint from one part of the picture.</p>
-
-        <h3>Does it need the internet?</h3>
-        <p>No. Everything works offline, so it is ready for car trips and flights.</p>
-
-        <h3>Why does the app show a picture of an iPad turning?</h3>
-        <p>Little Color World is made for an iPad held sideways. Turn the iPad to landscape and coloring carries on where it left off.</p>
-
-        <h3>Which devices does it work on?</h3>
-        <p>iPad with iPadOS 16.4 or later.</p>
-      </section>
-
-      <section class="card">
-        <h2>Privacy</h2>
-        <p>Little Color World collects no data at all: no accounts, no ads, no analytics and no tracking. Read the full <a href="privacy.html">privacy policy</a>.</p>
+        <h2 class="faq-title">Questions parents ask</h2>
+        <details>
+          <summary>How do we save a picture?</summary>
+          <p>Tap the pink camera button at the top of the picture, then tap the big green tick. The picture is saved to the Photos app on your iPad.</p>
+        </details>
+        <details>
+          <summary>Saving says it can't reach Photos. What do I do?</summary>
+          <p>Photos access was turned off. Open the Settings app, tap <strong>Little Color World</strong>, then <strong>Photos</strong>, and choose <strong>Add Photos Only</strong>. The app can only add pictures; it can never see the photos already on your iPad.</p>
+        </details>
+        <details>
+          <summary>Will my child's pictures be lost if we close the app?</summary>
+          <p>No. Every picture is saved on the iPad as your child colors, so they can carry on later. Deleting the app also deletes these pictures, so save favorites to Photos first.</p>
+        </details>
+        <details>
+          <summary>Can my child undo a mistake?</summary>
+          <p>Yes. The orange arrow undoes the last change and the purple arrow brings it back. The eraser clears paint from one part of the picture.</p>
+        </details>
+        <details>
+          <summary>Does it need the internet?</summary>
+          <p>No. Everything works offline, so it is ready for car trips and flights.</p>
+        </details>
+        <details>
+          <summary>Why does the app show a picture of an iPad turning?</summary>
+          <p>Little Color World is made for an iPad held sideways. Turn the iPad to landscape and coloring carries on where it left off.</p>
+        </details>
+        <details>
+          <summary>Which devices does it work on?</summary>
+          <p>iPad with iPadOS 16.4 or later.</p>
+        </details>
       </section>
 
       <footer>
-        <p>Little Color World is made by Shekhar Kamble · <a href="privacy.html">Privacy policy</a></p>
+        <p>Little Color World is made by Shekhar Kamble · <a href="#help">Help</a> · <a href="privacy.html">Privacy policy</a></p>
       </footer>
     </main>
   </body>

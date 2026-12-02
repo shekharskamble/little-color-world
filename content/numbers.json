@@ -3955,5 +3955,1160 @@
         30.2
       ]
     }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-hand-bell",
+    "version": 1,
+    "order": 56,
+    "pageId": "music-hand-bell",
+    "palette": [
+      "#FFC93C",
+      "#E8453C",
+      "#FF8A1F",
+      "#E2B07A",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 4,
+      "part-5": 4,
+      "background": 5
+    },
+    "preset": {
+      "part-7": "#FFF1C9",
+      "part-6": "#C7B8F5"
+    },
+    "labels": {
+      "background": [
+        226.7,
+        226.7,
+        226.6
+      ],
+      "part-1": [
+        499,
+        453.8,
+        114.9
+      ],
+      "part-2": [
+        511.3,
+        123.3,
+        50.8
+      ],
+      "part-3": [
+        499.6,
+        604.1,
+        24
+      ],
+      "part-4": [
+        435.6,
+        668.5,
+        27.5
+      ],
+      "part-5": [
+        588.5,
+        668.7,
+        27.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-maracas",
+    "version": 1,
+    "order": 57,
+    "pageId": "music-maracas",
+    "palette": [
+      "#FF6FB1",
+      "#FFC93C",
+      "#3DBE6B",
+      "#4CC9F0",
+      "#E2B07A",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-8": 1,
+      "part-10": 1,
+      "part-1": 2,
+      "part-4": 2,
+      "part-3": 3,
+      "part-2": 3,
+      "part-9": 4,
+      "part-7": 4,
+      "part-5": 5,
+      "part-6": 5,
+      "background": 6
+    },
+    "preset": {
+      "part-11": "#FF8A1F",
+      "part-12": "#FF8A1F"
+    },
+    "labels": {
+      "background": [
+        832,
+        576,
+        191.9
+      ],
+      "part-1": [
+        315.2,
+        194.8,
+        38.9
+      ],
+      "part-2": [
+        792.3,
+        223.1,
+        38
+      ],
+      "part-3": [
+        380.1,
+        258.3,
+        38.1
+      ],
+      "part-4": [
+        638.4,
+        256.8,
+        37.9
+      ],
+      "part-5": [
+        432.1,
+        645.8,
+        38.8
+      ],
+      "part-6": [
+        569.8,
+        643.4,
+        38.5
+      ],
+      "part-7": [
+        738.6,
+        107.5,
+        46.7
+      ],
+      "part-8": [
+        294.4,
+        101,
+        46.7
+      ],
+      "part-9": [
+        359.7,
+        359.2,
+        43.6
+      ],
+      "part-10": [
+        655.4,
+        359.2,
+        43
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-note",
+    "version": 1,
+    "order": 58,
+    "pageId": "music-note",
+    "palette": [
+      "#FF6FB1",
+      "#4CC9F0",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "background": 3
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        261.3,
+        261.3,
+        260.4
+      ],
+      "part-1": [
+        413.3,
+        621.7,
+        85.5
+      ],
+      "part-2": [
+        591.7,
+        197.7,
+        57.5
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-headphones",
+    "version": 1,
+    "order": 59,
+    "pageId": "music-headphones",
+    "palette": [
+      "#FF6FB1",
+      "#4CC9F0",
+      "#C7B8F5",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-5": 2,
+      "part-4": 2,
+      "part-3": 3,
+      "part-2": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-8": "#E2B07A",
+      "part-9": "#E2B07A",
+      "part-7": "#FFC93C",
+      "part-6": "#FFC93C"
+    },
+    "labels": {
+      "background": [
+        512,
+        301.3,
+        193.3
+      ],
+      "part-1": [
+        446.5,
+        83.1,
+        22
+      ],
+      "part-2": [
+        692.1,
+        552.2,
+        41.7
+      ],
+      "part-3": [
+        322.8,
+        462.3,
+        41
+      ],
+      "part-4": [
+        813.2,
+        605.2,
+        29.1
+      ],
+      "part-5": [
+        213.6,
+        619.4,
+        28.6
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-radio",
+    "version": 1,
+    "order": 60,
+    "pageId": "music-radio",
+    "palette": [
+      "#E8453C",
+      "#FFF1C9",
+      "#3DBE6B",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-7": 3,
+      "part-8": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-9": "#FF6FB1",
+      "part-10": "#E2B07A",
+      "part-11": "#E2B07A",
+      "small-1": "#E2B07A",
+      "small-2": "#E8453C",
+      "part-3": "#FFC93C",
+      "part-4": "#FFC93C",
+      "part-5": "#FFC93C",
+      "part-6": "#FFC93C"
+    },
+    "labels": {
+      "background": [
+        901.3,
+        125.3,
+        122.7
+      ],
+      "part-1": [
+        558.5,
+        623.1,
+        57.6
+      ],
+      "part-2": [
+        678.2,
+        453.1,
+        42.8
+      ],
+      "part-7": [
+        769.3,
+        589.3,
+        23
+      ],
+      "part-8": [
+        643,
+        589.3,
+        23
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-drum",
+    "version": 1,
+    "order": 61,
+    "pageId": "music-drum",
+    "palette": [
+      "#E8453C",
+      "#FFF1C9",
+      "#FFC93C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-2": 1,
+      "part-3": 1,
+      "part-4": 1,
+      "part-1": 2,
+      "part-5": 3,
+      "part-6": 3,
+      "part-9": 3,
+      "part-10": 3,
+      "part-11": 3,
+      "part-12": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-13": "#FF6FB1",
+      "part-14": "#FF6FB1",
+      "part-16": "#C7B8F5",
+      "part-17": "#C7B8F5",
+      "part-18": "#C7B8F5",
+      "part-19": "#C7B8F5",
+      "part-15": "#E2B07A",
+      "part-7": "#E2B07A",
+      "part-8": "#E2B07A"
+    },
+    "labels": {
+      "background": [
+        912,
+        173.3,
+        112
+      ],
+      "part-1": [
+        511.7,
+        342.2,
+        73
+      ],
+      "part-2": [
+        507.1,
+        570.5,
+        92.2
+      ],
+      "part-3": [
+        775.4,
+        555.5,
+        67.2
+      ],
+      "part-4": [
+        238.9,
+        559.5,
+        61.6
+      ],
+      "part-5": [
+        508,
+        694.2,
+        21.1
+      ],
+      "part-6": [
+        366.7,
+        439.4,
+        20.4
+      ],
+      "part-9": [
+        719.8,
+        427.8,
+        20.2
+      ],
+      "part-10": [
+        725.3,
+        673.9,
+        20.2
+      ],
+      "part-11": [
+        271,
+        668.3,
+        20.2
+      ],
+      "part-12": [
+        264,
+        419.2,
+        19.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-microphone",
+    "version": 1,
+    "order": 62,
+    "pageId": "music-microphone",
+    "palette": [
+      "#4CC9F0",
+      "#FFC93C",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "background": 3
+    },
+    "preset": {
+      "part-6": "#E8453C",
+      "part-5": "#FF6FB1",
+      "part-4": "#FF6FB1"
+    },
+    "labels": {
+      "background": [
+        800,
+        544,
+        223.3
+      ],
+      "part-1": [
+        511.5,
+        520.5,
+        55.1
+      ],
+      "part-2": [
+        508.4,
+        103.2,
+        50.8
+      ],
+      "part-3": [
+        542.7,
+        239,
+        35.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-backpack",
+    "version": 1,
+    "order": 63,
+    "pageId": "school-backpack",
+    "palette": [
+      "#E8453C",
+      "#4CC9F0",
+      "#FFC93C",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-5": "#FF6FB1",
+      "part-6": "#FFC93C",
+      "part-7": "#C7B8F5",
+      "part-8": "#E2B07A"
+    },
+    "labels": {
+      "background": [
+        850.7,
+        173.3,
+        171.1
+      ],
+      "part-1": [
+        449.7,
+        260.4,
+        128.1
+      ],
+      "part-2": [
+        400.3,
+        583.9,
+        87.7
+      ],
+      "part-3": [
+        763,
+        590.5,
+        28.3
+      ],
+      "part-4": [
+        686.2,
+        631.4,
+        30.3
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-crayon",
+    "version": 1,
+    "order": 64,
+    "pageId": "school-crayon",
+    "palette": [
+      "#4CC9F0",
+      "#FFF1C9",
+      "#FFC93C",
+      "#FFB3D1"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-6": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-4": "#FF6FB1",
+      "part-5": "#FF6FB1"
+    },
+    "labels": {
+      "background": [
+        234.7,
+        234.7,
+        233.3
+      ],
+      "part-1": [
+        387,
+        537.5,
+        62.3
+      ],
+      "part-2": [
+        505.4,
+        399.8,
+        36.1
+      ],
+      "part-3": [
+        722.6,
+        126.3,
+        40.9
+      ],
+      "part-6": [
+        289.3,
+        667.9,
+        29.2
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-glue",
+    "version": 1,
+    "order": 65,
+    "pageId": "school-glue",
+    "palette": [
+      "#FFF1C9",
+      "#4CC9F0",
+      "#FF8A1F",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-4": "#FF8A1F"
+    },
+    "labels": {
+      "background": [
+        210.7,
+        210.7,
+        210.7
+      ],
+      "part-1": [
+        598.7,
+        322.3,
+        53.1
+      ],
+      "part-2": [
+        500.8,
+        495.7,
+        97.2
+      ],
+      "part-3": [
+        596.9,
+        210.4,
+        39.4
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-lunchbox",
+    "version": 1,
+    "order": 66,
+    "pageId": "school-lunchbox",
+    "palette": [
+      "#E8453C",
+      "#4CC9F0",
+      "#FFC93C",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-4": "#CFF5E7",
+      "part-5": "#FFC93C",
+      "part-6": "#FFC93C",
+      "part-7": "#C7B8F5"
+    },
+    "labels": {
+      "background": [
+        104,
+        104,
+        104
+      ],
+      "part-1": [
+        336.4,
+        557.4,
+        159.5
+      ],
+      "part-2": [
+        391.1,
+        250.3,
+        83.8
+      ],
+      "part-3": [
+        359.4,
+        99.6,
+        19.6
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-magnifier",
+    "version": 1,
+    "order": 67,
+    "pageId": "school-magnifier",
+    "palette": [
+      "#CFE8FF",
+      "#E8453C",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-2": 1,
+      "part-3": 2,
+      "background": 3
+    },
+    "preset": {
+      "part-4": "#FFC93C",
+      "part-1": "#4CC9F0"
+    },
+    "labels": {
+      "background": [
+        832,
+        368,
+        191.2
+      ],
+      "part-2": [
+        425.8,
+        267.1,
+        170.7
+      ],
+      "part-3": [
+        758.4,
+        658.6,
+        39.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-paintbrush",
+    "version": 1,
+    "order": 68,
+    "pageId": "school-paintbrush",
+    "palette": [
+      "#FFC93C",
+      "#E8453C",
+      "#C7B8F5",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        245.3,
+        245.3,
+        242.9
+      ],
+      "part-1": [
+        522.7,
+        388,
+        53.2
+      ],
+      "part-2": [
+        341.2,
+        602,
+        80
+      ],
+      "part-3": [
+        446.6,
+        476.8,
+        45
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-palette",
+    "version": 1,
+    "order": 69,
+    "pageId": "school-palette",
+    "palette": [
+      "#E2B07A",
+      "#E8453C",
+      "#FFC93C",
+      "#4CC9F0",
+      "#FF6FB1",
+      "#3DBE6B"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 4,
+      "part-5": 5,
+      "part-6": 6
+    },
+    "preset": {
+      "background": "#FFF1C9"
+    },
+    "labels": {
+      "part-1": [
+        499,
+        380.2,
+        149.8
+      ],
+      "part-2": [
+        709.6,
+        501.4,
+        45.9
+      ],
+      "part-3": [
+        274.9,
+        423.4,
+        45
+      ],
+      "part-4": [
+        337.3,
+        249.1,
+        44.8
+      ],
+      "part-5": [
+        506.7,
+        175.2,
+        44.8
+      ],
+      "part-6": [
+        405.2,
+        563,
+        44.6
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-dress",
+    "version": 1,
+    "order": 70,
+    "pageId": "clothes-dress",
+    "palette": [
+      "#FF6FB1",
+      "#C7B8F5",
+      "#FFC93C",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        904,
+        314.7,
+        118.1
+      ],
+      "part-1": [
+        652.6,
+        526.8,
+        156.3
+      ],
+      "part-2": [
+        622.8,
+        188.5,
+        77.1
+      ],
+      "part-3": [
+        779.6,
+        156.5,
+        70.2
+      ],
+      "part-4": [
+        249.5,
+        159.4,
+        67.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-beanie",
+    "version": 1,
+    "order": 71,
+    "pageId": "clothes-beanie",
+    "palette": [
+      "#4CC9F0",
+      "#E8453C",
+      "#FFC93C",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        858.7,
+        165.3,
+        165.3
+      ],
+      "part-1": [
+        516.3,
+        380,
+        181
+      ],
+      "part-2": [
+        504.7,
+        641.4,
+        70.6
+      ],
+      "part-3": [
+        514.9,
+        121.2,
+        67.3
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-sun-hat",
+    "version": 1,
+    "order": 72,
+    "pageId": "clothes-sun-hat",
+    "palette": [
+      "#FFC93C",
+      "#FF6FB1",
+      "#4CC9F0",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        149.3,
+        149.3,
+        149.3
+      ],
+      "part-1": [
+        531.1,
+        573,
+        94.2
+      ],
+      "part-2": [
+        505.5,
+        240.8,
+        142
+      ],
+      "part-3": [
+        511.2,
+        431.9,
+        37.2
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-headband",
+    "version": 1,
+    "order": 73,
+    "pageId": "clothes-headband",
+    "palette": [
+      "#FF6FB1",
+      "#FFC93C",
+      "#C7B8F5",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-5": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        501.3,
+        520,
+        247.4
+      ],
+      "part-1": [
+        358.9,
+        224.2,
+        70.2
+      ],
+      "part-2": [
+        673.3,
+        224.8,
+        69.4
+      ],
+      "part-3": [
+        263.6,
+        300.7,
+        33.3
+      ],
+      "part-4": [
+        767.4,
+        308.6,
+        33.1
+      ],
+      "part-5": [
+        516.3,
+        187.3,
+        44.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-bow-tie",
+    "version": 1,
+    "order": 74,
+    "pageId": "clothes-bow-tie",
+    "palette": [
+      "#E8453C",
+      "#FFC93C",
+      "#4CC9F0",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-4": 3,
+      "part-5": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        490.7,
+        616,
+        152
+      ],
+      "part-1": [
+        279,
+        326.4,
+        84.9
+      ],
+      "part-2": [
+        744.1,
+        328,
+        85.1
+      ],
+      "part-3": [
+        510.8,
+        381,
+        58.1
+      ],
+      "part-4": [
+        901,
+        387.4,
+        58
+      ],
+      "part-5": [
+        118.5,
+        386.9,
+        57.9
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-mittens",
+    "version": 1,
+    "order": 75,
+    "pageId": "clothes-mittens",
+    "palette": [
+      "#E8453C",
+      "#4CC9F0",
+      "#FFC93C",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "part-5": 3,
+      "part-6": 3,
+      "part-7": 3,
+      "part-8": 3,
+      "part-9": 3,
+      "part-10": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        512,
+        128,
+        128
+      ],
+      "part-1": [
+        233.2,
+        406.2,
+        158.2
+      ],
+      "part-2": [
+        797.3,
+        241.3,
+        159.9
+      ],
+      "part-3": [
+        294.4,
+        614.8,
+        36.9
+      ],
+      "part-4": [
+        741.1,
+        614.5,
+        36.9
+      ],
+      "part-5": [
+        215.6,
+        616,
+        37.8
+      ],
+      "part-6": [
+        818.2,
+        619.2,
+        36.4
+      ],
+      "part-7": [
+        136.2,
+        625,
+        38.2
+      ],
+      "part-8": [
+        662.4,
+        634.2,
+        37.5
+      ],
+      "part-9": [
+        372.2,
+        620.1,
+        37
+      ],
+      "part-10": [
+        894.9,
+        631,
+        35.8
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-booties",
+    "version": 1,
+    "order": 76,
+    "pageId": "clothes-booties",
+    "palette": [
+      "#FFB3D1",
+      "#FFF1C9",
+      "#C7B8F5",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-4": 2,
+      "part-5": 3,
+      "part-6": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        114.7,
+        114.7,
+        114.7
+      ],
+      "part-1": [
+        609.6,
+        557.3,
+        155.2
+      ],
+      "part-2": [
+        295.3,
+        431.6,
+        151.5
+      ],
+      "part-3": [
+        675.8,
+        347.6,
+        49.9
+      ],
+      "part-4": [
+        376.4,
+        217.8,
+        49.9
+      ],
+      "part-5": [
+        708.9,
+        236.5,
+        51.9
+      ],
+      "part-6": [
+        389.1,
+        108.2,
+        51
+      ]
+    }
   }
 ]

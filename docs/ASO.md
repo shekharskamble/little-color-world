@@ -1,6 +1,6 @@
 # App Store listing and ASO
 
-Everything for the App Store Connect product page. Paste the text fields as they are; every limit was counted. Rewritten 2026-11-29 for the eight-activity app (owner: lead with all the features and how much you get for a small price; no exact picture count, just a large library).
+Everything for the App Store Connect product page. Paste the text fields as they are; every limit was counted. Rewritten 2026-11-29 for the eight-activity app; refreshed 2026-12-02 for the Music, School and Baby Clothes themes (18 themes) (owner: lead with all the features and how much you get for a small price; no exact picture count, just a large library).
 
 **Rules for everything below:** describe only what the app does today (guideline 2.3.1). Never name another app or brand (2.3.7); compare with "most apps for toddlers" in general instead. No prices in the text (the price differs by country and can change; "one small purchase" says it). No exact picture count ("hundreds of pictures"), so the text stays true as themes come and go.
 
@@ -14,7 +14,7 @@ How it compares with what parents usually find in this category (general pattern
 | Price model | Free download, then subscription, ads or paid unlocks | One small purchase, everything included forever |
 | Ads | Common in free apps | None, ever |
 | Activities | Usually one (coloring, or puzzles, or tracing) | Eight: color, trace, color by number, magic reveal, dot to dot, shadow match, puzzle, memory |
-| Pictures | A few free, the rest locked | Hundreds in 15 themes, all unlocked; new ones in free updates |
+| Pictures | A few free, the rest locked | Hundreds in 18 themes, all unlocked; new ones in free updates |
 | Paints | Plain colours; extras often paid | 69 colours, glitter, 8 patterns, 12 rainbow blends |
 | For under-5s | Often timers, scores or text to read | No timers, scores, failing or reading |
 | Privacy | Analytics and ad SDKs common | No accounts, no tracking, no data collected |
@@ -29,21 +29,24 @@ How it compares with what parents usually find in this category (general pattern
 |---|---|---|
 | Name | `Little Color World: Coloring` | 28/30 |
 | Subtitle | `Toddler Games: Puzzle & Paint` | 29/30 |
-| Keywords | `book,pages,kids,baby,girls,preschool,learning,number,memory,matching,jigsaw,dot,unicorn,dinosaur` | 96/100 |
-| Promotional text | `8 activities in one: color, trace, color by number, magic reveal, dot to dot, shadow match, puzzles and memory. No ads, no subscriptions, no in-app purchases.` | 158/170 |
+| Keywords | `book,pages,kids,baby,preschool,learning,number,memory,matching,jigsaw,dot,unicorn,dinosaur,art,girls` | 100/100 |
+| Promotional text | `New: Music, School and Baby Clothes themes! 8 activities and hundreds of pictures for one small price. No ads, no subscriptions, nothing to unlock.` | 147/170 |
 
-Keyword field rules followed: commas without spaces; no word repeated from the name or subtitle; singular forms; no competitor or brand names (2.3.7); no "app" or "free". Apple combines words across the name, subtitle and keywords, so each keyword is picked for the searches it completes (revised 2026-11-29 after a second look):
+Keyword field rules followed: commas without spaces; no word repeated from the name or subtitle; singular forms; no competitor or brand names (2.3.7); no "app" or "free". Apple combines words across the name, subtitle and keywords, so each keyword is picked for the searches it completes (revised 2026-11-29 after a second look; "art" added 2026-12-02):
 - **book, pages:** with "Coloring" in the name, "coloring book" and "coloring pages", the biggest searches in the category.
 - **kids, baby, girls, preschool, learning:** the audience words parents add ("baby games", "games for girls", "preschool learning games"); "toddler" is already in the subtitle.
 - **number:** with "Color", "color by number". **memory, matching:** "memory games", "matching games" ("matching", not "match", which parents don't type). **jigsaw:** with "Puzzle", "jigsaw puzzle for kids". **dot:** "dot to dot".
 - **unicorn, dinosaur:** the two most searched kids' themes.
-- Left out on purpose: "trace"/"tracing" (searchers want ABC tracing, which the app no longer shows), "drawing" (searchers want free drawing), single digits (they need "year" and "old" to be useful), "shadow" (pulls in unrelated games), "boys", "glitter", "connect" (no room; lower value).
+- **art** (added 2026-12-02): "kids art", "art games" and, with "Paint" in the subtitle, "art and paint".
+- Left out on purpose: "boys" (no room after "art"; 2026-12-02), "music", "school", "clothes" (searchers want music players, school apps or dress-up games, not colouring), "trace"/"tracing" (searchers want ABC tracing, which the app no longer shows), "drawing" (searchers want free drawing), single digits (they need "year" and "old" to be useful), "shadow" (pulls in unrelated games), "boys", "glitter", "connect" (no room; lower value).
 
-**Name:** "Little Color World: Coloring" keeps the main search word in the strongest field. The promotional text can be changed at any time without a review; use it for seasonal themes (Halloween, Christmas) and new activities.
+**Name:** "Little Color World: Coloring" keeps the main search word in the strongest field. The promotional text can be changed at any time without a review; use it for seasonal themes (Halloween, Christmas) and new activities. Ready-to-use alternatives (all under 170):
+- Christmas: `Christmas is here! Color Santa, reindeer and snowy friends, plus 8 activities and hundreds of pictures. No ads, no subscriptions, nothing to unlock.` (151)
+- Evergreen: `8 activities in one: color, trace, color by number, magic reveal, dot to dot, shadow match, puzzles and memory. No ads, no subscriptions, no in-app purchases.` (158)
 
 ### Description
 ```
-Eight playful activities, one huge picture library, and nothing else to buy. Little Color World is a calm, joyful creative world for little hands, made for ages 2 to 5.
+Eight playful activities, hundreds of pictures, and nothing else to buy. Little Color World is a calm, joyful creative world for little hands, made for ages 2 to 5.
 
 Most apps for toddlers are free to download, then show ads, push a subscription or lock the best pictures. Little Color World is one small purchase that unlocks everything, forever: every activity, every picture and every new picture we add.
 
@@ -73,8 +76,14 @@ Put a picture back together from 4, 6 or 9 big pieces that snap into place.
 MEMORY PAIRS
 Turn over two cards at a time and find the pictures that match.
 
-A HUGE LIBRARY OF PICTURES
-Hundreds of pictures in 15 themes: Animals, Dinosaurs, Unicorns, Insects, Sea Animals, Birds, Space, Monsters, Vehicles, Construction, Buildings, Food, Flowers, Christmas and Halloween. Big, friendly drawings with chunky outlines that are easy to tap. New pictures are added in free updates.
+HUNDREDS OF PICTURES IN 18 THEMES
+Animals, Dinosaurs, Unicorns, Insects, Sea Animals, Birds, Space, Monsters, Vehicles, Construction, Buildings, Food, Flowers, Music, School, Baby Clothes, Christmas and Halloween. Big, friendly drawings with chunky outlines that are easy to tap. New pictures arrive in free updates.
+
+NEW: MUSIC, SCHOOL AND BABY CLOTHES
+Drums, trumpets and maracas. Backpacks, crayons and a school bus. Tiny tutus, mittens and booties. Every new theme comes with pictures to color, trace, uncover, join and match.
+
+PLAY THAT HELPS THEM GROW
+Little fingers practice control by tapping, rubbing and tracing. Matching colors, shapes and shadows builds early thinking skills, and counting dots and numbers makes 1, 2, 3 part of the fun.
 
 MAGICAL PAINTS AND TOOLS
 • 69 bright colors
@@ -102,11 +111,11 @@ MADE FOR LITTLE ONES, TRUSTED BY PARENTS
 
 Designed for iPad.
 ```
-(about 2,668 characters of the 4,000 allowed. The description does not affect search ranking; it is written for parents deciding to buy, so it opens with the value: eight activities, nothing else to buy.)
+(3,095 characters of the 4,000 allowed. Refreshed 2026-12-02: 18 themes, a section on the new themes, and a short "helps them grow" section that names skills without making learning claims. The description does not affect search ranking; it is written for parents deciding to buy, so it opens with the value: eight activities, nothing else to buy.)
 
 ### What's New (this version)
 ```
-Little Color World now has 8 activities in one! New: Trace pictures, Color by Number, Magic Reveal, Dot to Dot, Shadow Match, Picture Puzzle and Memory Pairs, alongside coloring with hundreds of pictures in 15 themes. Still no ads, no subscriptions, no in-app purchases.
+New themes: Music, School and Baby Clothes, with pictures in every activity. That's 18 themes and hundreds of pictures to color, trace, uncover, join and match. Still no ads, no subscriptions, no in-app purchases.
 ```
 
 ## Spanish (Mexico): second language, also searched in the U.S.
@@ -121,13 +130,15 @@ Third-party ASO guides consistently report that the U.S. App Store also indexes 
 The app itself is in English, so end the Spanish description with "La app está en inglés y no necesita leer." (the app needs no reading). Screenshots can stay the English ones. **Owner:** have a Spanish speaker check the wording before publishing.
 
 ## Support and privacy URLs
-Both pages are in `site/` (support page `index.html`, `privacy.html`, Sunny Meadow style, no scripts or trackers). This repo is private, and GitHub Pages on a private repo needs a paid plan, so they are published from a separate **public** repo that holds only these files:
+Both pages are in `site/` (`index.html` is the one-page showcase with help and FAQ at `#help`, plus `privacy.html`; Sunny Meadow style, no scripts or trackers). `site/media/` holds web copies of the screenshots and preview videos: rebuild the videos with `swift tools/store/webvideo.swift store/ios/app-preview/<name>-1600x1200.mp4 site/media/<name>.mp4 960 1600` after a re-shoot. When the app is live, replace the "Coming soon" span in index.html with the App Store link (and Apple's official badge from tools.applemarketingtools.com). This repo is private, and GitHub Pages on a private repo needs a paid plan, so they are published from a separate **public** repo that holds only these files:
 
 | App Store Connect field | URL (live since 2026-11-03) |
 |---|---|
-| Support URL | `https://shekharskamble.github.io/littlecolorworld/` |
-| Privacy Policy URL | `https://shekharskamble.github.io/littlecolorworld/privacy.html` |
+| Support URL | `https://littlecolorworld.app/` |
+| Privacy Policy URL | `https://littlecolorworld.app/privacy.html` |
 | Marketing URL (optional) | same as the Support URL |
+
+**Domain (2026-12-02):** `littlecolorworld.app`, bought on Cloudflare (about $14 a year, auto-renew, owner's decision), pointing at the GitHub Pages repo. DNS on Cloudflare: four `A` records for `@` to GitHub Pages (185.199.108–111.153) and a `www` `CNAME` to `shekharskamble.github.io`, all **DNS only** (grey cloud) so GitHub can issue the HTTPS certificate `.app` requires. The domain is verified in the GitHub account (a `_github-pages-challenge-…` TXT record: keep it). `site/CNAME` holds the domain so copying `site/` over never removes it. The old `shekharskamble.github.io/littlecolorworld/` address redirects here.
 
 To publish: on github.com create a public, empty repo named `littlecolorworld`; copy the contents of `site/` into it and push to `main`; then in that repo's Settings → Pages choose "Deploy from a branch", `main`, `/ (root)`. The pages go live within a few minutes. Edit pages here in `site/` and copy them over again, so this repo stays the source of truth. The privacy policy must change before any version that uses the network (New Pictures, Phase 5).
 
@@ -165,7 +176,7 @@ Apple may read the text in screenshots for search; the headlines repeat the main
 ## App preview videos: iPad 13" (1600 × 1200)
 Three previews, remade 2026-11-29 from storyboards the owner chose (one clear story first, then two activity tours). Upload them in this order: only the **first autoplays**, muted, in search results, so it has to make sense with no sound. Each is H.264 at a steady 30 fps with stereo AAC 256 kbps, 48 kHz, under Apple's 30 s limit. The app's real screen sits in a rounded frame on the sunny background with a caption above it (the screenshots' style), shots crossfade and each video ends on the same end card (icon, name, "No ads · No in-app purchases · Works offline").
 
-1. `store/ios/app-preview/1-color-1600x1200.mp4` (29.8 s), **"One picture, start to finish"**: Home, "Made for little hands" → the theme picker scrolled and Unicorns picked, "Hundreds of pictures to color" → the Winged Unicorn (unicorn-03) coloured tap by tap (candy body, rainbow mane and tail, lemonade background), "One tap fills it in" → coral glitter wings and confetti, "Every picture is a win!" → back to the Unicorns grid with the picture kept, "Saved to come back to". Poster frame: about 20 s (the finished unicorn).
+1. `store/ios/app-preview/1-color-1600x1200.mp4` (29.8 s), **"One picture, start to finish"**: Home, "Made for little hands" → the theme picker scrolled and Unicorns picked, "Hundreds of pictures to color" → the Winged Unicorn (unicorn-03) coloured tap by tap (candy body, rainbow mane and tail, lemonade background), "One tap fills it in" → coral glitter wings and confetti, "Every picture is a win!" → back to the Unicorns grid with the picture kept, "Saved to come back to". Poster frame: 22–23 s (the finished unicorn with light confetti, "Every picture is a win!"); at 20 s one wing is still white.
 2. `store/ios/app-preview/2-activities-1600x1200.mp4` (29.8 s), **activity tour**: Home, "8 activities in one app" → Color by Number (the Crab finished, with its popup) → Magic Reveal (the Sea Turtle rubbed out, confetti) → Dot to Dot (the Rocket joined, fades in coloured) → Trace (Spotty Long Neck traced stroke by stroke, confetti).
 3. `store/ios/app-preview/3-games-1600x1200.mp4` (29.2 s), **games and value**: Picture Puzzle (Cowboy Piglet, 4 pieces) → Memory Pairs (one miss, then all four pairs) → Shadow Match (three pictures onto their shadows) → "Pay once. Everything included" over a slow scroll through the themes.
 
@@ -190,55 +201,57 @@ Every activity is played for real in a Release build, at a child's pace: each ac
 - **Updates:** each new theme is a reason to update the promotional text (no new review needed) and the What's New text.
 
 ## Notes for App Review (second resubmission after the 4.3 rejection, drafted 2026-11-29)
-Resubmit a **new build** (Apple: if significant changes were made, resubmit rather than only reply), with screenshots and the preview video updated to show the new activities, and paste this into App Review Information → Notes and the Resolution Center reply. Parts marked **Owner** are facts only the owner can give. Owner facts so far: TestFlight set up with the owner's 5-year-old as tester; all artwork licences acquired (owner, 2026-11-29).
+Resubmit a **new build** (Apple: if significant changes were made, resubmit rather than only reply), with screenshots and the preview video updated to show the new activities, and paste this into App Review Information → Notes and the Resolution Center reply. App Review notes allow at most 4,000 characters: this is 3,655 with the placeholders. Parts in [brackets] are facts only the owner can give. Owner facts so far: TestFlight set up with the owner's 5-year-old as tester; all artwork licences acquired (owner, 2026-11-29).
 ```
+Thank you for the review. We have made significant changes and are submitting a new build. Our answers:
+
 1. What the app does and the problem it solves
-Little Color World is an offline creative play app for children aged 2 to 5, built around eight activities that all use the same library of pictures in different ways:
-- Color: tap a part of a picture to fill it with solid, glitter, pattern or rainbow paint, or use a brush that stays inside the lines. Undo/redo and autosave.
-- Trace: follow a dotted outline round a picture with a finger, guided by a moving start arrow, then color what you traced.
-- Color by Number: each part shows a number that matches a paint; parts with the chosen number glow softly so non-readers can match by colour.
-- Magic Reveal: a picture hidden under a blank page appears, sharp and in colour, wherever the child rubs.
-- Dot to Dot: join numbered dots round a picture's outline; the finished shape turns into the coloured picture.
-- Shadow Match: drag each picture onto its matching silhouette.
-- Picture Puzzle: rebuild a picture from 4, 6 or 9 pieces.
-- Memory Pairs: turn cards two at a time to find matching pictures.
-The problem it solves: toddler apps are usually free with ads, subscriptions and in-app purchases, or they have fail states, timers and text that 2-to-5-year-olds can't handle. This app gives young children varied, self-directed creative and early-skill play (fine-motor control, shape and colour matching, number recognition, visual memory) with no reading needed, nothing to lose and nothing to buy.
+Little Color World is an offline play app for ages 2 to 5 with eight activities built on one picture library:
+- Color: tap to fill parts with solid, glitter, pattern or rainbow paint, or use a brush that stays inside the lines
+- Trace: follow a dotted outline round a picture, then color it
+- Color by Number: matching parts glow, so non-readers can match by colour
+- Magic Reveal: rub to uncover a hidden picture
+- Dot to Dot: join numbered dots; the shape becomes the coloured picture
+- Shadow Match: drag each picture onto its silhouette
+- Picture Puzzle: rebuild a picture from 4, 6 or 9 pieces
+- Memory Pairs: find matching cards
+Toddler apps usually rely on ads, subscriptions and in-app purchases, or use timers, scores and text that under-5s can't handle. This app offers varied creative and early-skill play (fine motor, colour and shape matching, numbers, memory) with no reading, nothing to fail and nothing to buy.
 
 2. Intended user
-Children aged 2 to 5 playing on an iPad, often on their own, and the parents who choose apps for them. Every activity works by tapping, rubbing or dragging, without reading. Nothing can be failed: a wrong colour still fills, a wrong drop slides back, a wrong pair turns back over, and every activity ends with a celebration. Parents are the buyers. They want a one-time purchase with no ads, no in-app purchases, no accounts, no tracking and no internet requirement.
+Children aged 2 to 5 on iPad, often playing alone, and the parents who buy for them. Everything works by tapping, rubbing or dragging. Nothing can be failed: a wrong drop slides back, a wrong pair turns over, and every activity ends with a celebration.
 
 3. Need or gap addressed
-- Business model: most coloring and early-learning apps for this age are free with ads or subscriptions. This is a single paid purchase with everything included, no ads and no purchases, and it collects no data (privacy label "Data Not Collected").
-- Built for under-5s: no reading, no timers, no scores, no fail states. Activities are tuned for small hands: generous touch tolerance in tracing and dot-joining, big snapping targets in puzzles, and a glow hint in Color by Number for children who can't read numbers yet.
-- One picture, many activities: the same picture can be traced, then colored; joined dot to dot, then colored; uncovered; matched to its shadow; or rebuilt as a puzzle. Coloring apps usually offer only coloring.
-- Fully offline: every activity works in airplane mode. The app makes only one network request (a check for new pictures when it opens) and sends nothing about the child or the device.
-- Our own technology, not a template: a region-based fill engine that can never paint over the lines, a tracing engine that rewards only forward progress along a path, outline extraction that generates the Dot to Dot dots, trace paths and shadows from each picture, and a rub-reveal engine.
+- One paid purchase with everything included: no ads, no in-app purchases, no accounts, no data collected ("Data Not Collected").
+- Built for under-5s: no reading, timers or scores; generous touch targets; a glow hint for children who can't read numbers yet.
+- One picture, many activities: trace it, color it, join its dots, uncover it, match its shadow or rebuild it. Coloring apps usually only color.
+- Fully offline: this version makes no network requests at all.
+- Our own engines: region fill that never crosses the lines, path tracing, and outline extraction that creates the dots, trace paths and shadows from each picture.
 
 4. Beta testing
-The app was beta tested through TestFlight on iPad with my five-year-old child, the app's target age, alongside my own testing on iPads of different sizes. [Owner: how long, roughly how often.] Changes made from this testing include:
-- Letter tracing looked odd and wasn't engaging, so Trace was rebuilt to follow the outlines of pictures instead.
-- The tracing line was too thick and covered the picture, so it was made much finer, with smaller guide dots.
-- Magic Reveal first showed the colours in its picture list, which spoiled the surprise. Each picture now stays hidden under a blurred cover, and Magic Reveal has its own pictures.
-- Magic Reveal finished at 85% uncovered, which felt too early, so it now finishes at 95%.
-- Children didn't notice that the picture lists scroll on large iPads, so the lists now show part of the next row and give a small scroll hint on opening.
-- The finish buttons covered the drawing, so they were moved clear of it.
-[Owner: keep only items that came out of this testing; add anything your child did or said that changed the app.]
+Tested through TestFlight on iPad with my five-year-old child, the target age, plus my own testing on several iPad sizes, [how long, how often]. Changes from testing:
+- Letter tracing wasn't engaging, so Trace now follows picture outlines.
+- The tracing line covered the picture, so it is now much finer.
+- Magic Reveal's list showed the colours and spoiled the surprise; pictures now stay blurred until uncovered.
+- Magic Reveal finished too early; it now needs 95% uncovered.
+- On large iPads children missed that lists scroll; lists now show part of the next row and a scroll hint.
+- Finish buttons covered the drawing; they were moved.
 
 5. Standalone or suite
-[Owner: e.g. "It is a standalone product and the only app on this developer account."]
+A standalone product and the only app on this developer account.
 
-6. Could it be an in-app purchase in another app on the account?
-[Owner: e.g. "No. There is no other app on this account."]
+6. Could it be an in-app purchase in another app?
+No. There is no other app on this account.
 
 7. Code or assets shared with other apps on the account
-[Owner: e.g. "No. This is the only app on the account; its code and content are not used in any other app."]
+No. No other app uses its code or content.
 
-8. Codebase, SDK or content shared with third-party apps
-Code: no template or app-generation service. The app is written by us in TypeScript on standard frameworks (React Native/Expo, Skia for drawing, SQLite for saving). The activity engines (region filling, tracing, number labels, outline extraction for dots/trace/shadows, rub reveal, puzzle and matching logic) and the content tools that turn line art into colorable pages are our own.
-Content: the line illustrations are licensed from independent illustrators, with licences or written permission covering use in this app. We convert each one with our own pipeline into colorable regions, and add our own data on top: hand-picked colour schemes, number placement, traced outlines, dot positions and silhouettes.
+8. Codebase, SDK or content shared with third parties
+No template or app-generation service. Written by us in TypeScript on standard frameworks (React Native/Expo, Skia, SQLite). The activity engines and the tools that turn line art into colorable pages are our own. Illustrations are licensed from independent illustrators for use in this app; we convert them with our own pipeline and add our own colour schemes, numbers, outlines, dots and silhouettes.
 
 9. Created for a client or third party?
-No. [Owner: your name] designed and built the app and publishes it under their own developer account. It was not made for a client and does not use a commercial template or app-generation service.
+No. [Your name] designed and built the app and publishes it on their own developer account.
+
+The new build, screenshots and app previews show all eight activities. We're happy to answer any further questions.
 ```
 
 ## Before submitting

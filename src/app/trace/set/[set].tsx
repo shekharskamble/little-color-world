@@ -74,7 +74,7 @@ export default function TraceItems() {
           <Text style={styles.emptyText}>Coming soon</Text>
         </View>
       ) : (
-        <ScrollView style={styles.scroll} contentContainerStyle={styles.grid}>
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.grid} showsVerticalScrollIndicator={false}>
           {items.map((item) => {
             const page = getPage(item.colorPageId);
             const saved = traces.get(item.id);

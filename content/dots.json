@@ -2194,5 +2194,524 @@
     136
    ]
   ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dots-music-hand-bell",
+  "version": 1,
+  "order": 37,
+  "numberItemId": "number-music-hand-bell",
+  "pageId": "music-hand-bell",
+  "pageVersion": 1,
+  "dots": [
+   [
+    516,
+    44
+   ],
+   [
+    572,
+    104
+   ],
+   [
+    552,
+    292
+   ],
+   [
+    636,
+    392
+   ],
+   [
+    716,
+    672
+   ],
+   [
+    508,
+    724
+   ],
+   [
+    320,
+    684
+   ],
+   [
+    368,
+    492
+   ],
+   [
+    388,
+    392
+   ],
+   [
+    456,
+    328
+   ],
+   [
+    468,
+    236
+   ],
+   [
+    452,
+    104
+   ]
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dots-music-note",
+  "version": 1,
+  "order": 38,
+  "numberItemId": "number-music-note",
+  "pageId": "music-note",
+  "pageVersion": 1,
+  "dots": [
+   [
+    524,
+    48
+   ],
+   [
+    700,
+    200
+   ],
+   [
+    732,
+    268
+   ],
+   [
+    696,
+    416
+   ],
+   [
+    632,
+    280
+   ],
+   [
+    532,
+    264
+   ],
+   [
+    532,
+    604
+   ],
+   [
+    420,
+    720
+   ],
+   [
+    292,
+    668
+   ],
+   [
+    300,
+    596
+   ],
+   [
+    412,
+    524
+   ],
+   [
+    524,
+    532
+   ]
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dots-music-microphone",
+  "version": 1,
+  "order": 39,
+  "numberItemId": "number-music-microphone",
+  "pageId": "music-microphone",
+  "pageVersion": 1,
+  "dots": [
+   [
+    532,
+    44
+   ],
+   [
+    608,
+    88
+   ],
+   [
+    644,
+    152
+   ],
+   [
+    592,
+    264
+   ],
+   [
+    568,
+    668
+   ],
+   [
+    456,
+    672
+   ],
+   [
+    436,
+    284
+   ],
+   [
+    380,
+    180
+   ],
+   [
+    416,
+    88
+   ]
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dots-school-crayon",
+  "version": 1,
+  "order": 40,
+  "numberItemId": "number-school-crayon",
+  "pageId": "school-crayon",
+  "pageVersion": 1,
+  "dots": [
+   [
+    748,
+    44
+   ],
+   [
+    792,
+    100
+   ],
+   [
+    740,
+    228
+   ],
+   [
+    468,
+    572
+   ],
+   [
+    348,
+    720
+   ],
+   [
+    240,
+    672
+   ],
+   [
+    276,
+    560
+   ],
+   [
+    452,
+    336
+   ],
+   [
+    624,
+    128
+   ]
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dots-school-glue",
+  "version": 1,
+  "order": 41,
+  "numberItemId": "number-school-glue",
+  "pageId": "school-glue",
+  "pageVersion": 1,
+  "dots": [
+   [
+    700,
+    60
+   ],
+   [
+    684,
+    288
+   ],
+   [
+    728,
+    372
+   ],
+   [
+    596,
+    696
+   ],
+   [
+    520,
+    724
+   ],
+   [
+    332,
+    648
+   ],
+   [
+    296,
+    568
+   ],
+   [
+    428,
+    244
+   ],
+   [
+    524,
+    216
+   ],
+   [
+    588,
+    148
+   ]
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dots-school-magnifier",
+  "version": 1,
+  "order": 42,
+  "numberItemId": "number-school-magnifier",
+  "pageId": "school-magnifier",
+  "pageVersion": 1,
+  "dots": [
+   [
+    384,
+    44
+   ],
+   [
+    520,
+    60
+   ],
+   [
+    592,
+    112
+   ],
+   [
+    652,
+    288
+   ],
+   [
+    604,
+    432
+   ],
+   [
+    816,
+    652
+   ],
+   [
+    756,
+    724
+   ],
+   [
+    560,
+    468
+   ],
+   [
+    388,
+    492
+   ],
+   [
+    288,
+    448
+   ],
+   [
+    204,
+    316
+   ],
+   [
+    248,
+    128
+   ]
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dots-clothes-dress",
+  "version": 1,
+  "order": 43,
+  "numberItemId": "number-clothes-dress",
+  "pageId": "clothes-dress",
+  "pageVersion": 1,
+  "dots": [
+   [
+    392,
+    44
+   ],
+   [
+    544,
+    132
+   ],
+   [
+    632,
+    48
+   ],
+   [
+    768,
+    56
+   ],
+   [
+    872,
+    176
+   ],
+   [
+    756,
+    268
+   ],
+   [
+    872,
+    616
+   ],
+   [
+    724,
+    696
+   ],
+   [
+    504,
+    724
+   ],
+   [
+    192,
+    656
+   ],
+   [
+    152,
+    592
+   ],
+   [
+    268,
+    296
+   ],
+   [
+    156,
+    180
+   ],
+   [
+    252,
+    64
+   ]
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dots-clothes-beanie",
+  "version": 1,
+  "order": 44,
+  "numberItemId": "number-clothes-beanie",
+  "pageId": "clothes-beanie",
+  "pageVersion": 1,
+  "dots": [
+   [
+    456,
+    64
+   ],
+   [
+    592,
+    88
+   ],
+   [
+    592,
+    188
+   ],
+   [
+    704,
+    248
+   ],
+   [
+    804,
+    392
+   ],
+   [
+    860,
+    656
+   ],
+   [
+    668,
+    720
+   ],
+   [
+    440,
+    724
+   ],
+   [
+    200,
+    696
+   ],
+   [
+    164,
+    584
+   ],
+   [
+    228,
+    376
+   ],
+   [
+    276,
+    296
+   ],
+   [
+    436,
+    188
+   ]
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "dots-clothes-sun-hat",
+  "version": 1,
+  "order": 45,
+  "numberItemId": "number-clothes-sun-hat",
+  "pageId": "clothes-sun-hat",
+  "pageVersion": 1,
+  "dots": [
+   [
+    556,
+    92
+   ],
+   [
+    668,
+    136
+   ],
+   [
+    756,
+    256
+   ],
+   [
+    776,
+    368
+   ],
+   [
+    928,
+    432
+   ],
+   [
+    960,
+    536
+   ],
+   [
+    560,
+    676
+   ],
+   [
+    416,
+    660
+   ],
+   [
+    248,
+    580
+   ],
+   [
+    116,
+    560
+   ],
+   [
+    80,
+    440
+   ],
+   [
+    248,
+    360
+   ],
+   [
+    296,
+    196
+   ],
+   [
+    420,
+    104
+   ]
+  ]
  }
 ]

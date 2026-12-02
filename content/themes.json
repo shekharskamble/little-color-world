@@ -15,5 +15,8 @@
   { "id": "buildings", "title": "Buildings", "color": "#C9733F", "emoji": "🏠", "order": 13, "cover": "building-castle" },
   { "id": "birds", "title": "Birds", "color": "#4FB3D9", "emoji": "🐦", "order": 14, "cover": "bird-flower-birdie" },
   { "id": "construction", "title": "Construction", "color": "#E8A317", "emoji": "🚧", "order": 16, "cover": "construction-cement-mixer" },
+  { "id": "music", "title": "Music", "color": "#9B6BDF", "emoji": "🎵", "order": 17, "cover": "music-drum" },
+  { "id": "school", "title": "School", "color": "#F2A93B", "emoji": "🎒", "order": 18, "cover": "school-backpack" },
+  { "id": "baby-clothes", "title": "Baby Clothes", "color": "#F48FB1", "emoji": "👶", "order": 19, "cover": "clothes-onesie" },
   { "id": "tracing", "title": "Trace and Color", "color": "#3DBE6B", "emoji": "✏️", "order": 15, "hidden": true }
 ]

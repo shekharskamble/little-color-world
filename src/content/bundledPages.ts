@@ -236,6 +236,36 @@ import page_christmas_27 from '../../content/pages/christmas-27.json';
 import page_christmas_28 from '../../content/pages/christmas-28.json';
 import page_christmas_29 from '../../content/pages/christmas-29.json';
 import page_christmas_30 from '../../content/pages/christmas-30.json';
+import page_clothes_beanie from '../../content/pages/clothes-beanie.json';
+import page_clothes_bib from '../../content/pages/clothes-bib.json';
+import page_clothes_booties from '../../content/pages/clothes-booties.json';
+import page_clothes_bow_tie from '../../content/pages/clothes-bow-tie.json';
+import page_clothes_cardigan from '../../content/pages/clothes-cardigan.json';
+import page_clothes_diaper from '../../content/pages/clothes-diaper.json';
+import page_clothes_dress from '../../content/pages/clothes-dress.json';
+import page_clothes_headband from '../../content/pages/clothes-headband.json';
+import page_clothes_hoodie from '../../content/pages/clothes-hoodie.json';
+import page_clothes_jacket from '../../content/pages/clothes-jacket.json';
+import page_clothes_kimono_top from '../../content/pages/clothes-kimono-top.json';
+import page_clothes_leggings from '../../content/pages/clothes-leggings.json';
+import page_clothes_mittens from '../../content/pages/clothes-mittens.json';
+import page_clothes_onesie from '../../content/pages/clothes-onesie.json';
+import page_clothes_overalls from '../../content/pages/clothes-overalls.json';
+import page_clothes_pajama_set from '../../content/pages/clothes-pajama-set.json';
+import page_clothes_pajamas from '../../content/pages/clothes-pajamas.json';
+import page_clothes_pants from '../../content/pages/clothes-pants.json';
+import page_clothes_raincoat from '../../content/pages/clothes-raincoat.json';
+import page_clothes_romper from '../../content/pages/clothes-romper.json';
+import page_clothes_sandals from '../../content/pages/clothes-sandals.json';
+import page_clothes_shoes from '../../content/pages/clothes-shoes.json';
+import page_clothes_skirt from '../../content/pages/clothes-skirt.json';
+import page_clothes_sleep_sack from '../../content/pages/clothes-sleep-sack.json';
+import page_clothes_snowsuit from '../../content/pages/clothes-snowsuit.json';
+import page_clothes_socks from '../../content/pages/clothes-socks.json';
+import page_clothes_sun_hat from '../../content/pages/clothes-sun-hat.json';
+import page_clothes_swaddle from '../../content/pages/clothes-swaddle.json';
+import page_clothes_tights from '../../content/pages/clothes-tights.json';
+import page_clothes_tutu from '../../content/pages/clothes-tutu.json';
 import page_construction_backhoe_loader from '../../content/pages/construction-backhoe-loader.json';
 import page_construction_bulldozer from '../../content/pages/construction-bulldozer.json';
 import page_construction_cement_mixer from '../../content/pages/construction-cement-mixer.json';
@@ -439,6 +469,36 @@ import page_monster_40 from '../../content/pages/monster-40.json';
 import page_monster_41 from '../../content/pages/monster-41.json';
 import page_monster_42 from '../../content/pages/monster-42.json';
 import page_monster_43 from '../../content/pages/monster-43.json';
+import page_music_baton from '../../content/pages/music-baton.json';
+import page_music_cassette from '../../content/pages/music-cassette.json';
+import page_music_cd from '../../content/pages/music-cd.json';
+import page_music_drum from '../../content/pages/music-drum.json';
+import page_music_earbuds from '../../content/pages/music-earbuds.json';
+import page_music_folder from '../../content/pages/music-folder.json';
+import page_music_hand_bell from '../../content/pages/music-hand-bell.json';
+import page_music_harmonica from '../../content/pages/music-harmonica.json';
+import page_music_headphones from '../../content/pages/music-headphones.json';
+import page_music_keyboard from '../../content/pages/music-keyboard.json';
+import page_music_lyre from '../../content/pages/music-lyre.json';
+import page_music_maracas from '../../content/pages/music-maracas.json';
+import page_music_microphone from '../../content/pages/music-microphone.json';
+import page_music_mixer from '../../content/pages/music-mixer.json';
+import page_music_note from '../../content/pages/music-note.json';
+import page_music_piano from '../../content/pages/music-piano.json';
+import page_music_radio from '../../content/pages/music-radio.json';
+import page_music_record from '../../content/pages/music-record.json';
+import page_music_retro_microphone from '../../content/pages/music-retro-microphone.json';
+import page_music_saxophone from '../../content/pages/music-saxophone.json';
+import page_music_sheet_music from '../../content/pages/music-sheet-music.json';
+import page_music_soundwave from '../../content/pages/music-soundwave.json';
+import page_music_speaker from '../../content/pages/music-speaker.json';
+import page_music_stand from '../../content/pages/music-stand.json';
+import page_music_tambourine from '../../content/pages/music-tambourine.json';
+import page_music_treble_clef from '../../content/pages/music-treble-clef.json';
+import page_music_trumpet from '../../content/pages/music-trumpet.json';
+import page_music_turntable from '../../content/pages/music-turntable.json';
+import page_music_two_notes from '../../content/pages/music-two-notes.json';
+import page_music_xylophone from '../../content/pages/music-xylophone.json';
 import page_ocean_anemone from '../../content/pages/ocean-anemone.json';
 import page_ocean_angelfish from '../../content/pages/ocean-angelfish.json';
 import page_ocean_anglerfish from '../../content/pages/ocean-anglerfish.json';
@@ -549,6 +609,43 @@ import page_orbit_venus from '../../content/pages/orbit-venus.json';
 import page_orbit_wavy_venus from '../../content/pages/orbit-wavy-venus.json';
 import page_orbit_windy_neptune from '../../content/pages/orbit-windy-neptune.json';
 import page_orbit_zooming_comet from '../../content/pages/orbit-zooming-comet.json';
+import page_school_backpack from '../../content/pages/school-backpack.json';
+import page_school_binder from '../../content/pages/school-binder.json';
+import page_school_calculator from '../../content/pages/school-calculator.json';
+import page_school_calendar from '../../content/pages/school-calendar.json';
+import page_school_chalkboard from '../../content/pages/school-chalkboard.json';
+import page_school_clock from '../../content/pages/school-clock.json';
+import page_school_compass from '../../content/pages/school-compass.json';
+import page_school_crayon from '../../content/pages/school-crayon.json';
+import page_school_eraser from '../../content/pages/school-eraser.json';
+import page_school_flask from '../../content/pages/school-flask.json';
+import page_school_folder from '../../content/pages/school-folder.json';
+import page_school_glue from '../../content/pages/school-glue.json';
+import page_school_goggles from '../../content/pages/school-goggles.json';
+import page_school_highlighter from '../../content/pages/school-highlighter.json';
+import page_school_index_card from '../../content/pages/school-index-card.json';
+import page_school_laptop from '../../content/pages/school-laptop.json';
+import page_school_lunchbox from '../../content/pages/school-lunchbox.json';
+import page_school_magnifier from '../../content/pages/school-magnifier.json';
+import page_school_marker from '../../content/pages/school-marker.json';
+import page_school_microscope from '../../content/pages/school-microscope.json';
+import page_school_notebook from '../../content/pages/school-notebook.json';
+import page_school_paintbrush from '../../content/pages/school-paintbrush.json';
+import page_school_palette from '../../content/pages/school-palette.json';
+import page_school_paper from '../../content/pages/school-paper.json';
+import page_school_paperclip from '../../content/pages/school-paperclip.json';
+import page_school_pen from '../../content/pages/school-pen.json';
+import page_school_pencil from '../../content/pages/school-pencil.json';
+import page_school_protractor from '../../content/pages/school-protractor.json';
+import page_school_ruler from '../../content/pages/school-ruler.json';
+import page_school_school_bus from '../../content/pages/school-school-bus.json';
+import page_school_scissors from '../../content/pages/school-scissors.json';
+import page_school_sharpener from '../../content/pages/school-sharpener.json';
+import page_school_stapler from '../../content/pages/school-stapler.json';
+import page_school_sticky_notes from '../../content/pages/school-sticky-notes.json';
+import page_school_tape from '../../content/pages/school-tape.json';
+import page_school_usb_stick from '../../content/pages/school-usb-stick.json';
+import page_school_water_bottle from '../../content/pages/school-water-bottle.json';
 import page_shapes_01_circle from '../../content/pages/shapes-01-circle.json';
 import page_shapes_02_square from '../../content/pages/shapes-02-square.json';
 import page_shapes_03_triangle from '../../content/pages/shapes-03-triangle.json';
@@ -934,6 +1031,36 @@ export const BUNDLED_PAGES: Readonly<Record<string, unknown>> = {
   'christmas-28': page_christmas_28,
   'christmas-29': page_christmas_29,
   'christmas-30': page_christmas_30,
+  'clothes-beanie': page_clothes_beanie,
+  'clothes-bib': page_clothes_bib,
+  'clothes-booties': page_clothes_booties,
+  'clothes-bow-tie': page_clothes_bow_tie,
+  'clothes-cardigan': page_clothes_cardigan,
+  'clothes-diaper': page_clothes_diaper,
+  'clothes-dress': page_clothes_dress,
+  'clothes-headband': page_clothes_headband,
+  'clothes-hoodie': page_clothes_hoodie,
+  'clothes-jacket': page_clothes_jacket,
+  'clothes-kimono-top': page_clothes_kimono_top,
+  'clothes-leggings': page_clothes_leggings,
+  'clothes-mittens': page_clothes_mittens,
+  'clothes-onesie': page_clothes_onesie,
+  'clothes-overalls': page_clothes_overalls,
+  'clothes-pajama-set': page_clothes_pajama_set,
+  'clothes-pajamas': page_clothes_pajamas,
+  'clothes-pants': page_clothes_pants,
+  'clothes-raincoat': page_clothes_raincoat,
+  'clothes-romper': page_clothes_romper,
+  'clothes-sandals': page_clothes_sandals,
+  'clothes-shoes': page_clothes_shoes,
+  'clothes-skirt': page_clothes_skirt,
+  'clothes-sleep-sack': page_clothes_sleep_sack,
+  'clothes-snowsuit': page_clothes_snowsuit,
+  'clothes-socks': page_clothes_socks,
+  'clothes-sun-hat': page_clothes_sun_hat,
+  'clothes-swaddle': page_clothes_swaddle,
+  'clothes-tights': page_clothes_tights,
+  'clothes-tutu': page_clothes_tutu,
   'construction-backhoe-loader': page_construction_backhoe_loader,
   'construction-bulldozer': page_construction_bulldozer,
   'construction-cement-mixer': page_construction_cement_mixer,
@@ -1137,6 +1264,36 @@ export const BUNDLED_PAGES: Readonly<Record<string, unknown>> = {
   'monster-41': page_monster_41,
   'monster-42': page_monster_42,
   'monster-43': page_monster_43,
+  'music-baton': page_music_baton,
+  'music-cassette': page_music_cassette,
+  'music-cd': page_music_cd,
+  'music-drum': page_music_drum,
+  'music-earbuds': page_music_earbuds,
+  'music-folder': page_music_folder,
+  'music-hand-bell': page_music_hand_bell,
+  'music-harmonica': page_music_harmonica,
+  'music-headphones': page_music_headphones,
+  'music-keyboard': page_music_keyboard,
+  'music-lyre': page_music_lyre,
+  'music-maracas': page_music_maracas,
+  'music-microphone': page_music_microphone,
+  'music-mixer': page_music_mixer,
+  'music-note': page_music_note,
+  'music-piano': page_music_piano,
+  'music-radio': page_music_radio,
+  'music-record': page_music_record,
+  'music-retro-microphone': page_music_retro_microphone,
+  'music-saxophone': page_music_saxophone,
+  'music-sheet-music': page_music_sheet_music,
+  'music-soundwave': page_music_soundwave,
+  'music-speaker': page_music_speaker,
+  'music-stand': page_music_stand,
+  'music-tambourine': page_music_tambourine,
+  'music-treble-clef': page_music_treble_clef,
+  'music-trumpet': page_music_trumpet,
+  'music-turntable': page_music_turntable,
+  'music-two-notes': page_music_two_notes,
+  'music-xylophone': page_music_xylophone,
   'ocean-anemone': page_ocean_anemone,
   'ocean-angelfish': page_ocean_angelfish,
   'ocean-anglerfish': page_ocean_anglerfish,
@@ -1247,6 +1404,43 @@ export const BUNDLED_PAGES: Readonly<Record<string, unknown>> = {
   'orbit-wavy-venus': page_orbit_wavy_venus,
   'orbit-windy-neptune': page_orbit_windy_neptune,
   'orbit-zooming-comet': page_orbit_zooming_comet,
+  'school-backpack': page_school_backpack,
+  'school-binder': page_school_binder,
+  'school-calculator': page_school_calculator,
+  'school-calendar': page_school_calendar,
+  'school-chalkboard': page_school_chalkboard,
+  'school-clock': page_school_clock,
+  'school-compass': page_school_compass,
+  'school-crayon': page_school_crayon,
+  'school-eraser': page_school_eraser,
+  'school-flask': page_school_flask,
+  'school-folder': page_school_folder,
+  'school-glue': page_school_glue,
+  'school-goggles': page_school_goggles,
+  'school-highlighter': page_school_highlighter,
+  'school-index-card': page_school_index_card,
+  'school-laptop': page_school_laptop,
+  'school-lunchbox': page_school_lunchbox,
+  'school-magnifier': page_school_magnifier,
+  'school-marker': page_school_marker,
+  'school-microscope': page_school_microscope,
+  'school-notebook': page_school_notebook,
+  'school-paintbrush': page_school_paintbrush,
+  'school-palette': page_school_palette,
+  'school-paper': page_school_paper,
+  'school-paperclip': page_school_paperclip,
+  'school-pen': page_school_pen,
+  'school-pencil': page_school_pencil,
+  'school-protractor': page_school_protractor,
+  'school-ruler': page_school_ruler,
+  'school-school-bus': page_school_school_bus,
+  'school-scissors': page_school_scissors,
+  'school-sharpener': page_school_sharpener,
+  'school-stapler': page_school_stapler,
+  'school-sticky-notes': page_school_sticky_notes,
+  'school-tape': page_school_tape,
+  'school-usb-stick': page_school_usb_stick,
+  'school-water-bottle': page_school_water_bottle,
   'shapes-01-circle': page_shapes_01_circle,
   'shapes-02-square': page_shapes_02_square,
   'shapes-03-triangle': page_shapes_03_triangle,
