@@ -28,10 +28,11 @@ const ERASER_TOP = 'M15 22 L23 13 L39 27 L31 35 Z';
 const ERASER_SLEEVE = 'M7 31 L15 22 L31 35 L27 40 H16 Z';
 const PALETTE = 'M24 6 C34 6 42 13 42 22 C42 28 36 28 33 28 C29 28 28 32 30 35 C32 39 29 42 24 42 C14 42 6 34 6 24 C6 14 14 6 24 6 Z';
 
-
 export const ICONS = {
   back: [{ d: 'M29 11 L16 24 L29 37' }],
   next: [{ d: 'M19 11 L32 24 L19 37' }],
+  up: [{ d: 'M11 29 L24 16 L37 29' }],
+  down: [{ d: 'M11 19 L24 32 L37 19' }],
   undo: [{ d: 'M17 10 L8 19 L17 28' }, { d: 'M8 19 H28 A9.5 9.5 0 0 1 28 38 H22' }],
   redo: [{ d: 'M31 10 L40 19 L31 28' }, { d: 'M40 19 H20 A9.5 9.5 0 0 0 20 38 H26' }],
   /** Start over: redo's arrowhead and shaft at the top, with the loop carried three-quarters of the way round. */
@@ -45,6 +46,8 @@ export const ICONS = {
     { d: 'M24 6 C34 6 42 13 42 22 C42 28 36 28 33 28 C29 28 28 32 30 35 C32 39 29 42 24 42 C14 42 6 34 6 24 C6 14 14 6 24 6 Z' },
   ],
   trace: [{ d: 'M8 41 L21 8 L34 41 M13 29 H29' }, { d: 'M36 12 L43 5 M33 18 L40 11' }],
+  // A "1" and a "2": Color by Number.
+  number: [{ d: 'M8 15 L15 9 V39' }, { d: 'M8 39 H22' }, { d: 'M25 16 C25 6 41 6 41 16 C41 25 26 30 25 39 H42' }],
   draw: [{ d: 'M5 32 C11 15 18 15 20 27 C22 39 30 38 32 26 C34 17 39 15 43 20' }],
   gallery: [{ d: 'M6 9 H42 V39 H6 Z' }, { d: 'M10 35 L19 24 L26 31 L31 26 L38 35 Z', fill: true }, { d: 'M29 17 A4 4 0 1 0 37 17 A4 4 0 1 0 29 17 Z', fill: true }],
   star: [{ d: 'M24 5 L29.5 17 L42.5 18.5 L32.5 27 L35.5 40 L24 33 L12.5 40 L15.5 27 L5.5 18.5 L18.5 17 Z', fill: true }],

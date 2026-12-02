@@ -54,6 +54,8 @@ export type Fit = { footY: number; height: number; maxWidth: number; centerX?: n
 
 /** Holes smaller than this (page units², 0.4% of the page: the toddler minimum) stay white instead of being a part. */
 const MIN_PART_AREA = 0.004 * 1024 * 768;
+/** A solid shape smaller than this (page units², 1.5% of the page) with a small hole in it is an eye and its shine. */
+const EYE_MAX = 0.015 * 1024 * 768;
 /**
  * How far each part reaches under the black line around it. The clipart's lines are drawn as they are; growing the
  * parts underneath avoids a pale hairline where a colour meets an antialiased edge.
@@ -165,13 +167,45 @@ function grow(poly: Subpath, by: number): string {
     .join(' L ')} Z`;
 }
 
+/** The area of a one-subpath "M x,y L x,y ... Z" outline. A thin sliver can fold over itself when grown, leaving
+ * almost no area (the page validator rejects such a part), so those stay white. */
+function pathArea(d: string): number {
+  const v = (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+  let s = 0;
+  for (let i = 0; i + 1 < v.length; i += 2) {
+    const j = (i + 2) % (v.length - (v.length % 2));
+    s += v[i]! * v[j + 1]! - v[j]! * v[i + 1]!;
+  }
+  return Math.abs(s) / 2;
+}
+
+/** Holes whose centre lies within any of `within` (page polygons) are coloured together as one region, `name`. */
+export type Merge = { name: string; within: readonly (readonly (readonly [number, number])[])[] };
+
 /** Adds the clipart's holes as parts (numbered from `firstPart`) and its black lines as one locked detail on top. */
-export function addClipart(a: Art, { pieces }: Clipart, firstPart = 1) {
+export function addClipart(a: Art, { pieces }: Clipart, firstPart = 1, opts: { smallParts?: boolean; merge?: readonly Merge[] } = {}) {
+  const mergedInto = (hole: Piece) => {
+    const pts = hole.poly.points;
+    const c = { x: pts.reduce((t, p) => t + p.x, 0) / pts.length, y: pts.reduce((t, p) => t + p.y, 0) / pts.length };
+    const polys = (m: Merge) => m.within.map((poly) => ({ points: poly.map(([x, y]) => ({ x, y })), closed: true }));
+    return opts.merge?.find((m) => containsPoint(polys(m), c, 'nonzero'))?.name;
+  };
   // Holes, outermost first so a hole inside an island inside a hole sits on top.
   const holes = pieces.filter((p) => p.depth % 2 === 1).sort((p, q) => p.depth - q.depth || q.area - p.area);
+  /** A shine in an eye: a small hole in a small solid shape (an eye), which stays white. */
+  const highlight = (hole: Piece) => {
+    const at = hole.poly.points[0]!;
+    const parent = pieces.find((q) => q.depth === hole.depth - 1 && boundsContain(q.bounds, at) && containsPoint([q.poly], at, 'nonzero'));
+    return !!parent && parent.area < EYE_MAX && hole.area < 0.3 * parent.area;
+  };
   let part = firstPart - 1;
+  let small = 0;
   for (const hole of holes) {
-    if (hole.area >= MIN_PART_AREA) a.fillOnly(`part-${++part}`, `<path d="${grow(hole.poly, TUCK)}"`);
+    const merged = hole.area >= SMALL_MIN ? mergedInto(hole) : undefined;
+    if (merged) a.fillOnly(merged, `<path d="${grow(hole.poly, TUCK)}"`);
+    else if (hole.area >= MIN_PART_AREA) a.fillOnly(`part-${++part}`, `<path d="${grow(hole.poly, TUCK)}"`);
+    // With `smallParts`, small areas (a spine, a stripe, a pebble) can still be coloured; only eye shines stay white.
+    else if (opts.smallParts && hole.area >= SMALL_MIN && pathArea(grow(hole.poly, TUCK)) >= SMALL_MIN && !highlight(hole)) a.fillOnly(`small-${++small}`, `<path d="${grow(hole.poly, TUCK)}"`);
     else a.d('small-hole', `<path d="${grow(hole.poly, TUCK)}"`, '#ffffff', ';stroke:none');
   }
   // All the black artwork as one shape, drawn as is: even-odd turns the holes back into holes.
@@ -230,6 +264,24 @@ function windConsistently(d: string): string {
 }
 
 const svgOf = (p: { toSVGString(): string }) => p.toSVGString().replace(/-?[\d.]+(e-?\d+)?/g, (v) => String(n(Number(v))));
+/** Inside thinner than this (page units, on average) and this many times longer than wide is a sliver, not a part. */
+const SLIVER_WIDTH = 16;
+const SLIVER_LENGTH = 7;
+/** Whether a shape is a long thin sliver: its mean width (area over half its perimeter) against its length. */
+function isSliver(p: { toSVGString(): string }): boolean {
+  let a = 0;
+  let per = 0;
+  for (const sp of flattenPath(svgOf(p) || 'M0 0 Z')) {
+    a += Math.abs(area([sp]));
+    sp.points.forEach((q, i) => {
+      const w = sp.points[(i + 1) % sp.points.length]!;
+      per += Math.hypot(w.x - q.x, w.y - q.y);
+    });
+  }
+  if (!per) return false;
+  const width = (2 * a) / per;
+  return width < SLIVER_WIDTH && per / 2 > SLIVER_LENGTH * width;
+}
 const canvasKit = () => (kit ??= CanvasKitInit({ locateFile: (file) => require.resolve(`canvaskit-wasm/bin/${file}`) }));
 
 /**
@@ -324,6 +376,15 @@ export type RegionOptions = {
   thinSpots?: number;
   /** Outline thickness for opened solid spots (e.g. closed eyes), when they should be thinner than the lines. */
   spotLine?: number;
+  /** The drawing's line width when it is known (pre-drawn uniform lines), instead of measuring it: the measure can be
+   * misled by fine detail (the insect Mayfly measured 28 for lines of 10.5) and then thins the lines away. */
+  lineWidth?: number;
+  /**
+   * Keep every loose solid spot black, as drawn, instead of opening it: for packs that draw eyes as plain black ovals
+   * with no highlight, and noses, mouths and jack-o'-lantern faces as solid shapes. Solid areas joined to lines
+   * (ears, tails) still open.
+   */
+  keepSpots?: boolean;
 };
 
 /**
@@ -340,7 +401,7 @@ export type RegionOptions = {
 export async function addClipartRegions(a: Art, clip: Clipart, o: RegionOptions = {}) {
   const target = o.target ?? ANIMAL_LINE;
   const minArea = o.minArea ?? MIN_PART_AREA;
-  const by = Math.max(0, (lineWidth(clip) - target) / 2);
+  const by = Math.max(0, ((o.lineWidth ?? lineWidth(clip)) - target) / 2);
   const ck = await canvasKit();
   const path = (d: string) => ck.Path.MakeFromSVGString(d)!;
   const round = { join: ck.StrokeJoin.Round, cap: ck.StrokeCap.Round };
@@ -378,10 +439,11 @@ export async function addClipartRegions(a: Art, clip: Clipart, o: RegionOptions 
     first && second && second.area >= 0.3 * first.area &&
     Math.hypot(centre(first).x - centre(second).x, centre(first).y - centre(second).y) <= 4 * (first.bounds.maxX - first.bounds.minX);
   const eyeAt = (o.eyeAt ?? []).map(([x, y]) => apply(clip.toPage, { x, y }));
-  // The innermost solid shape at each given point (a highlight inside it is a hole, so not counted).
+  // The innermost solid shape at each given point (a highlight inside it is a hole, so not counted). Usually inside a
+  // body (depth 2+), but where the artist left the body open the eye is a top-level shape (depth 0).
   const marked = eyeAt.map((at) =>
     clip.pieces
-      .filter((p) => p.depth >= 2 && p.depth % 2 === 0 && inPiece(p, at))
+      .filter((p) => p.depth % 2 === 0 && inPiece(p, at))
       .sort((p, q) => q.depth - p.depth)[0],
   );
   if (marked.some((e) => !e)) throw new Error(`eyeAt: no solid shape at ${JSON.stringify(o.eyeAt)}`);
@@ -413,8 +475,22 @@ export async function addClipartRegions(a: Art, clip: Clipart, o: RegionOptions 
     openedPolys.push(flattenPath(svgOf(inside) || 'M0 0 Z'));
     zonePolys.push(flattenPath(svgOf(dilate(inside, target + 8)) || 'M0 0 Z'));
   };
+  /**
+   * Whether a piece is a face stroke (a smile, a brow, a closed eye): one wide, low curve with no holes (an open mouth
+   * with teeth has them), one to three eyes across, beside or below one of the eyes.
+   */
+  const onFace = (p: Piece) =>
+    !holesOf(p).length &&
+    eyes.some((e) => {
+      const w = Math.max(e.bounds.maxX - e.bounds.minX, e.bounds.maxY - e.bounds.minY);
+      const ec = centre(e);
+      const pc = centre(p);
+      const pw = p.bounds.maxX - p.bounds.minX;
+      const ph = p.bounds.maxY - p.bounds.minY;
+      return pw >= 0.6 * w && pw <= 3 * w && ph <= 0.86 * pw && Math.abs(pc.x - ec.x) <= 3.5 * w && pc.y >= ec.y - 2 * w && pc.y <= ec.y + 3 * w;
+    });
   // Loose solid spots (not touching any line): outlined, centred on their edge, or around them if too small for that.
-  for (const p of clip.pieces.filter((q) => q.depth >= 2 && q.depth % 2 === 0 && !eyes.includes(q) && q.area >= ISLAND_MIN && (notEyes.includes(q) || !holesOf(q).length))) {
+  for (const p of clip.pieces.filter((q) => !o.keepSpots && q.depth >= 2 && q.depth % 2 === 0 && !eyes.includes(q) && q.area >= ISLAND_MIN && (notEyes.includes(q) || !holesOf(q).length))) {
     const spot = by >= 0.25 ? erode(path(p.d), by) : path(p.d);
     if (spot.isEmpty()) continue;
     // A thin shape (an eyebrow, a curl) is a line, not a spot: it stays as drawn.
@@ -422,9 +498,13 @@ export async function addClipartRegions(a: Art, clip: Clipart, o: RegionOptions 
     const spotLine = o.spotLine ?? target;
     const centred = erode(spot, spotLine / 2);
     // Centred on the edge only if a good part of the spot is left inside; otherwise the outline goes around it.
-    if (!centred.isEmpty() && areaOf(centred) >= Math.max(SMALL_MIN, 0.35 * areaOf(spot))) openUp(centred, spotLine);
+    const wide = !centred.isEmpty() && areaOf(centred) >= Math.max(SMALL_MIN, 0.35 * areaOf(spot));
+    const inside = wide ? centred : o.thinSpots ? erode(spot, o.thinSpots) : spot;
+    // A thick stroke on a face (a smile, a brow, a closed eye) would open into a thin ring too fiddly to colour
+    // (owner: "looks ugly"): it stays one solid line, as drawn. Only near an eye, so stripes and letters still open.
+    if (!inside.isEmpty() && onFace(p) && isSliver(inside)) continue;
+    if (wide) openUp(centred, spotLine);
     else if (o.thinSpots) {
-      const inside = erode(spot, o.thinSpots);
       black = op(black, spot, 'Union');
       if (inside.isEmpty()) continue;
       black = op(black, inside, 'Difference');
@@ -439,6 +519,7 @@ export async function addClipartRegions(a: Art, clip: Clipart, o: RegionOptions 
     const sp = flattenPath(d)[0];
     if (!sp || area([sp]) < (o.minCore ?? 40)) continue; // a speck where lines meet
     if (eyes.some((e) => inPiece(e, sp.points[0]!))) continue;
+    if (o.keepSpots && clip.pieces.some((q) => q.depth >= 2 && q.depth % 2 === 0 && inPiece(q, sp.points[0]!) && !holesOf(q).length)) continue;
     // Grown back towards its edge inside `roomy`; the opening (erode, then dilate) trims any thin spur that crept along
     // a line it touches.
     const grown = ck.Path.MakeFromOp(dilate(path(d), OPEN_AT), roomy, ck.PathOp.Intersect);
@@ -469,6 +550,11 @@ export async function addClipartRegions(a: Art, clip: Clipart, o: RegionOptions 
   for (const c of areas) {
     const shape = path(c.d);
     const at = interiorPoint(c.poly);
+    // An eye's highlight stays white however big it is (some packs draw large ones).
+    if (eyes.some((e) => inPiece(e, at))) {
+      small = op(small, shape, 'Union');
+      continue;
+    }
     // A little over the minimum, as the validator measures the tucked outline a touch differently.
     if (c.area >= minArea * 1.1) {
       regions.push({ shape: tuck(shape), poly: c.poly, area: c.area });
@@ -482,8 +568,8 @@ export async function addClipartRegions(a: Art, clip: Clipart, o: RegionOptions 
       if (c.area >= SMALL_MIN) spots.push(tuck(shape));
       continue;
     }
-    // Eye highlights stay white; any other small closed area (a spike, a far leg, a toe) is a small part of its own.
-    if (c.area >= SMALL_MIN && !eyes.some((e) => inPiece(e, at))) spots.push(tuck(shape));
+    // Any other small closed area (a spike, a far leg, a toe) is a small part of its own.
+    if (c.area >= SMALL_MIN) spots.push(tuck(shape));
     else small = op(small, shape, 'Union');
   }
   regions.forEach((r, i) => a.fillOnly(`part-${i + 1}`, `<path d="${svgOf(r.shape)}"`));

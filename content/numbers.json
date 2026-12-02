@@ -1,0 +1,5114 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "number-rocket",
+    "version": 1,
+    "order": 1,
+    "pageId": "orbit-rocket",
+    "palette": [
+      "#4CC9F0",
+      "#E8453C",
+      "#FFC93C",
+      "#FF8A1F",
+      "#C7B8F5"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-4": 2,
+      "part-5": 2,
+      "part-6": 2,
+      "part-3": 3,
+      "part-7": 3,
+      "part-2": 4,
+      "background": 5
+    },
+    "preset": {
+      "part-8": "#E8453C",
+      "small-1": "#B0BEC5",
+      "small-2": "#B0BEC5",
+      "small-3": "#B0BEC5",
+      "small-4": "#B0BEC5",
+      "small-5": "#B0BEC5"
+    },
+    "labels": {
+      "background": [
+        829.3,
+        194.7,
+        192.2
+      ],
+      "part-1": [
+        540.7,
+        417.5,
+        49.6
+      ],
+      "part-2": [
+        518.9,
+        679.2,
+        29.7
+      ],
+      "part-3": [
+        499.4,
+        497.9,
+        18.9
+      ],
+      "part-4": [
+        507.5,
+        94,
+        38.6
+      ],
+      "part-5": [
+        348.6,
+        450.1,
+        33.1
+      ],
+      "part-6": [
+        674.9,
+        449,
+        32.8
+      ],
+      "part-7": [
+        517,
+        586.6,
+        25.4
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-shaggy-cow",
+    "version": 1,
+    "order": 2,
+    "pageId": "animal-17",
+    "palette": [
+      "#A0643C",
+      "#FFB3D1",
+      "#E2B07A",
+      "#FFF1C9",
+      "#9EA7B0",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "part-5": 4,
+      "part-6": 4,
+      "part-7": 5,
+      "part-8": 5,
+      "background": 6
+    },
+    "preset": {
+      "small-1": "#2A2733",
+      "small-2": "#2A2733",
+      "small-3": "#A0643C",
+      "small-4": "#A0643C"
+    },
+    "labels": {
+      "background": [
+        866.7,
+        434.7,
+        155.5
+      ],
+      "part-1": [
+        528.4,
+        173.8,
+        57
+      ],
+      "part-2": [
+        512.5,
+        390.2,
+        33.8
+      ],
+      "part-3": [
+        773.4,
+        268.8,
+        24.6
+      ],
+      "part-4": [
+        250.3,
+        269.3,
+        24
+      ],
+      "part-5": [
+        727.1,
+        149.9,
+        27.6
+      ],
+      "part-6": [
+        292.8,
+        149.7,
+        27.6
+      ],
+      "part-7": [
+        634.5,
+        698.5,
+        19
+      ],
+      "part-8": [
+        413.4,
+        701.6,
+        18.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-party-puppy",
+    "version": 1,
+    "order": 3,
+    "pageId": "animal-20",
+    "palette": [
+      "#E2B07A",
+      "#3DBE6B",
+      "#A0643C",
+      "#FFC93C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "part-5": 4,
+      "background": 5
+    },
+    "preset": {
+      "small-1": "#E8453C",
+      "small-2": "#E8453C",
+      "small-3": "#E8453C",
+      "small-4": "#E8453C"
+    },
+    "labels": {
+      "background": [
+        842.7,
+        181.3,
+        179.2
+      ],
+      "part-1": [
+        452.1,
+        311.6,
+        57.6
+      ],
+      "part-2": [
+        510.8,
+        180.6,
+        23.9
+      ],
+      "part-3": [
+        600.8,
+        653.4,
+        28.7
+      ],
+      "part-4": [
+        754.2,
+        445.4,
+        20.2
+      ],
+      "part-5": [
+        535.5,
+        71.4,
+        23.5
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-flower-bud",
+    "version": 1,
+    "order": 4,
+    "pageId": "bloom-flower-bud",
+    "palette": [
+      "#3DBE6B",
+      "#FF6FB1",
+      "#8A5CE6",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-5": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {
+      "small-1": "#3DBE6B"
+    },
+    "labels": {
+      "background": [
+        221.3,
+        221.3,
+        221.3
+      ],
+      "part-1": [
+        479.8,
+        548.8,
+        48.4
+      ],
+      "part-2": [
+        646.3,
+        200.5,
+        41.8
+      ],
+      "part-3": [
+        571.4,
+        168.4,
+        29.9
+      ],
+      "part-4": [
+        658.9,
+        336.4,
+        23.3
+      ],
+      "part-5": [
+        574.2,
+        344.2,
+        18.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-tulip",
+    "version": 1,
+    "order": 5,
+    "pageId": "bloom-simple-tulip",
+    "palette": [
+      "#E8453C",
+      "#3DBE6B",
+      "#FF6FB1",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-4": 3,
+      "part-5": 3,
+      "part-2": 2,
+      "part-3": 2,
+      "background": 4
+    },
+    "preset": {
+      "part-6": "#3DBE6B",
+      "part-7": "#E8453C"
+    },
+    "labels": {
+      "background": [
+        829.3,
+        573.3,
+        194.3
+      ],
+      "part-1": [
+        497.3,
+        216.8,
+        64.7
+      ],
+      "part-2": [
+        633.9,
+        401.7,
+        32
+      ],
+      "part-3": [
+        376.3,
+        374.3,
+        20.9
+      ],
+      "part-4": [
+        420.7,
+        129.7,
+        25.6
+      ],
+      "part-5": [
+        573.7,
+        126.4,
+        24.5
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-caterpillar",
+    "version": 1,
+    "order": 6,
+    "pageId": "bug-caterpillar",
+    "palette": [
+      "#3DBE6B",
+      "#A8E06A",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-3": 1,
+      "part-5": 1,
+      "part-2": 2,
+      "part-4": 2,
+      "part-6": 2,
+      "background": 3
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        653.3,
+        197.3,
+        197.3
+      ],
+      "part-1": [
+        172.7,
+        340.5,
+        115.1
+      ],
+      "part-2": [
+        304.1,
+        502.8,
+        80
+      ],
+      "part-3": [
+        488.2,
+        492.5,
+        75.8
+      ],
+      "part-4": [
+        640.7,
+        527,
+        69.5
+      ],
+      "part-5": [
+        788,
+        535.3,
+        65
+      ],
+      "part-6": [
+        911.5,
+        572.8,
+        53.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-click-beetle",
+    "version": 1,
+    "order": 7,
+    "pageId": "bug-click-beetle",
+    "palette": [
+      "#E8453C",
+      "#3B6FD8",
+      "#A8E06A"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-4": 2,
+      "background": 3
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        864,
+        346.7,
+        160
+      ],
+      "part-1": [
+        583.5,
+        439,
+        67.3
+      ],
+      "part-2": [
+        439.9,
+        410.6,
+        65.9
+      ],
+      "part-3": [
+        511.1,
+        293,
+        53.6
+      ],
+      "part-4": [
+        539.7,
+        198,
+        31.4
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clock-tower",
+    "version": 1,
+    "order": 8,
+    "pageId": "building-clock-tower",
+    "palette": [
+      "#E2B07A",
+      "#A0643C",
+      "#FFF1C9",
+      "#4CC9F0",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-5": 2,
+      "part-3": 3,
+      "part-4": 4,
+      "background": 5
+    },
+    "preset": {
+      "small-1": "#2A2733"
+    },
+    "labels": {
+      "background": [
+        816,
+        208,
+        207.9
+      ],
+      "part-1": [
+        509.1,
+        497.1,
+        30
+      ],
+      "part-2": [
+        436.9,
+        318.2,
+        28.3
+      ],
+      "part-3": [
+        509,
+        408.7,
+        19.6
+      ],
+      "part-4": [
+        512.3,
+        185.5,
+        42.2
+      ],
+      "part-5": [
+        447.3,
+        259,
+        20.3
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-christmas-tree",
+    "version": 1,
+    "order": 9,
+    "pageId": "christmas-11",
+    "palette": [
+      "#3DBE6B",
+      "#FFC93C",
+      "#E8453C",
+      "#4CC9F0",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-7": 3,
+      "small-1": 3,
+      "part-8": 4,
+      "small-2": 4,
+      "small-3": 2,
+      "background": 5
+    },
+    "preset": {
+      "part-4": "#E8453C",
+      "part-5": "#E8453C",
+      "part-6": "#A0643C",
+      "small-4": "#E8453C"
+    },
+    "labels": {
+      "background": [
+        821.3,
+        202.7,
+        200.6
+      ],
+      "part-1": [
+        518.7,
+        292.8,
+        38.2
+      ],
+      "part-2": [
+        551.2,
+        546,
+        58.5
+      ],
+      "part-3": [
+        512,
+        114.2,
+        39.2
+      ],
+      "part-7": [
+        528.8,
+        227.2,
+        20.4
+      ],
+      "part-8": [
+        376.3,
+        482.8,
+        20.1
+      ],
+      "small-1": [
+        465.2,
+        558.6,
+        19.2
+      ],
+      "small-2": [
+        635.9,
+        528.9,
+        19.2
+      ],
+      "small-3": [
+        452.8,
+        298.5,
+        19.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-flatbed-truck",
+    "version": 1,
+    "order": 10,
+    "pageId": "construction-flatbed-truck",
+    "palette": [
+      "#FFC93C",
+      "#CFE8FF",
+      "#FF8A1F",
+      "#9EA7B0",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-6": 1,
+      "part-2": 2,
+      "part-8": 3,
+      "part-5": 3,
+      "part-13": 3,
+      "part-9": 4,
+      "part-14": 4,
+      "part-15": 4,
+      "background": 5
+    },
+    "preset": {
+      "part-3": "#2A2733",
+      "part-4": "#2A2733",
+      "part-7": "#5A5F66",
+      "part-10": "#5A5F66",
+      "part-11": "#5A5F66",
+      "part-12": "#5A5F66",
+      "small-1": "#E8453C",
+      "small-2": "#FFC93C",
+      "small-3": "#2A2733"
+    },
+    "labels": {
+      "background": [
+        210.7,
+        210.7,
+        210.7
+      ],
+      "part-1": [
+        843.3,
+        401.5,
+        70.9
+      ],
+      "part-2": [
+        771.5,
+        247.1,
+        70.9
+      ],
+      "part-5": [
+        471.4,
+        529.1,
+        39
+      ],
+      "part-6": [
+        640.7,
+        495.5,
+        18.9
+      ],
+      "part-8": [
+        397.3,
+        488.6,
+        26
+      ],
+      "part-9": [
+        937,
+        530.1,
+        27.9
+      ],
+      "part-13": [
+        162,
+        490,
+        27.7
+      ],
+      "part-14": [
+        280.8,
+        554.6,
+        29
+      ],
+      "part-15": [
+        752.4,
+        554.6,
+        28.9
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-dino-nest",
+    "version": 1,
+    "order": 11,
+    "pageId": "dino-43",
+    "palette": [
+      "#4CC9F0",
+      "#3DBE6B",
+      "#FFC93C",
+      "#C7B8F5",
+      "#A0643C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 4,
+      "part-5": 5,
+      "part-6": 1,
+      "part-10": 1,
+      "part-7": 3,
+      "part-11": 3,
+      "part-8": 4,
+      "part-9": 4,
+      "part-12": 4,
+      "background": 6
+    },
+    "preset": {
+      "part-13": "#3DBE6B",
+      "small-1": "#3DBE6B"
+    },
+    "labels": {
+      "background": [
+        109.3,
+        109.3,
+        109.3
+      ],
+      "part-1": [
+        539,
+        421.3,
+        72.3
+      ],
+      "part-2": [
+        422.4,
+        578.3,
+        33
+      ],
+      "part-3": [
+        682.2,
+        135.1,
+        78.9
+      ],
+      "part-4": [
+        351.2,
+        128.1,
+        75.4
+      ],
+      "part-5": [
+        336.2,
+        647.1,
+        24
+      ],
+      "part-6": [
+        789.9,
+        190.3,
+        30.7
+      ],
+      "part-7": [
+        246,
+        167.5,
+        25.9
+      ],
+      "part-8": [
+        450,
+        362.6,
+        27.7
+      ],
+      "part-9": [
+        618.7,
+        344.5,
+        27.7
+      ],
+      "part-10": [
+        696.5,
+        251.7,
+        27.7
+      ],
+      "part-11": [
+        277.3,
+        369.2,
+        28.4
+      ],
+      "part-12": [
+        498,
+        198.7,
+        28.4
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-little-crest-dino",
+    "version": 1,
+    "order": 12,
+    "pageId": "dino-77",
+    "palette": [
+      "#3DBE6B",
+      "#A8E06A",
+      "#FFC93C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {
+      "small-1": "#FF8A1F",
+      "small-2": "#FF8A1F",
+      "small-3": "#FF8A1F"
+    },
+    "labels": {
+      "background": [
+        792,
+        338.7,
+        232
+      ],
+      "part-1": [
+        534,
+        618.5,
+        58
+      ],
+      "part-2": [
+        405.9,
+        678.6,
+        21.7
+      ],
+      "part-3": [
+        353.6,
+        497.2,
+        18.4
+      ],
+      "part-4": [
+        584,
+        527.9,
+        18.9
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-hot-dog",
+    "version": 1,
+    "order": 13,
+    "pageId": "food-28",
+    "palette": [
+      "#E2B07A",
+      "#FFC93C",
+      "#E8453C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        882.7,
+        626.7,
+        141.3
+      ],
+      "part-1": [
+        419.3,
+        473.2,
+        107.3
+      ],
+      "part-2": [
+        159.1,
+        372.9,
+        44.3
+      ],
+      "part-3": [
+        242.9,
+        233.9,
+        27.5
+      ],
+      "part-4": [
+        494.9,
+        290.6,
+        24.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-pumpkin-piggy",
+    "version": 1,
+    "order": 14,
+    "pageId": "halloween-29",
+    "palette": [
+      "#FF8A1F",
+      "#FFB3D1",
+      "#FF6FB1",
+      "#C7B8F5"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-5": "#3DBE6B"
+    },
+    "labels": {
+      "background": [
+        165.3,
+        546.7,
+        165.3
+      ],
+      "part-1": [
+        689.2,
+        265,
+        50.6
+      ],
+      "part-2": [
+        437.9,
+        558.1,
+        65.4
+      ],
+      "part-3": [
+        571.5,
+        417.4,
+        49.7
+      ],
+      "part-4": [
+        474.9,
+        356.5,
+        18.8
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-ghost-kitty",
+    "version": 1,
+    "order": 15,
+    "pageId": "halloween-36",
+    "palette": [
+      "#C7B8F5",
+      "#FF6FB1",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "part-4": 2,
+      "background": 3
+    },
+    "preset": {
+      "part-5": "#FF6FB1",
+      "small-1": "#E8453C"
+    },
+    "labels": {
+      "background": [
+        152,
+        522.7,
+        151.6
+      ],
+      "part-1": [
+        510.6,
+        228,
+        103.5
+      ],
+      "part-2": [
+        741.9,
+        506.4,
+        28.9
+      ],
+      "part-3": [
+        350.4,
+        146.5,
+        22.6
+      ],
+      "part-4": [
+        673.3,
+        145.4,
+        22.2
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-grumpy-fluff",
+    "version": 1,
+    "order": 16,
+    "pageId": "monster-24",
+    "palette": [
+      "#8A5CE6",
+      "#C7B8F5",
+      "#FFC93C",
+      "#FF8A1F",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "part-4": 2,
+      "part-6": 3,
+      "part-10": 3,
+      "part-5": 3,
+      "part-11": 3,
+      "part-7": 4,
+      "part-8": 4,
+      "background": 5
+    },
+    "preset": {
+      "part-9": "#E8453C",
+      "part-12": "#FF6FB1",
+      "part-13": "#FF6FB1"
+    },
+    "labels": {
+      "background": [
+        138.7,
+        181.3,
+        138.2
+      ],
+      "part-1": [
+        536.4,
+        552.3,
+        117.9
+      ],
+      "part-2": [
+        672.5,
+        680.3,
+        21.1
+      ],
+      "part-3": [
+        444.5,
+        316,
+        22.5
+      ],
+      "part-4": [
+        630,
+        312.9,
+        22.3
+      ],
+      "part-5": [
+        712.1,
+        186,
+        24.6
+      ],
+      "part-6": [
+        329.2,
+        187.9,
+        23.6
+      ],
+      "part-7": [
+        305.1,
+        139.8,
+        24.6
+      ],
+      "part-8": [
+        747.6,
+        142.7,
+        24.7
+      ],
+      "part-10": [
+        313.5,
+        86.9,
+        20
+      ],
+      "part-11": [
+        745.6,
+        90.6,
+        19.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-crab",
+    "version": 1,
+    "order": 17,
+    "pageId": "ocean-crab",
+    "palette": [
+      "#E8453C",
+      "#FF8A1F",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-4": 1,
+      "part-5": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "part-6": 2,
+      "part-7": 2,
+      "part-8": 2,
+      "part-9": 2,
+      "part-10": 2,
+      "part-11": 2,
+      "background": 3
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        920,
+        400,
+        102.4
+      ],
+      "part-1": [
+        370.3,
+        490.4,
+        89.5
+      ],
+      "part-2": [
+        220.7,
+        217.2,
+        81.9
+      ],
+      "part-3": [
+        802.7,
+        218.5,
+        81
+      ],
+      "part-4": [
+        786.4,
+        341,
+        30.7
+      ],
+      "part-5": [
+        237.2,
+        345.6,
+        30.3
+      ],
+      "part-6": [
+        787.3,
+        573.6,
+        20.4
+      ],
+      "part-7": [
+        246.9,
+        565.9,
+        20.3
+      ],
+      "part-8": [
+        792.1,
+        477.7,
+        19.9
+      ],
+      "part-9": [
+        228.3,
+        477,
+        19.8
+      ],
+      "part-10": [
+        708.2,
+        612.9,
+        22.1
+      ],
+      "part-11": [
+        310.5,
+        613.1,
+        21.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-stripy-fish",
+    "version": 1,
+    "order": 18,
+    "pageId": "ocean-striped-fish",
+    "palette": [
+      "#FFC93C",
+      "#FF8A1F",
+      "#3B6FD8",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-4": 1,
+      "part-3": 1,
+      "part-6": 3,
+      "part-8": 3,
+      "part-9": 3,
+      "part-2": 2,
+      "part-5": 2,
+      "part-7": 2,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        162.7,
+        605.3,
+        162.1
+      ],
+      "part-1": [
+        341.5,
+        465.9,
+        49.6
+      ],
+      "part-2": [
+        619,
+        102.4,
+        30.8
+      ],
+      "part-3": [
+        752.9,
+        362.7,
+        29.1
+      ],
+      "part-4": [
+        559.5,
+        362.4,
+        35.8
+      ],
+      "part-5": [
+        541,
+        572.6,
+        24.9
+      ],
+      "part-6": [
+        460.4,
+        323.6,
+        46.2
+      ],
+      "part-7": [
+        507.8,
+        438.6,
+        18.1
+      ],
+      "part-8": [
+        632.2,
+        415.2,
+        23.7
+      ],
+      "part-9": [
+        408.1,
+        525.2,
+        27.2
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-little-alien",
+    "version": 1,
+    "order": 19,
+    "pageId": "orbit-little-alien",
+    "palette": [
+      "#A8E06A",
+      "#3DBE6B",
+      "#FFF1C9",
+      "#C7B8F5"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "small-1": 3,
+      "small-2": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        858.7,
+        533.3,
+        163.2
+      ],
+      "part-1": [
+        510.5,
+        175.4,
+        125.8
+      ],
+      "part-2": [
+        314.6,
+        582.4,
+        34.3
+      ],
+      "small-1": [
+        660,
+        277.5,
+        20.5
+      ],
+      "small-2": [
+        385.1,
+        277.4,
+        20.4
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-saturn",
+    "version": 1,
+    "order": 20,
+    "pageId": "orbit-saturn",
+    "palette": [
+      "#E2B07A",
+      "#8A5CE6",
+      "#FF6FB1",
+      "#FF8A1F",
+      "#FFC93C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-3": 1,
+      "part-5": 4,
+      "part-6": 5,
+      "part-2": 2,
+      "part-8": 2,
+      "part-4": 3,
+      "part-7": 3,
+      "background": 6
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        872,
+        608,
+        152
+      ],
+      "part-1": [
+        512,
+        305.8,
+        74.2
+      ],
+      "part-2": [
+        84.1,
+        471,
+        24.1
+      ],
+      "part-3": [
+        569.1,
+        551.3,
+        37.7
+      ],
+      "part-4": [
+        142.9,
+        443.7,
+        33.3
+      ],
+      "part-5": [
+        583.8,
+        175.8,
+        29.4
+      ],
+      "part-6": [
+        500.2,
+        154.6,
+        18.4
+      ],
+      "part-7": [
+        804.6,
+        294.8,
+        32.5
+      ],
+      "part-8": [
+        213.1,
+        425,
+        27.5
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-winged-unicorn",
+    "version": 1,
+    "order": 21,
+    "pageId": "unicorn-03",
+    "palette": [
+      "#C7B8F5",
+      "#4CC9F0",
+      "#FFC93C",
+      "#FF6FB1",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-8": 1,
+      "part-10": 1,
+      "part-3": 3,
+      "part-5": 3,
+      "part-6": 4,
+      "part-4": 4,
+      "part-7": 4,
+      "part-2": 2,
+      "part-9": 2,
+      "background": 5
+    },
+    "preset": {
+      "part-11": "#FFC93C",
+      "small-1": "#FFC93C",
+      "small-2": "#FFC93C",
+      "small-3": "#FFC93C",
+      "small-4": "#2A2733",
+      "small-5": "#2A2733",
+      "small-6": "#C7B8F5"
+    },
+    "labels": {
+      "background": [
+        842.7,
+        181.3,
+        178.8
+      ],
+      "part-1": [
+        469.9,
+        484.1,
+        69.7
+      ],
+      "part-2": [
+        789.2,
+        561.1,
+        39.1
+      ],
+      "part-3": [
+        309.8,
+        132.2,
+        35.1
+      ],
+      "part-4": [
+        712.8,
+        574.9,
+        29.2
+      ],
+      "part-5": [
+        531.2,
+        207.2,
+        44.6
+      ],
+      "part-6": [
+        443.5,
+        370.8,
+        35.6
+      ],
+      "part-7": [
+        602.8,
+        248.5,
+        32.2
+      ],
+      "part-8": [
+        304,
+        597.9,
+        32.7
+      ],
+      "part-9": [
+        560.3,
+        343.3,
+        23.9
+      ],
+      "part-10": [
+        535.8,
+        611.4,
+        23.2
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-hot-air-balloon",
+    "version": 1,
+    "order": 22,
+    "pageId": "vehicle-hot-air-balloon-01",
+    "palette": [
+      "#FFC93C",
+      "#FFF1C9",
+      "#E8453C",
+      "#A0643C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "background": 5,
+      "sun": 1,
+      "cloud-1": 2,
+      "cloud-2": 2,
+      "part-4": 3,
+      "part-1": 3,
+      "part-2": 1,
+      "part-3": 1,
+      "part-5": 4
+    },
+    "preset": {
+      "part-6": "#A0643C",
+      "small-1": "#A0643C",
+      "small-2": "#A0643C"
+    },
+    "labels": {
+      "background": [
+        808,
+        546.7,
+        216
+      ],
+      "sun": [
+        120,
+        110,
+        49.9
+      ],
+      "cloud-1": [
+        889.6,
+        122.7,
+        37.3
+      ],
+      "cloud-2": [
+        199.7,
+        642.5,
+        35
+      ],
+      "part-1": [
+        557.4,
+        296.3,
+        40.2
+      ],
+      "part-2": [
+        467.3,
+        327,
+        39.3
+      ],
+      "part-3": [
+        636,
+        301.3,
+        28.7
+      ],
+      "part-4": [
+        390.4,
+        332.6,
+        27.9
+      ],
+      "part-5": [
+        496.3,
+        603.4,
+        25.9
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-sailboat",
+    "version": 1,
+    "order": 23,
+    "pageId": "vehicle-sailboat-01",
+    "palette": [
+      "#FFC93C",
+      "#FFF1C9",
+      "#4CC9F0",
+      "#A0643C",
+      "#E8453C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "background": 6,
+      "sun": 1,
+      "cloud": 2,
+      "cloud-small": 2,
+      "sea": 3,
+      "part-1": 4,
+      "part-2": 5,
+      "part-3": 1
+    },
+    "preset": {
+      "part-4": "#A0643C"
+    },
+    "labels": {
+      "background": [
+        202.7,
+        357.3,
+        195.5
+      ],
+      "sun": [
+        140,
+        120,
+        49.9
+      ],
+      "cloud": [
+        829.7,
+        130.9,
+        39.6
+      ],
+      "cloud-small": [
+        487.8,
+        91.5,
+        21
+      ],
+      "sea": [
+        822.3,
+        671.2,
+        117.6
+      ],
+      "part-1": [
+        582.1,
+        581.8,
+        36.8
+      ],
+      "part-2": [
+        615.8,
+        445.2,
+        56.9
+      ],
+      "part-3": [
+        474.3,
+        448.2,
+        54
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-highland-calf",
+    "version": 1,
+    "order": 24,
+    "pageId": "animal-04",
+    "palette": [
+      "#FF8A1F",
+      "#E2B07A",
+      "#FFB3D1",
+      "#FFF1C9",
+      "#9EA7B0",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-11": 1,
+      "part-3": 2,
+      "part-5": 2,
+      "part-6": 2,
+      "part-4": 3,
+      "part-9": 3,
+      "part-10": 3,
+      "part-7": 4,
+      "part-8": 4,
+      "part-13": 5,
+      "part-14": 5,
+      "background": 6
+    },
+    "preset": {
+      "part-12": "#FF8A1F",
+      "part-15": "#FF8A1F",
+      "part-16": "#FF8A1F",
+      "part-17": "#FF8A1F",
+      "small-1": "#A0643C",
+      "small-2": "#A0643C"
+    },
+    "labels": {
+      "background": [
+        864,
+        453.3,
+        157.9
+      ],
+      "part-1": [
+        516.8,
+        148.2,
+        69.8
+      ],
+      "part-2": [
+        592.8,
+        614.1,
+        50.7
+      ],
+      "part-3": [
+        641.6,
+        396.5,
+        34.6
+      ],
+      "part-4": [
+        512.8,
+        396,
+        33.3
+      ],
+      "part-5": [
+        766.2,
+        281.9,
+        28
+      ],
+      "part-6": [
+        258,
+        283,
+        28
+      ],
+      "part-7": [
+        286.3,
+        161.8,
+        30.1
+      ],
+      "part-8": [
+        739.6,
+        158.8,
+        30
+      ],
+      "part-9": [
+        737.1,
+        664.6,
+        28.3
+      ],
+      "part-10": [
+        303.4,
+        670.5,
+        26.8
+      ],
+      "part-11": [
+        344.5,
+        635,
+        18.3
+      ],
+      "part-13": [
+        442.7,
+        700.9,
+        18.7
+      ],
+      "part-14": [
+        597,
+        699.2,
+        18.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-little-bull",
+    "version": 1,
+    "order": 25,
+    "pageId": "animal-06",
+    "palette": [
+      "#A0643C",
+      "#FFB3D1",
+      "#E2B07A",
+      "#FFF1C9",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-4": 3,
+      "part-8": 3,
+      "part-5": 3,
+      "part-7": 4,
+      "background": 5
+    },
+    "preset": {
+      "part-6": "#5A5F66",
+      "part-9": "#5A5F66",
+      "part-10": "#5A5F66",
+      "part-11": "#5A5F66",
+      "small-1": "#5A5F66",
+      "small-2": "#5A5F66",
+      "small-3": "#5A5F66"
+    },
+    "labels": {
+      "background": [
+        125.3,
+        448,
+        125.3
+      ],
+      "part-1": [
+        481.8,
+        233.6,
+        119.8
+      ],
+      "part-2": [
+        754.5,
+        463.6,
+        101.2
+      ],
+      "part-3": [
+        502.7,
+        466.3,
+        45.1
+      ],
+      "part-4": [
+        207.5,
+        297.9,
+        27
+      ],
+      "part-5": [
+        846.3,
+        221.3,
+        34.8
+      ],
+      "part-7": [
+        554.3,
+        97.4,
+        24
+      ],
+      "part-8": [
+        264.1,
+        172.7,
+        20.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-carnation-bud",
+    "version": 1,
+    "order": 26,
+    "pageId": "bloom-carnation-bud",
+    "palette": [
+      "#FF6FB1",
+      "#3DBE6B",
+      "#A8E06A",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-4": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-5": "#3DBE6B",
+      "small-1": "#FF6FB1"
+    },
+    "labels": {
+      "background": [
+        256,
+        509.3,
+        256
+      ],
+      "part-1": [
+        442.3,
+        141.7,
+        38.8
+      ],
+      "part-2": [
+        444.4,
+        277.9,
+        35.7
+      ],
+      "part-3": [
+        537,
+        235.9,
+        31.1
+      ],
+      "part-4": [
+        550.2,
+        370.2,
+        24.9
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-tall-tulip",
+    "version": 1,
+    "order": 27,
+    "pageId": "bloom-tall-tulip",
+    "palette": [
+      "#FFC93C",
+      "#3DBE6B",
+      "#FF8A1F",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-4": 3,
+      "part-5": 3,
+      "part-2": 2,
+      "part-3": 2,
+      "background": 4
+    },
+    "preset": {
+      "part-6": "#3DBE6B",
+      "small-1": "#FFC93C"
+    },
+    "labels": {
+      "background": [
+        840,
+        565.3,
+        184
+      ],
+      "part-1": [
+        506.8,
+        239.3,
+        70.4
+      ],
+      "part-2": [
+        611.1,
+        528.2,
+        31.4
+      ],
+      "part-3": [
+        401.3,
+        522.3,
+        29.5
+      ],
+      "part-4": [
+        577.3,
+        121.8,
+        21.3
+      ],
+      "part-5": [
+        435.5,
+        124.9,
+        20.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-shield-bug",
+    "version": 1,
+    "order": 28,
+    "pageId": "bug-shield-bug",
+    "palette": [
+      "#3DBE6B",
+      "#A8E06A",
+      "#FFC93C",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-5": 2,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        864,
+        258.7,
+        160
+      ],
+      "part-1": [
+        595.5,
+        429.8,
+        79
+      ],
+      "part-2": [
+        426.7,
+        427.6,
+        79.2
+      ],
+      "part-3": [
+        508.1,
+        289.3,
+        70.1
+      ],
+      "part-4": [
+        510.9,
+        642.7,
+        62.2
+      ],
+      "part-5": [
+        507.2,
+        179.7,
+        28.5
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-stag-beetle",
+    "version": 1,
+    "order": 29,
+    "pageId": "bug-stag-beetle",
+    "palette": [
+      "#A0643C",
+      "#FF8A1F",
+      "#3B6FD8",
+      "#A8E06A"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        861.3,
+        301.3,
+        162.7
+      ],
+      "part-1": [
+        575,
+        500.6,
+        57.9
+      ],
+      "part-2": [
+        448.6,
+        480.5,
+        58.2
+      ],
+      "part-3": [
+        576.8,
+        245.7,
+        22.9
+      ],
+      "part-4": [
+        510.2,
+        329.4,
+        58.8
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-factory",
+    "version": 1,
+    "order": 30,
+    "pageId": "building-factory",
+    "palette": [
+      "#E8453C",
+      "#9EA7B0",
+      "#A0643C",
+      "#FFC93C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "part-4": 3,
+      "part-5": 4,
+      "part-6": 4,
+      "part-7": 4,
+      "part-8": 4,
+      "background": 5
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        192,
+        192,
+        192
+      ],
+      "part-1": [
+        684.8,
+        502.5,
+        63.2
+      ],
+      "part-2": [
+        764.1,
+        387.5,
+        40.4
+      ],
+      "part-3": [
+        598.1,
+        323.2,
+        39
+      ],
+      "part-4": [
+        733.4,
+        623.8,
+        47.1
+      ],
+      "part-5": [
+        363,
+        563.2,
+        26
+      ],
+      "part-6": [
+        248.5,
+        563.1,
+        26.6
+      ],
+      "part-7": [
+        476.3,
+        562.4,
+        26
+      ],
+      "part-8": [
+        589.9,
+        562.6,
+        26
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-warehouse",
+    "version": 1,
+    "order": 31,
+    "pageId": "building-warehouse",
+    "palette": [
+      "#E2B07A",
+      "#E8453C",
+      "#FF8A1F",
+      "#FFC93C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-4": 2,
+      "part-3": 3,
+      "part-5": 3,
+      "part-6": 4,
+      "part-7": 4,
+      "part-8": 4,
+      "background": 5
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        101.3,
+        101.3,
+        101.3
+      ],
+      "part-1": [
+        559.1,
+        166.9,
+        87.8
+      ],
+      "part-2": [
+        352.4,
+        680,
+        32.5
+      ],
+      "part-3": [
+        348.2,
+        605,
+        31.3
+      ],
+      "part-4": [
+        348.2,
+        532,
+        31.3
+      ],
+      "part-5": [
+        348,
+        459.1,
+        31.4
+      ],
+      "part-6": [
+        511.8,
+        295.7,
+        32.4
+      ],
+      "part-7": [
+        688.9,
+        295.6,
+        32.4
+      ],
+      "part-8": [
+        334.7,
+        295.6,
+        32.4
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-wreath",
+    "version": 1,
+    "order": 32,
+    "pageId": "christmas-22",
+    "palette": [
+      "#3DBE6B",
+      "#FFF1C9",
+      "#E8453C",
+      "#FFC93C"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-3": 3,
+      "part-4": 3,
+      "part-5": 3,
+      "part-6": 3,
+      "part-10": 3,
+      "part-11": 3,
+      "part-7": 4,
+      "part-8": 4,
+      "part-9": 4,
+      "part-2": 2,
+      "background": 2
+    },
+    "preset": {
+      "small-1": "#E8453C",
+      "small-2": "#E8453C",
+      "small-3": "#FF6FB1",
+      "small-4": "#FF6FB1"
+    },
+    "labels": {
+      "background": [
+        146.7,
+        621.3,
+        146.7
+      ],
+      "part-1": [
+        512.2,
+        102.5,
+        53.4
+      ],
+      "part-2": [
+        512.4,
+        358.1,
+        103.6
+      ],
+      "part-3": [
+        393,
+        550.8,
+        37.7
+      ],
+      "part-4": [
+        629.6,
+        550.2,
+        37.9
+      ],
+      "part-5": [
+        586.4,
+        637.3,
+        38.5
+      ],
+      "part-6": [
+        436.7,
+        637.3,
+        38.4
+      ],
+      "part-7": [
+        511.7,
+        520.3,
+        39.7
+      ],
+      "part-8": [
+        705,
+        271.6,
+        21.6
+      ],
+      "part-9": [
+        320,
+        271.4,
+        21.6
+      ],
+      "part-10": [
+        717.6,
+        422.7,
+        21.3
+      ],
+      "part-11": [
+        307.6,
+        422.4,
+        21.5
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-christmas-pudding",
+    "version": 1,
+    "order": 33,
+    "pageId": "christmas-25",
+    "palette": [
+      "#A0643C",
+      "#FFF1C9",
+      "#FFC93C",
+      "#3DBE6B",
+      "#E8453C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 4,
+      "part-5": 4,
+      "part-6": 5,
+      "part-7": 5,
+      "background": 6
+    },
+    "preset": {
+      "part-8": "#FF6FB1",
+      "small-1": "#FF6FB1",
+      "small-2": "#A0643C",
+      "small-3": "#A0643C",
+      "small-4": "#FFF1C9"
+    },
+    "labels": {
+      "background": [
+        157.3,
+        157.3,
+        157.3
+      ],
+      "part-1": [
+        581.4,
+        587.6,
+        69.3
+      ],
+      "part-2": [
+        642,
+        265.2,
+        61.2
+      ],
+      "part-3": [
+        873.1,
+        586.9,
+        34
+      ],
+      "part-4": [
+        666,
+        118.4,
+        26
+      ],
+      "part-5": [
+        404.3,
+        162.6,
+        26.8
+      ],
+      "part-6": [
+        533.8,
+        190.9,
+        37.9
+      ],
+      "part-7": [
+        510.5,
+        518.2,
+        18.6
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-pickup-truck",
+    "version": 1,
+    "order": 34,
+    "pageId": "construction-pickup-truck",
+    "palette": [
+      "#E8453C",
+      "#CFE8FF",
+      "#9EA7B0",
+      "#FFC93C"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-6": 1,
+      "part-8": 1,
+      "part-2": 2,
+      "background": 2,
+      "part-3": 3,
+      "part-15": 3,
+      "part-14": 3,
+      "part-16": 3,
+      "part-17": 3,
+      "part-11": 4
+    },
+    "preset": {
+      "part-7": "#5A5F66",
+      "part-9": "#5A5F66",
+      "part-10": "#5A5F66",
+      "part-12": "#5A5F66",
+      "part-13": "#5A5F66",
+      "part-18": "#5A5F66",
+      "part-19": "#5A5F66",
+      "part-4": "#2A2733",
+      "part-5": "#2A2733",
+      "small-1": "#E8453C",
+      "small-2": "#FFC93C",
+      "small-3": "#2A2733"
+    },
+    "labels": {
+      "background": [
+        672,
+        160,
+        157.9
+      ],
+      "part-1": [
+        182.3,
+        399.9,
+        70.7
+      ],
+      "part-2": [
+        290.3,
+        244.3,
+        72.1
+      ],
+      "part-3": [
+        491.9,
+        406.5,
+        19.4
+      ],
+      "part-6": [
+        411.9,
+        530.9,
+        21.8
+      ],
+      "part-8": [
+        633.4,
+        491.4,
+        27.7
+      ],
+      "part-11": [
+        510.6,
+        536.6,
+        35.3
+      ],
+      "part-14": [
+        876.4,
+        492.7,
+        28.8
+      ],
+      "part-15": [
+        105.8,
+        533.2,
+        28.8
+      ],
+      "part-16": [
+        272.6,
+        558,
+        29.8
+      ],
+      "part-17": [
+        754.2,
+        558,
+        29.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-pterodactyl",
+    "version": 1,
+    "order": 35,
+    "pageId": "dino-18",
+    "palette": [
+      "#FF8A1F",
+      "#FFC93C",
+      "#FFF1C9",
+      "#FF6FB1",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-10": 2,
+      "part-6": 2,
+      "part-5": 2,
+      "part-2": 2,
+      "part-7": 2,
+      "part-9": 4,
+      "part-11": 4,
+      "part-4": 4,
+      "part-8": 4,
+      "part-3": 3,
+      "background": 5
+    },
+    "preset": {
+      "part-12": "#FF8A1F",
+      "small-1": "#E8453C",
+      "small-2": "#E8453C",
+      "small-3": "#2A2733"
+    },
+    "labels": {
+      "background": [
+        152,
+        613.3,
+        152
+      ],
+      "part-1": [
+        367.6,
+        238.7,
+        69.8
+      ],
+      "part-2": [
+        652.3,
+        450.1,
+        47.4
+      ],
+      "part-3": [
+        429.9,
+        579.2,
+        47.4
+      ],
+      "part-4": [
+        730.4,
+        387.9,
+        45.5
+      ],
+      "part-5": [
+        785.9,
+        310.7,
+        43.7
+      ],
+      "part-6": [
+        202.8,
+        340.2,
+        28.4
+      ],
+      "part-7": [
+        301.4,
+        391.3,
+        31.3
+      ],
+      "part-8": [
+        572.2,
+        479.3,
+        32.4
+      ],
+      "part-9": [
+        193.3,
+        265.5,
+        30.8
+      ],
+      "part-10": [
+        241,
+        231.3,
+        19.4
+      ],
+      "part-11": [
+        330.2,
+        503.8,
+        26.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-sleepy-t-rex",
+    "version": 1,
+    "order": 36,
+    "pageId": "dino-65",
+    "palette": [
+      "#3DBE6B",
+      "#FF8A1F",
+      "#FFC93C",
+      "#C7B8F5"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-5": 3,
+      "part-4": 3,
+      "part-2": 2,
+      "part-6": 2,
+      "background": 4
+    },
+    "preset": {
+      "part-3": "#FFF1C9",
+      "small-1": "#FFF1C9",
+      "small-2": "#FFF1C9",
+      "small-3": "#FFF1C9",
+      "small-4": "#FFF1C9",
+      "small-5": "#2A2733",
+      "small-6": "#2A2733"
+    },
+    "labels": {
+      "background": [
+        901.3,
+        181.3,
+        122.7
+      ],
+      "part-1": [
+        356.8,
+        262.7,
+        144
+      ],
+      "part-2": [
+        511.8,
+        117.7,
+        31
+      ],
+      "part-4": [
+        591.2,
+        209,
+        29.3
+      ],
+      "part-5": [
+        379.3,
+        86.2,
+        22.7
+      ],
+      "part-6": [
+        617.6,
+        312.1,
+        22
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-fruit-tart",
+    "version": 1,
+    "order": 37,
+    "pageId": "food-08",
+    "palette": [
+      "#E2B07A",
+      "#FFF1C9",
+      "#FFC93C",
+      "#E8453C",
+      "#3DBE6B",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-5": 3,
+      "part-4": 4,
+      "part-7": 4,
+      "part-6": 5,
+      "part-8": 5,
+      "part-9": 5,
+      "background": 6
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        890.7,
+        133.3,
+        132.6
+      ],
+      "part-1": [
+        526.1,
+        588.1,
+        79.1
+      ],
+      "part-2": [
+        366.6,
+        443.4,
+        55.8
+      ],
+      "part-3": [
+        301.4,
+        304.9,
+        55.8
+      ],
+      "part-4": [
+        562.7,
+        332.7,
+        67.4
+      ],
+      "part-5": [
+        694.4,
+        260.6,
+        48.4
+      ],
+      "part-6": [
+        471,
+        171.3,
+        44.7
+      ],
+      "part-7": [
+        852.3,
+        341.8,
+        41.8
+      ],
+      "part-8": [
+        190,
+        205.6,
+        27.5
+      ],
+      "part-9": [
+        250.3,
+        177.9,
+        22.6
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-fizzy-drink",
+    "version": 1,
+    "order": 38,
+    "pageId": "food-37",
+    "palette": [
+      "#FF6FB1",
+      "#FFF1C9",
+      "#FFC93C",
+      "#E8453C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-5": 4,
+      "background": 5
+    },
+    "preset": {
+      "part-4": "#E8453C"
+    },
+    "labels": {
+      "background": [
+        832,
+        544,
+        192
+      ],
+      "part-1": [
+        497.1,
+        468.6,
+        136.8
+      ],
+      "part-2": [
+        493.8,
+        172.6,
+        42.3
+      ],
+      "part-3": [
+        666.5,
+        284.1,
+        22.6
+      ],
+      "part-5": [
+        628.6,
+        82.4,
+        19
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-spooky-house",
+    "version": 1,
+    "order": 39,
+    "pageId": "halloween-13",
+    "palette": [
+      "#8A5CE6",
+      "#A0643C",
+      "#A8E06A",
+      "#FF8A1F",
+      "#FFC93C",
+      "#C7B8F5"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-4": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-5": 4,
+      "part-6": 4,
+      "part-7": 5,
+      "part-8": 5,
+      "part-9": 5,
+      "background": 6
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        872,
+        458.7,
+        150.4
+      ],
+      "part-1": [
+        454.7,
+        298.3,
+        60.4
+      ],
+      "part-2": [
+        558.9,
+        598.2,
+        67.1
+      ],
+      "part-3": [
+        720,
+        691,
+        25.8
+      ],
+      "part-4": [
+        342.8,
+        354.3,
+        28.9
+      ],
+      "part-5": [
+        348.4,
+        432.5,
+        38.7
+      ],
+      "part-6": [
+        339.8,
+        123.3,
+        37
+      ],
+      "part-7": [
+        345.9,
+        563.7,
+        28.7
+      ],
+      "part-8": [
+        556.9,
+        266.7,
+        28.8
+      ],
+      "part-9": [
+        355.7,
+        237.7,
+        18.3
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-pumpkin-ghost",
+    "version": 1,
+    "order": 40,
+    "pageId": "halloween-40",
+    "palette": [
+      "#C7B8F5",
+      "#FF8A1F",
+      "#8A5CE6",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "part-4": 2,
+      "part-5": 3,
+      "part-6": 3,
+      "background": 4
+    },
+    "preset": {
+      "small-1": "#3DBE6B",
+      "small-2": "#3DBE6B"
+    },
+    "labels": {
+      "background": [
+        861.3,
+        165.3,
+        162.7
+      ],
+      "part-1": [
+        506.6,
+        353.8,
+        91.7
+      ],
+      "part-2": [
+        544.4,
+        500.1,
+        45.1
+      ],
+      "part-3": [
+        712.4,
+        521.3,
+        33.9
+      ],
+      "part-4": [
+        311.8,
+        517.9,
+        33.8
+      ],
+      "part-5": [
+        291.7,
+        378.1,
+        20.8
+      ],
+      "part-6": [
+        731.8,
+        378.4,
+        21
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-buzzy-blob",
+    "version": 1,
+    "order": 41,
+    "pageId": "monster-23",
+    "palette": [
+      "#4CC9F0",
+      "#A8E06A",
+      "#FFC93C",
+      "#FF6FB1",
+      "#FF8A1F",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-7": 3,
+      "part-5": 5,
+      "part-8": 5,
+      "part-4": 4,
+      "part-6": 4,
+      "part-9": 6,
+      "background": 6
+    },
+    "preset": {
+      "part-10": "#FF6FB1",
+      "small-1": "#FFC93C",
+      "small-2": "#FF6FB1",
+      "small-3": "#FF6FB1"
+    },
+    "labels": {
+      "background": [
+        760,
+        130.7,
+        130.1
+      ],
+      "part-1": [
+        350.6,
+        608.2,
+        95.3
+      ],
+      "part-2": [
+        367.6,
+        347.3,
+        25.2
+      ],
+      "part-3": [
+        895.8,
+        306.4,
+        30.7
+      ],
+      "part-4": [
+        123.5,
+        299.3,
+        27.6
+      ],
+      "part-5": [
+        754.8,
+        497.8,
+        23
+      ],
+      "part-6": [
+        213.1,
+        484.6,
+        20.6
+      ],
+      "part-7": [
+        593.4,
+        90.4,
+        28.2
+      ],
+      "part-8": [
+        379.3,
+        76.2,
+        25.9
+      ],
+      "part-9": [
+        461.1,
+        355.3,
+        24.8
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-sleepy-blob",
+    "version": 1,
+    "order": 42,
+    "pageId": "monster-25",
+    "palette": [
+      "#3DBE6B",
+      "#FFC93C",
+      "#A8E06A",
+      "#FF8A1F",
+      "#C7B8F5"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-6": 4,
+      "part-7": 4,
+      "part-3": 3,
+      "part-4": 3,
+      "part-8": 3,
+      "background": 5
+    },
+    "preset": {
+      "part-5": "#E8453C",
+      "part-9": "#FF6FB1",
+      "part-10": "#FF6FB1",
+      "small-1": "#A8E06A",
+      "small-2": "#A8E06A"
+    },
+    "labels": {
+      "background": [
+        152,
+        152,
+        152
+      ],
+      "part-1": [
+        510.6,
+        594.9,
+        111
+      ],
+      "part-2": [
+        512,
+        106.1,
+        36.2
+      ],
+      "part-3": [
+        429.9,
+        352.2,
+        28.6
+      ],
+      "part-4": [
+        596.1,
+        352.2,
+        28.6
+      ],
+      "part-6": [
+        368,
+        112,
+        21.2
+      ],
+      "part-7": [
+        669,
+        115.1,
+        20.4
+      ],
+      "part-8": [
+        374.8,
+        203.4,
+        18.3
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-betta",
+    "version": 1,
+    "order": 43,
+    "pageId": "ocean-betta",
+    "palette": [
+      "#4CC9F0",
+      "#8A5CE6",
+      "#E8453C",
+      "#FF8A1F",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-3": 3,
+      "part-1": 1,
+      "part-2": 2,
+      "part-4": 2,
+      "part-5": 4,
+      "part-6": 4,
+      "background": 5
+    },
+    "preset": {
+      "small-1": "#FF8A1F"
+    },
+    "labels": {
+      "background": [
+        893.3,
+        130.7,
+        128.8
+      ],
+      "part-1": [
+        230.9,
+        476.2,
+        42.9
+      ],
+      "part-2": [
+        355.7,
+        658.9,
+        46.9
+      ],
+      "part-3": [
+        537.5,
+        344.9,
+        46.6
+      ],
+      "part-4": [
+        296,
+        160.1,
+        37.6
+      ],
+      "part-5": [
+        649.9,
+        489.1,
+        22.5
+      ],
+      "part-6": [
+        753.4,
+        507.7,
+        19.4
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clam-pearl",
+    "version": 1,
+    "order": 44,
+    "pageId": "ocean-pearl-clam",
+    "palette": [
+      "#C7B8F5",
+      "#FFF1C9",
+      "#FFB3D1",
+      "#FF6FB1",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-9": 4,
+      "part-6": 4,
+      "part-5": 4,
+      "part-10": 4,
+      "part-8": 3,
+      "part-4": 3,
+      "part-7": 3,
+      "part-3": 3,
+      "part-1": 1,
+      "part-2": 2,
+      "background": 5
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        901.3,
+        122.7,
+        122.3
+      ],
+      "part-1": [
+        364.4,
+        562.3,
+        56.2
+      ],
+      "part-2": [
+        508.9,
+        466.2,
+        106.1
+      ],
+      "part-3": [
+        403.6,
+        664,
+        36.1
+      ],
+      "part-4": [
+        513.6,
+        121.8,
+        71.4
+      ],
+      "part-5": [
+        652.5,
+        163.1,
+        61.6
+      ],
+      "part-6": [
+        373.2,
+        160.9,
+        62.2
+      ],
+      "part-7": [
+        752.6,
+        251.6,
+        56.6
+      ],
+      "part-8": [
+        272.9,
+        251.6,
+        57.2
+      ],
+      "part-9": [
+        233,
+        383.5,
+        51.6
+      ],
+      "part-10": [
+        789.1,
+        386.5,
+        50
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-earth",
+    "version": 1,
+    "order": 45,
+    "pageId": "orbit-earth",
+    "palette": [
+      "#4CC9F0",
+      "#3DBE6B",
+      "#C7B8F5"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "part-4": 2,
+      "background": 3
+    },
+    "preset": {
+      "small-1": "#3DBE6B",
+      "small-2": "#3DBE6B"
+    },
+    "labels": {
+      "background": [
+        906.7,
+        117.3,
+        117.3
+      ],
+      "part-1": [
+        512,
+        611.8,
+        106.6
+      ],
+      "part-2": [
+        739.7,
+        224.6,
+        68.9
+      ],
+      "part-3": [
+        660,
+        110.3,
+        26.6
+      ],
+      "part-4": [
+        400.3,
+        120.3,
+        28.9
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-uranus",
+    "version": 1,
+    "order": 46,
+    "pageId": "orbit-uranus",
+    "palette": [
+      "#4CC9F0",
+      "#FFC93C",
+      "#FF6FB1",
+      "#C7B8F5"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-4": 3,
+      "part-5": 3,
+      "part-6": 4,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        877.3,
+        621.3,
+        144.4
+      ],
+      "part-1": [
+        664.7,
+        252.4,
+        76.8
+      ],
+      "part-2": [
+        576.3,
+        602.8,
+        42.5
+      ],
+      "part-3": [
+        88.8,
+        509.6,
+        28.9
+      ],
+      "part-4": [
+        141.4,
+        486.3,
+        19.9
+      ],
+      "part-5": [
+        822.1,
+        296.6,
+        28.5
+      ],
+      "part-6": [
+        199.9,
+        468.9,
+        27.8
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-unicorn-wings",
+    "version": 1,
+    "order": 47,
+    "pageId": "unicorn-01",
+    "palette": [
+      "#FFB3D1",
+      "#4CC9F0",
+      "#FFC93C",
+      "#8A5CE6",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-9": 1,
+      "part-10": 1,
+      "part-5": 4,
+      "part-6": 4,
+      "part-8": 4,
+      "part-4": 4,
+      "part-2": 2,
+      "part-7": 2,
+      "part-3": 3,
+      "background": 5
+    },
+    "preset": {
+      "part-11": "#FFC93C",
+      "part-12": "#FFC93C",
+      "small-1": "#FFC93C",
+      "small-3": "#FFC93C",
+      "small-2": "#FFC93C",
+      "small-4": "#FFC93C",
+      "small-5": "#FFC93C",
+      "small-6": "#FFC93C",
+      "small-7": "#8A5CE6",
+      "small-8": "#FF6FB1"
+    },
+    "labels": {
+      "background": [
+        856,
+        216,
+        168
+      ],
+      "part-1": [
+        406.2,
+        464.5,
+        91.8
+      ],
+      "part-2": [
+        580.8,
+        312.2,
+        49
+      ],
+      "part-3": [
+        796.4,
+        553.9,
+        26.5
+      ],
+      "part-4": [
+        745.9,
+        453.4,
+        33.1
+      ],
+      "part-5": [
+        476.5,
+        218.8,
+        24.1
+      ],
+      "part-6": [
+        305.9,
+        159.9,
+        25.4
+      ],
+      "part-7": [
+        621.3,
+        164.5,
+        21.3
+      ],
+      "part-8": [
+        220,
+        193,
+        22.5
+      ],
+      "part-9": [
+        369.6,
+        644.5,
+        18.6
+      ],
+      "part-10": [
+        560.4,
+        644.5,
+        21.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-snowmobile",
+    "version": 1,
+    "order": 48,
+    "pageId": "vehicle-snowmobile-01",
+    "palette": [
+      "#FFC93C",
+      "#FFF1C9",
+      "#E8453C",
+      "#9EA7B0",
+      "#3B6FD8",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "background": 6,
+      "part-5": 6,
+      "sun": 1,
+      "small-1": 1,
+      "small-2": 1,
+      "small-3": 1,
+      "cloud": 2,
+      "snow": 2,
+      "part-1": 3,
+      "part-3": 5,
+      "part-2": 4,
+      "part-6": 4
+    },
+    "preset": {
+      "part-4": "#5A5F66",
+      "small-4": "#2A2733"
+    },
+    "labels": {
+      "background": [
+        650.7,
+        200,
+        198.7
+      ],
+      "sun": [
+        880,
+        100,
+        49.9
+      ],
+      "cloud": [
+        215.9,
+        112.4,
+        32.6
+      ],
+      "snow": [
+        919.3,
+        717.6,
+        71.1
+      ],
+      "part-1": [
+        427,
+        524.9,
+        98.4
+      ],
+      "part-2": [
+        634,
+        653.6,
+        29.2
+      ],
+      "part-3": [
+        709.7,
+        497.6,
+        33.5
+      ],
+      "part-5": [
+        396.3,
+        390.8,
+        25.9
+      ],
+      "part-6": [
+        328.7,
+        634.7,
+        23
+      ],
+      "small-1": [
+        690.2,
+        635.4,
+        19.2
+      ],
+      "small-2": [
+        802.8,
+        635.3,
+        19
+      ],
+      "small-3": [
+        578.5,
+        635.5,
+        18.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-speedboat",
+    "version": 1,
+    "order": 49,
+    "pageId": "vehicle-speedboat-01",
+    "palette": [
+      "#FFC93C",
+      "#FFF1C9",
+      "#4CC9F0",
+      "#E8453C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "background": 5,
+      "part-3": 5,
+      "part-4": 5,
+      "sun": 1,
+      "part-2": 1,
+      "cloud": 2,
+      "cloud-small": 2,
+      "sea": 3,
+      "part-1": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        320,
+        253.3,
+        172.9
+      ],
+      "sun": [
+        140,
+        120,
+        49.9
+      ],
+      "cloud": [
+        829.7,
+        130.9,
+        39.6
+      ],
+      "cloud-small": [
+        487.8,
+        91.5,
+        21
+      ],
+      "sea": [
+        836.2,
+        671.2,
+        118.8
+      ],
+      "part-1": [
+        645.2,
+        555.8,
+        52
+      ],
+      "part-2": [
+        451.5,
+        491.9,
+        22.2
+      ],
+      "part-3": [
+        489.9,
+        429,
+        25.3
+      ],
+      "part-4": [
+        581.1,
+        419.6,
+        26.3
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-flamingo-love",
+    "version": 1,
+    "order": 50,
+    "pageId": "bird-flamingo-love",
+    "palette": [
+      "#FF6FB1",
+      "#FFB3D1",
+      "#FFF1C9",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "small-1": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-4": "#E8453C",
+      "small-6": "#E8453C",
+      "part-5": "#FF6FB1",
+      "part-6": "#FF6FB1",
+      "small-3": "#FF6FB1",
+      "small-2": "#FF6FB1",
+      "small-4": "#8A5CE6",
+      "small-5": "#8A5CE6",
+      "small-7": "#8A5CE6"
+    },
+    "labels": {
+      "background": [
+        866.7,
+        266.7,
+        156.6
+      ],
+      "part-1": [
+        664.6,
+        381.2,
+        58.8
+      ],
+      "part-2": [
+        376,
+        144.4,
+        42.9
+      ],
+      "part-3": [
+        337.8,
+        376.3,
+        50.7
+      ],
+      "small-1": [
+        528.9,
+        194.9,
+        20.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-flower-birdie",
+    "version": 1,
+    "order": 51,
+    "pageId": "bird-flower-birdie",
+    "palette": [
+      "#4CC9F0",
+      "#3B6FD8",
+      "#FFC93C",
+      "#FF6FB1",
+      "#FF8A1F",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-4": 2,
+      "part-5": 2,
+      "part-3": 3,
+      "small-1": 4,
+      "small-2": 4,
+      "small-7": 4,
+      "small-8": 4,
+      "small-3": 5,
+      "background": 6
+    },
+    "preset": {
+      "part-6": "#FF6FB1",
+      "small-4": "#FF8A1F",
+      "small-5": "#FF8A1F",
+      "small-6": "#E8453C"
+    },
+    "labels": {
+      "background": [
+        872,
+        224,
+        150.6
+      ],
+      "part-1": [
+        400.2,
+        487.8,
+        67.8
+      ],
+      "part-2": [
+        427.7,
+        199.9,
+        81.5
+      ],
+      "part-3": [
+        571.5,
+        153.8,
+        28.9
+      ],
+      "part-4": [
+        668.1,
+        538.2,
+        46.6
+      ],
+      "part-5": [
+        266,
+        520.8,
+        30.9
+      ],
+      "small-1": [
+        771.1,
+        478.1,
+        21.6
+      ],
+      "small-2": [
+        809.3,
+        509.5,
+        20.1
+      ],
+      "small-3": [
+        465,
+        385.1,
+        18.1
+      ],
+      "small-7": [
+        619.3,
+        438.8,
+        20.8
+      ],
+      "small-8": [
+        320.7,
+        426.8,
+        21.3
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-kissing-doves",
+    "version": 1,
+    "order": 52,
+    "pageId": "bird-kissing-doves",
+    "palette": [
+      "#4CC9F0",
+      "#FF6FB1",
+      "#FFC93C",
+      "#C7B8F5",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-7": 2,
+      "part-3": 3,
+      "part-5": 3,
+      "part-4": 4,
+      "part-6": 4,
+      "background": 5
+    },
+    "preset": {
+      "small-1": "#FF8A1F",
+      "small-2": "#FF8A1F",
+      "small-3": "#FF8A1F",
+      "small-4": "#FF8A1F",
+      "small-5": "#FF8A1F",
+      "small-6": "#FF8A1F",
+      "small-7": "#FF8A1F",
+      "small-8": "#FF8A1F",
+      "small-9": "#FFB3D1",
+      "small-10": "#FFB3D1"
+    },
+    "labels": {
+      "background": [
+        880,
+        146.7,
+        144
+      ],
+      "part-1": [
+        376.8,
+        454,
+        91.6
+      ],
+      "part-2": [
+        589.8,
+        473.5,
+        64.6
+      ],
+      "part-3": [
+        216.1,
+        322,
+        69.8
+      ],
+      "part-4": [
+        734.4,
+        474,
+        65.6
+      ],
+      "part-5": [
+        835.9,
+        644.2,
+        30.1
+      ],
+      "part-6": [
+        826.6,
+        572.3,
+        32.3
+      ],
+      "part-7": [
+        872.3,
+        520.1,
+        26.5
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-mama-duck",
+    "version": 1,
+    "order": 53,
+    "pageId": "bird-mama-duck",
+    "palette": [
+      "#FFC93C",
+      "#FF8A1F",
+      "#FF6FB1",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 1,
+      "part-8": 2,
+      "part-4": 2,
+      "part-5": 2,
+      "part-6": 3,
+      "part-7": 3,
+      "small-1": 3,
+      "small-2": 3,
+      "background": 4
+    },
+    "preset": {
+      "small-3": "#FF8A1F",
+      "small-4": "#FF8A1F"
+    },
+    "labels": {
+      "background": [
+        856,
+        170.7,
+        168
+      ],
+      "part-1": [
+        507.8,
+        538,
+        88.7
+      ],
+      "part-2": [
+        340.6,
+        407.6,
+        51.5
+      ],
+      "part-3": [
+        680.3,
+        407.9,
+        51.5
+      ],
+      "part-4": [
+        784.2,
+        553.7,
+        36.6
+      ],
+      "part-5": [
+        237.1,
+        553.6,
+        34
+      ],
+      "part-6": [
+        608.4,
+        684.3,
+        30.7
+      ],
+      "part-7": [
+        409.7,
+        684,
+        30.7
+      ],
+      "small-1": [
+        325.5,
+        697.5,
+        22.8
+      ],
+      "small-2": [
+        692.2,
+        697.5,
+        22.7
+      ],
+      "part-8": [
+        515.4,
+        343.8,
+        31.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-mother-hen",
+    "version": 1,
+    "order": 54,
+    "pageId": "bird-mother-hen",
+    "palette": [
+      "#E2B07A",
+      "#FFF1C9",
+      "#FFC93C",
+      "#E8453C",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "part-5": 3,
+      "part-6": 4,
+      "part-7": 4,
+      "background": 5
+    },
+    "preset": {
+      "small-1": "#FFC93C",
+      "small-2": "#FFC93C",
+      "small-3": "#FF8A1F",
+      "small-4": "#FF8A1F",
+      "small-5": "#FF8A1F",
+      "small-6": "#FF8A1F"
+    },
+    "labels": {
+      "background": [
+        181.3,
+        181.3,
+        180.5
+      ],
+      "part-1": [
+        218.3,
+        523.1,
+        48.7
+      ],
+      "part-2": [
+        455,
+        188.2,
+        57.2
+      ],
+      "part-3": [
+        513.5,
+        652.9,
+        53.3
+      ],
+      "part-4": [
+        370.6,
+        647,
+        50.1
+      ],
+      "part-5": [
+        655.2,
+        649.3,
+        49.3
+      ],
+      "part-6": [
+        540.2,
+        136.9,
+        33.2
+      ],
+      "part-7": [
+        527.4,
+        365.9,
+        21.6
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-sleepy-lovebirds",
+    "version": 1,
+    "order": 55,
+    "pageId": "bird-sleepy-lovebirds",
+    "palette": [
+      "#4CC9F0",
+      "#3DBE6B",
+      "#FFC93C",
+      "#C7B8F5",
+      "#FF6FB1",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-5": 1,
+      "part-6": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 4,
+      "part-7": 5,
+      "background": 6
+    },
+    "preset": {
+      "small-1": "#FF8A1F",
+      "small-2": "#FF8A1F",
+      "small-3": "#FF8A1F",
+      "small-4": "#FF8A1F",
+      "part-8": "#E8453C"
+    },
+    "labels": {
+      "background": [
+        866.7,
+        157.3,
+        155
+      ],
+      "part-1": [
+        383.6,
+        321.4,
+        66.6
+      ],
+      "part-2": [
+        579.2,
+        597.6,
+        83.8
+      ],
+      "part-3": [
+        598.8,
+        266.4,
+        88.3
+      ],
+      "part-4": [
+        272.8,
+        560.7,
+        104.9
+      ],
+      "part-5": [
+        110.6,
+        504.6,
+        30.6
+      ],
+      "part-6": [
+        892.5,
+        634.3,
+        26
+      ],
+      "part-7": [
+        431.3,
+        616.6,
+        30.2
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-hand-bell",
+    "version": 1,
+    "order": 56,
+    "pageId": "music-hand-bell",
+    "palette": [
+      "#FFC93C",
+      "#E8453C",
+      "#FF8A1F",
+      "#E2B07A",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 4,
+      "part-5": 4,
+      "background": 5
+    },
+    "preset": {
+      "part-7": "#FFF1C9",
+      "part-6": "#C7B8F5"
+    },
+    "labels": {
+      "background": [
+        226.7,
+        226.7,
+        226.6
+      ],
+      "part-1": [
+        499,
+        453.8,
+        114.9
+      ],
+      "part-2": [
+        511.3,
+        123.3,
+        50.8
+      ],
+      "part-3": [
+        499.6,
+        604.1,
+        24
+      ],
+      "part-4": [
+        435.6,
+        668.5,
+        27.5
+      ],
+      "part-5": [
+        588.5,
+        668.7,
+        27.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-maracas",
+    "version": 1,
+    "order": 57,
+    "pageId": "music-maracas",
+    "palette": [
+      "#FF6FB1",
+      "#FFC93C",
+      "#3DBE6B",
+      "#4CC9F0",
+      "#E2B07A",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-8": 1,
+      "part-10": 1,
+      "part-1": 2,
+      "part-4": 2,
+      "part-3": 3,
+      "part-2": 3,
+      "part-9": 4,
+      "part-7": 4,
+      "part-5": 5,
+      "part-6": 5,
+      "background": 6
+    },
+    "preset": {
+      "part-11": "#FF8A1F",
+      "part-12": "#FF8A1F"
+    },
+    "labels": {
+      "background": [
+        832,
+        576,
+        191.9
+      ],
+      "part-1": [
+        315.2,
+        194.8,
+        38.9
+      ],
+      "part-2": [
+        792.3,
+        223.1,
+        38
+      ],
+      "part-3": [
+        380.1,
+        258.3,
+        38.1
+      ],
+      "part-4": [
+        638.4,
+        256.8,
+        37.9
+      ],
+      "part-5": [
+        432.1,
+        645.8,
+        38.8
+      ],
+      "part-6": [
+        569.8,
+        643.4,
+        38.5
+      ],
+      "part-7": [
+        738.6,
+        107.5,
+        46.7
+      ],
+      "part-8": [
+        294.4,
+        101,
+        46.7
+      ],
+      "part-9": [
+        359.7,
+        359.2,
+        43.6
+      ],
+      "part-10": [
+        655.4,
+        359.2,
+        43
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-note",
+    "version": 1,
+    "order": 58,
+    "pageId": "music-note",
+    "palette": [
+      "#FF6FB1",
+      "#4CC9F0",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "background": 3
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        261.3,
+        261.3,
+        260.4
+      ],
+      "part-1": [
+        413.3,
+        621.7,
+        85.5
+      ],
+      "part-2": [
+        591.7,
+        197.7,
+        57.5
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-headphones",
+    "version": 1,
+    "order": 59,
+    "pageId": "music-headphones",
+    "palette": [
+      "#FF6FB1",
+      "#4CC9F0",
+      "#C7B8F5",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-5": 2,
+      "part-4": 2,
+      "part-3": 3,
+      "part-2": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-8": "#E2B07A",
+      "part-9": "#E2B07A",
+      "part-7": "#FFC93C",
+      "part-6": "#FFC93C"
+    },
+    "labels": {
+      "background": [
+        512,
+        301.3,
+        193.3
+      ],
+      "part-1": [
+        446.5,
+        83.1,
+        22
+      ],
+      "part-2": [
+        692.1,
+        552.2,
+        41.7
+      ],
+      "part-3": [
+        322.8,
+        462.3,
+        41
+      ],
+      "part-4": [
+        813.2,
+        605.2,
+        29.1
+      ],
+      "part-5": [
+        213.6,
+        619.4,
+        28.6
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-radio",
+    "version": 1,
+    "order": 60,
+    "pageId": "music-radio",
+    "palette": [
+      "#E8453C",
+      "#FFF1C9",
+      "#3DBE6B",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-7": 3,
+      "part-8": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-9": "#FF6FB1",
+      "part-10": "#E2B07A",
+      "part-11": "#E2B07A",
+      "small-1": "#E2B07A",
+      "small-2": "#E8453C",
+      "part-3": "#FFC93C",
+      "part-4": "#FFC93C",
+      "part-5": "#FFC93C",
+      "part-6": "#FFC93C"
+    },
+    "labels": {
+      "background": [
+        901.3,
+        125.3,
+        122.7
+      ],
+      "part-1": [
+        558.5,
+        623.1,
+        57.6
+      ],
+      "part-2": [
+        678.2,
+        453.1,
+        42.8
+      ],
+      "part-7": [
+        769.3,
+        589.3,
+        23
+      ],
+      "part-8": [
+        643,
+        589.3,
+        23
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-drum",
+    "version": 1,
+    "order": 61,
+    "pageId": "music-drum",
+    "palette": [
+      "#E8453C",
+      "#FFF1C9",
+      "#FFC93C",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-2": 1,
+      "part-3": 1,
+      "part-4": 1,
+      "part-1": 2,
+      "part-5": 3,
+      "part-6": 3,
+      "part-9": 3,
+      "part-10": 3,
+      "part-11": 3,
+      "part-12": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-13": "#FF6FB1",
+      "part-14": "#FF6FB1",
+      "part-16": "#C7B8F5",
+      "part-17": "#C7B8F5",
+      "part-18": "#C7B8F5",
+      "part-19": "#C7B8F5",
+      "part-15": "#E2B07A",
+      "part-7": "#E2B07A",
+      "part-8": "#E2B07A"
+    },
+    "labels": {
+      "background": [
+        912,
+        173.3,
+        112
+      ],
+      "part-1": [
+        511.7,
+        342.2,
+        73
+      ],
+      "part-2": [
+        507.1,
+        570.5,
+        92.2
+      ],
+      "part-3": [
+        775.4,
+        555.5,
+        67.2
+      ],
+      "part-4": [
+        238.9,
+        559.5,
+        61.6
+      ],
+      "part-5": [
+        508,
+        694.2,
+        21.1
+      ],
+      "part-6": [
+        366.7,
+        439.4,
+        20.4
+      ],
+      "part-9": [
+        719.8,
+        427.8,
+        20.2
+      ],
+      "part-10": [
+        725.3,
+        673.9,
+        20.2
+      ],
+      "part-11": [
+        271,
+        668.3,
+        20.2
+      ],
+      "part-12": [
+        264,
+        419.2,
+        19.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-music-microphone",
+    "version": 1,
+    "order": 62,
+    "pageId": "music-microphone",
+    "palette": [
+      "#4CC9F0",
+      "#FFC93C",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 2,
+      "background": 3
+    },
+    "preset": {
+      "part-6": "#E8453C",
+      "part-5": "#FF6FB1",
+      "part-4": "#FF6FB1"
+    },
+    "labels": {
+      "background": [
+        800,
+        544,
+        223.3
+      ],
+      "part-1": [
+        511.5,
+        520.5,
+        55.1
+      ],
+      "part-2": [
+        508.4,
+        103.2,
+        50.8
+      ],
+      "part-3": [
+        542.7,
+        239,
+        35.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-backpack",
+    "version": 1,
+    "order": 63,
+    "pageId": "school-backpack",
+    "palette": [
+      "#E8453C",
+      "#4CC9F0",
+      "#FFC93C",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-5": "#FF6FB1",
+      "part-6": "#FFC93C",
+      "part-7": "#C7B8F5",
+      "part-8": "#E2B07A"
+    },
+    "labels": {
+      "background": [
+        850.7,
+        173.3,
+        171.1
+      ],
+      "part-1": [
+        449.7,
+        260.4,
+        128.1
+      ],
+      "part-2": [
+        400.3,
+        583.9,
+        87.7
+      ],
+      "part-3": [
+        763,
+        590.5,
+        28.3
+      ],
+      "part-4": [
+        686.2,
+        631.4,
+        30.3
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-crayon",
+    "version": 1,
+    "order": 64,
+    "pageId": "school-crayon",
+    "palette": [
+      "#4CC9F0",
+      "#FFF1C9",
+      "#FFC93C",
+      "#FFB3D1"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-6": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-4": "#FF6FB1",
+      "part-5": "#FF6FB1"
+    },
+    "labels": {
+      "background": [
+        234.7,
+        234.7,
+        233.3
+      ],
+      "part-1": [
+        387,
+        537.5,
+        62.3
+      ],
+      "part-2": [
+        505.4,
+        399.8,
+        36.1
+      ],
+      "part-3": [
+        722.6,
+        126.3,
+        40.9
+      ],
+      "part-6": [
+        289.3,
+        667.9,
+        29.2
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-glue",
+    "version": 1,
+    "order": 65,
+    "pageId": "school-glue",
+    "palette": [
+      "#FFF1C9",
+      "#4CC9F0",
+      "#FF8A1F",
+      "#CFE8FF"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-4": "#FF8A1F"
+    },
+    "labels": {
+      "background": [
+        210.7,
+        210.7,
+        210.7
+      ],
+      "part-1": [
+        598.7,
+        322.3,
+        53.1
+      ],
+      "part-2": [
+        500.8,
+        495.7,
+        97.2
+      ],
+      "part-3": [
+        596.9,
+        210.4,
+        39.4
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-lunchbox",
+    "version": 1,
+    "order": 66,
+    "pageId": "school-lunchbox",
+    "palette": [
+      "#E8453C",
+      "#4CC9F0",
+      "#FFC93C",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {
+      "part-4": "#CFF5E7",
+      "part-5": "#FFC93C",
+      "part-6": "#FFC93C",
+      "part-7": "#C7B8F5"
+    },
+    "labels": {
+      "background": [
+        104,
+        104,
+        104
+      ],
+      "part-1": [
+        336.4,
+        557.4,
+        159.5
+      ],
+      "part-2": [
+        391.1,
+        250.3,
+        83.8
+      ],
+      "part-3": [
+        359.4,
+        99.6,
+        19.6
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-magnifier",
+    "version": 1,
+    "order": 67,
+    "pageId": "school-magnifier",
+    "palette": [
+      "#CFE8FF",
+      "#E8453C",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-2": 1,
+      "part-3": 2,
+      "background": 3
+    },
+    "preset": {
+      "part-4": "#FFC93C",
+      "part-1": "#4CC9F0"
+    },
+    "labels": {
+      "background": [
+        832,
+        368,
+        191.2
+      ],
+      "part-2": [
+        425.8,
+        267.1,
+        170.7
+      ],
+      "part-3": [
+        758.4,
+        658.6,
+        39.7
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-paintbrush",
+    "version": 1,
+    "order": 68,
+    "pageId": "school-paintbrush",
+    "palette": [
+      "#FFC93C",
+      "#E8453C",
+      "#C7B8F5",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        245.3,
+        245.3,
+        242.9
+      ],
+      "part-1": [
+        522.7,
+        388,
+        53.2
+      ],
+      "part-2": [
+        341.2,
+        602,
+        80
+      ],
+      "part-3": [
+        446.6,
+        476.8,
+        45
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-school-palette",
+    "version": 1,
+    "order": 69,
+    "pageId": "school-palette",
+    "palette": [
+      "#E2B07A",
+      "#E8453C",
+      "#FFC93C",
+      "#4CC9F0",
+      "#FF6FB1",
+      "#3DBE6B"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 4,
+      "part-5": 5,
+      "part-6": 6
+    },
+    "preset": {
+      "background": "#FFF1C9"
+    },
+    "labels": {
+      "part-1": [
+        499,
+        380.2,
+        149.8
+      ],
+      "part-2": [
+        709.6,
+        501.4,
+        45.9
+      ],
+      "part-3": [
+        274.9,
+        423.4,
+        45
+      ],
+      "part-4": [
+        337.3,
+        249.1,
+        44.8
+      ],
+      "part-5": [
+        506.7,
+        175.2,
+        44.8
+      ],
+      "part-6": [
+        405.2,
+        563,
+        44.6
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-dress",
+    "version": 1,
+    "order": 70,
+    "pageId": "clothes-dress",
+    "palette": [
+      "#FF6FB1",
+      "#C7B8F5",
+      "#FFC93C",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        904,
+        314.7,
+        118.1
+      ],
+      "part-1": [
+        652.6,
+        526.8,
+        156.3
+      ],
+      "part-2": [
+        622.8,
+        188.5,
+        77.1
+      ],
+      "part-3": [
+        779.6,
+        156.5,
+        70.2
+      ],
+      "part-4": [
+        249.5,
+        159.4,
+        67.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-beanie",
+    "version": 1,
+    "order": 71,
+    "pageId": "clothes-beanie",
+    "palette": [
+      "#4CC9F0",
+      "#E8453C",
+      "#FFC93C",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        858.7,
+        165.3,
+        165.3
+      ],
+      "part-1": [
+        516.3,
+        380,
+        181
+      ],
+      "part-2": [
+        504.7,
+        641.4,
+        70.6
+      ],
+      "part-3": [
+        514.9,
+        121.2,
+        67.3
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-sun-hat",
+    "version": 1,
+    "order": 72,
+    "pageId": "clothes-sun-hat",
+    "palette": [
+      "#FFC93C",
+      "#FF6FB1",
+      "#4CC9F0",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        149.3,
+        149.3,
+        149.3
+      ],
+      "part-1": [
+        531.1,
+        573,
+        94.2
+      ],
+      "part-2": [
+        505.5,
+        240.8,
+        142
+      ],
+      "part-3": [
+        511.2,
+        431.9,
+        37.2
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-headband",
+    "version": 1,
+    "order": 73,
+    "pageId": "clothes-headband",
+    "palette": [
+      "#FF6FB1",
+      "#FFC93C",
+      "#C7B8F5",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-5": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        501.3,
+        520,
+        247.4
+      ],
+      "part-1": [
+        358.9,
+        224.2,
+        70.2
+      ],
+      "part-2": [
+        673.3,
+        224.8,
+        69.4
+      ],
+      "part-3": [
+        263.6,
+        300.7,
+        33.3
+      ],
+      "part-4": [
+        767.4,
+        308.6,
+        33.1
+      ],
+      "part-5": [
+        516.3,
+        187.3,
+        44.1
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-bow-tie",
+    "version": 1,
+    "order": 74,
+    "pageId": "clothes-bow-tie",
+    "palette": [
+      "#E8453C",
+      "#FFC93C",
+      "#4CC9F0",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-4": 3,
+      "part-5": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        490.7,
+        616,
+        152
+      ],
+      "part-1": [
+        279,
+        326.4,
+        84.9
+      ],
+      "part-2": [
+        744.1,
+        328,
+        85.1
+      ],
+      "part-3": [
+        510.8,
+        381,
+        58.1
+      ],
+      "part-4": [
+        901,
+        387.4,
+        58
+      ],
+      "part-5": [
+        118.5,
+        386.9,
+        57.9
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-mittens",
+    "version": 1,
+    "order": 75,
+    "pageId": "clothes-mittens",
+    "palette": [
+      "#E8453C",
+      "#4CC9F0",
+      "#FFC93C",
+      "#FFF1C9"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "part-5": 3,
+      "part-6": 3,
+      "part-7": 3,
+      "part-8": 3,
+      "part-9": 3,
+      "part-10": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        512,
+        128,
+        128
+      ],
+      "part-1": [
+        233.2,
+        406.2,
+        158.2
+      ],
+      "part-2": [
+        797.3,
+        241.3,
+        159.9
+      ],
+      "part-3": [
+        294.4,
+        614.8,
+        36.9
+      ],
+      "part-4": [
+        741.1,
+        614.5,
+        36.9
+      ],
+      "part-5": [
+        215.6,
+        616,
+        37.8
+      ],
+      "part-6": [
+        818.2,
+        619.2,
+        36.4
+      ],
+      "part-7": [
+        136.2,
+        625,
+        38.2
+      ],
+      "part-8": [
+        662.4,
+        634.2,
+        37.5
+      ],
+      "part-9": [
+        372.2,
+        620.1,
+        37
+      ],
+      "part-10": [
+        894.9,
+        631,
+        35.8
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-clothes-booties",
+    "version": 1,
+    "order": 76,
+    "pageId": "clothes-booties",
+    "palette": [
+      "#FFB3D1",
+      "#FFF1C9",
+      "#C7B8F5",
+      "#CFF5E7"
+    ],
+    "parts": {
+      "part-1": 1,
+      "part-2": 1,
+      "part-3": 2,
+      "part-4": 2,
+      "part-5": 3,
+      "part-6": 3,
+      "background": 4
+    },
+    "preset": {},
+    "labels": {
+      "background": [
+        114.7,
+        114.7,
+        114.7
+      ],
+      "part-1": [
+        609.6,
+        557.3,
+        155.2
+      ],
+      "part-2": [
+        295.3,
+        431.6,
+        151.5
+      ],
+      "part-3": [
+        675.8,
+        347.6,
+        49.9
+      ],
+      "part-4": [
+        376.4,
+        217.8,
+        49.9
+      ],
+      "part-5": [
+        708.9,
+        236.5,
+        51.9
+      ],
+      "part-6": [
+        389.1,
+        108.2,
+        51
+      ]
+    }
+  }
+]

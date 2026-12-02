@@ -1,0 +1,212 @@
+import * as Haptics from 'expo-haptics';
+import { router } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
+
+import type { NumberItem } from '@/content/schema/number';
+import type { ColoringPage } from '@/content/schema/page';
+import { displayFills, isNumberPictureDone, referenceFills, savedLabels } from '@/engine/colorByNumber/colorByNumber';
+import { canUndo, isBlank } from '@/engine/coloring/history';
+import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
+import { popStars } from '@/features/coloring/celebrationStars';
+import { ColoringCanvas } from '@/features/coloring/ColoringCanvas';
+import { ConfettiLayer } from '@/features/coloring/Confetti';
+import { ResetSheet } from '@/features/coloring/ResetSheet';
+import { useColoringSession } from '@/features/coloring/useColoringSession';
+import { PageThumbnail } from '@/render/PageThumbnail';
+import { IconButton } from '@/ui/IconButton';
+import { RainbowTitle } from '@/ui/RainbowTitle';
+import { Screen } from '@/ui/Screen';
+import { colors, radius, roundedFont, shadow, size } from '@/ui/tokens';
+
+import { NumberLabels } from './NumberLabels';
+
+const TOP_BUTTON = size.touchPrimary;
+const PAINT = 76;
+const POP_MS = 1000;
+
+// Most iPads have no haptic engine; the calls are harmless there.
+const haptic = {
+  light: () => void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}),
+  success: () => void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}),
+};
+
+/** Where a Color by Number picture's colouring is saved: apart from the same page's free colouring. */
+export const numberSaveId = (item: NumberItem) => `number:${item.id}`;
+
+let nextKey = 1;
+
+/**
+ * Color by Number (docs/UX.md): tap to fill with one of a few numbered plain paints. The parts with the picked number
+ * glow with a pale tint of it; a wrong colour still fills (no grading); finishing every part plays the confetti and
+ * shows the child's picture beside the reference.
+ */
+export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringPage }) {
+  const { state, dispatch, ready } = useColoringSession(page, numberSaveId(item));
+  const [picked, setPicked] = useState(1);
+  const [pops, setPops] = useState<Celebration[]>([]);
+  const [confetti, setConfetti] = useState<number | null>(null);
+  const [finished, setFinished] = useState(false);
+  const [showReference, setShowReference] = useState(false);
+  const [confirmingReset, setConfirmingReset] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  // Worked out when the picture was added (searching the shapes here took seconds on an iPad).
+  const labels = useMemo(() => savedLabels(item), [item]);
+  const reference = useMemo(() => referenceFills(item), [item]);
+  const shown = useMemo(() => displayFills(item, state.fills, picked), [item, state.fills, picked]);
+  const donePop = useCallback((key: number) => setPops((p) => p.filter((c) => c.key !== key)), []);
+  const doneConfetti = useCallback(() => setConfetti(null), []);
+
+  const onRegionTap = (regionId: string, at: { x: number; y: number }) => {
+    // Preset parts (eyes, dots) are already coloured; only numbered parts take paint.
+    if (item.parts[regionId] === undefined) return;
+    const fill = { type: 'solid' as const, color: item.palette[picked - 1]! };
+    const before = state.fills;
+    dispatch({ type: 'fill', regionId, fill });
+    setPops((p) => [...p, { key: nextKey++, stars: popStars(at.x, at.y, reduceMotion, fill), duration: POP_MS }]);
+    // Only the child's own fill that completes the picture celebrates, never load, undo or redo.
+    if (!isNumberPictureDone(item, before) && isNumberPictureDone(item, { ...before, [regionId]: fill })) {
+      if (!reduceMotion) setConfetti(nextKey++);
+      setFinished(true);
+      haptic.success();
+    } else {
+      haptic.light();
+    }
+  };
+
+  return (
+    <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+      <View style={styles.topBar}>
+        <IconButton icon="back" tone="blue" accessibilityLabel="Back" diameter={TOP_BUTTON} onPress={() => router.dismissTo('/numbers')} />
+        <View style={styles.title}>
+          <RainbowTitle title={page.title} subtitle="Color by number" />
+        </View>
+        <View style={styles.topActions}>
+          <IconButton icon="undo" tone="orange" diameter={TOP_BUTTON} accessibilityLabel="Undo" disabled={!canUndo(state)} onPress={() => dispatch({ type: 'undo' })} />
+          <IconButton icon="reset" tone="teal" diameter={TOP_BUTTON} accessibilityLabel="Start over" disabled={isBlank(state)} onPress={() => setConfirmingReset(true)} />
+        </View>
+      </View>
+      <View style={styles.body}>
+        <View style={styles.canvasCard}>
+          <ColoringCanvas
+            page={page}
+            fills={shown}
+            strokes={[]}
+            enabled={ready}
+            brush={null}
+            eraser={false}
+            onRegionTap={onRegionTap}
+            onStroke={() => {}}
+            overlay={<NumberLabels item={item} labels={labels} fills={state.fills} />}
+          />
+          <CelebrationLayer items={pops} onDone={donePop} />
+        </View>
+        <View style={styles.side}>
+          {/* The finished picture to copy; a tap shows it big. */}
+          <Pressable accessibilityRole="button" accessibilityLabel="Show the picture big" onPress={() => setShowReference(true)} style={styles.referenceCard}>
+            <PageThumbnail page={page} fills={reference} fit="content" style={styles.referenceThumb} />
+          </Pressable>
+          <View style={styles.paints}>
+            {item.palette.map((color, i) => {
+              const n = i + 1;
+              const on = n === picked;
+              return (
+                <Pressable
+                  key={n}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Paint number ${n}`}
+                  accessibilityState={{ selected: on }}
+                  onPress={() => {
+                    setPicked(n);
+                    haptic.light();
+                  }}
+                  style={[styles.paint, { backgroundColor: color }, on && styles.paintOn]}
+                >
+                  <OutlinedNumber n={n} />
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+        {showReference && (
+          <Pressable accessibilityLabel="Close the big picture" onPress={() => setShowReference(false)} style={[StyleSheet.absoluteFill, styles.backdrop]}>
+            <View style={styles.bigCard}>
+              <PageThumbnail page={page} fills={reference} fit="content" style={styles.bigThumb} />
+            </View>
+          </Pressable>
+        )}
+        {finished && (
+          // Their picture beside the reference: a happy ending whatever colours they used (no grading, docs/UX.md).
+          <View style={[StyleSheet.absoluteFill, styles.backdrop]}>
+            <View style={styles.finishCard}>
+              <View style={styles.finishPictures}>
+                <PageThumbnail page={page} fills={displayFills(item, state.fills, null)} fit="content" style={styles.finishThumb} />
+                <PageThumbnail page={page} fills={reference} fit="content" style={styles.finishThumb} />
+              </View>
+              <IconButton icon="check" tone="green" accessibilityLabel="All done" diameter={120} onPress={() => router.dismissTo('/numbers')} />
+            </View>
+          </View>
+        )}
+      </View>
+      <ResetSheet
+        visible={confirmingReset}
+        page={page}
+        onCancel={() => setConfirmingReset(false)}
+        onConfirm={() => {
+          dispatch({ type: 'reset' });
+          setFinished(false);
+          setConfirmingReset(false);
+        }}
+      />
+    </Screen>
+  );
+}
+
+/** Offsets for the outline copies, in points: a thin ring of ink all round. */
+const OUTLINE = [-2, 0, 2].flatMap((x) => [-2, 0, 2].map((y) => ({ x, y }))).filter((o) => o.x !== 0 || o.y !== 0);
+
+/** A paint's number: white with a thin ink outline, the same on every colour, light or dark (owner 2026-11-26). */
+function OutlinedNumber({ n }: { n: number }) {
+  return (
+    <View accessible={false}>
+      {OUTLINE.map((o, i) => (
+        <Text key={i} style={[styles.paintNumber, styles.paintNumberOutline, { transform: [{ translateX: o.x }, { translateY: o.y }] }]}>
+          {n}
+        </Text>
+      ))}
+      <Text style={styles.paintNumber}>{n}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 24, marginBottom: 16 },
+  title: { flex: 1, minWidth: 0 },
+  topActions: { flexDirection: 'row', gap: 20 },
+  body: { flex: 1, flexDirection: 'row', gap: 16 },
+  canvasCard: {
+    flex: 1,
+    backgroundColor: colors.bgCard,
+    borderRadius: radius.card + 4,
+    borderBottomWidth: size.lip,
+    borderColor: colors.sand,
+    overflow: 'hidden',
+  },
+  side: { width: 200, gap: 16, alignItems: 'center' },
+  referenceCard: { width: 200, height: 150, backgroundColor: colors.bgCard, borderRadius: 20, borderWidth: 4, borderColor: colors.sand, overflow: 'hidden', padding: 6, ...shadow },
+  referenceThumb: { flex: 1 },
+  paints: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center', gap: 16 },
+  paint: { width: PAINT, height: PAINT, borderRadius: PAINT / 2, borderWidth: 4, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', ...shadow },
+  // The picked paint: a thick ink ring and a little bigger, like the colouring palette.
+  paintOn: { borderColor: colors.ink, borderWidth: 6, transform: [{ scale: 1.12 }] },
+  paintNumber: { fontFamily: roundedFont, fontSize: 36, fontWeight: '900', color: '#FFFFFF' },
+  paintNumberOutline: { position: 'absolute', color: colors.ink },
+  backdrop: { backgroundColor: 'rgba(42,39,51,0.35)', alignItems: 'center', justifyContent: 'center', borderRadius: radius.card },
+  bigCard: { width: '80%', height: '85%', backgroundColor: colors.bgCard, borderRadius: radius.card, padding: 24, ...shadow },
+  bigThumb: { flex: 1 },
+  finishCard: { backgroundColor: colors.bgCard, borderRadius: radius.card, padding: 32, alignItems: 'center', gap: 28, ...shadow },
+  finishPictures: { flexDirection: 'row', gap: 32 },
+  finishThumb: { width: 360, height: 270, borderRadius: 20, borderWidth: 3, borderColor: colors.sand, overflow: 'hidden' },
+});

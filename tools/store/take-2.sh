@@ -1,0 +1,27 @@
+#!/bin/zsh
+# App preview video 2, "Activity tour" (docs/ASO.md "App preview videos"): Home, then Color by Number (number-crab),
+# Magic Reveal (reveal-ocean-turtle), Dot to Dot (dots-rocket) and Trace (trace-picture-dino-15), each played to the
+# end at a child's pace. Same set-up as take-1.sh (iPad 9th generation simulator, Release build, SIM_SCREEN), with
+# number-crab seeded with its legs coloured. Points are device pixels, from page units by each screen's fit (checked
+# by drawing them over screenshots).
+export SIM_SCREEN=${SIM_SCREEN:-564,136,688,516} SIM_DEVICE=2160,1620
+D=${SIM_UDID:?set SIM_UDID to the simulator}
+T=${TAP:-/tmp/tap}
+front() { osascript -e 'tell application "Simulator" to activate'; sleep 0.6; $T tap 1080 30; sleep 0.3; }
+go() { xcrun simctl openurl $D "littlecolorworld:///$1"; sleep $2; front; }
+front
+sleep 4.5                                                         # shot 1: Home
+go numbers/number-crab 2.0                                        # shot 2: Color by Number, 1 already picked
+$T tap 620 1114; sleep 0.8; $T tap 1333 857; sleep 0.7; $T tap 391 865; sleep 0.9      # 1: body, arms
+$T tap 1999 1011; sleep 0.8; $T tap 363 645; sleep 0.7; $T tap 1361 647; sleep 0.9     # 2: claws
+$T tap 1908 1196; sleep 0.8; $T tap 1562 958; sleep 3.0                                # 3: the sea, done
+go reveal/reveal-ocean-turtle 2.0                                 # shot 3: Magic Reveal, a zigzag rub
+$T drag 3400 140 330 2020 330 2020 490 140 490 140 650 2020 650 2020 810 140 810 140 970 2020 970 2020 1130 140 1130 140 1290 2020 1290 2020 1450 140 1450 140 1560 2020 1560; sleep 3.0
+go dots/dots-rocket 2.0                                           # shot 4: Dot to Dot
+$T drag 3200 1064 412 1252 625 1295 874 1392 1002 1374 1135 1222 1129 1234 1293 1113 1451 967 1354 906 1093 790 1135 772 995 863 874 900 625 1064 412; sleep 3.0
+go trace/trace-picture-dino-15 2.0                                # shot 5: Trace, stroke by stroke
+$T drag 1700 1442 343 1466 344 1490 349 1514 356 1536 365 1557 377 1579 396 1602 419 1619 443 1632 469 1642 502 1649 537 1658 567 1667 590 1673 609 1675 627 1672 649 1664 672 1648 694 1625 714 1589 732 1547 747 1513 754 1488 755 1474 759 1468 773 1465 816 1466 874 1468 900 1471 907 1472 927 1473 955 1475 968 1478 978 1479 1011 1479 1056 1477 1078 1474 1083 1472 1092 1472 1106 1470 1120 1465 1134 1458 1152 1449 1181 1445 1245 1445 1306 1445 1306; sleep 0.6
+$T drag 1700 1445 1306 1447 1366 1455 1389 1468 1419 1472 1445 1462 1466 1441 1478 1422 1479 1413 1483 1395 1486 1371 1484 1362 1480 1346 1479 1333 1476 1321 1473 1294 1474 1270 1493 1247 1509 1227 1514 1217 1519 1189 1520 1161 1517 1139 1510 1116 1495 1105 1480 1103 1462 1102 1445 1094 1439 1066 1438 1035 1448 1003 1463 958 1465 941 1461 921 1458 890 1463 873 1481 853 1494 812 1499 760 1497 731 1487 710 1469 699 1415 701 1348 705 1331 706 1280 706 1264; sleep 0.6
+$T drag 1700 706 1264 704 1239 696 1223 681 1209 662 1201 626 1183 580 1152 548 1122 529 1099 506 1050 483 984 480 946 476 926 476 915 480 901 481 865 485 839 492 819 500 801 503 787 522 754 535 731 548 714 594 670 633 645 657 638 667 640 675 650 670 668 655 689 634 713 615 747 606 775 601 791 597 811 598 870 610 909 625 932 642 947 664 956 704 959 706 959; sleep 0.6
+$T drag 1700 706 959 732 956 754 938 803 890 833 868 848 858 861 848 880 838 893 836 905 831 922 822 942 817 963 815 975 813 993 809 1041 809 1059 813 1072 815 1097 818 1129 827 1150 838 1163 843 1177 847 1202 859 1231 863 1252 853 1259 831 1261 808 1264 797 1267 772 1266 736 1262 724 1260 688 1258 662 1254 632 1254 540 1258 497 1265 479 1274 463 1280 443 1289 426 1307 406 1335 382 1370 362 1402 353 1420 348 1433 344 1442 343; sleep 0.6
+sleep 3.0

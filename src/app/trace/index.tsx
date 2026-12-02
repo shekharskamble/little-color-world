@@ -1,5 +1,99 @@
-import { ComingSoon } from '@/ui/ComingSoon';
+import { router, useFocusEffect } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
+import { useCallback, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-export default function TraceAndColor() {
-  return <ComingSoon glyph="✏️" title="Trace and Color" phase={4} />;
+import { getPage } from '@/content/registry';
+import { listTraces } from '@/content/traces';
+import type { Artwork } from '@/engine/coloring/history';
+import { restoreTrace } from '@/engine/tracing/trace';
+import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
+import { findInProgressColoring } from '@/persistence/artworkRepository';
+import { loadTraces, type SavedTrace } from '@/persistence/tracingRepository';
+import { PageThumbnail } from '@/render/PageThumbnail';
+import { CatalogCard } from '@/ui/CatalogCard';
+import { IconButton } from '@/ui/IconButton';
+import { RainbowTitle } from '@/ui/RainbowTitle';
+import { Screen } from '@/ui/Screen';
+import { PickerGrid } from '@/ui/PickerGrid';
+
+const ACCENT = '#4C8DF0';
+/** Bundled content: the same list for the app's lifetime. */
+const ITEMS = listTraces('pictures');
+
+/**
+ * Trace: pick a picture to trace round (owner 2026-11-29: pictures instead of letters; the letter, number and shape
+ * sets are kept under /trace/set but not linked). Each card shows the child's colouring and their tracing so far;
+ * finished tracings carry a check.
+ */
+export default function TracePictures() {
+  const db = useSQLiteContext();
+  const [traces, setTraces] = useState<ReadonlyMap<string, SavedTrace>>(new Map());
+  const [progress, setProgress] = useState<Record<string, Artwork>>({});
+
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      loadTraces(db)
+        .then((saved) => !cancelled && setTraces(saved))
+        .catch((e: unknown) => console.warn('Could not load tracings', e));
+      Promise.all(
+        ITEMS.map(async (item) => {
+          const saved = await findInProgressColoring(db, item.colorPageId);
+          return [item.colorPageId, { fills: saved?.fills ?? {}, strokes: saved?.strokes ?? [] }] as const;
+        }),
+      )
+        .then((entries) => !cancelled && setProgress(Object.fromEntries(entries)))
+        .catch((e: unknown) => console.warn('Could not load progress', e));
+      return () => {
+        cancelled = true;
+      };
+    }, [db]),
+  );
+
+  return (
+    <Screen>
+      <View style={styles.header}>
+        <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/')} />
+        <RainbowTitle subtitle="Pick a picture to trace" subtitleFontSize={34} />
+        <View style={styles.headerSpacer} />
+      </View>
+      <PickerGrid>
+        {ITEMS.map((item) => {
+          const page = getPage(item.colorPageId);
+          const saved = traces.get(item.id);
+          const traced = saved && restoreTrace(traceGeometry(item).tracks, saved.state, saved.completed);
+          return (
+            <CatalogCard
+              key={item.id}
+              label={item.title}
+              hideLabel
+              accent={ACCENT}
+              done={saved?.completed ?? false}
+              onPress={() => router.push({ pathname: '/trace/[itemId]', params: { itemId: item.id } })}
+              style={styles.card}
+            >
+              {page ? (
+                <PageThumbnail
+                  page={page}
+                  fills={progress[page.id]?.fills}
+                  strokes={progress[page.id]?.strokes}
+                  fit="content"
+                  overlay={traced ? <TraceInk item={item} state={traced} /> : undefined}
+                  style={styles.thumb}
+                />
+              ) : undefined}
+            </CatalogCard>
+          );
+        })}
+      </PickerGrid>
+    </Screen>
+  );
 }
+
+const styles = StyleSheet.create({
+  header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
+  headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
+  card: { width: '100%', height: '100%' },
+  thumb: { flex: 1, alignSelf: 'stretch' },
+});

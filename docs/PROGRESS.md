@@ -1041,3 +1041,829 @@ reviewed in a coloured region overlay and a blank render.
 
 Not seen on a device yet: it needs a native rebuild (`npx expo run:ios`, or the TestFlight archive).
 - `MARKETING_VERSION` in the iOS project is still 1.0, while `app.json` says 0.1.0. Set the version in Xcode before archiving (TestFlight steps).
+
+## 2026-11-03: v1 scope decided; parental gate on "Open Settings"
+
+**Decision (owner):** v1 ships Tap to Color only. The other activities follow in updates (D11, docs/ROADMAP.md "v1 scope", with a trimmed release checklist).
+
+**What changed:**
+- New parental gate, built to the existing docs/UX.md spec: a random multiplication (3–9 × 4–9, so every answer has two digits) with a number pad, "For grown-ups" wording and grown-up styling. A wrong answer asks a new question; Cancel closes it. The logic is pure (`src/engine/parentalGate.ts`) and the screen is `src/ui/ParentalGate.tsx`, drawn over its parent so it works inside a sheet.
+- The camera sheet's "Open Settings" button (shown only when Photos access was refused) now goes through the gate before leaving the app. That was the one outbound link without a gate, which Apple's Kids Category guideline does not allow.
+
+**Verified:** typecheck and lint are clean; 623/623 tests pass, with new tests for the question range, exact-answer check and two-digit limit. **Manual check needed**, since the gate only shows after Photos access is refused:
+1. In iPad Settings → Privacy & Security → Photos → Little Color World, choose None.
+2. Colour a page, tap the camera, then tap Open Settings: the gate appears.
+3. A wrong answer asks a new question, Cancel closes it, and the right answer opens Settings.
+
+## 2026-11-03: Even selection rings; eraser stays inside its part
+
+**What changed (owner report from the real iPad):**
+- **Rings looked uneven** on the colour balls and the tools. They were drawn with iOS `outline`, a thicker border and a scale-up, and the ball's border also shrank the ball. Now every round item in the panel (balls, tools, paint buttons, size buttons) sits in a `RingButton` slot 14 pt bigger than the item. The slot's own border is the ring: ink when picked, transparent otherwise, with a white gap for the balls. The ring is part of the layout, so it is always a whole circle, never clipped, and picking never moves or resizes anything. Spacing was reduced to keep the same visible gaps.
+- **The eraser spilled into other parts:** a rub that crossed a line erased brush paint and cleared the bucket colour of every part it passed over. Now a rub stays in the part it started in: its stroke is clipped to that part, like brush paint, and only that part's colour is cleared. A tap still clears one part.
+- Eraser rubs saved before this change are now clipped too, so paint they had erased in a neighbouring part comes back on those pictures. That is rare and harmless.
+
+**Verified:** typecheck and lint are clean; 623/623 tests pass. A simulator screenshot shows even rings on the chosen ball, tool and paint button. **Manual check needed on the iPad:** fill two touching parts, rub the eraser from one across into the other, and confirm only the first part clears.
+
+**Note:** the simulator had been showing a stale app with blank pictures because the dev server was not running. Start it with `npx expo start --port 8082` in a terminal.
+- **Follow-up (owner: "colour selection border doesn't look smooth"):** the ring was two nested iOS rounded borders. Their edges fell between pixels, so the thickness wobbled and a thin dark fringe showed between the white gap and the ball. The picked ring is now drawn with Skia, only for the picked item: an ink circle plus, for the balls, a white circle that overlaps the ball and the ring by half a point, so no fringe can show. It covers the balls, tools, paint buttons and size buttons. Checked at 4× zoom on the simulator (smooth, even ring, clean gap); typecheck and lint are clean; all tests pass.
+- **Follow-up (owner: the thickness buttons looked bigger than the paint buttons, and should show the paint):** the size buttons were `size.touchMin + 8` = 72 pt, while the paint buttons are 56 pt. They are now 56 pt too; the touch target with the ring slot is 70 pt, still above the 64 pt minimum. Each dot (14, 24 and 36 pt) is now drawn with the brush's real paint, so glitter shows as glitter, with a thin darker rim like the colour balls so a white dot still shows. Checked in a simulator screenshot (glitter picked); all tests pass.
+
+## 2026-11-03: Coloring screen: tighter gap and bottom margin
+
+**What changed (owner request):** on coloring pages, the gap between the picture card and the colour panel is 12 pt (was 24), and the padding under them is 8 pt (was 24). The safe area is kept, so nothing reaches the home indicator. `Screen` takes a new optional `bottomPadding`; other screens are unchanged.
+
+**Verified:** checked in a simulator screenshot (bigger picture card, panel alongside); typecheck and lint are clean; all tests pass.
+
+## 2026-11-03: Tool rail fits every iPad without scrolling
+
+**What changed (owner report: on an iPad Pro 11" (3rd gen) the tool rail needed scrolling):** the rail needs up to about 760 pt at full size: four tools, plus the brush's two paints and three sizes. An 11" iPad gives it about 616 pt. Now the rail measures its height (`onLayout`) and shrinks every round button by one factor. The factor is worked out for that fullest case, so buttons keep one size whichever tool is picked. The maths is a pure function in `src/features/coloring/railFit.ts`, with a 65 % floor and full size when there is room. On the 13" nothing changes; on the 11" it is about 77 % (tool slots about 79 pt, small slots about 57 pt). The rail is still a `ScrollView`, only as a safety net for very short screens. The colour board still scrolls, since 69 colours fit on no iPad.
+
+**Verified:** typecheck and lint are clean; 629/629 tests pass, with new fit tests for the iPad Pro 11", iPad Air and iPad 9th gen heights. Simulator check on the iPad Pro 11-inch (M4) with the brush picked (the fullest rail): all four tools, both paints and all three sizes show in a rail of about 640 pt, with about 19 pt to spare after the last size button, so there is nothing to scroll. Drags could not be simulated from the command line, so the no-scroll check is by measurement, not by swiping.
+
+**Housekeeping:** the Mac ran out of disk space (installs and commands failed). With the owner's OK I deleted `~/Library/Developer/Xcode/DerivedData`, about 37 GB, which Xcode rebuilds automatically.
+
+## 2026-11-03: Rail rings clear the dividers; "turn me sideways" when the iPad is upright
+
+**What changed (owner reports from the real iPad):**
+- **The picked ring touched the divider line** in the tool rail (for example the eraser over the paint buttons). Each divider now has 6 pt above and below it, about the same as the 7 pt between a ring and the next button. The fit maths (`railFit.ts`) counts the new space, so the rail still never scrolls; on the iPad Pro 11-inch (M4) simulator the brush rail (the fullest) still fits, with about 10 pt to spare.
+- **The app could be opened upright on the iPad** although it is set to landscape only. The cause is iPadOS 26: Apple deprecated `UIRequiresFullScreen`, and iPadOS 26 can show landscape-only apps upright when the rotation lock is off. No setting prevents it. **Decision (owner):** when the window is upright, a full-screen "turn me sideways" picture covers the app (`src/ui/RotateHint.tsx`, docs/UX.md "Upright iPad"). It goes away when the iPad is turned back, and nothing underneath is lost.
+
+**Verified:** typecheck and lint are clean; 629/629 tests pass. Simulator screenshots: the eraser's and brush's rings clear the dividers, and the brush rail fits. The simulator keeps the app landscape when rotated, so the hint was previewed by forcing it on temporarily (removed again). **Manual check needed on the iPad:** turn rotation lock off, hold the iPad upright, open the app: the turning-iPad picture shows; turn it sideways: the app is back where it was.
+
+**Housekeeping:** a Prettier run reformatted four files to 80 columns (the repo has no Prettier config). `Palette.tsx` was restored from Claude Code's file history plus the three rail changes, confirmed identical in content; the others were reformatted back with width 140 and single quotes, which matches their original formatting exactly.
+
+## 2026-11-03: Themes open quickly the first time (pictures preloaded at launch)
+
+**What changed (owner report: the first open of a theme took a long time):**
+- **Cause:** the first open of any theme fully checked the geometry of all 455 bundled pages in JavaScript, not only that theme's pages: about 1.5 s on a Mac and much longer on an iPad. Then every thumbnail turned its page's SVG paths into Skia paths on its own, and the coloring screen did it again.
+- **Lighter check:** bundled pages now get only the schema check at runtime (27 ms for all of them, instead of 1,493 ms). The full geometry check still runs on every bundled page in `npm test` and at import, so a page that fails it cannot ship. Downloaded packs (Phase 5) must still get the full check.
+- **Shared paths:** each page's Skia paths are built once and shared by its thumbnails and the coloring screen (`skiaPageFor`).
+- **Preload:** right after launch, `src/render/preloadPages.ts` builds every page's paths in the background, in 8 ms slices so taps and animations stay smooth: theme covers first, then each theme's pages in catalog order.
+
+**Verified:** typecheck and lint are clean; 632/632 tests pass, with new tests for the preload order, slicing and stopping. On the iPad Pro 11-inch (M4) simulator, opening Sea Animals (98 pictures) right after launch: before, the catalog was still frozen 3 s after the tap; now the pictures are showing within 0.4 s.
+
+## 2026-11-03: App Store listing, screenshots and preview video (ASO)
+
+**What changed (owner request: maximum visibility in a competitive space):**
+- **Listing text** in docs/ASO.md, every field counted against Apple's limits: name "Little Color World: Coloring", subtitle "Toddler & Kids Painting Games", a 98-character keyword field with no repeats, promotional text, a parent-focused description, What's New, plus a Spanish (Mexico) name, subtitle and keywords (likely also searched in the U.S.). Category, age rating and privacy answers are listed.
+- **10 screenshots** for the iPad 13" display (2752 × 2064, landscape, no transparency) in `store/ios/ipad-13/`: real screens from the iPad Pro 13-inch (M4) simulator, with a headline over each on the Sunny Meadow yellow and an iPad frame. Pictures were coloured by writing artwork rows into the simulator app's database, in the app's own save format, so every screen is the real app.
+- **App preview video** in `store/ios/app-preview/`: 1600 × 1200, 24.3 s, H.264 at a steady 30 fps, with a silent stereo AAC track. One take of real use, ending in the star shower.
+- **Scripts** in `tools/store/` to remake them (colouring plan and previews, caption compositor, video converter without ffmpeg, tap points). How to use them is in docs/ASO.md.
+
+**Verified:** typecheck and lint are clean; 632/632 tests pass. Screenshot sizes checked (2752 × 2064, RGB). The video was checked for size, frame rate (30 fps), length and audio (2 channels, 48 kHz AAC), and still frames were viewed. Every count in the listing (425 pictures, 10 themes, 54 dinosaurs, 69 colours, 8 patterns, 12 rainbows) was checked against the content and code.
+
+**Open:** the clipart licences must also cover marketing use; check the name is free in App Store Connect; the silent audio track encodes far below 256 kbps, so if App Store Connect rejects it, add soft music.
+
+## 2026-11-03: Support page and privacy policy
+
+**What changed:** App Store Connect needs a Support URL and, for a kids app, a Privacy Policy URL. Both pages are in `site/` (`index.html`, `privacy.html`, `style.css`, the app icon) in the Sunny Meadow style, with no scripts or trackers. The support page has the contact email (shekharskamble@gmail.com), a parent FAQ (saving to Photos, turning Photos access back on, autosave, undo, offline, the turn-sideways picture, supported iPads) and the promises. The privacy policy states the app collects no data, with sections on on-device pictures, add-only Photos access, no internet use, children's privacy (COPPA, GDPR), the grown-up gate, Apple and contact. Publisher: Shekhar Kamble.
+
+**Verified:** each statement was checked against the code: the only permission is add-only Photos (`NSPhotoLibraryAddUsageDescription`), there are no network calls in `src/`, no analytics, ads or crash-reporting packages in `package.json`, and the iOS deployment target is 16.4. Both pages were rendered with Quick Look and looked right.
+
+**Next (owner):** publish from a public repo `littlecolorworld` with GitHub Pages (steps in docs/ASO.md "Support and privacy URLs"), then paste the URLs into App Store Connect.
+
+**Published (same day):** the owner pushed `site/` to the public repo `shekharskamble/littlecolorworld` with GitHub Pages. Checked: both URLs, the icon and the stylesheet return 200, and the live files match `site/` exactly.
+
+## 2026-11-03: Eraser: touch a part and it goes back to white
+
+**What changed (owner test with a 5-year-old):** the child could not tell when the eraser's tap cleared a part and when a drag rubbed out paint. The eraser now has one rule: a tap or a rub clears the whole part the finger lands on (its colour and its brush paint) when the finger lifts, and never touches the next part. It works on the pan gesture's raw touches (`ColoringCanvas.tsx`), so a still tap counts as well as a rub. One clear is one undo step; touching a blank part does nothing. The eraser no longer makes rub strokes. Rub strokes in pictures saved earlier still draw and undo as before (the history engine is unchanged).
+
+**Verified:** typecheck and lint are clean; 632/632 tests pass. On the iPad Pro 13-inch (M4) simulator: a tap on one frill stripe cleared just that stripe; a rub from the body across the frill cleared only the body; two undos brought both back.
+
+**Lesson:** I first restarted the dev server with `CI=1`, which turns off reloading, so two rounds of tests ran old code and pointed at the wrong cause. Noted in docs/ARCHITECTURE.md §13. The dev server is now running in watch mode, started from this session on port 8082.
+
+## 2026-11-03: Preview video: original lullaby and a smooth catalog transition
+
+**What changed (owner request):**
+- **Music:** an original, calm music-box lullaby composed in code (`tools/store/music.py`: waltz in C major, 90 bpm, music-box melody, soft chord pad, light reverb, fade in and out; peaks at −6 dB, no clipping). Nothing to licence. The video's audio is now real stereo AAC at about 252 kbps (the silent track encoded at almost nothing, which App Store Connect might have rejected).
+- **The lag after Let's Color:** investigated. JavaScript is not blocked during it (a heartbeat logger ran every 100 ms), covers draw offscreen in 5–15 ms each, and a cold GPU shader cache adds only about 0.1 s. The recording shows the fade from Home to the catalog stuck half-way until the next touch, even with no thumbnails at all; the same fade completes in under a second when the simulator is screenshotted instead. So it is a simulator recording artifact, not app work. In a fresh take, the 2 stuck seconds show the real finished catalog screen (same state), faded in over 0.3 s. `tools/store/preview.swift` gained music and still-frame options.
+
+**Verified:** the final file is 1600 × 1200, 24.1 s, 30 fps, stereo AAC 48 kHz; still frames checked across the whole video. Typecheck clean. All temporary timing code was removed (checked with grep).
+
+**Correction:** my first lag measurements wrongly said there was no freeze: two unreadable frame timestamps broke the sorting in my gap script. The frame-by-frame check above is what counts.
+
+**Next (owner):** check that Let's Color → catalog looks smooth on the real iPad.
+
+## 2026-11-13: New Flowers theme (40 pages)
+
+**What changed (owner request: "lets add new category flowers", with the 40 SVGs attached):**
+- New theme `flowers` ("Flowers", 🌷, rose `#E2609A`, order 11, last in the picker, cover `flower-20` Sunflower) in `content/themes.json`.
+- 40 pages `flower-01` … `flower-40` from the owner's "Bold Flowers" pack (`~/Desktop/Little Color World/BoldflowersSVG/Flowers-01…40.svg`), converted by the new `tools/flowers/generate.ts` like the Monsters pages: no background, big and centred, every closed shape a part. Sources are in `art/svg/flowers/source/`.
+- No licence file came with the pack: provenance rows say **licence for use in a paid app: to be confirmed by the owner**.
+
+**Verified:**
+- All 40 pages import with 0 errors and 0 warnings; `lcw page validate` passes 495/495 pages. Typecheck and lint are clean, and 672/672 tests pass.
+- I checked previews of the trickier pages: Sunflower's seeds, the solid-black centres (Black-Eyed Susan, Gerbera) opened into colourable parts, and the small flowers on Forget-Me-Not, Snapdragon and Flower Spike are separate parts. None has a background shape. Two tiny centres (on Forget-Me-Not and Flower Spike) stay solid black, which is fine at that size.
+- Manual check needed on an iPad: open Flowers from the theme picker and colour a page or two. The drawings are tall, so they fill the page height but not its width.
+
+## 2026-11-13: New Buildings theme (35 pages)
+
+**What changed (owner request: "now lets add building category", with 35 SVGs attached):**
+- New theme `buildings` ("Buildings", 🏠, brick `#C9733F`, order 12, last in the picker, cover `building-castle`) in `content/themes.json`.
+- 35 pages `building-<name>` (house, castle, barn, fire station, police station, hospital, school, library, lighthouse, log cabin, skyscraper, apartments, office, hotel, shop, shopping mall, post office, museum, theatre, stadium, train station, airport, gas station, car park, city hall, courthouse, clock tower, observatory, greenhouse, stable, water tower, watchtower, factory, warehouse, power plant) from the owner's potrace-traced clipart in `~/Desktop/Little Color World/Building SVG/`. They are converted by the new `tools/buildings/generate.ts` like the Flowers pages: no background, big and centred, every closed shape a part. Sources are in `art/svg/buildings/source/`.
+- No licence file came with the files: provenance rows say **licence for use in a paid app: to be confirmed by the owner**.
+
+**Verified:**
+- All 35 pages import with 0 errors and 0 warnings; `lcw page validate` passes 530/530 pages. Typecheck and lint are clean, and 707/707 tests pass.
+- I checked the previews of Castle, House, Log Cabin, Theatre, Stadium, Airport, Clock Tower, Factory and Power Plant: windows, doors, roofs, logs and marquee bulbs are separate parts, with no background shape. The power plant's steam is an open line in the drawing, so it is not colourable.
+- Manual check needed on an iPad: open Buildings from the theme picker and colour a page or two.
+
+## 2026-11-13: New pictures over the CDN, with NEW badges (Phase 5 client + publishing CLI)
+
+**What changed (owner request: send new SVGs via a CDN without an app update; they appear first in the theme picker with a NEW badge; owner chose automatic checks, option B):**
+- **Decision D7 revised:** one check per app launch while the app is open, never in the background (CLAUDE.md hard rule, PRODUCT, UX, ARCHITECTURE, ROADMAP updated). docs/CONTENT_DELIVERY.md rewritten to match what is built.
+- **Client** (`src/features/content-updates/`): signed manifest (Ed25519), SHA-256 and exact size for every file, host allowlist, size caps, 15 s timeouts, zod + full `validatePage` on every page, id-collision rules, `minAppVersion`. Packs install atomically (staging folder renamed into place, then one SQLite transaction) and join the registry while the app is open. At launch, installed packs load before the catalog shows; unreadable packs, or packs that clash with bundled content, are dropped.
+- **Registry** merges bundled and downloaded content and notifies screens when a pack arrives; themes listed in the new `content/remote.json` are left out of the bundle.
+- **NEW badges** (migration 2: `installed_content`, `new_page`): new themes go first in the picker with a NEW sticker; new pictures go first in their theme with their own badge until opened, and stay at the front for 14 days.
+- **Publishing CLI:** `npm run lcw -- pack keygen | build | manifest | serve`. `lcw index` skips CDN-only pages.
+- New dependencies: `@noble/curves` 1.9.7 (Ed25519 verify) and `@noble/hashes` 1.8.0 (SHA-256), pure JS (no native module), pinned to the 1.x lines that ship CommonJS for Jest and Metro. Metro logs a harmless "not listed in exports" warning for `@noble/hashes/crypto.js`.
+
+**Not done yet (stubs, stated openly):**
+- **Hosting (ROADMAP D4) needs owner approval**; there is no upload command yet.
+- **Production signing key:** `PUBLIC_KEY_HEX` is empty, so release builds never go online. The owner runs `npm run lcw -- pack keygen` (writing to the Keychain was refused to me, rightly) and pastes the printed key into `src/features/content-updates/config.ts`.
+- Development builds use a throwaway dev key (`DEV_PUBLIC_KEY_HEX`) that can only sign content for `localhost`.
+- The New Pictures screen is still the "Coming soon" placeholder (it is not linked from home).
+
+**Verified:**
+- Typecheck and lint are clean; 735/735 tests pass. New tests: an end-to-end updater test against a fake signed CDN with real page files (new theme, extra pages for an existing theme, bad signature, a page changed after publishing, id clashes, a page failing the geometry check, `minAppVersion`, already installed, upgrade), launch-time loading and retiring of clashing packs, URL allowlist, UTF-8 decoding, the repository's badge rules, and `newFirst`.
+- On the iPad simulator: with Buildings marked CDN-only, the app downloaded, verified and installed the 35-page pack from `lcw pack serve` at launch, and Buildings appeared first in the theme picker with the NEW badge. After Buildings went back into the bundle, the next launch retired the downloaded copy and refused to reinstall it ("Theme buildings already exists").
+- Buildings is bundled again in this change (`content/remote.json` is empty), because there is no live host yet.
+- Manual check still needed on an iPad: open a NEW theme (its badge clears), open a new picture (its badge clears, it stays at the front).
+
+## 2026-11-13: Content hosting on Firebase Hosting
+
+**What changed (owner: "use firebase for hosting … set up everything"):**
+- New Firebase project **`littlecolorworld-content`** ("Little Color World", hosting only, no Analytics) under the owner's account; site `https://littlecolorworld-content.web.app`. The app has no Firebase SDK: it only downloads plain files. CLAUDE.md's "no Firebase" rule now says "no Firebase SDKs", with Hosting allowed; ROADMAP D4 decided.
+- `firebase.json` (public folder `content/cdn`, leaves out `release.json` and the README; manifest cached 5 minutes, packs one year and immutable) and `.firebaserc`. `.firebase/` is gitignored.
+- Published packs now live in **`content/cdn/` (committed)** instead of `dist/`: a Firebase deploy replaces the whole site with that folder, so it must survive a fresh checkout.
+- New `npm run lcw -- pack deploy [--dry-run]`: checks the manifest signature against the app's production key and every file's size and SHA-256, then runs `firebase deploy --only hosting`.
+- `CONTENT_HOST` in `src/features/content-updates/config.ts` is now `littlecolorworld-content.web.app`.
+
+**Verified:**
+- First (empty) deploy released; the live site answers 404 for `/v1/manifest.json`, which the app treats as "nothing new".
+- On a throwaway preview channel (deleted afterwards), a dev-signed Buildings pack served with a valid signature, all 35 pages and pack.json matching their SHA-256 byte for byte, the expected cache headers, and `release.json` / README not published.
+- `pack deploy` refuses with no manifest, an empty production key, or a manifest not signed with the production key.
+- Typecheck and lint are clean; 735/735 tests pass.
+
+**Next (owner):** run `npm run lcw -- pack keygen`, paste the printed key into `PUBLIC_KEY_HEX`; then publish with `pack build` → `pack manifest` → `pack deploy`, and commit `content/cdn/`. Decide before release whether to put a custom domain in front (switching later needs an app update).
+
+## 2026-11-13: New Vegetables theme, delivered over the CDN (30 pages); remote download tested end to end
+
+**What changed (owner request: "add new theme as vegetables and test the remote download"):**
+- New theme `vegetables` ("Vegetables", 🥕, `#D9722B`, order 13, cover `veg-07` Carrot), **CDN-only**: listed in `content/remote.json`, so it is not in the app bundle (still 530 bundled pages).
+- 30 pages `veg-01` … `veg-30` from the owner's "N007 Vegetable" pack, converted by the new `tools/vegetables/generate.ts`. This pack paints white shapes on top of dark ones, and some drawings (Spinach, Onion, Cabbage) are a dark silhouette with the white inside painted over it. Each source is flattened to the ink a viewer sees (dark added, white cut out, in drawing order), then converted as is: every white area a part, lines exactly as drawn. The fuller converter thinned this pack's thin inner lines away and read its thick outlines as solid shapes, so it is not used here.
+- Built pack `content/cdn/v1/packs/vegetables/1` (30 pages, 1.0 MB). It is not live: publishing needs the production key (`pack manifest` + `pack deploy`).
+- No licence file came with the pack: provenance rows say "to be confirmed by the owner".
+
+**Verified:**
+- All 30 pages import with 0 errors and 0 warnings; `lcw page validate` passes 560/560 pages. I checked previews (Onion, Spinach, Cabbage, Corn, Potato, Chili, Green Peas).
+- **Remote download from Firebase, on the iPad simulator:** the pack, signed with the dev key, was deployed to a temporary Firebase preview channel, and the development build was pointed at it for the test. On launch the app downloaded and verified the manifest and all 30 pages, installed them and preloaded them ("Content check: 1 installed", no failures). Vegetables appeared first in the theme picker with the NEW badge. Inside, every picture had a NEW badge. A downloaded page (Carrot) opened in the colouring screen. Back in the picker, the theme's badge had cleared and Vegetables was back in its usual place.
+- Afterwards: the dev config was put back to localhost, the preview channel was deleted, and the dev-signed manifest was removed (the live site still answers 404 for the manifest).
+- Typecheck and lint are clean; 735/735 tests pass.
+
+**Next (owner):** `npm run lcw -- pack keygen` and paste the key into `PUBLIC_KEY_HEX`, then `npm run lcw -- pack manifest` and `npm run lcw -- pack deploy` to make Vegetables live for everyone; commit `content/cdn/`.
+
+## 2026-11-14: Trace and Color, first slice (letter A end to end)
+
+**Why:** App Review rejected the first submission under 4.3(a)/(b) and 4.2.6 (spam: a tap-to-fill app like many others, mostly stock clipart). The owner chose to add Trace and Color to v1, with original, code-generated content. Owner decisions: two Home buttons; uppercase, lowercase, numbers and shapes; spoken letter names later; dotted guide line.
+
+**What changed:**
+- `src/engine/tracing/` (pure TS): `track.ts` measures a stroke and projects a finger onto a limited stretch of it; `trace.ts` advances progress only forward, only along the current stroke, only within reach of the traced part, only when the finger itself moves forward, and only from the start dot. Fast swipes are split into short steps.
+- `src/content/schema/trace.ts` + `validateTrace.ts`: a trace item (set, order, strokes as one-subpath paths, `colorPageId`); checks length, page bounds, and that every stroke lies on a colourable part of its page.
+- `tools/tracing/generate.ts`: hand-authored "ball and stick" strokes, thickened with canvaskit (`makeStroked` + union) into the colouring page, one part per stroke, in the new hidden theme `tracing`. Writes `content/trace.json`. Only **A** so far.
+- `src/content/traces.ts` (bundled items, sets), `src/persistence/tracingRepository.ts` (finished tracings as `artwork` rows of kind `tracing`; no migration needed).
+- Screens: `/trace` (sets), `/trace/set/[set]` (items, check sticker via the new `CatalogCard` `done` prop), `/trace/[itemId]` (`TraceScreen` + `TraceCanvas`). Home has a second button, "Let's Trace". The colouring screen's back button returns to the tracing set for tracing pages.
+- Stub, shown openly: the abc, 123 and Shapes sets say "Coming soon" until their items are generated.
+
+**Verified:**
+- 23 new tests (engine, validation, bundled items against their pages, repository). Typecheck and lint clean; 758/758 tests pass.
+- On the iPad simulator: Home shows both buttons; the sets screen, the ABC grid and the A screen render. A screen started half-traced showed ink on the finished and partly traced strokes and dots on the rest. The arrow was first misread as a "play" sign and is now a shaft with a head.
+- Not yet verified: tracing with a real finger (the simulator cannot be dragged from here), and the "Color it!" step.
+
+**Follow-up (owner: "when we color, show that state on the letter picker"):** the set grid's thumbnails and each set's cover on `/trace` now show the child's saved coloring of the item, like the theme pickers. Checked on the simulator with the owner's own orange "A": both screens show it, with the check sticker on the grid. Typecheck and lint clean; 758/758 tests pass.
+
+**Next:** owner tries tracing A for feel (tolerance 56 units, about half the letter's thickness); then generate A–Z, a–z, 0–9 and shapes, polish the pickers, update docs/ASO.md and the screenshots.
+
+## 2026-11-23: Trace and Color complete (72 items), listing and screenshots updated
+
+**What changed (owner: "roll out this feature now and everything we designed"):**
+- `tools/tracing/generate.ts` now makes all **72 items**: A–Z, a–z (on a dashed middle line at y 300, bowls of radius 135), 0–9, and 10 shapes (circle, square, triangle, rectangle, oval, diamond, heart, star, pentagon, hexagon). Strokes follow school order and direction; each glyph is centred automatically. Lowercase is thinner (88 instead of 104) so e, s and a keep holes you can see and colour. A stroke that closes on itself also gets its inside as a part (O, o, 0, the shapes).
+- Items carry `guides` (worksheet lines): top line and baseline, plus the dashed middle line for lowercase. They are drawn behind the letter through the new `underlay` prop of `PageArtwork`.
+- Set grid shows whole pages (`fit="contain"`, 4:3 cards), so lowercase reads small on its lines; the 123 cover is now "2".
+- `validateTrace` no longer counts the page-sized background as part of the drawing (it let any stroke pass).
+- App Store: docs/ASO.md has a new subtitle ("Toddler ABC Tracing & Painting"), keywords, promotional text, a Trace and Color paragraph, counts updated to 500 pictures in 12 themes, and draft "Notes for App Review". Screenshots: new 02-trace and 07-trace-color, 03-themes re-shot (it said 425), 10-for-parents re-shot (Home now has two buttons); 07-celebrate and 09-dinosaurs moved to `store/ios/retired/`. `tools/store/compose.py` skips shots without a raw capture.
+- art/PROVENANCE.md: 72 rows, all generated in code.
+
+**Verified:**
+- All 72 pages import with 0 errors and 0 warnings; contact sheets of every glyph checked by eye (first pass found e, s, 6 and g wrong; fixed and re-checked).
+- New test: every item is traced to the end by a simulated finger wobbling 20 units either side of the path, lifting between strokes. Plus each item validated against its page. Typecheck and lint clean; 972/972 tests pass.
+- On the iPad simulator: sets screen, abc and Shapes grids, and the g, E and Star tracing screens (lines behind the letter, arrow direction right).
+- Screenshots: the 12 coloured letters for 07 were rows added to the simulator database for the capture and removed afterwards; the B in 02 was a screen started half-traced for the capture, then reverted.
+- Not verified here: tracing with a real finger on an iPad.
+
+**Next (owner):** try tracing on a real iPad (ideally with a child); fill in the Owner lines of "Notes for App Review"; archive and resubmit. The app preview video still shows colouring only (accurate, but it could show tracing too).
+
+## 2026-11-23: Tracing letters colour as one shape
+
+**What changed (owner: "instead of showing overlapping shapes can we have one uniform shape; B and b look ugly"):** the generator now merges all of an item's thickened strokes into one outline (canvaskit union) instead of one overlapping part per stroke. The letter is one region (`letter`, filled even-odd); each hole at least the ages 2–3 minimum part size (0.4% of the page) is its own part (`inside-N`: the two in B, the insides of b, e, 8, O and the shapes); holes from 400 units² up to that stay open (A's small triangle, the curl of g); smaller slivers where strokes meet are filled in. Holes are found by nesting, because Skia's merged outline does not wind them the opposite way. Tracing strokes are unchanged.
+
+**Verified:** all 72 pages re-imported with 0 errors (the only warnings were the expected "region ids removed": colourings saved before this keep their old part names and show blank, as the owner's test A did on the simulator); `lcw page validate` 632/632; contact sheet of all 72 checked by eye. Screenshots 02 and 07 re-shot the same way as before. Typecheck and lint clean; 972/972 tests pass.
+
+**Follow-up (owner: "small g looks weird"):** the g's tail curled tightly back into the bowl, closing a blob with a sliver in it. It is now a long, flat curve (down to y 640, then an elliptical arc 125 × 72 turning 145°) that ends below the bowl with a clear gap. Re-imported with 0 errors and 0 warnings; checked in the preview; tests pass.
+
+## 2026-11-23: Tracing progress is saved and shown in the picker
+
+**What changed (owner: "save trace state on the letter picker"):**
+- `tracingRepository`: one `artwork` row per item (kind `tracing`, id `trace:<item>`) now holds where the child got to, `{v:2, stroke, progress}`, saved 0.6 s after the finger stops and on leaving the screen or the app (the coloring screen's autosaver), and at once when an item is finished. `status` becomes `completed` the first time and stays so when the child traces the item again. Rows from before (`{v:1}`, finished only) still read as finished.
+- `restoreTrace` (engine) clamps a saved state to the item as it is now. The tracing screen restores it on opening, touches wait until it has, and a finished item reopens finished with "Color it!" showing. "Trace again" saves the fresh start.
+- Thumbnails in the set grid and the set covers draw the crayon ink of the child's tracing over their coloring: new `TraceInk` (shared with the tracing screen, which adds the dots) through a new `overlay` prop on `PageArtwork`/`PageThumbnail`.
+
+**Verified:** 5 new tests (restore clamping, repository: progress round trip, completed stays, old rows, separate from coloring). Typecheck and lint clean; 977/977 tests pass. On the simulator: the owner's finished A, G and I show full ink in the ABC grid with checks; a half-traced C (a row added for the test and removed afterwards) showed half ink in the grid and reopened at the same point with the lead dot there.
+
+**Follow-up (owner: "abc looks thicker on the trace picker"):** stroke thickness is 104 for ABC, 123 and shapes and 88 for abc (so a, e and s keep their holes). The sets screen fitted each cover to its own drawing, which blew the short lowercase "a" up about 1.6×, so it looked thicker. Covers now share one frame (`frame` prop on `PageThumbnail`, the band x 112–912, y 70–760), so all four have the same scale. Checked on the simulator; lint clean, 977/977 tests pass.
+
+**Follow-up (owner: "ABC, 123 and shapes don't look centred in the box"):** the shared frame kept each drawing where it sits on the page, and the frame leaves room for lowercase tails, so capitals, numbers and shapes rode high. `frame` on `PageThumbnail` now only sets the scale; each drawing is centred in its card. The frame moved to `TRACE_FRAME` (src/content/traces.ts) and the set grids use it too (they showed the whole page before). Checked on the simulator: sets screen and the ABC, abc and Shapes grids all centred, capitals still bigger than lowercase. Lint clean, 977/977 tests pass.
+
+## 2026-11-23: Vehicles and Buildings cleared by their seller
+
+**What changed:** the owner got written permission from the Vehicles and Buildings seller to use the packs in the app and in App Store screenshots (the pack licence alone only allowed physical products). All 65 rows in `art/PROVENANCE.md` now say covered, with a note to keep a copy of the seller's message with the pack. Licence status now: covered Animals, Monsters, Vehicles, Buildings (145 pages); likely Food (45); unclear Unicorns, Vegetables; not covered Dinosaurs, Sea Animals, Insects, Space, Flowers, Christmas (315 pages), awaiting replies.
+
+**Verified:** text change only; every Vehicles and Buildings row checked to carry the new wording.
+
+**Next (owner):** keep the seller's reply (screenshot or PDF of the Etsy message) next to the pack's licence file; wait for the other sellers before deciding what ships.
+
+## 2026-11-23: Dinosaurs cleared by their seller
+
+**What changed:** the owner got written permission from the Dinosaurs seller to use the pack in the app (the pack licence alone only allowed physical products). All 54 dino rows in `art/PROVENANCE.md` now say covered. The seller also confirmed App Store screenshots and the preview video (screenshots 01 and 03 and the video show dinosaurs), so those stay as they are. Licence status now: covered Animals, Monsters, Vehicles, Buildings, Dinosaurs (199 pages); Christmas has a paid licence offer ($89) under discussion.
+
+**Verified:** text change only; every dino row checked to carry the new wording.
+
+## 2026-11-23: Black eyes for Hatching Friends and Dino Triplets
+
+**What changed (owner: "make the eyes black like the other dinosaurs"):** both pages have three dinosaurs (five or six eyes), but the converter keeps at most one pair of eyes black and turned the rest into colourable rings. `tools/dinosaurs/generate.ts` now takes `eyeAt` per page (as Animals does), listing every eye, so all of them stay solid black with their white highlight. `dino-33` and `dino-85` re-imported as version 2 with `--allow-removed`: the old ring parts (and the renumbered small parts, 4 ids per page) are gone, so a coloring of these two pages saved before this shows those few small parts blank.
+
+**Verified:** previews of both pages checked by eye (every eye black with a highlight, eggs and bodies still colourable); typecheck and lint clean; 977/977 tests pass; 632/632 pages valid.
+
+**Follow-up (owner: "also fix Three Eyes, first eye"):** `monster-42` had the same problem: the converter keeps at most two eyes black, so the first eye's pupil became a colourable spot. `tools/monsters/generate.ts` now lists all three pupils with `eyeAt`; re-imported as version 2 with `--allow-removed` (one part id, `part-10`, gone, so parts were renumbered and an older saved coloring of this page may show a few parts in the wrong colour or blank). Preview checked by eye: three black pupils with highlights, the coloured rings around them still colourable. Checks green (977/977 tests, 632/632 pages valid).
+
+**Follow-up (owner: fix the eyes on Space pages Star Balloon, Comet, Star Friends, Three-Eyed Alien, Planet Friends, Moon Rainbow, Space Rover):** same cause; on these pages the guess picked the wrong pair or found none (more than two eyes, eyes like spots). `tools/space/generate.ts` now lists every eye with `eyeAt` for `space-08`, `16`, `17`, `38`, `65`, `79` and `86`. The Comet's body is not a closed outline in the source, so its eyes are top-level shapes: `eyeAt` in `tools/art/clipart.ts` now accepts top-level (depth 0) solid shapes as well as nested ones (no other page uses it that way, so none changed). The rover lost a part (its left eye), which raised its small-part budget past the validator's 80 regions; `maxRegions` lowered from 117 to 116. All re-imported with `--allow-removed`, so older saved colorings of these pages may show a few parts blank.
+
+**Verified:** debug previews of all seven checked by eye (every eye solid black with its highlight). Typecheck and lint clean; 977/977 tests (the first run caught the rover's 81 regions); 632/632 pages valid.
+
+**Noticed, not fixed:** on the Comet (`space-16`) the body itself is not colourable (its outline is open in the source, so a tap there fills the background).
+
+**Follow-up (owner: "silly alien as well"):** `space-31` (Silly Alien, three eyes) had its third pupil opened as a colourable spot; all three pupils now listed with `eyeAt`, re-imported as version 2 with `--allow-removed`. Preview checked; typecheck and lint clean, 977/977 tests, 632/632 pages valid.
+
+## 2026-11-23: Halloween theme (14 pages), first in the catalog
+
+**What changed (owner: "create a Halloween theme, move it to the first page, add these SVGs"):**
+- 14 pictures from the owner's "Cute Spooky SVG Bundle, Kawaii Halloween" (Etsy, `~/Desktop/Little Color World/Halloween.zip`, Pack 1 files 1, 3–9, 11, 12, 16–18, 20) copied to `art/svg/halloween/source/` and converted by the new `tools/halloween/generate.ts` (same converter as Christmas: no background, big and centred). Pages `halloween-01`..`14`: Happy Pumpkin, Little Bat, Ghost in a Hat, Magic Broom, Bubbling Pot, Sweet Candy, Little Spider, Spider Web, Candle Friend, Friendly Ghost, Little Vampire, Mummy, Spooky House, Little Witch.
+- `content/themes.json`: new `halloween` theme (orange `#F28C28`, 🎃, cover Happy Pumpkin) at order 1, so it is the first card on the first catalog page; every other theme moved down one.
+- `tools/art/clipart.ts`: an eye's highlight now always stays white. Before, a highlight bigger than the part minimum became a colourable part (Sweet Candy and Friendly Ghost draw big ones). Existing pages are unchanged until they are re-imported.
+- Licence: the seller confirmed in writing that the app and App Store screenshots are covered (Etsy message 2026-11-23, screenshot `~/Desktop/Halloween Permission.png`); recorded in `art/PROVENANCE.md`.
+
+**Verified:** all 14 imported with 0 errors and 0 warnings; debug previews of every page checked by eye (eyes black with white highlights, every part colourable). Typecheck and lint clean; 991/991 tests; 646/646 pages valid. Not yet looked at on the simulator.
+
+**Next:** the unpublished Vegetables CDN pack still carries theme order 13, which now equals Buildings; rebuild it (`pack build vegetables`) before it is ever published. App Store text says "500 pictures in 12 themes"; update the counts once it is decided which themes ship.
+
+## 2026-11-23: Smiles are one solid line
+
+**What changed (owner: "remove that smile to color with single line, it looks ugly"):** clipart draws a smile as a thick black stroke, and the converter opened every thick stroke into an outline with a thin colourable sliver inside. `tools/art/clipart.ts` now keeps a stroke solid, as drawn, when it is a face stroke: it would open into a sliver (on average under 16 units wide and more than 7 times longer than wide), it has no holes (so open mouths with teeth still open), it is 0.6 to 3 eye widths across and no more than 0.86 as tall as wide, and it sits beside or below a detected eye. Letters, stripes, bars, grilles, sprinkles, gills, monster curls and spots still open as before; an earlier, looser rule caught all of those and was narrowed after reviewing every hit.
+
+**Pages updated (64):** the 10 Halloween pages with a smile, and 54 others re-imported one by one with `--allow-removed`: animal-06, christmas-27, food-01, food-16, food-18, food-22, insect-firefly, insect-grasshopper-01, insect-ladybug-01, insect-slug, insect-snail-01, insect-spider-01, insect-walking-stick, insect-weevil, insect-worm, monster-29, sea-anglerfish, sea-clownfish-01, sea-crab-01, sea-eel, sea-fish-01, sea-fish-02, sea-fish-03, sea-hammerhead, sea-hermit-crab, sea-lobster, sea-manta-ray, sea-narwhal-02, sea-narwhal-03, sea-octopus-01, sea-octopus-02, sea-otter-02, sea-penguin-01, sea-seagull-03, sea-seal-01, sea-seal-02, sea-seashell-01, sea-shark-01, sea-shark-02, sea-shrimp, sea-starfish-01, sea-starfish-02, sea-starfish-04, sea-turtle-03, sea-whale-01, sea-whale-02, sea-whale-shark, space-11, space-17, space-20, space-21, space-25, space-33, space-38. All other pages were left exactly as they were (a first full re-import also picked up small unrelated changes in 275 pages, so it was rolled back from a backup and only these pages re-imported). A saved coloring of one of these pages loses its smile part.
+
+**Verified:** every stroke the rule keeps solid was reviewed on crop sheets, and previews of all updated pages checked by eye. Typecheck and lint clean; 991/991 tests; 646/646 pages valid.
+
+**Not covered:** smiles on pages where no eye is detected (eyes the converter cannot find, e.g. some dinosaurs, monsters and animals) are unchanged; they can be fixed page by page with `eyeAt`.
+
+**Follow-up (owner: "add it to svgs", 10 more from the same bundle):** Pack 2 files 7, 10, 11, 14, 15, 16, 19, 21, 22, 24 copied as `art/svg/halloween/source/halloween-p2-<nn>.svg` and added as `halloween-15`..`24`: Happy Skull, Moon and Clouds, Black Cat, Scarecrow, Bony Hand, Crossbones, Night Owl, Pumpkin Head, Mummy Walk, Count Vampire. Six needed `eyeAt` so their eyes stay solid black (the skull's sockets, the pumpkin head's triangle eyes and nose, the mummy's and vampire's eyes, the scarecrow's eyes, and the cat's two eyes, which came out different from each other). Same licence (the seller's written permission covers the bundle). Halloween now has 24 pages. Debug previews of all 10 checked by eye.
+
+## 2026-11-23: Vegetables cleared by its seller
+
+**What changed:** the owner got written permission from the Vegetables seller to use the pack in the app; all 30 `veg-` rows in `art/PROVENANCE.md` now say covered. Still to confirm: that the permission covers delivering the pages as downloads from the content server (this theme ships over the CDN only). Owner decision: Vegetables pictures are not used in App Store screenshots or the preview video.
+
+**Verified:** text change only.
+
+**Follow-up (owner: 10 more, "use it in halloween"):** Pack 3 files 3, 5, 6, 7, 8, 10, 11, 12, 14, 15 copied as `halloween-p3-<nn>.svg` and added as `halloween-25`..`34`: Wizard Frog, Skeleton Fox, Pumpkin Puppy, Witchy Owl, Pumpkin Piggy, Witch Frog, Monster Monkey, Mummy Kitty, Pumpkin Bear, Bat-Wing Deer. Pack 3 draws eyes as plain black ovals with no highlight, and noses, mouths and jack-o'-lantern faces as solid shapes, so the converter opened them all into colourable rings. New opt-in `keepSpots` option in `tools/art/clipart.ts` keeps loose solid shapes black, in both the loose-spot step and the thick-black ("ridge") step; black areas joined to lines (ears, tails) still open. Used on pages 25–33 (the deer has highlighted eyes and converts normally). No other theme uses the option, so no other page changed. Halloween now has 34 pages.
+
+**Verified:** debug previews of all 10 checked by eye (eyes, noses and pumpkin faces black; hats, costumes and pumpkins colourable).
+
+**Follow-up (8 more from Pack 4):** files 1, 5, 10, 11, 14, 16, 17, 20 copied as `halloween-p4-<nn>.svg` and added as `halloween-35`..`42`: Howling Wolf, Ghost Kitty, Top Hat Skeleton, Flying Pot, Magic Mirror, Pumpkin Ghost, Skeleton Dance, Flying Witch. Their eyes have highlights and convert normally; only Pumpkin Ghost needed `keepSpots` to keep its jack-o'-lantern face black. Halloween now has 42 pages. Debug previews of all 8 checked by eye.
+
+**Follow-up (3 more from Pack 5):** files 1, 2, 4 copied as `halloween-p5-<nn>.svg` and added as `halloween-43`..`45`: Trick-or-Treat Ghost, Heart-Eyes Pumpkin, Cat in a Pot. The ghost needed `keepSpots` to keep its candy basket's jack-o'-lantern face black. Halloween now has 45 pages. Debug previews checked by eye.
+
+## 2026-11-24: Skeleton Fox removed from Halloween
+
+**What changed (owner: "remove skeleton fox from halloween"):** `halloween-26` deleted (page JSON and generated SVG), dropped from `tools/halloween/generate.ts` with a note that its number is not reused, and its provenance row marked removed. The source drawing stays in `art/svg/halloween/source/halloween-p3-05.svg`. Halloween now has 44 pages. A child's saved coloring of this page, if any, no longer has a page to open.
+
+**Verified:** index regenerated; typecheck and lint clean; tests and page validation below.
+
+## 2026-11-24: Construction theme (20 pages), licence not yet cleared
+
+**What changed (owner: "create new theme Construction, cement truck as cover"):** 20 vehicles from the owner's FunnyStrokeCo "Construction Vehicle" pack (`~/Desktop/Little Color World/02_CONSTRUCTION_VEHICLE/SVG`) copied to `art/svg/construction/source/` with the pack's licence file, and converted by the new `tools/construction/generate.ts` (no background, big and centred, `eyes: false` as the vehicles have no faces). Pages `construction-<name>`: Cement Mixer (cover), Backhoe Loader, Bulldozer, Cherry Picker, Compactor, Crane Truck, Dump Truck, Excavator, Flatbed Truck, Forklift, Motor Grader, Pickup Truck, Road Roller, Scissor Lift, Skid Steer, Little Dump Truck, Tower Crane, Tractor, Wheel Loader, Wrecking Ball. New `construction` theme (yellow `#E8A317`, 🚧) at order 16, after Buildings.
+
+**Licence: NOT cleared.** The FunnyStrokeCo Standard License caps commercial use at 500 end products and allows digital products only when the art is flattened so vectors cannot be extracted. The app may sell more than 500 copies and stores pages as vector outlines, so the theme must not ship until the owner buys the Extended Commercial License and the seller confirms app use (and App Store screenshots) in writing. Recorded in `art/PROVENANCE.md`.
+
+**Verified:** all 20 imported with 0 errors and 0 warnings; debug previews checked by eye.
+
+**Follow-up (2026-11-24):** the owner bought FunnyStrokeCo's Extended Commercial License for the Construction pack, which removes the 500-product cap. Remaining check: the extended licence text (or a written reply from the seller) must allow use inside an app, where pages are stored as vector outlines, and in App Store screenshots. Provenance rows updated.
+
+## 2026-11-25: Christmas cleared (paid licence)
+
+**What changed:** the owner paid RheyaStudio's custom $89 "Commercial App Usage License" for the Kawaii Christmas pack. It covers the app on all platforms and future versions, delivery from our servers, saving finished pictures, App Store screenshots and promotional videos, perpetual and irrevocable. Owner accepted the seller's note that some designs may be AI-made, with liability capped at the fee; all 30 pages were reviewed on 2026-11-24 and none resembles a famous character or brand. All 30 `christmas-` rows in `art/PROVENANCE.md` now say covered.
+
+**Next (owner):** keep the licence PDF and the Etsy receipt with the pack.
+
+## 2026-11-25: Licence bought for Sea Animals, Insects, Space and Flowers (terms to check)
+
+**What changed:** the owner bought the seller's "Unlimited Commercial License for one set" (Etsy listing 1770786009). Etsy pages can't be read from here, so its terms are not yet checked: it must allow use inside an app (not only physical products) and App Store screenshots, and "for one set" may mean one licence per pack (four packs). Provenance rows for the four packs note the purchase; they stay not covered until the terms are confirmed.
+
+**Follow-up:** the licence's terms (pasted by the owner): "applies to one single SVG file/bundle listing; purchase a separate commercial license for multiple bundles", granting use on "unlimited physical end products". So it does not cover the app (physical products only) and covers one of the four packs. The four packs stay not covered; the owner needs written permission or a custom app licence from the seller (Jodelyn Paet).
+
+**Follow-up:** the rest of the licence says it may not be used "for digital products like Instagram highlight icons, app icons, or any digital form". The bought licence explicitly excludes the app.
+
+## 2026-11-25: Insects theme replaced with a new pack (30 pages)
+
+**What changed (owner: "remove all the insects and replace them with these; I have the licence"):**
+- The 33 old Insects pages (`insect-<name>`, from the pack whose licence forbids digital use) are deleted: page JSON and generated SVGs. Their source drawings stay in `art/svg/insects/source/`; their generator is kept as `tools/insects/generate-retired.ts` (marked do-not-run) and their provenance rows are marked removed.
+- 30 new pages from the owner's insect pack (`~/Desktop/Little Color World/Insects`, potrace SVGs) copied to `art/svg/insects/bugs/` and converted by a new `tools/insects/generate.ts`, ids `bug-<name>` so no old id is reused (a saved coloring of an old page can never open on different art). Butterfly, Ant, Aphid, Bumblebee, Caterpillar, Cicada, Click Beetle, Damselfly, Dragonfly, Earwig, Bug Eggs, Firefly, Honeybee, Fly, Hoverfly, Bug Net, Ladybug, Leafhopper, Mayfly, Mosquito, Moth, Wasp Nest, Praying Mantis, Shield Bug, Cocoon, Silverfish, Stag Beetle, Stick Insect, Wasp, Weevil. Theme cover is now `bug-butterfly`.
+- `eyes: false` for the pack (the bugs have no faces; a ladybird spot was taken for an eye and left white). The Mayfly's line width measured twice its real thickness and thinning erased its lines; it gets `target: 29`.
+
+**Verified:** all 30 imported with 0 errors and 0 warnings; debug previews of all 30 checked by eye.
+
+**Open:** record the new pack's seller and licence text (owner says it is licensed); App Store screenshot 06 shows the old Butterfly and must be re-shot (`tools/store/colors.json` still has the old `insect-butterfly-01` entry).
+
+**Follow-up (owner: "fix butterfly, inside the wing the lines don't look good"):** the Butterfly's inner wing curves stopped short of the body (a loose, tapered line end), and its upper and lower wings were one shape. `tools/insects/generate.ts` now takes `close` lines per page; the Butterfly gets four, measured from the drawing: each inner curve continued into the body outline, and each wing notch extended to the body. Each side is now an outer band, an inner panel and a lower wing (plus its spot). Previews checked by eye.
+
+**Follow-up (owner: "it looks terrible, no uniformity between strokes, width is wrong as well"):** the pack draws thick outlines and thin, tapered inner lines, and thinning everything by one amount made the inner lines thinner still (and the added closing lines a third width). New dev-only preprocessing step `tools/art/uniform_lines.py` (driven by `tools/insects/uniform_all.sh`): renders each source onto the page, reduces every line to its centre line (skeleton, short stubs pruned), redraws it with a round pen of width 10.5, keeps only blobs where a line ends (antenna knobs) solid, and traces the result back to smooth outlines in `art/svg/insects/bugs-uniform/`. The Butterfly's four closing lines are drawn in this step, so they match. `tools/insects/generate.ts` reads the uniform files and passes the new `lineWidth` option to `addClipartRegions` (`tools/art/clipart.ts`), so they are not thinned again (the Mayfly measured 28 for lines of 10.5 and was being thinned away). The Caterpillar uses a higher solid threshold so its feet are lines, not blobs. Needs rsvg-convert and Python with numpy, scipy, scikit-image and pillow (a throwaway venv); the app never runs it, and the outputs are committed.
+
+**Verified:** all 30 re-imported with 0 errors and 0 warnings; plain previews of all 30 checked by eye (one line width throughout); typecheck, lint, tests and page validation below.
+
+## 2026-11-25: Sea Animals theme replaced with the Cute Fish pack (41 pages)
+
+**What changed (owner: "I found a replacement for sea animals and got the permission to use it too"):**
+- The 98 old Sea Animals pages (`sea-<name>`, from the pack whose licence forbids digital use) are deleted: page JSON, generated SVGs and their source drawings. Their generator is kept as `tools/sea-animals/generate-retired.ts` (marked do-not-run) and their provenance rows are marked removed.
+- 41 new pages from the owner's "Cute Fish" pack (`~/Desktop/Little Color World/sea animals/selected`, 41 SVGs) copied to `art/svg/sea-animals/fish/NN.svg` and converted by a new `tools/sea-animals/generate.ts`, ids `ocean-<name>` so no old id is reused. Clownfish, Oarfish, Happy Fish, Crab, Sturgeon, Angelfish, Carp, Lionfish, Seahorse, Flying Fish, Sea Urchin, Sea Anemone, Stripy Fish, Arowana, Perch, Fancy Fish, Sea Plant, Betta Fish, Sea Grass, Butterflyfish, Honeycomb Fish, Tetra, Discus Fish, Sea Sponges, Kelp, Flowery Fish, Grouper, Clam and Pearl, Hammerhead Shark, Goldfish, Squid, Sunfish, Sea Turtle, Starfish, Leafy Sea Dragon, Eel, Guppy, Leafy Plant, Anglerfish, Koi, Sea Snail. No seabed or bubbles. Theme cover is now `ocean-clownfish`.
+- `uniform_lines.py` moved to `tools/art/` (shared with any future pack).
+
+**Verified:** all 41 imported with 0 errors and 0 warnings; debug previews of all 41 checked by eye. Typecheck ok, lint ok, 981/981 tests (per-page tests went from 98 to 41 sea pages), 636/636 pages valid.
+
+**Open:** record the Cute Fish seller and permission text (owner says permission is given) and whether it covers App Store screenshots; screenshot 08 (old Orca) must be replaced (`tools/store/colors.json` still has `sea-orca`). The Oarfish and Arowana have many very small scale cells; check them on an iPad.
+
+**Follow-up (owner: "we don't have to change every shape to colour, it looks ugly now; fix it based on the original SVGs"):** the one-width redraw is dropped for this pack (`tools/sea-animals/uniform_all.sh` and `art/svg/sea-animals/fish-uniform/` removed). The generator now converts the original drawings the standard way (like Halloween and Christmas), so shapes are as drawn and scales and fin rays stay lines instead of tiny areas. Two pages lost thin lines to thinning and set `lineWidth`: Betta 10.5 (not thinned), Starfish 13 (keeps its dots and black eyes). Pages re-imported with `--allow-removed` (they have never shipped). Debug previews of all 41 checked by eye.
+
+**Follow-up (owner: Betta, Crab eyes, Clownfish, Hammerhead eyes, and the circles on Lionfish, Seahorse, Sea Sponges, Squid, Sunfish, Tetra "all look bad"):** thinning to the Animals thickness hollowed pupils, opened solid dots into thin rings and turned thin inner lines into hairlines. These 10 pages now use `asDrawn`: shapes merged (nonzero union, as a viewer sees them) and converted with `addClipart`, lines exactly as drawn. `addClipart` gained `smallParts` (default off, so Vegetables is unchanged): areas below the part minimum but above the small-part minimum become colourable `small-` parts, and only eye shines stay white. Compared side by side with the source drawings; all 10 match. The Betta no longer needs `lineWidth`.
+
+**Follow-up (owner: "reduce the stroke thickness for all sea animals and keep it consistent with other svgs"):** new `--cap` mode in `tools/art/uniform_lines.py`, run by `tools/sea-animals/thin_all.sh` into `art/svg/sea-animals/fish-thin/`: lines wider than 10.5 (the other packs' thickness) are trimmed to 10.5 around their centre line; thinner lines keep their drawn shape, pupils stay solid, and small separate shapes (dots, the Sunfish's little rings, brows) are kept exactly as drawn. All 41 pages now take one path: `addClipart` with `smallParts` on the trimmed drawings (the per-page `lineWidth`/`asDrawn` settings are gone). Plain previews of all 41 checked by eye: one line weight across the pack, eyes and dots as drawn.
+
+**Follow-up (owner: "make squid, seahorse, koi, angelfish, arowana eyes back to original"):** trimming had hollowed these eyes (pupil and shine read as thick lines). `uniform_lines.py` gained `--keep x,y,r`: the drawn shape at that point is kept exactly as drawn within the circle. `tools/sea-animals/thin_all.sh` sets it for each of those eyes, and for the Squid's solid mouth. Compared side by side with the sources: all match.
+
+
+## 2026-11-25: Flowers theme replaced with the Simple Flowers pack (24 pages)
+
+**What changed (owner: "remove flowers and add these, I have got the permission to use them"):**
+- The 40 old Flowers pages (`flower-NN`, "Bold Flowers", whose licence forbids digital use) are deleted: page JSON, generated SVGs and source drawings. Their provenance rows are marked removed.
+- 24 new pages from the owner's "Simple Flowers" pack (`~/Desktop/Little Color World/Flowers/Selected`, the 25 SVGs the owner pasted, 1 to 25) copied to `art/svg/flowers/simple/NN.svg`, ids `bloom-<name>` so no old id is reused: Sunflower, Coneflower, Wild Rose, Baby's Breath, Hibiscus, Magnolia, Orchid, Black-Eyed Susan, Phlox, Tulip, Carnation, Little Sunflower, Lavender, Buttercups, Big Tulip, Hollyhock, Big Hibiscus, Poppy, Zinnia, Daisy, Rosebud, Rose, Pink Carnation, Lupine. Source 01 (Yarrow) is left out: its tiny florets are far over the region limit and without them nothing is left to colour. Theme cover is now `bloom-sunflower`.
+- Converted like the Sea Animals pack: `tools/flowers/thin_all.sh` (`uniform_lines.py --cap`) trims lines over 10.5 into `art/svg/flowers/simple-thin/`, also drawing closing lines where the Hibiscus, Big Hibiscus and Pink Carnation petals were open; `tools/flowers/generate.ts` then runs `addClipart` with `smallParts`. (The standard `addClipartRegions` left outer carnation and hibiscus petals uncoloured.)
+- `updater.test.ts` reads `bloom-rose.json` instead of the removed `flower-03.json`.
+
+**Verified:** all 24 imported with 0 errors and 0 warnings; colour-filled previews of all 24 checked by eye (every petal and leaf colourable except the Carnation's hair-thin leaves, which stay as drawn). Typecheck ok, lint ok, 965/965 tests, all pages valid.
+
+**Open:** record the Simple Flowers seller and permission text and whether it covers App Store screenshots.
+
+## 2026-11-25: Flowers 26 to 70 added (66 Flowers pages)
+
+**Changed:** the owner asked for the rest of the Simple Flowers pack ("don't redraw, keep stroke width same as other svgs"). 42 of sources 26 to 70 are now `bloom-<name>` pages, made the same way as the first 24: lines over 10.5 trimmed to 10.5 (`tools/flowers/thin_all.sh`), thinner lines and dots as drawn, every white area colourable.
+- Closing lines added in `thin_all.sh` where the artist left outlines open: 42 Pinwheel Flower, 59 Dog Rose, 61 Star Lily (stems open at the bottom, so the joined leaves leaked into the background) and 49 Hibiscus Bloom (two petals open at the stamen).
+- Left out: 46 Wildflowers, 64 Sweet Pea, 66 Chamomile. They are sketchy drawings with dozens of broken lines, so most leaves and petals would not be colourable.
+- `tools/art/clipart.ts` `addClipart`: a small part whose outline collapses to almost no area when grown (a thin sliver folding over itself) now stays white instead of failing the import (Morning Glory, Chamomile). This only changes parts that the validator would reject, so existing pages are unaffected.
+
+**Verified:** all 42 imported with 0 errors; colour-filled previews of all 42 checked by eye. Typecheck ok, lint ok, 1007/1007 tests, 662/662 pages valid.
+
+**Open:** the Simple Flowers licence record, as above.
+
+## 2026-11-25: Flowers cover is the Daisy
+
+**Changed:** `content/themes.json` Flowers cover `bloom-sunflower` → `bloom-daisy` (owner request).
+
+**Verified:** typecheck ok, 1007/1007 tests, 662/662 pages valid.
+
+## 2026-11-25: Theme covers with a coloured-in background fill the card
+
+**Changed:** when a child had coloured a cover picture's background (Space, Animals, Vehicles), the theme picker showed that colour only on the page rectangle, with white bands and the card's white frame around it. `PageThumbnail` (fit `content`) now fills its whole box with the background's colour, and `CatalogPager`'s `ThemeCard` drops the white frame (`bleed`) when the cover's background is coloured. Covers without a coloured background look as before.
+
+**Verified:** typecheck ok, lint ok, all tests pass; checked on the iPad simulator (Space and Animals cards fill edge to edge; the others unchanged). Vehicles sits on the next picker page and uses the same code.
+
+## 2026-11-25: Space replaced with the owner's new space pack (25 pages)
+
+**Changed:** the owner asked to replace the Space pictures with a new pack they have permission to use ("replace space svgs with these"). The 61 `space-<nn>` pages, their SVGs and sources (`art/svg/space/source/`) are removed; 25 new `orbit-<name>` pages come from `~/Desktop/Little Color World/Space/01_mercury.svg` to `25_comet3.svg` (the nine planets, four astronauts, three rockets, moon, two UFOs, two satellites, sun, space shuttle, moon rover, comet). Made like Flowers and Sea Animals: lines over 10.5 trimmed to 10.5 (`tools/space/thin_all.sh`, sources copied to `art/svg/space/pack/`), thinner lines, eyes and dots as drawn, every white area colourable, no background, big and centred (`tools/space/generate.ts`). The old generator is kept as `tools/space/generate-retired.ts` (its sources are gone).
+- Closing line added for 16 Lift Off: the smoke cloud was open between its two middle puffs, so it filled the background.
+- The Space cover is now `orbit-rocket` (was `space-70`). Children's saved colourings of the removed pages are no longer shown, the same as for the earlier pack replacements.
+- `art/PROVENANCE.md`: 25 `orbit-*` rows; the old rows are marked removed.
+- Not updated: `tools/store/colors.json` (store screenshot colours) still names `space-70`, and already named the removed `sea-orca`. Update it before the screenshots are next remade.
+
+**Verified:** all 25 imported with 0 errors; leak map and colour-filled previews of all 25 checked by eye. Typecheck ok, lint ok, 971/971 tests (36 fewer pages, so 36 fewer per-page tests), 626/626 pages valid. Not yet checked in the simulator.
+
+**Open:** record the space pack's seller, permission text and whether it covers App Store screenshots.
+
+## 2026-11-25: Christmas cover pattern fills the card
+
+**Changed:** a coloured cover background that is a pattern (the Christmas tree's red dots) stopped at the page rectangle, so the white card showed around it. A solid colour already covered the card because the page is larger than the drawing. `PageThumbnail` now paints that same background fill across the whole cover, outside the page clip, so the pattern continues to the border.
+
+**Verified:** typecheck and lint clean; 972/972 tests, including `viewRectInPage`. Not yet checked on the simulator.
+
+## 2026-11-25: Space eyes put back as drawn
+
+**Changed:** trimming the Space lines had hollowed the pupils on Jupiter, Neptune, the Space Shuttle and the Moon Rover (a solid eye with a shine became a lumpy ring). `tools/space/thin_all.sh` now keeps those eyes exactly as drawn (`--keep`), the same way the sea-animal eyes were restored. The other 21 pictures' eyes were already solid and were left as they are. The four pages were re-imported as version 2 with `--allow-removed`, so a coloring of one of them saved before this may show a few parts blank.
+
+**Verified:** each restored eye compared side by side with the original drawing; the four pages imported with 0 errors and 0 warnings. Typecheck and lint clean; 972/972 tests.
+
+## 2026-11-25: Every Space eye kept exactly as drawn
+
+**Changed:** the owner asked for all Space eyes to match the original drawings exactly, not only the four fixed earlier. `tools/space/thin_all.sh` now keeps every eye as drawn (`--keep`, pupil and shines) on all 21 pictures with a face: the nine planets, the four astronauts, Rocket, Moon, Satellite, Sun, Space Shuttle, Moon Rover, Smiley Satellite (its single eye) and Comet. Big Rocket, Lift Off and the two UFOs have no face and are unchanged. Pages whose lines changed were re-imported as version 2 with `--allow-removed`, so a coloring of one of them saved before this may show a few parts blank.
+
+**Verified:** all 41 eyes compared side by side with the original renders (pixel difference under 1.8% for most, 3–9% on Rocket, Sun and Comet from a sub-pixel shift, shapes identical by eye); 21 pages imported with 0 errors and 0 warnings; previews checked. Typecheck and lint clean; 972/972 tests. Not yet checked on the simulator.
+
+## 2026-11-25: 45 more Space pictures (Space now 70)
+
+**Changed:** the owner asked to add the rest of the space pack ("lets add these svgs for coloring, dont redraw and keep eyes same"). 45 new `orbit-*` pages from sources 26–74 (`tools/space/generate.ts`, made exactly like the first 25): comets, asteroids, five aliens, the teddy and alien UFOs, Star Ship, ringed and heart planets, Solar System, Moon Flag, Meteor Shower, Solar Eclipse, Black Hole, Galaxy, Star Rocket, Telescope, more planets (Mercury, Mars, Earth, Jupiter, Saturn, Venus, Uranus, Pluto, Neptune, Moon, Sun), Space Rover and Happy Rocket. Titles follow the drawings, since some file names do not (`37_galaxy` is a planet with a rocket).
+- Eyes and other solid shapes kept exactly as drawn (`--keep` in `tools/space/thin_all.sh`): every pupil with its shines, the visor on Moon Flag, the dark UFO openings, the rocket window's pupil, the eclipse disc and its solid rays, the meteors' small eyes. Black Hole is not trimmed at all (`--width 60`): its thick swirl arms are the drawing.
+- Left out: 31 and 43 were not in the owner's set; 58 is the same file as 56 and 61 draws the same as 59.
+- Space Docking had 120 regions (the solar-panel grids), over the 80 allowed for age 4-5. The owner chose to colour each panel as one region with its grid lines still drawn: new `merge` option on `addClipart` (`tools/art/clipart.ts`), used by `DOCKING_PANELS` in the generator. It now has 71 regions; the hose crossing the left panel stays separate.
+- `art/PROVENANCE.md`: 45 rows.
+
+**Verified:** every page compared with its original for ink the trim removed in lumps (not slivers along thick lines); each such spot checked side by side by eye and fixed where it was an eye or solid shape (Planet Hug's right eye touching the hand, Star Ship's eye shines, the Alien UFO opening, Meteor Shower eyes, the rocket window in Planet and Rocket). All 45 imported with 0 errors; Earth Map and Space Docking keep one warning each (a small hole drawn in opposite directions). Previews of all 45 checked, and Space Docking's region map (each panel one region, hose separate). Typecheck and lint clean; 1017/1017 tests; 671/671 pages valid. Not yet checked on the simulator.
+
+## 2026-11-25: Black Hole removed from Space (Space now 69)
+
+**Changed:** the owner asked to remove the black hole picture. `orbit-black-hole` is gone from the generator, `content/pages`, `art/svg/space`, the previews and `art/PROVENANCE.md`; the page index is regenerated. Its source (`art/svg/space/pack/46.svg`) and its trim settings in `tools/space/thin_all.sh` stay, so it can come back by adding it to `PICS` again. It was added today and never shipped, so no saved colorings are affected.
+
+**Verified:** no references left; typecheck and lint clean; 1016/1016 tests (one fewer page test); 670/670 pages valid.
+
+## 2026-11-25: Vegetables theme removed (app and content pack)
+
+**Changed:** the owner asked to remove the vegetables, from the app and from Firebase, because they did not look good. Vegetables was a CDN-only theme (pack `vegetables` v1, 30 pages). Removed: the theme from `content/themes.json`, `content/remote.json` (no remote themes now), the 30 `content/pages/veg-*.json`, the pack `content/cdn/v1/packs/vegetables/`, `art/svg/vegetables/` (pages and copied sources), the previews and `tools/vegetables/`. `art/PROVENANCE.md` rows are marked removed. Everything is still in git history; the owner's originals stay on the Desktop.
+- **Firebase:** nothing to take down. The site (`littlecolorworld-content.web.app`) has never been deployed: `/v1/manifest.json`, the vegetables `pack.json` and a page all return 404 (checked 2026-11-25). Since a deploy publishes `content/cdn` as a whole, the pack can no longer go out. No device has it, so no saved colorings are affected.
+
+**Verified:** no references left outside the history docs; typecheck and lint clean; 1016/1016 tests; 640/640 pages valid (the 30 vegetable pages were never in the bundle).
+
+## 2026-11-25: Steam Train grille cleaned up
+
+**Changed:** the owner said the bottom of the Steam Train looked crowded. The original drawing's cowcatcher has six plain solid bars; the converter had opened each into an outlined slot with its own tiny colour area (11 small parts in a thin strip). `tools/vehicles/generate.ts` now passes `keepSpots` for this page, so the bars stay solid black as drawn and the cowcatcher is one area to colour. A per-vehicle `rename` keeps the buffer beam as `part-2` and the cowcatcher as `part-3` (their size order swapped). `vehicle-steam-train-01` is now version 2, 20 regions; the removed ids `small-2`…`small-11` were the slots, so a saved coloring loses only those.
+
+**Verified:** preview and debug preview checked against the source; typecheck and lint clean; 1016/1016 tests; 640/640 pages valid. Manual check needed on the iPad: open Vehicles, then Steam Train.
+
+## 2026-11-26: Solar Eclipse moon is colourable
+
+**Changed:** the owner asked to remove the solid black moon on the Space Solar Eclipse page (`orbit-solar-eclipse`) and keep only its outer circle, to colour. `tools/art/uniform_lines.py` has a new `--erase x,y` option: the separate piece of ink at that point (here the black disc with its shines) is removed, leaving the lines around it. `tools/space/thin_all.sh` uses it for source 45; the rest of the drawing is kept as before. (A first try that turned the disc into a second, inner circle was dropped at the owner's request.) Re-imported with `--allow-removed`: the dropped region ids only existed in that uncommitted first try.
+
+**Verified:** re-imported with 0 errors (3 fillable regions: moon, sun, background); colour-filled preview checked by eye: one clean outer circle, no leftover marks. Typecheck ok, lint ok, 1016/1016 tests, 640/640 pages valid.
+
+## 2026-11-26: Confetti when a picture is finished
+
+**Changed:** the owner asked to replace the whole-picture star shower on the colouring screen ("looks ugly") with a confetti Lottie animation they supplied (`~/Downloads/coloring_celebration.json`, LottieFiles "ConfettiAnimation"). It plays with Skia's built-in Lottie player (Skottie, part of `@shopify/react-native-skia`), so no new dependency was added: `lottie-react-native` was asked for, but it would add a native package, and lottie-ios also skips this file's spin expressions and its Fill effects (the triangles would come out white). `src/features/coloring/Confetti.tsx` plays it once over the screen, scaled to cover, and takes no touches; `ColoringScreen` starts it on the child's own fill that completes the picture (as the shower did). With reduced motion the finish is only the haptic. The per-fill star pops are unchanged; the trace and photo screens still use the star shower. The file's After Effects spin expressions are baked into keyframes by `tools/art/bake-lottie.ts` into `assets/animations/coloring-confetti.json`.
+
+**Verified:** typecheck ok, lint ok, 1016/1016 tests. On the iPad simulator with a temporary auto-play (reverted): ribbons sweep in, confetti falls over the whole screen and clears after about 5 s.
+
+**Open:** the animation's licence (LottieFiles) is not recorded yet.
+
+## 2026-11-26: Color by Number, first version (one picture)
+
+**Changed:** the new activity planned in decision D12 (docs/ROADMAP.md, docs/UX.md "Color by Number").
+- **Data:** `content/numbers.json` (schema `src/content/schema/number.ts`, registry `src/content/numbers.ts`). An item points at an existing coloring page and gives a palette of 2–6 plain colours, a number for each part, and preset colours for parts too small for a number. `validateNumberItem` checks it against the page: every colourable part numbered or preset, every colour used, and room for each number (`MIN_LABEL_RADIUS` 18 page units).
+- **Engine** (`src/engine/colorByNumber/colorByNumber.ts`, pure): where each number goes (the roomiest visible spot, worked out from the shapes, so it never goes stale), the finished reference, the shown fills (presets, the pale tint on the picked number's empty parts, the child's fills), and "done" (every numbered part filled, any colour).
+- **Owner tool:** `npm run lcw -- number pick <pageId>` writes `art/number-picker/<pageId>.html` (git-ignored): click a colour then parts, edit up to 6 colours, see the numbers where the app puts them; parts too small for a number are marked and come pre-coloured. "Copy result", save it to a file, then `npm run lcw -- number add <file>` checks and saves it (bumping the version). `npm run lcw -- number validate` checks all items.
+- **App:** a third home button "Color by Number" (orange, new "12" icon), a picture list (`/numbers`, a picture shows the child's colours once started, else the finished picture; a check when done), and the screen (`/numbers/<id>`): tap to fill only, numbered paints, undo and start over, the finished picture top-right (tap to see it big), star pops per fill, and on the finishing tap the confetti plus a card with their picture beside the reference and a big ✓. A wrong colour still fills; nothing is graded. Progress autosaves as an ordinary colouring row saved as `number:<item id>` (`useColoringSession` takes a `saveAs` id), so it never mixes with free colouring of the same page and needs no database change.
+- **Shared code:** `ColoringCanvas` takes an `overlay` (drawn above the outline) for the numbers.
+- **First picture:** the Rocket (`number-rocket`, page `orbit-rocket`), 5 colours; colours chosen by Claude as a starting example for the owner to change in the picker.
+
+**Verified:** typecheck ok, lint ok, all tests pass (engine, validator and bundled-item tests added). On the iPad simulator: home tile, list and the Rocket screen (numbers in colour dots, the picked number's parts tinted, presets coloured, reference top-right); the finish card checked with a temporary forced state (reverted). Not checked: tapping through to the end in the simulator (no tap tool here); the finish logic is covered by tests.
+
+**Next:** the owner picks colours for the Rocket and the starter set (about 20–30 pictures with 5–15 big parts).
+
+## 2026-11-26: Color by Number shows plain numbers
+
+**Changed:** the owner found the numbers in coloured dots did not look good and asked for plain numbers inside the picture, like a printed worksheet. `NumberLabels` now draws each unfilled part's number in dark ink, in one size (see the next entry); the picker tool draws them the same way. The paints still show their number in their colour, and the picked number's parts still glow, so younger children can match by colour.
+
+**Verified:** typecheck ok, lint ok, all tests pass; checked on the iPad simulator (Rocket: plain numbers in every part, glow on the picked number's parts).
+
+## 2026-11-26: Color by Number numbers all one size; paint numbers outlined
+
+**Changed (owner):** every number on the picture is now one size (32 page units, like a printed worksheet), shrinking only for a part too narrow for it (`numberSize`: min(32, 1.6 × room); every numbered part has at least 18 of room). The paint buttons' numbers are all white with a thin ink outline, so they look the same on every colour; before, each picked white or ink by how dark its paint was, and only the Rocket's red came out white. The picker tool uses the same number size.
+
+**Verified:** typecheck ok, lint ok, all tests pass; checked on the iPad simulator (Rocket: even numbers on the picture; all five paints white with an outline).
+
+## 2026-11-26: Color by Number starter set (23 pictures, drafts)
+
+**Changed:**
+- `npm run lcw -- number candidates` lists the pictures that suit Color by Number, by theme: 5–15 parts with room for a number and at most 12 tiny (pre-coloured) parts, cleanest first, marking the ones already added. 247 of the bundled pictures qualify.
+- 22 more pictures added through `number add`, about two per theme, with colours drafted by Claude for the owner to adjust in the picker: Pumpkin Piggy, Ghost Kitty, Party Puppy, Shaggy Cow, Little Crest Dino, Dino Nest, Winged Unicorn, Caterpillar, Click Beetle, Crab, Stripy Fish, Saturn, Little Alien, Christmas Tree, Grumpy Fluff, Sailboat, Hot Air Balloon, Hot Dog, Tulip, Flower Bud, Clock Tower, Flatbed Truck (plus the Rocket). Each has 3–6 colours, a light numbered background, and tiny parts pre-coloured to suit (eyes ink, stems green, hat dots red, …). Cherry Pancakes was left out: the top of its stack is part of the page background.
+
+**Verified:** `npm run lcw -- number validate` 23/23; the finished pictures rendered together and checked by eye; typecheck ok, lint ok, 1051/1051 tests (each item is checked against its page).
+
+**Open:** owner review of the drafted colours (in the picker or in the app).
+
+## 2026-11-26: Color by Number pictures open quickly
+
+**Changed:** opening a Color by Number picture was slow (owner report). The screen searched each part's shape for the roomiest spot for its number every time it opened: 30–500 ms per picture on a Mac, and many times that on an iPad. The spots are now worked out once, when a picture is added (`npm run lcw -- number add`), and saved in the item (`labels`, [x, y, room]); the screen just reads them. `validateNumberItem` checks the saved spots still match the page (within 1 page unit), so `npm test` fails if a page's artwork changes without `npm run lcw -- number labels` (re-saves every item's spots, no version change). All 23 items have their spots saved.
+
+**Verified:** typecheck ok, lint ok, 1053/1053 tests (new: saved-spot round trip, out-of-date spot rejected); `number validate` 23/23. Simulator: Dino Nest (the slowest, about 0.5 s of searching on the Mac) is fully drawn within 0.4 s of tapping. Not checked on a real iPad.
+
+## 2026-11-26: Color by Number, 26 more pictures (49 in all)
+
+**Changed:** 26 more pictures from `number candidates`, about two more per theme, with colours drafted by Claude in the same way (3–6 plain colours, a light numbered background, tiny parts pre-coloured to suit): Spooky House, Pumpkin Ghost, Highland Calf, Little Bull, Pterodactyl, Sleepy T-Rex, a second Winged Unicorn, Stag Beetle, Shield Bug, Clam and Pearl, Betta Fish, Uranus, Earth, Wreath, Christmas Pudding, Buzzy Blob, Sleepy Blob, Speedboat, Snowmobile, Fruit Tart, Fizzy Drink, Carnation Bud, Tall Tulip, Factory, Warehouse, Pickup Truck. Holes inside a picture (the wreath's middle, the gap inside Uranus's ring, a truck window) share the background's number, so they match the sky around them. Each was added through `npm run lcw -- number add`, so its number spots are saved.
+
+**Verified:** `number validate` 49/49; the finished pictures rendered together and checked by eye; typecheck ok, lint ok, 1079/1079 tests.
+
+**Open:** owner review of the drafted colours.
+
+## 2026-11-27: Monsters and Unicorns licences
+
+**Changed:** the owner says they now have permission to use the Monsters and Unicorns packs in the app. `art/PROVENANCE.md` updated on all 54 rows (40 `monster-*`, 14 `unicorn-*`); the Unicorns rows no longer say "unclear for the app".
+
+**Update (owner, 2026-11-27):** the seller, Michael, gave the permission for both packs, and it covers App Store screenshots and the preview video. `art/PROVENANCE.md` updated. The permission text itself is not on file.
+
+## 2026-11-27: Birds theme
+
+**Changed:** a new Birds category (`birds`, 🐦, after Buildings), cover Flower Birdie. It has 30 pages, `bird-<name>`, from the owner's "kawaii-birds Bundle" (sources 1–30, `art/svg/birds/pack/`). The owner asked: "do not redraw do not modify eyes". So unlike Space and Flowers there is no line-trimming step: this pack's lines are already 8–9 page units wide, under the other packs' 10.5. Every line, eye and shine is used as drawn, and the white areas become colourable (`tools/birds/generate.ts`, addClipart smallParts, no background, big and centred). One outline was open: Angel Bird's lower tail feather stops short of the foot, which made the whole body background. `tools/birds/fix.sh` closes it with one short line (`--line`), with both eyes kept exactly as drawn (`--keep`). The licence PDF is kept as `art/svg/birds/pack/LICENSE-kawaii-birds.pdf` and recorded on all 30 rows of `art/PROVENANCE.md`.
+
+**Verified:** all 30 imported with 0 errors and 0 warnings; the region previews were checked by eye (every body, wing and accessory is its own colourable part, and eyes are unchanged); `page validate` 670/670; typecheck ok, lint ok, 1109/1109 tests.
+
+**Open:**
+- Licence: the owner says they have permission to use the Birds pack (2026-11-27); `art/PROVENANCE.md` updated on all 93 rows. The permission text is not on file.
+- Birds: 6 Color by Number pictures (2026-11-27).
+
+## 2026-11-27: Birds, the rest of the pack
+
+**Changed:** the other 63 sources (31–93) were added, so Birds now has 93 pages. Titles follow the drawings. Several are close variants of 1–30 (another witch owl, ballerina swan or bonnet bird), all kept as the owner asked for "the rest from the folder". As before, every line and eye is used as drawn; three lines are slightly over 10.5 (54, 72, 81 at 10.7–11.4) and were left as drawn. `tools/birds/fix.sh` now also handles:
+- 43 Cherry Blossom Bird: each wing's top stopped short of the head (the body was background), closed with two short lines.
+- 68 Scarf Goose: the wing's top and the tail's top feather stopped short of the back, closed with two short lines.
+- 59 Flower Friends: the outer outline ended 1.5 units short of its start (import refused "Subpath is not closed"), so each subpath just gets its closing `Z`.
+
+The eyes on the fixed pages are kept exactly as drawn (`--keep`). `art/PROVENANCE.md` has a row for each new page.
+
+- 67 Feeding Time: its woven nest made 81 regions (over the 80 allowed for age 4-5), so the bottom rows of straws are coloured as one region, `nest-bottom` (their lines are still drawn); 67 regions now.
+
+**Verified:** all 63 imported with 0 errors and region previews of every page checked by eye; `page validate` 733/733; typecheck ok, lint ok, 1172/1172 tests. The Birds list was opened in the simulator.
+
+**Fixed:** the Birds pages had been imported without `--title`/`--subtitle`, so their titles came from the page id ("Bird Angel Bird"); all 93 re-imported with the titles and subtitles from `tools/birds/generate.ts`.
+
+**Known:** Raincoat Duck's coat pocket is left white (the converter reads it as a shine), and Scarf Goose's back foot is open to the background. Both are small and left as drawn.
+
+## 2026-11-27: Theme picker scrolls up and down
+
+**Changed:** the theme picker (`CatalogPager`) now pages vertically instead of sideways, a full 3×3 page per swipe. The ◀ ▶ arrows on either side are replaced by ▲ ▼ buttons stacked at the bottom right, which still dim at the ends. New `up` and `down` icons in `src/ui/icons.ts`. docs/UX.md updated.
+
+**Verified:** in the iPad simulator, the first page shows nine categories with ▲ dimmed and ▼ active at the bottom right. Paging down by swipe or ▼ was not tried (no tap tool here). Typecheck ok, lint ok, tests below.
+
+**Open:** owner to confirm removing the 37 near-duplicate birds (list in the conversation, 2026-11-27); nothing was removed yet.
+
+## 2026-11-27: Color by Number, 6 Birds pictures (55 in all)
+
+**Changed:** six Birds pages added to `content/numbers.json` with `npm run lcw -- number add`: Mama Duck, Flamingo Love, Mother Hen, Flower Birdie, Kissing Doves and Sleepy Lovebirds (4–6 paints each, background last). Beaks, feet, cheeks, the flamingos' legs and bow, and the open mouths are too small for a number and are preset. None of the six is on the near-duplicate removal list.
+
+**Verified:** each item passed validation on `number add`; `number validate` 55/55; reference fills rendered and checked by eye. Typecheck ok, lint ok, 1178/1178 tests.
+
+**Known:** the right flamingo's thin standing leg is not a colourable part of the page, so it stays white (same as in free colouring).
+
+## 2026-11-28: Home sneak-peek tiles
+
+**Changed:** Home's three buttons are now picture tiles in a row that show a sneak peek of each activity, after the owner's reference (Fun Paint / Color Fill / Number Paint tiles). A first try with bright Toy Box tiles and drawn icons (palette, dotted A, 1 2 3) was rejected by the owner ("too bright", "icons look bad", the 1 2 3 wrong for Color by Number, no bottom lip), so:
+- **Color** (pastel pink): the pink Unicorn with Wings fully coloured (first Flower Birdie, but two bird covers sat side by side; then the Winged Unicorn, whose far eye sits half off its face and reads as a smudge at tile size) (the Color by Number item's reference colours).
+- **Trace** (pastel sky blue): the trace A with its first stroke and half the second traced, the rest still dots.
+- **Color by Number** (pastel lilac): Mama Duck coloured in except the two ducklings and their wings, which are white with their numbers showing. `NumberLabels` takes an optional `grow` so the numbers read at tile size (1.8×).
+The tiles have no lip; they shrink a little when pressed. The tile icons from the first try were removed again. `src/features/home/HomeTiles.tsx`; docs/UX.md updated.
+
+**Verified:** screenshots in the iPad Pro 13" simulator; all three previews draw, the numbers are readable, the label fits. Tile taps were not tried (no tap tool); the routes are unchanged. Typecheck ok, lint ok, 1178/1178 tests.
+
+## 2026-11-28: Magic Reveal and Dot to Dot
+
+**Changed:** two new activities, each with a home tile (Home now has five tiles in one row, sized to the screen), a picture list and a screen. Both use the Color by Number pictures' colours, so no new artwork.
+- **Magic Reveal** (`/reveal`, `src/features/reveal/`, engine `src/engine/reveal/reveal.ts`): every Color by Number picture (55) starts as a blank colouring page (white, with its lines and locked ink and eye parts); rubbing reveals its colours with soft edges. Progress is counted on a 32-unit grid over the drawing only; at 85% the cover fades, confetti plays and a check goes back. `Outline` is now exported from `PageArtwork` for the cover.
+- **Dot to Dot** (`/dots`, `src/features/dots/`, engine `src/engine/dots/dots.ts`): new content file `content/dots.json` (schema `src/content/schema/dots.ts`, checks `validateDotsItem`) written by the new `npm run lcw -- dots add <numberItemId> [count] | redo | validate`. The tool samples the picture on a 4-unit grid, closes gaps between parts, fills holes, keeps the biggest piece, traces its edge, and cuts it to the dots that matter most (Visvalingam), at least 70 units apart. 20 pictures with simple outlines were chosen by eye from a preview of all 55 (pictures with sea or ground under them, and spiky ones like the crab and factory, trace badly). Join by drag or tap within 52 units; the picture fades in on closing; "Color it!" opens its page.
+- Home peeks: a rocket with a rubbed band of colour; the Christmas tree's dots half joined over a ghost of the tree.
+
+**Verified:** engine tests (silhouette direction and corners, dot joining by drag, tap and fast swipe, never skipping, number placement; reveal cells, rubbing, finish), content tests (each of the 20 Dot to Dot items valid against its page and finishable by dragging dot to dot); typecheck ok, lint ok, 1230/1230 tests. In the iPad Pro 13" simulator, by screenshot: Home with five tiles; both picture lists; the Dot to Dot start (dots, numbers, pulsing next dot); the Magic Reveal blank page; and, with temporary starting states (removed again), a part-rubbed reveal, the finished reveal and the finished Dot to Dot. **Not tried:** real finger rubbing and dragging (no touch tool in the simulator here); the gestures are the same as Trace and Color's.
+
+**Fixed on the way:** the reveal cover first hid the lines of every picture: most pages draw their line work as locked ink parts, not as an outline, so the cover now draws locked parts too. Dot to Dot numbers at the page's top and bottom edge were cut off; the canvas has a 50-unit margin. The finished Dot to Dot picture is shown without its background colour, which stopped short of the margin like a box.
+
+**Known / stubbed:** neither activity saved progress at first; added the same day (next entry).
+
+## 2026-11-28: Saving and checks for Magic Reveal and Dot to Dot; Home in two rows
+
+**Changed:**
+- **Saving.** New table `activity_progress` (migration 3; the artwork table's `kind` check cannot be widened without rebuilding it), one row per activity and item: item version, state JSON, `completed` (never cleared once set, as with tracing), updated time. `src/persistence/activityRepository.ts`. Magic Reveal saves its rubs (points thinned to 6 units apart and rounded) and replays them on reopening (`replay` in the reveal engine); a finished one saves as finished with no rubs and reopens finished. Dot to Dot saves how many dots are joined. Progress saved for another version of an item is dropped, its check kept. Both screens save 600 ms after the finger stops, straight away on finishing, and when leaving or going to the background (`src/features/activityProgress.ts`); touches wait for the restore.
+- **Checks.** Both picture lists show a check on finished pictures; a started Dot to Dot card shows its joined lines.
+- **Home.** Back to two rows (owner): Color, Trace, Color by Number on top at the original 320-point tiles; Magic Reveal and Dot to Dot centred under them. Tiles shrink only if the screen is too short for two rows (about 300 points on the 10.2" iPad, 315 on the 11"); worked out from the screen size, only the 13" seen.
+
+**Verified:** repository tests (save and read back, rounding, finished kept when played again, other version's progress dropped with the check kept, per-activity listing, unreadable state) and a replay test; the migration test lists the new table; typecheck ok, lint ok, 1236/1236 tests. In the iPad Pro 13" simulator: Home in two rows at full size. The owner's own games in the simulator (Dot to Dot Earth and Hot Air Balloon, Magic Reveal Shaggy Cow, played to the end by touch) were saved as finished and show their checks in the lists, and Earth reopens finished with "Color it!". Test rows written into the simulator's database (removed again afterwards) showed a half-joined rocket card and a part-rubbed puppy restored with its rubs.
+
+## 2026-11-28: Magic Reveal's own pictures; Dot to Dot saves only finished pictures
+
+**Changed:**
+- **Magic Reveal pictures** (owner: the list showed the colours, "no fun", and the pictures were Color by Number's). New content file `content/reveal.json` (schema `src/content/schema/reveal.ts`, check `validateRevealItem`, loader `src/content/reveal.ts`): 24 pictures, one or two per theme (hamster, bunny, sunflower, tulip, butterfly, ladybug, bumblebee, house, castle, lighthouse, two dinosaurs, cupcake, donut, watermelon, witch ghost, wizard frog, bat monster, clownfish, turtle, squid, alien, UFO, unicorn), with a colour picked for every part from letter-labelled sheets (space pictures on a night sky). Birds left out while the near-duplicate removal is pending. The list shows each picture blank until it is finished, then in colour with a check. Home's peek is now the clownfish. `revealFills` in the reveal engine.
+- **Dot to Dot saving** (owner): only a finished picture is saved; it reopens as the coloured picture with a check (new, beside "Color it!") and its card shows the dots joined with a check. An unfinished one is not saved and starts fresh.
+
+**Verified:** content tests (each of the 24 colours every colourable part of its page and nothing else; no page shared with Color by Number; unique ids and pages); all 24 rendered in colour and checked by eye; typecheck ok, lint ok, 1263/1263 tests. Simulator screenshots: Home with the clownfish peek; the Magic Reveal list of blank pages.
+
+**Known:** Magic Reveal rows saved earlier for Color by Number ids (e.g. the owner's finished Shaggy Cow in the simulator) no longer match any picture and are ignored.
+
+## 2026-11-28: Magic Reveal finishes at 95%, no white side strips
+
+**Changed:** Magic Reveal now finishes when 95% of the drawing is uncovered (was 85%; owner: it finished when they felt 70–80% done). The page is 4:3 and the card wider, which left white strips beside the page; the picture's background colour now runs to the card's edges (PageArtwork `backgroundFrame`) and the white cover does too (`RevealCover` takes a `frame`, its lines stay clipped to the page), so rubbing a side shows the background like anywhere else.
+
+**Verified:** reveal engine tests still pass at 95% (three sweeps across a shape still finish it); typecheck ok, lint ok, 1263/1263 tests. Simulator screenshots with a temporary starting rub (removed again): the sunflower part-rubbed, with a rub down the left margin showing sky to the card's edge; the owner's finished Hamster coloured edge to edge.
+
+## 2026-11-28: Dot to Dot list shows finished pictures in colour
+
+**Changed:** a finished Dot to Dot card in the list now shows the final picture in colour with its check (owner), instead of the joined dots. Unfinished ones show the dots over a ghost of the picture. Saving was already finished-only and the finished screen already showed the coloured picture with a check and "Color it!".
+
+**Verified:** simulator screenshots: the list with the owner's three finished pictures (Earth, Hot Air Balloon, Little Alien) in colour with checks; finished Earth reopening coloured with the check and "Color it!". The database holds rows only for those three finished pictures. Typecheck ok, lint ok, 1263/1263 tests.
+
+## 2026-11-28: Smaller dots on Dot to Dot previews
+
+**Changed:** the dots on the Home tile and the Dot to Dot list cards are 55% of their old size (owner), so the numbers and the picture's ghost stand out. `DotsLayer` takes a `dotScale`; the game screen keeps full-size dots.
+
+**Verified:** simulator screenshots of Home and the Dot to Dot list; typecheck ok, lint ok, 1263/1263 tests.
+
+## 2026-11-29: 16 more Dot to Dot pictures (36 in all)
+
+**Changed:** added with `npm run lcw -- dots add` from Color by Number pictures not used yet (their colours show at the end): wreath, Uranus, warehouse (6 dots), shield bug (9), little crest dino, caterpillar, fruit tart, Christmas pudding, ghost kitty, grumpy fluff, sleepy T. rex, betta, flower birdie, unicorn with wings, party puppy, winged unicorn (12–14 dots each otherwise). Each was previewed with its outline joined and kept because it reads as its picture. Left out: pictures with sea or ground under them (sailboat, speedboat, snowmobile) and spiky outlines (crab, factory).
+
+**Verified:** `dots validate` 36/36; content tests (each valid against its page and finishable by dragging dot to dot); typecheck ok, lint ok, 1295/1295 tests; the Dot to Dot list in the simulator.
+
+## 2026-11-29: 21 more Magic Reveal pictures (45 in all); pictures hidden under a blur
+
+**Changed:**
+- **Hidden.** The cover no longer shows the picture's lines sharp: they are a faint (35%) blurred shadow (blur 14 page units on the page, 40 on the list's small cards so the shrunken shadow doesn't give the picture away). Rubbing shows the picture sharp and in colour. `RevealCover` draws the ghost lines inside its cover layer, so a rub clears them with the white; `blur` prop for cards. The list shows unfinished pictures as the cover; finished ones in colour with a check.
+- **Pictures.** 21 more in content/reveal.json with colours picked for every part: elephant, raccoon, monkey, lamb, daisy, daffodil, dragonfly, moth (night sky), baby dino, long-neck dino, pancakes, cake slice, bubble tea, bat kitty, cauldron, fluffy monster, goldfish, sea snail, moon (night), teddy UFO (night), fire station. Still no birds while the near-duplicate removal is pending, and none of Color by Number's.
+
+**Verified:** all 21 rendered in colour and checked by eye; content tests (every part of each page coloured, none shared with Color by Number); typecheck ok, lint ok, 1316/1316 tests. Simulator screenshots: a part-rubbed ladybug (blurred shadow, sharp colour where rubbed; temporary starting rub removed again) and the list with blurred cards and the owner's finished ones in colour.
+
+## 2026-11-29: Birds near-duplicates removed (93 → 56)
+
+**Changed:** the owner confirmed removing the 37 near-duplicate Birds pages (each a close version of a kept one, e.g. budgie-buddies → parrot-pals kept, farm-goose → apron-goose kept): their page JSON, generated SVGs (`art/svg/birds/bird-*.svg`), entries in `tools/birds/generate.ts` (so regenerating does not bring them back) and rows in art/PROVENANCE.md. The source pack files (`art/svg/birds/pack/`) are kept. None was used by Color by Number, Dot to Dot, Magic Reveal or as a theme cover. Removed: bird-budgie-buddies, bird-farm-goose, bird-puddle-duckling, bird-hen-parade, bird-blossom-bird, bird-owl-wizard, bird-sleepy-twins, bird-cuddle-doves, bird-little-wizard-owl, bird-owl-friends, bird-moon-perch-owl, bird-waving-chick, bird-parrot-buddies, bird-halo-chick, bird-budgie-cuddle, bird-flying-angel, bird-tutu-swan, bird-mushroom-chick, bird-kissy-birds, bird-smiley-hug, bird-sleepy-pals, bird-big-hug, bird-flamingo-heart, bird-dozing-doves, bird-bonnet-sleeper, bird-kissing-birds, bird-hen-and-chicks-2, bird-cosy-bonnet, bird-praying-angel, bird-duck-walk, bird-worm-snack, bird-duckling-crew, bird-nest-watch, bird-cozy-hen, bird-heart-apron-goose, bird-nest-cuddle, bird-swan-ballet.
+
+**Verified:** `page validate` 696/696; index rebuilt (696 pages); typecheck ok, lint ok, 1279/1279 tests (37 fewer per-page tests). Saved colourings of removed pages, if any, are no longer reachable from the catalog.
+
+## 2026-11-29: Shadow Match, Memory Pairs and Picture Puzzle; Home with eight tiles
+
+**Changed:**
+- **Three picture games** (owner: "lets do top 3 picks"), all using the Color by Number pictures in their colours (`src/features/games/pictures.ts`; Magic Reveal's pictures are kept out so they stay a surprise). Pure logic with tests in `src/engine/games/games.ts` (shuffle/pick, drop targets, Shadow Match rounds, Memory dealing/flipping/settling, puzzle cells and snapping). A shared `Draggable` card (`src/features/games/Draggable.tsx`) follows the finger and glides home or back; `PictureView` / `ShadowView` draw a picture in colour or as a one-colour shadow.
+  - **Shadow Match** (`/shadow`): three shadows over three pictures in another order; drag each onto its shadow. Pictures from the Dot to Dot set (clear outlines).
+  - **Memory Pairs** (`/pairs`): four pairs face down; cards turn over with a narrow-and-widen flip; a wrong pair turns back after 1.1 s.
+  - **Picture Puzzle** (`/puzzle` list, `/puzzle/[itemId]`): 4, 6 or 9 rectangular pieces beside a board with a faint ghost of the picture; near enough snaps home. Finished puzzles are saved (`activity_progress`, activity `puzzle`, finished only) and ticked in the list.
+- **Home** now has eight tiles in two rows of four, sized to the screen (about 280 points on the 13" iPad); new pastels aqua, lemon and lime; peeks for the games in `src/features/home/GamePeeks.tsx` (a rocket's shadow beside the rocket, a puppy puzzle with a piece sliding out, two matching balloon cards and two face down).
+
+**Verified:** engine tests (9) and a repository test for finished puzzles; typecheck ok, lint ok, 1289/1289 tests. Simulator screenshots: Home with eight tiles; Shadow Match round (shadows over shuffled pictures); Memory Pairs dealt face down; the puzzle list; a 4-piece puzzle with the pieces side by side next to the board. Fixed on the way: puzzle pieces first piled into one overlapping column (the board now takes 52% of the width), and the star on card backs was small. **Not tried:** dragging and flipping by touch (no touch tool here); finishing a round, a pair set or a puzzle in the app.
+
+**Known:** Shadow Match and Memory Pairs rounds are random and not saved (no list, so no checks).
+
+## 2026-11-29: Checked on the iPad mini simulator
+
+**Verified:** the current build installed on the iPad mini (A17 Pro) simulator (1133 × 744 points, the shortest iPad screen) and every mode opened by link and screenshotted: Home (eight tiles in two rows), theme picker, a theme's pictures, a colouring page, Trace set list and a letter, Color by Number list and screen, Magic Reveal list and screen, Dot to Dot list and screen, Shadow Match, Memory Pairs, Puzzle list and a 4-piece puzzle. Everything fits, nothing overlaps or is cut off; no layout changes were needed. **Not tried:** playing by touch on the mini; the 10.2" iPad (1080 points wide) has no simulator installed here.
+
+## 2026-11-29: Picture Puzzle gets its own pictures
+
+**Changed:** Picture Puzzle no longer reuses the Color by Number pictures (owner: the two lists looked the same). New `content/puzzle.json` (same shape and checks as Magic Reveal's items; loader `src/content/puzzle.ts`, `puzzlePicture` / `puzzlePool` in `src/features/games/pictures.ts`): 24 pictures with colours picked for every part: pig with cupcake, cowboy pig, dotty sunflower, honeybee, train station, reindeer, bear with scarf, dump truck, two dinosaurs, ice-cream cup, broccoli, spider, mummy, one-eyed monster, horned fluff monster, starfish, seahorse, angelfish, rocket and planet-with-rocket (night sky), unicorn, school bus, tractor. None shared with Color by Number or Magic Reveal (tested). Home's Puzzle peek is now the pig with cupcake. Shadow Match and Memory Pairs still use the Color by Number pictures (random rounds, no list). Puzzles finished before this were saved under Color by Number ids and are ignored.
+
+**Verified:** all 24 rendered in colour and checked by eye (the tractor's ground and back tyre fixed); content tests (every part coloured, no shared pages, unique ids); typecheck ok, lint ok, 1316/1316 tests. Simulator: Home peek, the new puzzle list, the tractor puzzle.
+
+## 2026-11-29: Puzzle pieces packed beside the board
+
+**Fixed:** the waiting puzzle pieces were spread to the very top and bottom of the space, leaving an empty band between rows (owner report), and on the iPad mini they fell into one overlapping column. They now sit in a tidy block with 12-point gaps, centred beside the board; the board is at most half the width, so the block is always at least two pieces wide. Pieces only overlap if there isn't room.
+
+**Verified:** 4-piece Tractor puzzle screenshotted on the iPad mini and the 13" simulators (2 × 2 block, even gaps, no empty band); typecheck ok, lint ok, 1316/1316 tests. The 6- and 9-piece layouts were not screenshotted (the piece count is chosen in the app, not by link).
+
+## 2026-11-29: Trace traces pictures instead of letters
+
+**Changed:** owner decision: replace the letter, number and shape tracing with tracing round pictures. New set `pictures` in content/trace.json: 25 pictures not used by any other mode (highland cow, donut, fruit tart, cake slice, snack stick, firefly, koi, butterflyfish, grouper, guppy, two monsters, broom ghost, vampire, mummy, witch, reindeer, gingerbread chef, three dinosaurs, alien UFO, full moon, one-eyed alien, shop). Each outline is the picture's silhouette (from the Dot to Dot engine), cut to 120 points, smoothed (Chaikin, `src/engine/tracing/pictureStrokes.ts`) and split into 3–4 strokes of equal length, clockwise from the top; written by the new `npm run lcw -- trace add <pageId...> | redo` (tools/lcw/trace.ts). `validateTrace` lets a picture's strokes run along its outer ink (within 24 units of any part) instead of inside a colourable part. On the screen the picture is faint (30%) until traced, then full; "Color it!" opens it. `/trace` is now the picture list; the letter sets stay at `/trace/set/...`, unlinked; their content and pages are unchanged. Home's Trace peek is a half-traced dinosaur. `tools/tracing/generate.ts` keeps picture items when it rewrites content/trace.json.
+
+**Verified:** stroke helper tests (equal joined strokes all the way round, smoothing, stroke counts); every one of the 25 passes `validateTrace` against its page and can be finished by a wobbling finger (existing traces test); outlines previewed by eye before choosing (pictures with spindly legs, very thin bodies or grey fills left out); typecheck ok, lint ok, 1370/1370 tests. Simulator: Home peek, the picture list, the Spotty Long Neck trace screen (faint picture, dotted outline, lead arrow). **Not tried:** tracing a picture by finger here.
+
+**Note for the owner:** letter and number tracing was the "learning" feature added after the App Store 4.3 rejection (2026-11-14). It is hidden, not removed, so it can come back as a set if App Review asks.
+
+## 2026-11-29: Picture tracing restyled
+
+**Changed:** owner: tracing looked bad, too thick, with the old finish. Round a picture the crayon line is now 16 page units (was 44, sized for chunky letters), the dots 9 units every 22 (were 16 every 34), and the lead dot 22 with its arrow scaled to match (was 34); letters keep the old look (`traceLook` in TraceInk). The faint picture now fades in over 0.9 s when the outline is done. The finish matches the newer activities: confetti (was a star shower) and a big check back to the list beside "Color it!".
+
+**Verified:** simulator screenshots with two temporary saved tracings (removed again afterwards): Spotty Long Neck part-traced (fine pink line, small dots, small lead arrow) and Little Vampire finished (full picture, check and "Color it!"); typecheck ok, lint ok, 1370/1370 tests. The confetti and fade were not seen (they play on finishing by finger).
+
+## 2026-11-29: Finish buttons below the drawing (Trace, Dot to Dot)
+
+**Changed:** on finishing, the check and "Color it!" sat over the bottom right of the canvas and covered the picture (owner). They now appear in a row under the drawing card; the card gets a little shorter and the picture refits above them. Same change in Dot to Dot, which had the same overlap.
+
+**Verified:** simulator screenshots: Little Vampire traced (a temporary saved tracing, removed again) and the owner's finished Dot to Dot Earth, both with the buttons under the card and nothing covered; typecheck ok, lint ok, 1370/1370 tests.
+
+## 2026-11-29: "Color it!" in the top bar, check inside the canvas (Trace, Dot to Dot)
+
+**Changed:** owner: on finishing, "Color it!" now appears in the top bar beside the start-over button (top-bar height, 88 points), and the check sits inside the canvas at the bottom right (96 points). The title is centred on its own so the wider right side doesn't push it off centre. Replaces the row under the canvas from earlier today.
+
+**Verified:** simulator screenshots: Little Vampire traced (temporary saved tracing, removed again), the owner's finished Dot to Dot Earth, and an unfinished trace (no "Color it!" or check, title centred); typecheck ok, lint ok, 1370/1370 tests.
+
+## 2026-11-29: Theme picker as a plain scrolling grid
+
+**Changed:** owner: the theme picker loses its ▲ ▼ buttons and paging and matches the other pickers: a scrolling grid of cards 27% wide, 4:3, three across, each with its cover and name pill (NEW badges and the child's colouring on covers kept). New `src/features/catalog/CatalogGrid.tsx`; `CatalogPager.tsx`, `paging.ts` and its test, and the `up` / `down` icons are no longer used (left in place, to remove with the owner's OK).
+
+**Verified:** simulator screenshots on the 13" iPad and the iPad mini (three across, scrolls to the remaining themes); typecheck ok, lint ok, 1370/1370 tests.
+
+## 2026-11-29: Pickers show there is more to scroll
+
+**Changed:** owner: on the 13" iPad the 3 × 3 theme picker looked complete, so children might not find the rest. All seven pickers now use one grid, `src/ui/PickerGrid.tsx`: three across at the usual width, cards 4:3 but flatter on a tall screen (to 1.8:1) so about a third of the next row always shows at the bottom; on opening, a grid with more below glides down 70 points and back once (not with Reduce Motion). A first try sized cards by height alone and fitted four or five across with tiny, cut-off theme names on the iPad mini; dropped. A first nudge stayed scrolled down when the cards' layout settled mid-nudge; now it always returns to the top.
+
+**Verified:** simulator screenshots on the 13" iPad (themes, Animals, Color by Number, Puzzle: three across, next row peeking, back at the top after the nudge) and the iPad mini (themes, Animals); typecheck ok, lint ok, 1370/1370 tests. The nudge's motion itself was not watched (only its end state).
+
+## 2026-11-29: App Store screenshots and preview video remade
+
+**Changed:** the store media now show the eight-activity app (the old set showed colouring only).
+- **Screenshots** (`store/ios/ipad-13/`, 2752 × 2064, 10): 8 activities in one app (Home), Tap to color, A huge picture library (catalog, every cover coloured), Color by number, Magic reveal, Dot to dot, Trace then color, Picture puzzles, Memory & matching, Made for ages 2 to 5 (badges). Real simulator screens; states written into the simulator database (marked, removed afterwards) or started with a new development-only `?demo=<n>` link option (`src/features/games/demo.ts`: dots joined, puzzle pieces placed, memory pairs found; ignored in release builds). Captions in `tools/store/compose.py`. Old set in `store/ios/retired/2026-11-23/`.
+- **Preview video** (`store/ios/app-preview/`, 29.3 s, 1600 × 1200, 30 fps, lullaby music): Home → theme picker → colouring with rainbow and pattern paints → Magic Reveal → Dot to Dot → Puzzle → Memory, one real take driven by the new `tools/store/tap.swift` (taps and drags into the Simulator window) and `tools/store/take.sh`, cut with `tools/store/preview.swift` (now joins several stretches, and `PREVIEW_TURN=left` for a simulator turned the other way).
+- docs/ASO.md screenshot table, video section and how-to updated.
+
+**Verified:** every screenshot and video stretch looked at; the video checked frame by frame every 2 s (right way up, each activity finishing). The seeded and recorded progress was removed from the simulator afterwards (the owner's own games left as they were). Typecheck ok, lint ok, 1370/1370 tests.
+
+## 2026-11-29: Three storyboarded App Store preview videos
+
+**Changed:** owner: the first remade video was "jagged, looks stuck, too fast, and no one will understand it". After choosing from three storyboards, it is replaced by three previews (`store/ios/app-preview/`), each under 30 s:
+1. `1-color`: one picture, start to finish (Home → theme picker → the Winged Unicorn coloured tap by tap → confetti → kept in the Unicorns grid). This one autoplays in search, so it tells one simple story.
+2. `2-activities`: Color by Number, Magic Reveal, Dot to Dot and Trace, each played to the end.
+3. `3-games`: Picture Puzzle, Memory Pairs, Shadow Match, then "Pay once. Everything included" over the themes.
+
+Each shows the app in a rounded frame on the sunny background with a caption above it, crossfades between shots, and an end card. The music is a new original bouncy marimba tune composed in code (`tools/store/bouncy.py`) cut to each video's length.
+
+**Why the first one stuttered:** it was recorded from a debug build (JavaScript from the dev server), and on the 13" simulator, which at 2752 × 2064 can't keep up with Skia's confetti (pauses of 0.3–0.4 s). Now recorded from a Release build on an iPad (9th generation) simulator (4:3, 40% fewer pixels; confetti at 60 fps or more apart from a 0.25 s hitch when it first loads). `preview story` blends across short recorder gaps instead of holding a frame.
+
+**New tools** (`tools/store/`):
+- `story.py`: storyboards, captions, end card, plan.
+- `preview.swift`: new `story` (frame, captions, crossfades, end card, gap blending) and `motion` (finds stuck stretches without writing images) commands.
+- `tap.swift`: eased finger-like drags; `SIM_DEVICE` for other simulators.
+- `take-1.sh`, `take-2.sh`: scripted takes.
+- `take-3.py`: plays the shuffled games by reading the screen.
+
+The first single video and its lullaby moved to `store/ios/retired/2026-11-29/`. `take.sh` and `find.py` (the first video's take) are superseded, left in place to remove with the owner's OK. docs/ASO.md video section and re-shoot steps rewritten.
+
+**Verified:**
+- The owner watched video 1 (after the confetti fix) and all three ("I am happy").
+- Each checked with `preview motion` (no stuck stretch where something should move) and stills every 2 s.
+- Lengths 29.8, 29.8 and 29.2 s at 1600 × 1200.
+
+**Next:** upload the three videos in order with the screenshots, a new TestFlight build, then resubmit.
+
+## 2026-12-01: Music theme, in every activity
+
+**Changed:** owner: a new Music theme from 30 potrace-traced SVGs (`~/Desktop/Little Color World/music/`), converted by the new `tools/music/generate.ts` (same as Buildings: no background, big and centred, every closed shape a part). Page ids `music-<name>`; theme order 17, cover the Drum. Music pictures added to each activity:
+- Color by Number (and so Memory Pairs): Drum, Maracas, Microphone, Headphones, Radio, Bell, Music Note. Thin parts (drumsticks, radio grille lines, microphone bands) are pre-coloured, because they're too small for a number.
+- Dot to Dot (and so Shadow Match): Bell, Music Note, Microphone.
+- Magic Reveal: Tambourine, Record, Piano. Picture Puzzle: Xylophone, Cassette, Record Player (each keeps its own pictures).
+- Trace: Saxophone, Lyre, Speaker.
+
+**Verified:** every page imports with 0 errors and 0 warnings, and a debug contact sheet shows no gaps. Simulator screenshots of the theme picker, Drum (Color by Number), Tambourine (Magic Reveal), Xylophone (Puzzle), Bell (Dot to Dot) and Saxophone (Trace). Typecheck ok, lint ok, 1425/1425 tests.
+
+**Known:** the note heads in Sheet Music and Music Folder stay white (not colourable). Owner has permission to use the pack (2026-12-01); seller and permission text still to file (art/PROVENANCE.md).
+
+## 2026-12-01: School theme, in every activity
+
+**Changed:** owner: a new School theme from 37 potrace-traced SVGs (`~/Desktop/Little Color World/school/`), converted by `tools/school/generate.ts` (same as Music). Page ids are `school-<name>`; the theme is order 18 with the Backpack as cover. School pictures added to each activity:
+- Color by Number (and so Memory Pairs): Backpack, Crayon, Glue, Paint Palette, Lunchbox, Magnifying Glass, Paintbrush.
+- Dot to Dot (and so Shadow Match): Crayon, Glue, Magnifying Glass.
+- Magic Reveal: School Bus, Clock, Flask.
+- Picture Puzzle: Microscope, Laptop, Tape.
+- Trace: Pencil, Scissors, Water Bottle.
+
+**Verified:** all 37 pages import with 0 errors and 0 warnings, and a debug contact sheet shows no gaps. Simulator screenshots of the theme picker, Paint Palette (Color by Number), Clock (Magic Reveal), Microscope (Puzzle), Magnifying Glass (Dot to Dot) and Scissors (Trace). Typecheck ok, lint ok, 1487/1487 tests.
+
+**Known:** owner has permission to use the pack (2026-12-01); seller and permission text still to file (art/PROVENANCE.md).
+
+## 2026-12-01: Baby Clothes theme, in every activity
+
+**Changed:** owner: a new Baby Clothes theme from 30 potrace-traced SVGs (`~/Desktop/Little Color World/Baby Clothes/`), converted by `tools/baby-clothes/generate.ts` (same as Music and School). Page ids are `clothes-<name>`; the theme id is `baby-clothes`, order 19, with the Onesie as cover. Baby Clothes pictures added to each activity:
+- Color by Number (and so Memory Pairs): Dress, Beanie, Sun Hat, Headband, Bow Tie, Mittens, Booties.
+- Dot to Dot (and so Shadow Match): Dress, Beanie, Sun Hat.
+- Magic Reveal: Tutu, Onesie, Raincoat.
+- Picture Puzzle: Hoodie, Cardigan, Shoes.
+- Trace: Bib, Pants, Sleep Sack.
+
+**Verified:** all 30 pages import with 0 errors and 0 warnings, and a debug contact sheet shows no gaps. Simulator screenshots of the theme picker, Mittens (Color by Number), Tutu (Magic Reveal), Hoodie (Puzzle), Dress (Dot to Dot) and Bib (Trace). Typecheck ok, lint ok, 1542/1542 tests.
+
+**Known:** owner has permission to use the pack (2026-12-01); seller and permission text still to file (art/PROVENANCE.md).
+
+## 2026-12-02: Website becomes a one-page showcase
+`site/index.html` was a support page; it is now the app's home page and still the Support URL:
+- **Top of the page:** the hero (icon, rainbow title, "pay once" line, promise pills) and Video 1.
+- **The app:** the 8 activities, a sideways gallery of the store screenshots, Videos 2 and 3, and the 18 themes.
+- **For parents:** the promises and the for-parents screenshot.
+- **Help:** the email button and the FAQ, now folded into expandable sections, at `#help`.
+- **Sharing:** Open Graph tags give a preview image when the link is shared.
+
+Media is in `site/media/` (about 19 MB):
+- **Videos:** re-encoded to 960x720 H.264 at about 5.7 MB each with the new `tools/store/webvideo.swift`. avconvert's presets stay around 19 MB.
+- **Posters:** frames at 22 s, 14 s and 14 s.
+- **Screenshots:** 1100 px JPEGs.
+- **Loading:** the videos load only when played (`preload="none"`), so the page itself stays light.
+
+**Verified:** headless Chrome screenshots at 1280 px and 500 px (Chrome's narrowest window), with no sideways scroll. The page uses no scripts and no trackers.
+
+**Known:**
+- The App Store button reads "Coming soon to the App Store" and is not a link. When the app is live, swap in the link and Apple's official badge; there is a comment in index.html.
+- The live site is the separate public repo; copy `site/` over (docs/ASO.md "Support and privacy URLs").
+- `privacy.html` must change before shipping the version with the per-launch picture check (decision D7). It still says the app never connects.
