@@ -2067,3 +2067,12 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 
 **How verified:** on the simulator, Happy Pumpkin in the Halloween grid with a salmon background. Before the fix there was a 1 px white row between the picture and the orange border (pixel (500, 692) was pure white). After it, no white pixels along that edge. Typecheck, lint and 1602 tests pass.
 
+## 2026-12-07: Color's lists show the next row on every iPad, like the other lists
+
+**What changed:** owner request: make the Color mode's theme list and picture grid match the other lists, so the fourth row shows and children see there is more.
+- **Cause:** on smaller iPads the cards could not get flat enough to fit 3⅓ rows, so the Color lists lost the peeking row and even cut the third. The Color lists are tallest: theme cards have a name pill, and a theme's pages used wider cards (29% instead of 27%).
+- **Card sizing:** it moves into `src/ui/pickerLayout.ts`. When even the flattest card is too tall, the card gets narrower, so a quarter to a half of the next row always shows. It never gets so narrow that four fit across. Theme cards may go flatter (2.2:1) since their covers fit the drawing.
+- **Picture grid:** a theme's pages now use the same 27% width as every other list.
+
+**How verified:** new `pickerLayout.test.ts` checks the iPad 13", 11", 10.9" (10th gen), 10.2" (9th gen) and mini. For both plain lists and theme cards: three full rows, 25–60% of a fourth, three across and never four. On the iPad Pro 13" simulator, the Halloween grid now matches Color by Number. On the iPad (10th generation) simulator (the app installed from the existing build), the theme list and the Halloween grid both show three across with the fourth row peeking. There, theme cards are flatter, so their covers look a little smaller. Typecheck, lint and the full test suite pass.
+

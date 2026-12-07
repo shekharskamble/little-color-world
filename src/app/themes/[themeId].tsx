@@ -71,7 +71,7 @@ export default function PageSelection() {
         </View>
       ) : (
         // Scrolls once a theme has more than two rows (Shapes has 30 pages).
-        <PickerGrid share={0.29}>
+        <PickerGrid>
           {pages.map((p) => (
             <CatalogCard
               key={p.id}
