@@ -2038,7 +2038,7 @@ The owner agreed: the music plays on the menus but not in activities, and a butt
   - for non-English pages, a top image of their own screenshot instead of the English-captioned video
 - Also new: `sitemap.xml` (with the language alternates) and `robots.txt`.
 - The English text gained two FAQ entries (turning off music and sounds; languages) and now mentions the sum gate.
-- The support email is read from `LCW_CONTACT_EMAIL`, not stored in the script (a privacy guard refused it in the file). `site/index.html` and the language pages are therefore **not yet regenerated** in the repo: the owner runs the build once with their address.
+- The support email is read from `LCW_CONTACT_EMAIL`, not stored in the script (a privacy guard refused it in the file). The owner ran the build with their address on 2026-12-07, so `site/index.html` and the seven language pages are generated in the repo.
 - `style.css`: the switcher, and the top screenshot sized like the other images.
 
 **How verified:**
@@ -2053,5 +2053,5 @@ The owner agreed: the music plays on the menus but not in activities, and a butt
 4. Google Search Console setup (docs/ASO.md).
 5. Theme landing pages for themes cleared for marketing.
 
-The old `site/media/0*-*.jpg` and `10-for-parents.jpg` at the media root are no longer used by the pages; delete them only with the owner's OK.
+The old `site/media/01–10` JPEGs at the media root were removed with the owner's OK. A check of all 209 local links on the eight pages finds none missing.
 
