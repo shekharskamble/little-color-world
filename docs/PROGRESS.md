@@ -2061,3 +2061,9 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 
 **How verified:** the content index was rebuilt; typecheck and 1602 tests pass. On the simulator the Color list opens with Christmas, then Halloween and Animals.
 
+## 2026-12-07: No white line around coloured-in picture covers
+
+**What changed:** owner report: with a background colour, a picture's cover in its theme's grid showed a thin white line on the right and bottom, on every page. The card's size is often fractional and the canvas's pixels round down, so the white card showed through the last pixel row and column. `PageThumbnail` now puts the background colour behind the canvas for `cover` thumbnails too, as it already did for the theme covers (`content`), so a rounding gap shows the background colour.
+
+**How verified:** on the simulator, Happy Pumpkin in the Halloween grid with a salmon background. Before the fix there was a 1 px white row between the picture and the orange border (pixel (500, 692) was pure white). After it, no white pixels along that edge. Typecheck, lint and 1602 tests pass.
+

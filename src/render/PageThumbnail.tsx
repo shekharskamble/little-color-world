@@ -69,7 +69,10 @@ export function PageThumbnail({
   // With `content` the drawing can be smaller than the box. A coloured-in background is painted across the whole box
   // (the same fill, so a pattern keeps going) and the card drops its white frame. The drawing still fits as before.
   const transform = zoomAbout(base(box.w, box.h), zoom, box.w / 2, box.h / 2);
-  const backdrop = fit === 'content' && fills.background ? fillBaseColor(fills.background) : undefined;
+  // `cover` gets the same colour behind the canvas: the card's size is often fractional and the canvas's pixels round
+  // down, so without it a 1 px line of the white card showed along the right and bottom of a coloured-in background
+  // (owner report 2026-12-07). The picture covers the box anyway, so the colour only shows in that gap.
+  const backdrop = (fit === 'content' || fit === 'cover') && fills.background ? fillBaseColor(fills.background) : undefined;
   const backgroundFrame =
     backdrop !== undefined && box.w > 0 ? outset(viewRectInPage(transform, box.w, box.h), 1 / transform.scale) : undefined;
   return (
