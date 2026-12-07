@@ -2049,7 +2049,7 @@ The owner agreed: the music plays on the menus but not in activities, and a butt
 **Next:**
 1. The owner runs `LCW_CONTACT_EMAIL=<address> python3 tools/site/build.py`.
 2. Native-speaker check of the page texts.
-3. Publish with the multilingual app version.
+3. ~~Publish~~ **Published 2026-12-07** at the owner's request (public repo commit c30525a). All eight pages, `sitemap.xml`, `robots.txt` and the screenshots return 200 on littlecolorworld.app.
 4. Google Search Console setup (docs/ASO.md).
 5. Theme landing pages for themes cleared for marketing.
 
