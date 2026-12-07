@@ -2055,3 +2055,9 @@ The owner agreed: the music plays on the menus but not in activities, and a butt
 
 The old `site/media/01–10` JPEGs at the media root were removed with the owner's OK. A check of all 209 local links on the eight pages finds none missing.
 
+## 2026-12-07: Christmas first in the Color list
+
+**What changed:** owner request. `content/themes.json`: Christmas is order 1, then Halloween, Animals, Dinosaurs, Unicorns, Insects, Sea Animals and Space, each moved down one; the rest are unchanged. Newly downloaded themes still come first with a NEW badge.
+
+**How verified:** the content index was rebuilt; typecheck and 1602 tests pass. On the simulator the Color list opens with Christmas, then Halloween and Animals.
+
