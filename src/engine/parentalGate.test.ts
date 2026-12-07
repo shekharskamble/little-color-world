@@ -1,28 +1,42 @@
 import { isGateAnswer, makeGateQuestion, typeDigit } from './parentalGate';
 
 describe('parental gate', () => {
-  it('asks a multiplication whose answer always has two digits', () => {
-    for (let i = 0; i < 200; i++) {
+  it('asks two-digit sums that always carry or borrow, with two-digit answers', () => {
+    const ops = new Set<string>();
+    for (let i = 0; i < 2000; i++) {
       const q = makeGateQuestion();
-      expect(q.a).toBeGreaterThanOrEqual(3);
-      expect(q.a).toBeLessThanOrEqual(9);
-      expect(q.b).toBeGreaterThanOrEqual(4);
-      expect(q.b).toBeLessThanOrEqual(9);
-      expect(q.answer).toBe(q.a * q.b);
-      expect(q.answer).toBeGreaterThanOrEqual(10); // never a single digit, so one tap can never pass
+      ops.add(q.op);
+      for (const n of [q.a, q.b]) {
+        expect(n).toBeGreaterThanOrEqual(10);
+        expect(n).toBeLessThanOrEqual(99);
+      }
+      if (q.op === '+') {
+        expect(q.answer).toBe(q.a + q.b);
+        expect((q.a % 10) + (q.b % 10)).toBeGreaterThanOrEqual(10); // a carry
+      } else {
+        expect(q.answer).toBe(q.a - q.b);
+        expect(q.a % 10).toBeLessThan(q.b % 10); // a borrow
+      }
+      // Never a single digit, so one tap can never pass; never three, the pad stops at two.
+      expect(q.answer).toBeGreaterThanOrEqual(10);
+      expect(q.answer).toBeLessThanOrEqual(99);
+    }
+    expect([...ops].sort()).toEqual(['+', '−']);
+  });
+
+  it('stays in range at the extremes of the random numbers', () => {
+    for (const r of [0, 0.4999, 0.5, 0.999]) {
+      const q = makeGateQuestion(() => r);
+      expect(q.answer).toBeGreaterThanOrEqual(10);
+      expect(q.answer).toBeLessThanOrEqual(99);
     }
   });
 
-  it('covers the whole range', () => {
-    expect(makeGateQuestion(() => 0)).toEqual({ a: 3, b: 4, answer: 12 });
-    expect(makeGateQuestion(() => 0.999)).toEqual({ a: 9, b: 9, answer: 81 });
-  });
-
   it('accepts only the exact answer', () => {
-    const q = { a: 7, b: 6, answer: 42 };
-    expect(isGateAnswer(q, '42')).toBe(true);
-    expect(isGateAnswer(q, '4')).toBe(false);
-    expect(isGateAnswer(q, '24')).toBe(false);
+    const q = { a: 47, op: '+' as const, b: 28, answer: 75 };
+    expect(isGateAnswer(q, '75')).toBe(true);
+    expect(isGateAnswer(q, '7')).toBe(false);
+    expect(isGateAnswer(q, '57')).toBe(false);
     expect(isGateAnswer(q, '')).toBe(false);
   });
 

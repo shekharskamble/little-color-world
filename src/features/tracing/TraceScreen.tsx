@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppState, StyleSheet, Text, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
+import { S, traceTitle } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
 import type { TraceItem } from '@/content/schema/trace';
 import { createAutosaver } from '@/engine/autosave';
@@ -15,6 +16,7 @@ import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { loadTrace, saveTrace } from '@/persistence/tracingRepository';
 import { Icon } from '@/ui/Icon';
+import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
@@ -31,7 +33,8 @@ const AUTOSAVE_DELAY_MS = 600;
 // Most iPads have no haptic engine; the calls are harmless there.
 const haptic = {
   light: () => void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}),
-  success: () => void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}),
+  // The ta-da and success haptic, the same in every mode (src/ui/feedback.ts).
+  success: finishFeedback,
 };
 
 let nextKey = 1;
@@ -123,34 +126,34 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
         <IconButton
           icon="back"
           tone="blue"
-          accessibilityLabel="Back"
+          accessibilityLabel={S.say.back}
           diameter={size.touchPrimary}
           onPress={() =>
             item.set === 'pictures' ? router.dismissTo('/trace') : router.dismissTo({ pathname: '/trace/set/[set]', params: { set: item.set } })
           }
         />
         <View style={styles.title} pointerEvents="none">
-          <RainbowTitle title={item.title} />
+          <RainbowTitle title={traceTitle(item)} />
         </View>
         <View style={styles.actions}>
           {done && (
             <ToyButton
               tone="green"
-              accessibilityLabel="Now color it"
+              accessibilityLabel={S.say.nowColorIt}
               lip={8}
               onPress={() => router.push({ pathname: '/color/[pageId]', params: { pageId: item.colorPageId } })}
               style={styles.colorIt}
               contentStyle={styles.colorItFace}
             >
               <Icon name="palette" size={36} color={tones.green.icon} strokeWidth={4.5} />
-              <Text style={styles.colorItText}>Color it!</Text>
+              <Text style={styles.colorItText}>{S.play.colorIt}</Text>
             </ToyButton>
           )}
           <IconButton
             icon="reset"
             tone="teal"
             diameter={size.touchPrimary}
-            accessibilityLabel="Trace again"
+            accessibilityLabel={S.say.traceAgain}
             disabled={state.stroke === 0 && state.progress === 0}
             onPress={() => update(START)}
           />
@@ -164,7 +167,7 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
             <IconButton
               icon="check"
               tone="green"
-              accessibilityLabel="All done"
+              accessibilityLabel={S.say.allDone}
               diameter={96}
               onPress={() =>
                 item.set === 'pictures' ? router.dismissTo('/trace') : router.dismissTo({ pathname: '/trace/set/[set]', params: { set: item.set } })

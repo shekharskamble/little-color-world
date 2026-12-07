@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { S, pageTitle, themeTitle } from '@/i18n';
 import { getTheme, listPages } from '@/content/registry';
 import type { Artwork } from '@/engine/coloring/history';
 import { newFirst, useContentRevision, useNewBadges } from '@/features/content-updates/newBadges';
@@ -15,8 +16,10 @@ import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { colors, roundedFont } from '@/ui/tokens';
 import { PickerGrid } from '@/ui/PickerGrid';
+import { useMenuMusic } from '@/features/music/useMenuMusic';
 
 export default function PageSelection() {
+  useMenuMusic();
   const { themeId } = useLocalSearchParams<{ themeId: string }>();
   const db = useSQLiteContext();
   const revision = useContentRevision();
@@ -56,14 +59,14 @@ export default function PageSelection() {
   return (
     <Screen>
       <View style={styles.header}>
-        <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/themes')} />
-        <RainbowTitle title={theme?.title ?? ''} />
+        <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/themes')} />
+        <RainbowTitle title={theme ? themeTitle(theme) : ''} />
         <View style={styles.headerSpacer} />
       </View>
       {pages.length === 0 ? (
         // Stub: no bundled pages for this theme yet (artwork pipeline, Phase 3). Shown openly, never as a broken screen.
         <View style={styles.empty}>
-          <CatalogCard label="No pictures yet" hideLabel accent={accent} onPress={() => router.dismissTo('/themes')} style={styles.card} />
+          <CatalogCard label={S.say.noPictures} hideLabel accent={accent} onPress={() => router.dismissTo('/themes')} style={styles.card} />
           <Text style={styles.emptyText}>New pictures are coming soon</Text>
         </View>
       ) : (
@@ -72,7 +75,7 @@ export default function PageSelection() {
           {pages.map((p) => (
             <CatalogCard
               key={p.id}
-              label={p.title}
+              label={pageTitle(p)}
               hideLabel
               bleed
               accent={accent}

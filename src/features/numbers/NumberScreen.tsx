@@ -1,9 +1,10 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
+import { S, pageTitle } from '@/i18n';
 import type { NumberItem } from '@/content/schema/number';
 import type { ColoringPage } from '@/content/schema/page';
 import { displayFills, isNumberPictureDone, referenceFills, savedLabels } from '@/engine/colorByNumber/colorByNumber';
@@ -15,12 +16,14 @@ import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { ResetSheet } from '@/features/coloring/ResetSheet';
 import { useColoringSession } from '@/features/coloring/useColoringSession';
 import { PageThumbnail } from '@/render/PageThumbnail';
+import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { colors, radius, roundedFont, shadow, size } from '@/ui/tokens';
 
 import { NumberLabels } from './NumberLabels';
+import { Tappable } from '@/ui/Tappable';
 
 const TOP_BUTTON = size.touchPrimary;
 const PAINT = 76;
@@ -29,7 +32,8 @@ const POP_MS = 1000;
 // Most iPads have no haptic engine; the calls are harmless there.
 const haptic = {
   light: () => void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}),
-  success: () => void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}),
+  // The ta-da and success haptic, the same in every mode (src/ui/feedback.ts).
+  success: finishFeedback,
 };
 
 /** Where a Color by Number picture's colouring is saved: apart from the same page's free colouring. */
@@ -79,13 +83,13 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
   return (
     <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
       <View style={styles.topBar}>
-        <IconButton icon="back" tone="blue" accessibilityLabel="Back" diameter={TOP_BUTTON} onPress={() => router.dismissTo('/numbers')} />
+        <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={TOP_BUTTON} onPress={() => router.dismissTo('/numbers')} />
         <View style={styles.title}>
-          <RainbowTitle title={page.title} subtitle="Color by number" />
+          <RainbowTitle title={pageTitle(page)} subtitle={S.play.numbers} />
         </View>
         <View style={styles.topActions}>
-          <IconButton icon="undo" tone="orange" diameter={TOP_BUTTON} accessibilityLabel="Undo" disabled={!canUndo(state)} onPress={() => dispatch({ type: 'undo' })} />
-          <IconButton icon="reset" tone="teal" diameter={TOP_BUTTON} accessibilityLabel="Start over" disabled={isBlank(state)} onPress={() => setConfirmingReset(true)} />
+          <IconButton icon="undo" tone="orange" diameter={TOP_BUTTON} accessibilityLabel={S.say.undo} disabled={!canUndo(state)} onPress={() => dispatch({ type: 'undo' })} />
+          <IconButton icon="reset" tone="teal" diameter={TOP_BUTTON} accessibilityLabel={S.say.startOver} disabled={isBlank(state)} onPress={() => setConfirmingReset(true)} />
         </View>
       </View>
       <View style={styles.body}>
@@ -105,37 +109,34 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
         </View>
         <View style={styles.side}>
           {/* The finished picture to copy; a tap shows it big. */}
-          <Pressable accessibilityRole="button" accessibilityLabel="Show the picture big" onPress={() => setShowReference(true)} style={styles.referenceCard}>
+          <Tappable accessibilityRole="button" accessibilityLabel={S.say.showBig} onPress={() => setShowReference(true)} style={styles.referenceCard}>
             <PageThumbnail page={page} fills={reference} fit="content" style={styles.referenceThumb} />
-          </Pressable>
+          </Tappable>
           <View style={styles.paints}>
             {item.palette.map((color, i) => {
               const n = i + 1;
               const on = n === picked;
               return (
-                <Pressable
+                <Tappable
                   key={n}
                   accessibilityRole="button"
-                  accessibilityLabel={`Paint number ${n}`}
+                  accessibilityLabel={S.say.paintNumber(n)}
                   accessibilityState={{ selected: on }}
-                  onPress={() => {
-                    setPicked(n);
-                    haptic.light();
-                  }}
+                  onPress={() => setPicked(n)}
                   style={[styles.paint, { backgroundColor: color }, on && styles.paintOn]}
                 >
                   <OutlinedNumber n={n} />
-                </Pressable>
+                </Tappable>
               );
             })}
           </View>
         </View>
         {showReference && (
-          <Pressable accessibilityLabel="Close the big picture" onPress={() => setShowReference(false)} style={[StyleSheet.absoluteFill, styles.backdrop]}>
+          <Tappable accessibilityLabel={S.say.closeBig} onPress={() => setShowReference(false)} style={[StyleSheet.absoluteFill, styles.backdrop]}>
             <View style={styles.bigCard}>
               <PageThumbnail page={page} fills={reference} fit="content" style={styles.bigThumb} />
             </View>
-          </Pressable>
+          </Tappable>
         )}
         {finished && (
           // Their picture beside the reference: a happy ending whatever colours they used (no grading, docs/UX.md).
@@ -145,7 +146,7 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
                 <PageThumbnail page={page} fills={displayFills(item, state.fills, null)} fit="content" style={styles.finishThumb} />
                 <PageThumbnail page={page} fills={reference} fit="content" style={styles.finishThumb} />
               </View>
-              <IconButton icon="check" tone="green" accessibilityLabel="All done" diameter={120} onPress={() => router.dismissTo('/numbers')} />
+              <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} onPress={() => router.dismissTo('/numbers')} />
             </View>
           </View>
         )}

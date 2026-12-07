@@ -32,22 +32,3 @@ export function popStars(x: number, y: number, still: boolean, fill?: FillStyle,
     };
   });
 }
-
-/** The whole-picture shower: big stars, painted with `fill`, floating up from below the screen and swaying a little. */
-export function showerStars(width: number, height: number, still: boolean, fill?: FillStyle, rand: Rand = Math.random): StarFlight[] {
-  const n = 36;
-  return Array.from({ length: n }, (_, i) => {
-    const x = between(rand, 0.04, 0.96) * width;
-    const y1 = between(rand, 0.05, 0.6) * height;
-    return {
-      x0: x,
-      y0: still ? y1 : height + 40,
-      x1: still ? x : x + between(rand, -70, 70),
-      y1,
-      size: between(rand, 28, 60),
-      fill: starFill(fill, i),
-      spin: still ? 0 : between(rand, -1.5, 1.5),
-      delay: between(rand, 0, 0.4),
-    };
-  });
-}

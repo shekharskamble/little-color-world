@@ -69,7 +69,7 @@ main.wide { max-width: 1040px; }
 }
 span.store-button { opacity: 0.85; cursor: default; }
 .hero-video, .videos figure { margin: 28px 0 0; }
-video, .gallery img, .parents img {
+video, .hero-video img, .gallery img, .parents img {
   display: block;
   width: 100%;
   height: auto;
@@ -106,3 +106,8 @@ details { border-top: 2px solid var(--edge); padding: 12px 0; }
 details:last-of-type { border-bottom: 2px solid var(--edge); }
 summary { cursor: pointer; font-weight: 800; font-size: 18px; }
 details p { margin: 8px 0 0; }
+
+/* Language switcher (tools/site/build.py) */
+footer .langs { margin-top: 6px; line-height: 2; }
+footer .langs a { text-decoration: none; white-space: nowrap; }
+footer .langs b { color: var(--ink); white-space: nowrap; }

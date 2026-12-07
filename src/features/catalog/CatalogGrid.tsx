@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { themeTitle } from '@/i18n';
 import { themeCover } from '@/content/registry';
 import type { Theme } from '@/content/schema/page';
 import type { Artwork } from '@/engine/coloring/history';
@@ -46,7 +47,7 @@ function ThemeCard({ theme, isNew }: { theme: Theme; isNew: boolean }) {
 
   return (
     <CatalogCard
-      label={theme.title}
+      label={themeTitle(theme)}
       accent={theme.color}
       isNew={isNew}
       // A coloured-in background runs to the card's border instead of sitting in a white frame.

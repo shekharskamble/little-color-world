@@ -7,6 +7,7 @@ import { useWindowDimensions, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { loadInstalledContent, startContentUpdateCheck } from '@/features/content-updates/contentUpdates';
+import { loadSettings } from '@/features/settings/loadSettings';
 import { migrate } from '@/persistence/migrations';
 import { preloadPageList, preloadPages } from '@/render/preloadPages';
 import { RotateHint } from '@/ui/RotateHint';
@@ -65,6 +66,8 @@ export default function RootLayout() {
 function ContentUpdateCheck() {
   const db = useSQLiteContext();
   useEffect(() => {
+    // The grown-ups' sound choices (Settings). Quick, so it goes first.
+    void loadSettings(db);
     const stop = preloadPages();
     startContentUpdateCheck(db, (pack) => preloadPageList(pack.pages));
     return stop;

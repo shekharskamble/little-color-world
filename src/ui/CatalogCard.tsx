@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Icon } from './Icon';
 import { colors, roundedFont, shadow, tones } from './tokens';
+import { Tappable } from './Tappable';
+import { S } from '@/i18n';
 
 type Props = {
   label: string;
@@ -30,9 +32,9 @@ const PILL_HEIGHT = 46;
  */
 export function CatalogCard({ label, hideLabel = false, bleed = false, accent, onPress, children, isNew = false, done = false, style }: Props) {
   return (
-    <Pressable
+    <Tappable
       accessibilityRole="button"
-      accessibilityLabel={isNew ? `${label}, new` : done ? `${label}, done` : label}
+      accessibilityLabel={isNew ? S.say.isNew(label) : done ? S.say.isDone(label) : label}
       onPress={onPress}
       style={[!hideLabel && styles.outer, style]}
     >
@@ -56,7 +58,7 @@ export function CatalogCard({ label, hideLabel = false, bleed = false, accent, o
           )}
           {isNew && (
             <View style={styles.newBadge}>
-              <Text style={styles.newText}>NEW</Text>
+              <Text style={styles.newText}>{S.badgeNew}</Text>
             </View>
           )}
           {done && !isNew && (
@@ -66,7 +68,7 @@ export function CatalogCard({ label, hideLabel = false, bleed = false, accent, o
           )}
         </View>
       )}
-    </Pressable>
+    </Tappable>
   );
 }
 

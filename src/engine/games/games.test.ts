@@ -1,4 +1,4 @@
-import { dealMemory, dropTarget, flipMemory, isMemoryDone, pick, pieceCell, settleMemory, shadowRound, shuffle, snapsHome } from './games';
+import { dealMemory, dropTarget, flipMemory, isMemoryDone, memoryGrid, pick, pieceCell, settleMemory, shadowRound, shuffle, snapsHome } from './games';
 
 /** A repeatable "random" for tests. */
 function seeded(seed: number) {
@@ -74,6 +74,25 @@ describe('Memory Pairs', () => {
       s = flipMemory(flipMemory(s, x), y);
     }
     expect(isMemoryDone(s)).toBe(true);
+  });
+
+  it('lays the cards out as big as they fit on the iPad', () => {
+    // The play area on an 11" iPad in landscape, 24-point gaps, cards 0.85 wide per tall.
+    const [w, h] = [1316, 760];
+    expect(memoryGrid(8, w, h, 24, 0.85)).toMatchObject({ cols: 4, rows: 2 });
+    expect(memoryGrid(12, w, h, 24, 0.85)).toMatchObject({ cols: 6, rows: 2 });
+    for (const n of [8, 12, 16]) {
+      const g = memoryGrid(n, w, h, 24, 0.85);
+      expect(g.cols * g.rows).toBe(n);
+      // Fits in both directions.
+      expect(g.cols * g.cardW + 24 * (g.cols + 1)).toBeLessThanOrEqual(w + 1e-6);
+      expect(g.rows * (g.cardW / 0.85) + 24 * (g.rows + 1)).toBeLessThanOrEqual(h + 1e-6);
+      expect(g.cardW).toBeGreaterThan(100);
+    }
+  });
+
+  it('gives nothing before the area is measured', () => {
+    expect(memoryGrid(8, 0, 0, 24, 0.85).cardW).toBe(0);
   });
 });
 

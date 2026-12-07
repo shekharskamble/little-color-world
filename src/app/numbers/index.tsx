@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { S, pageTitle } from '@/i18n';
 import { listNumberItems } from '@/content/numbers';
 import { getPage } from '@/content/registry';
 import { displayFills, isNumberPictureDone, referenceFills } from '@/engine/colorByNumber/colorByNumber';
@@ -15,6 +16,7 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { PickerGrid } from '@/ui/PickerGrid';
+import { useMenuMusic } from '@/features/music/useMenuMusic';
 
 const ACCENT = '#F2A93B';
 
@@ -23,6 +25,7 @@ const ACCENT = '#F2A93B';
  * finished picture, so they can see what it will become. Finished ones carry a check.
  */
 export default function NumberPictures() {
+  useMenuMusic();
   const db = useSQLiteContext();
   const items = listNumberItems();
   const [progress, setProgress] = useState<Record<string, FillMap>>({});
@@ -42,8 +45,8 @@ export default function NumberPictures() {
   return (
     <Screen>
       <View style={styles.header}>
-        <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/')} />
-        <RainbowTitle subtitle="Pick a picture to color by number" subtitleFontSize={34} />
+        <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
+        <RainbowTitle subtitle={S.pick.numbers} subtitleFontSize={34} />
         <View style={styles.headerSpacer} />
       </View>
       <PickerGrid>
@@ -54,7 +57,7 @@ export default function NumberPictures() {
           return (
             <CatalogCard
               key={item.id}
-              label={page?.title ?? item.id}
+              label={page ? pageTitle(page) : item.id}
               hideLabel
               accent={ACCENT}
               done={isNumberPictureDone(item, fills)}

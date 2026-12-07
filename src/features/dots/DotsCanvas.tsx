@@ -4,6 +4,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, type SharedValue } from 'react-native-reanimated';
 
+import { S } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
 import type { FillMap } from '@/engine/coloring/history';
 import type { Point } from '@/engine/geometry/path';
@@ -68,7 +69,7 @@ export function DotsCanvas({ page, dots, joined, fills, shown, onMove }: Props) 
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   return (
     <GestureDetector gesture={pan}>
-      <View style={styles.fill} onLayout={onLayout} accessibilityLabel="Join the dots">
+      <View style={styles.fill} onLayout={onLayout} accessibilityLabel={S.say.joinDots}>
         {box.w > 0 && (
           <Canvas style={{ width: box.w, height: box.h }}>
             <Group opacity={shown}>

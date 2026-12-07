@@ -1,7 +1,8 @@
 import { Canvas, Circle } from '@shopify/react-native-skia';
 import { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, View, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native';
+import { Image, ScrollView, StyleSheet, View, type ImageSourcePropType, type LayoutChangeEvent } from 'react-native';
 
+import { S } from '@/i18n';
 import { fillBaseColor, type FillStyle } from '@/content/schema/fill';
 import { mixHex, patternFill } from '@/engine/fills/fills';
 import { FillDot } from '@/render/FillDot';
@@ -23,6 +24,7 @@ import {
   type Tool,
   type ToolId,
 } from './swatches';
+import { Tappable } from '@/ui/Tappable';
 
 export type { Tool } from './swatches';
 
@@ -64,10 +66,10 @@ const TOOL_PICTURES: Partial<Record<ToolId, ImageSourcePropType>> = {
 };
 /** The pictures sit fully inside the circle's border, so their sticker edge never covers the ring. */
 const TOOL_PICTURE = 64;
-const TOOL_LABEL: Record<ToolId, string> = { bucket: 'Paint bucket', brush: 'Brush', pencil: 'Pencil', eraser: 'Eraser' };
+const TOOL_LABEL: Record<ToolId, string> = S.say.tools;
 /** Unpicked tools keep their own bright paint, so the rail reads as a box of toys. */
 const TOOL_OWN_PAINT: Record<ToolId, string> = { bucket: '#FF6FB1', brush: '#3A7BEB', pencil: '#3DBE6B', eraser: '#FF8FB8' };
-const FINISH_LABEL: Record<Finish, string> = { plain: 'Colours', glitter: 'Glitter colours', pattern: 'Patterns', rainbow: 'Rainbows' };
+const FINISH_LABEL: Record<Finish, string> = S.say.finishes;
 
 export function Palette({ tool, onChange }: Props) {
   // With the eraser picked, the strip and paint buttons still show the paint tool's choices, ready for a colour.
@@ -215,7 +217,7 @@ function RingButton({
 }) {
   const outer = d + RING_GROW;
   return (
-    <Pressable
+    <Tappable
       accessibilityRole={role}
       accessibilityLabel={label}
       accessibilityState={{ selected }}
@@ -229,7 +231,7 @@ function RingButton({
           <Circle cx={outer / 2} cy={outer / 2} r={outer / 2 - RING_W / 2} style="stroke" strokeWidth={RING_W} color={colors.ink} />
         </Canvas>
       )}
-    </Pressable>
+    </Tappable>
   );
 }
 

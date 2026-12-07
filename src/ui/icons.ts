@@ -52,6 +52,28 @@ export const ICONS = {
   gallery: [{ d: 'M6 9 H42 V39 H6 Z' }, { d: 'M10 35 L19 24 L26 31 L31 26 L38 35 Z', fill: true }, { d: 'M29 17 A4 4 0 1 0 37 17 A4 4 0 1 0 29 17 Z', fill: true }],
   star: [{ d: 'M24 5 L29.5 17 L42.5 18.5 L32.5 27 L35.5 40 L24 33 L12.5 40 L15.5 27 L5.5 18.5 L18.5 17 Z', fill: true }],
   search: [{ d: 'M8 20 A12 12 0 1 0 32 20 A12 12 0 1 0 8 20 Z' }, { d: 'M29 29 L41 41' }],
+  /** Two beamed eighth notes: the home music is on (src/features/music/MusicButton.tsx). */
+  music: [
+    { d: 'M20 37 V12 L38 8 V33' },
+    { d: 'M20 10 L38 6 L38 13 L20 17 Z', fill: true },
+    { d: circle(15, 37, 5.5), fill: true },
+    { d: circle(33, 33, 5.5), fill: true },
+  ],
+  /** The same notes, crossed out: the home music is off. */
+  musicOff: [
+    { d: 'M20 37 V12 L38 8 V33' },
+    { d: 'M20 10 L38 6 L38 13 L20 17 Z', fill: true },
+    { d: circle(15, 37, 5.5), fill: true },
+    { d: circle(33, 33, 5.5), fill: true },
+    { d: 'M7 7 L41 41' },
+  ],
+  /** Delete the last digit (the parental gate's keypad): a key shape pointing left, with a cross. */
+  backspace: [{ d: 'M17 11 H41 V37 H17 L6 24 Z' }, { d: 'M24 18 L34 30 M34 18 L24 30' }],
+  /** A chunky six-tooth gear (owner 2026-12-05: fewer ridges): the grown-ups' Settings, behind the parental gate (src/features/settings). */
+  settings: [
+    { d: 'M19.5 10.7 L19.9 5.5 L28.1 5.5 L28.5 10.7 L33.3 13.5 L38.0 11.1 L42.1 18.3 L37.7 21.2 L37.7 26.8 L42.1 29.7 L38.0 36.9 L33.3 34.5 L28.5 37.3 L28.1 42.5 L19.9 42.5 L19.5 37.3 L14.7 34.5 L10.0 36.9 L5.9 29.7 L10.3 26.8 L10.3 21.2 L5.9 18.3 L10.0 11.1 L14.7 13.5 Z' },
+    { d: circle(24, 24, 6.5) },
+  ],
   /** Paint bucket: a tipped pail pouring a drop. */
   bucket: [{ d: 'M8 20 L22 7 L38 23 L24 36 Z' }, { d: 'M8 20 C4 24 6 30 11 31' }, { d: 'M33 30 C29 36 31 42 36 42 C41 42 42 36 38 30 L36 27 Z', fill: true }],
   /** Paintbrush: a slanted handle with a round, painted tip. */

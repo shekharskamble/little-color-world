@@ -39,11 +39,14 @@ src/engine/               PURE TypeScript, no React / RN / Skia imports
   procedural/             Seeded scene composition (Phase 6)
 src/render/               Skia adapters: FillStyle → Paint/Shader, page → Skia Paths, cached Pictures
 src/content/              Zod schemas, registry (bundled + downloaded), loaders
+src/i18n/                 The app's languages: strings/<lang>.ts, pickLanguage, S (see below)
 src/persistence/          SQLite client, migrations, repositories
 src/platform/             Thin wrappers: haptics, audio, app-state, file paths
 content/                  Bundled page source data (JSON + preview PNG)
 tools/                    Node CLIs: validate, normalize, preview, publish (share src/engine + src/content)
 ```
+
+**Languages (owner 2026-12-06):** every word the app shows or reads out lives in `src/i18n/strings/<lang>.ts`: U.S. English (`en.ts`, the shape every other file must match, enforced by its `Strings` type and `strings.test.ts`), U.K. English (only the "colour" differences), Spanish, German, French, Brazilian Portuguese, Japanese, Korean and Traditional Chinese. Screens import `S` from `@/i18n` and write `S.home.color`, never a literal. The language is picked once at launch from iOS's AppleLanguages (`pickLanguage`, pure and tested), which already reflects a per-app language set in iOS Settings, so there is no in-app picker and no React context. No library: plain objects, typed. Theme names are translated by theme id; a theme the app does not know (a new download) shows its English name. Picture names (about 800, plus subtitles) stay English-only for now: in other languages the activity heading shows the theme's name instead (`pageTitle`). iOS itself learns the languages from `app.json` `locales` (`assets/locales/<lang>.json`, the Photos permission text), which creates the `.lproj` folders the App Store's "Languages" line and iOS's per-app language setting are built from; that part needs a native rebuild.
 
 **Rule:** `src/engine` and `src/content/schema` must import nothing platform-specific. That keeps them unit-testable in plain Jest and reusable by the Node CLIs. ESLint `no-restricted-imports` enforces the boundary.
 

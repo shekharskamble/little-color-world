@@ -4,6 +4,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { useDerivedValue, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
+import { S, traceTitle } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
 import type { TraceItem } from '@/content/schema/trace';
 import type { Point } from '@/engine/geometry/path';
@@ -91,7 +92,7 @@ export function TraceCanvas({ item, page, tracks, state, onMove, done = false }:
 
   return (
     <GestureDetector gesture={pan}>
-      <View style={styles.fill} onLayout={onLayout} accessibilityLabel={`Trace ${item.title}`}>
+      <View style={styles.fill} onLayout={onLayout} accessibilityLabel={S.say.trace(traceTitle(item))}>
         {box.w > 0 && (
           <Canvas style={{ width: box.w, height: box.h }}>
             <Group opacity={picture}>

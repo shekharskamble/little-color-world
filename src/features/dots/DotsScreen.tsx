@@ -2,9 +2,10 @@ import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { S, pageTitle } from '@/i18n';
 import type { DotsItem } from '@/content/schema/dots';
 import type { NumberItem } from '@/content/schema/number';
 import type { ColoringPage } from '@/content/schema/page';
@@ -13,9 +14,11 @@ import { connectMove, isDotsDone } from '@/engine/dots/dots';
 import type { Point } from '@/engine/geometry/path';
 import { useActivitySaver } from '@/features/activityProgress';
 import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
-import { popStars, showerStars } from '@/features/coloring/celebrationStars';
+import { popStars } from '@/features/coloring/celebrationStars';
+import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { loadDots, saveDots } from '@/persistence/activityRepository';
 import { Icon } from '@/ui/Icon';
+import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
@@ -25,20 +28,20 @@ import { colors, radius, roundedFont, size, tones } from '@/ui/tokens';
 import { DotsCanvas } from './DotsCanvas';
 
 const POP_MS = 1000;
-const SHOWER_MS = 2600;
 const FADE_MS = 1200;
 
 // Most iPads have no haptic engine; the calls are harmless there.
 const haptic = {
   light: () => void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}),
-  success: () => void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}),
+  // The ta-da and success haptic, the same in every mode (src/ui/feedback.ts).
+  success: finishFeedback,
 };
 
 let nextKey = 1;
 
 /**
  * Dot to Dot (docs/UX.md): drag (or tap) from dot to dot in number order. Each joined dot pops stars; joining the last
- * closes the shape, the picture fades in in colour with a star shower, and "Color it!" opens its coloring page.
+ * closes the shape, the picture fades in in colour with confetti (the same as every finish; owner 2026-12-07, was a star shower), and "Color it!" opens its coloring page.
  * Only a finished picture is saved (owner 2026-11-28): it reopens as the coloured picture with a check, and keeps its
  * check in the list even if they start it again. An unfinished one starts fresh next time.
  */
@@ -67,11 +70,10 @@ export function DotsScreen({
   const done = isDotsDone(dots, joined);
   const shown = useSharedValue(0);
   const still = useReducedMotion();
-  const screen = useWindowDimensions();
   const [pops, setPops] = useState<Celebration[]>([]);
-  const [shower, setShower] = useState<Celebration[]>([]);
+  const [confetti, setConfetti] = useState<number | null>(null);
   const donePop = useCallback((key: number) => setPops((p) => p.filter((c) => c.key !== key)), []);
-  const doneShower = useCallback(() => setShower([]), []);
+  const doneConfetti = useCallback(() => setConfetti(null), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -106,7 +108,8 @@ export function DotsScreen({
     saver.schedule(next);
     void saver.flush();
     shown.set(withTiming(1, { duration: still ? 0 : FADE_MS }));
-    setShower([{ key: nextKey++, stars: showerStars(screen.width, screen.height, still), duration: SHOWER_MS }]);
+    // Confetti is all motion, so with reduced motion the finish is the fade, the ta-da and the haptic.
+    if (!still) setConfetti(nextKey++);
     haptic.success();
   };
 
@@ -116,31 +119,31 @@ export function DotsScreen({
   };
 
   return (
-    <Screen scenery="sky" bottomPadding={8} overlay={<CelebrationLayer items={shower} onDone={doneShower} />}>
+    <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
       <View style={styles.topBar}>
-        <IconButton icon="back" tone="blue" accessibilityLabel="Back" diameter={size.touchPrimary} onPress={() => router.dismissTo('/dots')} />
+        <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} onPress={() => router.dismissTo('/dots')} />
         <View style={styles.title} pointerEvents="none">
-          <RainbowTitle title={done ? page.title : 'Dot to Dot'} subtitle={done ? undefined : 'Join the dots: 1, 2, 3…'} />
+          <RainbowTitle title={done ? pageTitle(page) : S.home.dots} subtitle={done ? undefined : S.play.dots} />
         </View>
         <View style={styles.actions}>
           {done && (
             <ToyButton
               tone="green"
-              accessibilityLabel="Now color it"
+              accessibilityLabel={S.say.nowColorIt}
               lip={8}
               onPress={() => router.push({ pathname: '/color/[pageId]', params: { pageId: page.id } })}
               style={styles.colorIt}
               contentStyle={styles.colorItFace}
             >
               <Icon name="palette" size={36} color={tones.green.icon} strokeWidth={4.5} />
-              <Text style={styles.colorItText}>Color it!</Text>
+              <Text style={styles.colorItText}>{S.play.colorIt}</Text>
             </ToyButton>
           )}
           <IconButton
             icon="reset"
             tone="teal"
             diameter={size.touchPrimary}
-            accessibilityLabel="Start again"
+            accessibilityLabel={S.say.startAgain}
             disabled={joined === 1}
             onPress={again}
           />
@@ -151,7 +154,7 @@ export function DotsScreen({
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
-            <IconButton icon="check" tone="green" accessibilityLabel="All done" diameter={96} onPress={() => router.dismissTo('/dots')} />
+            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={96} onPress={() => router.dismissTo('/dots')} />
           </View>
         )}
       </View>

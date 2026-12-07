@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { S, pageTitle } from '@/i18n';
 import { listDotsItems } from '@/content/dots';
 import { getNumberItem } from '@/content/numbers';
 import { getPage } from '@/content/registry';
@@ -15,6 +16,7 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { PickerGrid } from '@/ui/PickerGrid';
+import { useMenuMusic } from '@/features/music/useMenuMusic';
 
 const ACCENT = '#F28C6B';
 
@@ -23,6 +25,7 @@ const ACCENT = '#F28C6B';
  * shows the final picture in colour with a check (owner 2026-11-28; only finished pictures are saved).
  */
 export default function DotsPictures() {
+  useMenuMusic();
   const db = useSQLiteContext();
   const items = listDotsItems();
   const [progress, setProgress] = useState<ReadonlyMap<string, Saved<DotsProgress>>>(new Map());
@@ -42,8 +45,8 @@ export default function DotsPictures() {
   return (
     <Screen>
       <View style={styles.header}>
-        <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/')} />
-        <RainbowTitle subtitle="Pick some dots to join" subtitleFontSize={34} />
+        <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
+        <RainbowTitle subtitle={S.pick.dots} subtitleFontSize={34} />
         <View style={styles.headerSpacer} />
       </View>
       <PickerGrid>
@@ -54,7 +57,7 @@ export default function DotsPictures() {
           return (
             <CatalogCard
               key={item.id}
-              label={page?.title ?? item.id}
+              label={page ? pageTitle(page) : item.id}
               hideLabel
               accent={ACCENT}
               done={finished}

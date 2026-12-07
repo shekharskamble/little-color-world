@@ -14,6 +14,7 @@ import Animated, {
 
 import { SunnyBackdrop } from './SunnyBackdrop';
 import { colors } from './tokens';
+import { S } from '@/i18n';
 
 /** A drawn iPad, upright: about the iPad's own 3:4 shape. */
 const PAD_W = 150;
@@ -58,7 +59,7 @@ export function RotateHint() {
   }));
 
   return (
-    <View style={StyleSheet.absoluteFill} accessible accessibilityRole="image" accessibilityLabel="Turn the iPad sideways">
+    <View style={StyleSheet.absoluteFill} accessible accessibilityRole="image" accessibilityLabel={S.say.turnSideways}>
       <SunnyBackdrop variant="sky" />
       <View style={styles.center}>
         <Animated.View style={[styles.pad, padStyle]}>

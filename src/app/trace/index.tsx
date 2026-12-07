@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { S, traceTitle } from '@/i18n';
 import { getPage } from '@/content/registry';
 import { listTraces } from '@/content/traces';
 import type { Artwork } from '@/engine/coloring/history';
@@ -16,6 +17,7 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { PickerGrid } from '@/ui/PickerGrid';
+import { useMenuMusic } from '@/features/music/useMenuMusic';
 
 const ACCENT = '#4C8DF0';
 /** Bundled content: the same list for the app's lifetime. */
@@ -27,6 +29,7 @@ const ITEMS = listTraces('pictures');
  * finished tracings carry a check.
  */
 export default function TracePictures() {
+  useMenuMusic();
   const db = useSQLiteContext();
   const [traces, setTraces] = useState<ReadonlyMap<string, SavedTrace>>(new Map());
   const [progress, setProgress] = useState<Record<string, Artwork>>({});
@@ -54,8 +57,8 @@ export default function TracePictures() {
   return (
     <Screen>
       <View style={styles.header}>
-        <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/')} />
-        <RainbowTitle subtitle="Pick a picture to trace" subtitleFontSize={34} />
+        <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
+        <RainbowTitle subtitle={S.pick.trace} subtitleFontSize={34} />
         <View style={styles.headerSpacer} />
       </View>
       <PickerGrid>
@@ -66,7 +69,7 @@ export default function TracePictures() {
           return (
             <CatalogCard
               key={item.id}
-              label={item.title}
+              label={traceTitle(item)}
               hideLabel
               accent={ACCENT}
               done={saved?.completed ?? false}

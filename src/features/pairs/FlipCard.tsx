@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { Icon } from '@/ui/Icon';
+import { Tappable } from '@/ui/Tappable';
 
 const HALF_MS = 130;
 
@@ -42,7 +43,7 @@ export function FlipCard({ faceUp, children, onPress, accessibilityLabel, style,
   // With reduced motion the side just changes; otherwise it changes at the halfway point of the turn.
   const up = still ? faceUp : shown;
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={style}>
+    <Tappable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={style}>
       <Animated.View style={[styles.card, turn, up ? styles.face : { backgroundColor: back }]}>
         {up ? (
           children
@@ -52,7 +53,7 @@ export function FlipCard({ faceUp, children, onPress, accessibilityLabel, style,
           </View>
         )}
       </Animated.View>
-    </Pressable>
+    </Tappable>
   );
 }
 

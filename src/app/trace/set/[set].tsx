@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { S, traceTitle } from '@/i18n';
 import { getPage } from '@/content/registry';
 import { TraceSet } from '@/content/schema/trace';
 import { listTraces, TRACE_FRAME, TRACE_SETS } from '@/content/traces';
@@ -17,12 +18,14 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { colors, roundedFont } from '@/ui/tokens';
+import { useMenuMusic } from '@/features/music/useMenuMusic';
 
 /**
  * One set's items. Each thumbnail shows the child's work on it: their coloring, and over it the crayon ink of their
  * tracing so far. Finished tracings carry a check sticker.
  */
 export default function TraceItems() {
+  useMenuMusic();
   const params = useLocalSearchParams<{ set: string }>();
   const set = TraceSet.safeParse(params.set);
   const info = TRACE_SETS.find((s) => set.success && s.id === set.data);
@@ -64,7 +67,7 @@ export default function TraceItems() {
   return (
     <Screen>
       <View style={styles.header}>
-        <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/trace')} />
+        <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/trace')} />
         <RainbowTitle title={info?.title ?? ''} />
         <View style={styles.headerSpacer} />
       </View>
@@ -82,7 +85,7 @@ export default function TraceItems() {
             return (
               <CatalogCard
                 key={item.id}
-                label={item.title}
+                label={traceTitle(item)}
                 hideLabel
                 accent={info?.color ?? colors.accent}
                 done={saved?.completed ?? false}

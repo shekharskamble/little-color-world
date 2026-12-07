@@ -1,5 +1,6 @@
-import { ComingSoon } from '@/ui/ComingSoon';
+import { SettingsScreen } from '@/features/settings/SettingsScreen';
 
+/** Grown-ups' Settings. Reached only through the parental gate on Home (src/features/settings/SettingsButton.tsx). */
 export default function ParentsArea() {
-  return <ComingSoon glyph="👪" title="Parents Area" phase={4} />;
+  return <SettingsScreen />;
 }

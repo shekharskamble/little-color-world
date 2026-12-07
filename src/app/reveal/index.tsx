@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { S, pageTitle } from '@/i18n';
 import { getPage } from '@/content/registry';
 import { listRevealItems } from '@/content/reveal';
 import { revealFills } from '@/engine/reveal/reveal';
@@ -14,6 +15,7 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { PickerGrid } from '@/ui/PickerGrid';
+import { useMenuMusic } from '@/features/music/useMenuMusic';
 
 const ACCENT = '#5FC4A8';
 const NO_RUBS: readonly Rub[] = [];
@@ -25,6 +27,7 @@ const CARD_BLUR = 40;
  * stays a surprise (owner 2026-11-28); a finished one shows its colours and carries a check.
  */
 export default function RevealPictures() {
+  useMenuMusic();
   const db = useSQLiteContext();
   const items = listRevealItems();
   const [finished, setFinished] = useState<ReadonlySet<string>>(new Set());
@@ -44,8 +47,8 @@ export default function RevealPictures() {
   return (
     <Screen>
       <View style={styles.header}>
-        <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/')} />
-        <RainbowTitle subtitle="Pick a picture to uncover" subtitleFontSize={34} />
+        <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
+        <RainbowTitle subtitle={S.pick.reveal} subtitleFontSize={34} />
         <View style={styles.headerSpacer} />
       </View>
       <PickerGrid>
@@ -54,7 +57,7 @@ export default function RevealPictures() {
           return (
             <CatalogCard
               key={item.id}
-              label={page?.title ?? item.id}
+              label={page ? pageTitle(page) : item.id}
               hideLabel
               accent={ACCENT}
               done={finished.has(item.id)}

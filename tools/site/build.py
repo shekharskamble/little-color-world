@@ -1,0 +1,789 @@
+"""The website (littlecolorworld.app) in every language the app speaks: one template, one text table per language.
+
+Writes site/index.html (English, U.S.) and site/<path>/index.html for the others, each with hreflang links to all the
+rest, plus site/sitemap.xml and site/robots.txt. The screenshots on each page are web copies of that language's App
+Store set (store/ios/ipad-13*/), written to site/media/<code>/ by `--media`.
+
+The privacy policy (site/privacy.html) stays English only: it is a legal text.
+
+The support email is not kept in this repo's scripts: it comes from the LCW_CONTACT_EMAIL environment variable.
+
+All translations are drafts by Claude (2026-12-07) and get the same native-speaker check as the App Store listings
+(docs/ASO_LOCALIZED.md). Publish a language's page only once the app version that speaks it is live.
+
+Usage: LCW_CONTACT_EMAIL=<support address> python3 tools/site/build.py [--media] [--out <dir>]
+  --media  also make the web screenshots (needs Pillow)
+  --out    write the pages somewhere else (a preview); the default is site/
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import sys
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
+SITE = os.path.join(ROOT, 'site')
+BASE = 'https://littlecolorworld.app/'
+
+# (code, hreflang, folder on the site, store screenshot folder, name in its own language)
+LANGS = [
+    ('en', 'en', '', 'ipad-13', 'English'),
+    ('es', 'es', 'es/', 'ipad-13-es-MX', 'Español'),
+    ('de', 'de', 'de/', 'ipad-13-de-DE', 'Deutsch'),
+    ('fr', 'fr', 'fr/', 'ipad-13-fr-FR', 'Français'),
+    ('pt', 'pt-BR', 'pt-br/', 'ipad-13-pt-BR', 'Português'),
+    ('ja', 'ja', 'ja/', 'ipad-13-ja', '日本語'),
+    ('ko', 'ko', 'ko/', 'ipad-13-ko', '한국어'),
+    ('zh', 'zh-Hant', 'zh-hant/', 'ipad-13-zh-Hant', '繁體中文'),
+]
+SHOTS = ['01-eight-activities', '02-tap-to-color', '03-library', '04-color-by-number', '05-magic-reveal',
+         '06-dot-to-dot', '07-trace', '08-puzzles', '09-memory', '10-for-parents']
+EMOJI = ['🎨', '✏️', '🔢', '✨', '⭐', '🌑', '🧩', '🃏']
+THEME_EMOJI = ['🎃', '🐘', '🦕', '🦄', '🐞', '🐬', '🚀', '🎄', '👾', '🚗', '🍩', '🌷', '🏠', '🐦', '🚧', '🎵', '🎒', '👶']
+
+T: dict[str, dict] = {}
+
+T['en'] = {
+    'title': 'Little Color World: Coloring for Toddlers on iPad',
+    'description': '8 playful activities for ages 2 to 5 on iPad: color, trace, color by number, magic reveal, dot to dot, shadow match, puzzles and memory pairs. No ads, no subscriptions, no in-app purchases.',
+    'og_title': 'Little Color World: Coloring for Toddlers',
+    'og_description': '8 playful activities and hundreds of pictures for ages 2 to 5 on iPad. Pay once: no ads, no subscriptions, nothing to unlock.',
+    'icon_alt': 'Little Color World app icon',
+    'lead': '8 playful activities and hundreds of pictures for ages 2 to 5, on iPad.<br />Pay once, and everything is included.',
+    'soon': 'Coming soon to the App Store',
+    'promises': ['No ads', 'No subscriptions', 'No in-app purchases', 'No data collected', 'Works offline'],
+    'act_h': '8 activities in one app',
+    'act_sub': 'Each one is gentle, joyful and made for little fingers. No reading needed.',
+    'acts': [
+        ('Color', 'Tap a part and it fills with color. No lines to stay inside, no way to get it wrong.'),
+        ('Trace', 'Follow a dotted line with a finger. A friendly arrow shows where to start.'),
+        ('Color by Number', 'Pick a paint and its parts glow softly, so even non-readers can match.'),
+        ('Magic Reveal', 'Rub a blank page with a finger and a bright picture appears, like magic.'),
+        ('Dot to Dot', 'Join the numbered dots: 1, 2, 3… and the picture fades in, ready to color.'),
+        ('Shadow Match', 'Drag each picture onto its shadow. A first puzzle for shapes.'),
+        ('Picture Puzzle', 'Put a picture back together from 4, 6 or 9 big pieces that snap into place.'),
+        ('Memory Pairs', 'Turn over two cards at a time and find the pictures that match.'),
+    ],
+    'look_h': 'Take a look',
+    'gallery_label': 'App screenshots, scroll sideways for more',
+    'alts': ['Tapping a part of a dinosaur fills it with color', 'The picture library with themes like Animals, Dinosaurs and Space',
+             'Color by Number with a numbered picture and matching paints', 'Magic Reveal: rubbing uncovers a hidden picture',
+             'Dot to Dot: joining numbered dots', 'Tracing a dotted outline with a finger', 'Picture Puzzle with big pieces',
+             'Memory Pairs card game'],
+    'hint': 'Swipe or scroll sideways for more →',
+    'videos_h': 'See it in action',
+    'captions': ['Color by number, magic reveal, dot to dot and trace', 'Picture puzzles, memory pairs and shadow match'],
+    'themes_h': 'Hundreds of pictures in 18 themes',
+    'themes_sub': 'Big, friendly drawings with chunky outlines that are easy to tap. New pictures arrive in free updates.',
+    'themes': ['Halloween', 'Animals', 'Dinosaurs', 'Unicorns', 'Insects', 'Sea Animals', 'Space', 'Christmas', 'Monsters',
+               'Vehicles', 'Food', 'Flowers', 'Buildings', 'Birds', 'Construction', 'Music', 'School', 'Baby Clothes'],
+    'parents_h': 'Made for little ones, trusted by parents',
+    'checks': [
+        ('No ads, ever.', 'Nothing pops up and nothing tries to sell.'),
+        ('One small price.', 'No subscriptions, no in-app purchases, nothing locked.'),
+        ('No data collected.', 'No accounts, no tracking, no analytics.'),
+        ('Works fully offline.', 'Perfect for car trips and flights.'),
+        ('No wrong answers.', 'No timers, no scores, no failing. Every finished picture ends with confetti.'),
+        ('Grown-up gate.', 'Settings and links out of the app sit behind a sum only grown-ups can answer.'),
+        ('Saves their work.', 'Unfinished pictures are kept, and favorites can be saved to Photos.'),
+    ],
+    'parents_alt': 'Made for parents: no ads, no in-app purchases, no data collected',
+    'help_h': 'Need help?',
+    'help_p': 'Questions, ideas or something not working? Send an email and you will get a reply, usually within two working days.',
+    'faq_h': 'Questions parents ask',
+    'faq': [
+        ('How do we save a picture?', 'Tap the pink camera button at the top of the picture, then tap the big green tick. The picture is saved to the Photos app on your iPad.'),
+        ("Saving says it can't reach Photos. What do I do?", 'Photos access was turned off. Open the Settings app, tap <strong>Little Color World</strong>, then <strong>Photos</strong>, and choose <strong>Add Photos Only</strong>. The app can only add pictures; it can never see the photos already on your iPad.'),
+        ("Will my child's pictures be lost if we close the app?", 'No. Every picture is saved on the iPad as your child colors, so they can carry on later. Deleting the app also deletes these pictures, so save favorites to Photos first.'),
+        ('Can my child undo a mistake?', 'Yes. The orange arrow undoes the last change and the purple arrow brings it back. The eraser clears paint from one part of the picture.'),
+        ('Can we turn the music or sounds off?', "Yes. The music button at the top of the home screen turns the music off. For more, tap the gear, answer the grown-ups question, and switch off Music or Button sounds. The iPad's silent mode turns all sound off too."),
+        ('Which languages does it speak?', "English, Spanish, German, French, Portuguese, Japanese, Korean and Traditional Chinese. It follows your iPad's language; to choose another one just for this app, open the Settings app, tap <strong>Little Color World</strong>, then <strong>Language</strong>."),
+        ('Does it need the internet?', 'No. Everything works offline, so it is ready for car trips and flights.'),
+        ('Why does the app show a picture of an iPad turning?', 'Little Color World is made for an iPad held sideways. Turn the iPad to landscape and coloring carries on where it left off.'),
+        ('Which devices does it work on?', 'iPad with iPadOS 16.4 or later.'),
+    ],
+    'made_by': 'Little Color World is made by Shekhar Kamble',
+    'help': 'Help',
+    'privacy': 'Privacy policy',
+    'privacy_note': '',
+    'languages': 'Languages',
+}
+
+T['es'] = {
+    'title': 'Little Color World: Dibujos para colorear para niños en iPad',
+    'description': '8 actividades divertidas para niños de 2 a 5 años en iPad: colorear, repasar, colorear por números, imagen mágica, unir los puntos, sombras, rompecabezas y parejas. Sin anuncios, sin suscripciones, sin compras dentro de la app.',
+    'og_title': 'Little Color World: Colorear para niños pequeños',
+    'og_description': '8 actividades y cientos de dibujos para niños de 2 a 5 años en iPad. Pagas una vez: sin anuncios, sin suscripciones, nada que desbloquear.',
+    'icon_alt': 'Ícono de la app Little Color World',
+    'lead': '8 actividades divertidas y cientos de dibujos para niños de 2 a 5 años, en iPad.<br />Pagas una sola vez y todo está incluido.',
+    'soon': 'Muy pronto en el App Store',
+    'promises': ['Sin anuncios', 'Sin suscripciones', 'Sin compras en la app', 'Sin recopilar datos', 'Funciona sin conexión'],
+    'act_h': '8 actividades en una app',
+    'act_sub': 'Cada una es tranquila, alegre y hecha para deditos pequeños. No hace falta saber leer.',
+    'acts': [
+        ('Colorear', 'Toca una parte y se llena de color. Sin líneas que respetar y sin forma de equivocarse.'),
+        ('Repasar', 'Sigue una línea punteada con el dedo. Una flecha amable muestra dónde empezar.'),
+        ('Colorear por números', 'Elige una pintura y sus partes brillan suavemente, así incluso quienes no leen pueden emparejar.'),
+        ('Imagen mágica', 'Frota una página en blanco con el dedo y aparece un dibujo lleno de color, como por arte de magia.'),
+        ('Unir los puntos', 'Une los puntos numerados: 1, 2, 3… y el dibujo aparece, listo para colorear.'),
+        ('Sombras', 'Arrastra cada dibujo hasta su sombra. Un primer rompecabezas de formas.'),
+        ('Rompecabezas', 'Arma un dibujo con 4, 6 o 9 piezas grandes que encajan solas.'),
+        ('Parejas', 'Voltea dos cartas a la vez y encuentra los dibujos iguales.'),
+    ],
+    'look_h': 'Échale un vistazo',
+    'gallery_label': 'Capturas de la app, desliza para ver más',
+    'alts': ['Al tocar una parte del dinosaurio se llena de color', 'La colección de dibujos con temas como Animales, Dinosaurios y Espacio',
+             'Colorear por números con un dibujo numerado y pinturas que coinciden', 'Imagen mágica: al frotar aparece un dibujo escondido',
+             'Unir los puntos: uniendo puntos numerados', 'Repasando un contorno punteado con el dedo', 'Rompecabezas con piezas grandes',
+             'Juego de parejas con cartas'],
+    'hint': 'Desliza o desplázate de lado para ver más →',
+    'videos_h': 'Míralo en acción',
+    'captions': ['Colorear por números, imagen mágica, unir los puntos y repasar (video en inglés)', 'Rompecabezas, parejas y sombras (video en inglés)'],
+    'themes_h': 'Cientos de dibujos en 18 temas',
+    'themes_sub': 'Dibujos grandes y amables con contornos gruesos, fáciles de tocar. Llegan dibujos nuevos en actualizaciones gratuitas.',
+    'themes': ['Halloween', 'Animales', 'Dinosaurios', 'Unicornios', 'Insectos', 'Animales marinos', 'Espacio', 'Navidad', 'Monstruos',
+               'Vehículos', 'Comida', 'Flores', 'Edificios', 'Aves', 'Construcción', 'Música', 'Escuela', 'Ropa de bebé'],
+    'parents_h': 'Para los más pequeños, con la confianza de los padres',
+    'checks': [
+        ('Sin anuncios, nunca.', 'No aparece nada y nada intenta venderte.'),
+        ('Un solo precio pequeño.', 'Sin suscripciones, sin compras dentro de la app, nada bloqueado.'),
+        ('Sin recopilar datos.', 'Sin cuentas, sin rastreo, sin analíticas.'),
+        ('Funciona sin conexión.', 'Perfecta para viajes en coche y en avión.'),
+        ('Sin respuestas equivocadas.', 'Sin cronómetros, sin puntos, sin perder. Cada dibujo terminado acaba con confeti.'),
+        ('Control para adultos.', 'Los ajustes y los enlaces fuera de la app están detrás de una suma que solo un adulto puede resolver.'),
+        ('Guarda sus obras.', 'Los dibujos sin terminar se conservan y los favoritos se pueden guardar en Fotos.'),
+    ],
+    'parents_alt': 'Pensada para los padres: sin anuncios, sin compras en la app, sin recopilar datos',
+    'help_h': '¿Necesitas ayuda?',
+    'help_p': '¿Preguntas, ideas o algo que no funciona? Escribe un correo y recibirás respuesta, normalmente en dos días hábiles (en inglés o en español con ayuda de un traductor).',
+    'faq_h': 'Preguntas de los padres',
+    'faq': [
+        ('¿Cómo guardamos un dibujo?', 'Toca el botón rosa de la cámara arriba del dibujo y luego la palomita verde grande. El dibujo se guarda en la app Fotos de tu iPad.'),
+        ('Al guardar dice que no puede acceder a Fotos. ¿Qué hago?', 'El acceso a Fotos está desactivado. Abre la app Ajustes, toca <strong>Little Color World</strong>, luego <strong>Fotos</strong>, y elige <strong>Solo agregar fotos</strong>. La app solo puede agregar dibujos; nunca puede ver las fotos de tu iPad.'),
+        ('¿Se pierden los dibujos si cerramos la app?', 'No. Cada dibujo se guarda en el iPad mientras tu hijo colorea, así puede seguir después. Si borras la app también se borran estos dibujos, así que guarda antes los favoritos en Fotos.'),
+        ('¿Mi hijo puede deshacer un error?', 'Sí. La flecha naranja deshace el último cambio y la morada lo recupera. El borrador quita la pintura de una parte del dibujo.'),
+        ('¿Se puede apagar la música o los sonidos?', 'Sí. El botón de música arriba en la pantalla de inicio apaga la música. Para más opciones, toca el engrane, responde la pregunta para adultos y apaga Música o Sonidos de botones. El modo silencio del iPad también apaga todo el sonido.'),
+        ('¿En qué idiomas está?', 'Español, inglés, alemán, francés, portugués, japonés, coreano y chino tradicional. Sigue el idioma de tu iPad; para elegir otro solo para esta app, abre Ajustes, toca <strong>Little Color World</strong> y luego <strong>Idioma</strong>.'),
+        ('¿Necesita internet?', 'No. Todo funciona sin conexión, así que está lista para viajes en coche y en avión.'),
+        ('¿Por qué la app muestra un iPad que gira?', 'Little Color World está hecha para usar el iPad de lado. Gira el iPad en horizontal y el dibujo sigue donde se quedó.'),
+        ('¿En qué dispositivos funciona?', 'iPad con iPadOS 16.4 o posterior.'),
+    ],
+    'made_by': 'Little Color World es creada por Shekhar Kamble',
+    'help': 'Ayuda',
+    'privacy': 'Política de privacidad',
+    'privacy_note': ' (en inglés)',
+    'languages': 'Idiomas',
+}
+
+T['de'] = {
+    'title': 'Little Color World: Malbuch-App für Kleinkinder auf dem iPad',
+    'description': '8 fröhliche Spiele für Kinder von 2 bis 5 Jahren auf dem iPad: Ausmalen, Nachspuren, Malen nach Zahlen, Zauberbild, Punkte verbinden, Schattenspiel, Puzzle und Paare finden. Keine Werbung, kein Abo, keine In-App-Käufe.',
+    'og_title': 'Little Color World: Ausmalen für Kleinkinder',
+    'og_description': '8 fröhliche Spiele und Hunderte Bilder für Kinder von 2 bis 5 auf dem iPad. Einmal zahlen: keine Werbung, kein Abo, nichts freizuschalten.',
+    'icon_alt': 'App-Symbol von Little Color World',
+    'lead': '8 fröhliche Spiele und Hunderte Bilder für Kinder von 2 bis 5 Jahren, auf dem iPad.<br />Einmal zahlen, und alles ist dabei.',
+    'soon': 'Bald im App Store',
+    'promises': ['Keine Werbung', 'Kein Abo', 'Keine In-App-Käufe', 'Keine Datenerfassung', 'Funktioniert offline'],
+    'act_h': '8 Spiele in einer App',
+    'act_sub': 'Jedes ist sanft, fröhlich und für kleine Finger gemacht. Lesen ist nicht nötig.',
+    'acts': [
+        ('Ausmalen', 'Tippe auf eine Fläche und sie füllt sich mit Farbe. Kein Übermalen, nichts kann falsch sein.'),
+        ('Nachspuren', 'Mit dem Finger einer gepunkteten Linie folgen. Ein freundlicher Pfeil zeigt, wo es losgeht.'),
+        ('Malen nach Zahlen', 'Eine Farbe wählen und ihre Flächen leuchten sanft auf, so klappt es auch ohne Lesen.'),
+        ('Zauberbild', 'Mit dem Finger über ein leeres Blatt reiben, und ein buntes Bild erscheint wie von Zauberhand.'),
+        ('Punkte verbinden', 'Die nummerierten Punkte verbinden: 1, 2, 3 … und das Bild erscheint, bereit zum Ausmalen.'),
+        ('Schattenspiel', 'Jedes Bild auf seinen Schatten ziehen. Ein erstes Formen-Puzzle.'),
+        ('Bilder-Puzzle', 'Ein Bild aus 4, 6 oder 9 großen Teilen zusammensetzen, die von selbst einrasten.'),
+        ('Paare finden', 'Immer zwei Karten umdrehen und die gleichen Bilder finden.'),
+    ],
+    'look_h': 'Schau mal rein',
+    'gallery_label': 'Bildschirmfotos der App, zur Seite wischen für mehr',
+    'alts': ['Tippen auf einen Teil des Dinosauriers füllt ihn mit Farbe', 'Die Bildersammlung mit Themen wie Tiere, Dinosaurier und Weltraum',
+             'Malen nach Zahlen mit nummeriertem Bild und passenden Farben', 'Zauberbild: Reiben deckt ein verstecktes Bild auf',
+             'Punkte verbinden: nummerierte Punkte werden verbunden', 'Eine gepunktete Linie mit dem Finger nachspuren', 'Bilder-Puzzle mit großen Teilen',
+             'Paare finden mit Karten'],
+    'hint': 'Zur Seite wischen oder scrollen für mehr →',
+    'videos_h': 'So sieht es aus',
+    'captions': ['Malen nach Zahlen, Zauberbild, Punkte verbinden und Nachspuren (Video auf Englisch)', 'Puzzle, Paare finden und Schattenspiel (Video auf Englisch)'],
+    'themes_h': 'Hunderte Bilder in 18 Themen',
+    'themes_sub': 'Große, freundliche Bilder mit dicken Linien, leicht zu treffen. Neue Bilder kommen mit kostenlosen Updates.',
+    'themes': ['Halloween', 'Tiere', 'Dinosaurier', 'Einhörner', 'Insekten', 'Meerestiere', 'Weltraum', 'Weihnachten', 'Monster',
+               'Fahrzeuge', 'Essen', 'Blumen', 'Gebäude', 'Vögel', 'Baustelle', 'Musik', 'Schule', 'Babykleidung'],
+    'parents_h': 'Für die Kleinsten, mit gutem Gefühl für Eltern',
+    'checks': [
+        ('Keine Werbung, niemals.', 'Nichts springt auf, nichts will etwas verkaufen.'),
+        ('Ein kleiner Preis.', 'Kein Abo, keine In-App-Käufe, nichts gesperrt.'),
+        ('Keine Datenerfassung.', 'Kein Konto, kein Tracking, keine Analyse.'),
+        ('Komplett offline.', 'Ideal für Autofahrten und Flüge.'),
+        ('Kein Richtig oder Falsch.', 'Keine Zeitlimits, keine Punkte, kein Verlieren. Jedes fertige Bild endet mit Konfetti.'),
+        ('Elternsperre.', 'Einstellungen und Links aus der App heraus sind durch eine Rechenaufgabe für Erwachsene geschützt.'),
+        ('Bilder bleiben erhalten.', 'Angefangene Bilder werden gespeichert, Lieblingsbilder lassen sich in Fotos sichern.'),
+    ],
+    'parents_alt': 'Für Eltern gemacht: keine Werbung, keine In-App-Käufe, keine Datenerfassung',
+    'help_h': 'Brauchst du Hilfe?',
+    'help_p': 'Fragen, Ideen oder klappt etwas nicht? Schreib eine E-Mail; die Antwort kommt meist innerhalb von zwei Werktagen (auf Englisch oder mit Übersetzungshilfe auf Deutsch).',
+    'faq_h': 'Häufige Fragen von Eltern',
+    'faq': [
+        ('Wie sichern wir ein Bild?', 'Tippe oben auf die rosa Kamerataste und dann auf den großen grünen Haken. Das Bild wird in der Fotos-App deines iPads gesichert.'),
+        ('Beim Sichern heißt es, Fotos sei nicht erreichbar. Was tun?', 'Der Zugriff auf Fotos ist ausgeschaltet. Öffne die Einstellungen-App, tippe auf <strong>Little Color World</strong>, dann auf <strong>Fotos</strong>, und wähle <strong>Nur Fotos hinzufügen</strong>. Die App kann nur Bilder hinzufügen und sieht nie die Fotos auf deinem iPad.'),
+        ('Gehen die Bilder verloren, wenn wir die App schließen?', 'Nein. Jedes Bild wird beim Malen auf dem iPad gespeichert, so kann dein Kind später weitermachen. Wird die App gelöscht, sind auch diese Bilder weg; sichere Lieblingsbilder also vorher in Fotos.'),
+        ('Kann mein Kind einen Fehler rückgängig machen?', 'Ja. Der orange Pfeil nimmt die letzte Änderung zurück, der lila Pfeil holt sie wieder. Der Radiergummi entfernt die Farbe von einer Fläche.'),
+        ('Kann man Musik und Töne ausschalten?', 'Ja. Die Musiktaste oben auf dem Startbildschirm schaltet die Musik aus. Für mehr tippe auf das Zahnrad, beantworte die Frage für Erwachsene und schalte Musik oder Tasten-Töne aus. Auch der Stummmodus des iPads schaltet alle Töne aus.'),
+        ('In welchen Sprachen gibt es die App?', 'Deutsch, Englisch, Spanisch, Französisch, Portugiesisch, Japanisch, Koreanisch und traditionelles Chinesisch. Sie folgt der Sprache deines iPads; für eine andere Sprache nur für diese App öffne die Einstellungen, tippe auf <strong>Little Color World</strong> und dann auf <strong>Sprache</strong>.'),
+        ('Braucht die App Internet?', 'Nein. Alles funktioniert offline, ideal für Autofahrten und Flüge.'),
+        ('Warum zeigt die App ein sich drehendes iPad?', 'Little Color World ist für ein quer gehaltenes iPad gemacht. Dreh das iPad ins Querformat, und es geht genau dort weiter.'),
+        ('Auf welchen Geräten läuft die App?', 'iPad mit iPadOS 16.4 oder neuer.'),
+    ],
+    'made_by': 'Little Color World wird von Shekhar Kamble entwickelt',
+    'help': 'Hilfe',
+    'privacy': 'Datenschutzerklärung',
+    'privacy_note': ' (auf Englisch)',
+    'languages': 'Sprachen',
+}
+
+T['fr'] = {
+    'title': 'Little Color World : coloriage pour les tout-petits sur iPad',
+    'description': '8 activités joyeuses pour les 2 à 5 ans sur iPad : coloriage, tracer, coloriage magique, image magique, relier les points, jeu des ombres, puzzles et jeu des paires. Sans pub, sans abonnement, sans achat intégré.',
+    'og_title': 'Little Color World : coloriage pour les tout-petits',
+    'og_description': '8 activités et des centaines d’images pour les 2 à 5 ans sur iPad. Un seul paiement : sans pub, sans abonnement, rien à débloquer.',
+    'icon_alt': 'Icône de l’app Little Color World',
+    'lead': '8 activités joyeuses et des centaines d’images pour les 2 à 5 ans, sur iPad.<br />Un seul paiement, et tout est inclus.',
+    'soon': 'Bientôt sur l’App Store',
+    'promises': ['Sans pub', 'Sans abonnement', 'Sans achat intégré', 'Aucune donnée collectée', 'Fonctionne hors ligne'],
+    'act_h': '8 activités dans une seule app',
+    'act_sub': 'Chacune est douce, joyeuse et pensée pour les petits doigts. Pas besoin de savoir lire.',
+    'acts': [
+        ('Coloriage', 'Touche une zone et elle se remplit de couleur. Pas de dépassement, pas d’erreur possible.'),
+        ('Tracer', 'Suis une ligne pointillée du doigt. Une petite flèche montre où commencer.'),
+        ('Coloriage magique', 'Choisis une couleur et ses zones s’illuminent doucement : même sans savoir lire, on s’y retrouve.'),
+        ('Image magique', 'Frotte une page blanche du doigt et une image colorée apparaît, comme par magie.'),
+        ('Relier les points', 'Relie les points numérotés : 1, 2, 3… et l’image apparaît, prête à colorier.'),
+        ('Jeu des ombres', 'Fais glisser chaque image sur son ombre. Un premier puzzle de formes.'),
+        ('Puzzle', 'Reconstitue une image avec 4, 6 ou 9 grosses pièces qui s’emboîtent toutes seules.'),
+        ('Jeu des paires', 'Retourne deux cartes à la fois et trouve les images identiques.'),
+    ],
+    'look_h': 'Un aperçu',
+    'gallery_label': 'Captures de l’app, faites défiler sur le côté',
+    'alts': ['Toucher une partie du dinosaure la remplit de couleur', 'La collection d’images avec des thèmes comme Animaux, Dinosaures et Espace',
+             'Coloriage magique avec une image numérotée et les couleurs correspondantes', 'Image magique : frotter révèle une image cachée',
+             'Relier les points numérotés', 'Tracer un contour pointillé du doigt', 'Puzzle avec de grosses pièces', 'Jeu des paires avec des cartes'],
+    'hint': 'Faites glisser sur le côté pour en voir plus →',
+    'videos_h': 'En vidéo',
+    'captions': ['Coloriage magique, image magique, relier les points et tracer (vidéo en anglais)', 'Puzzles, jeu des paires et jeu des ombres (vidéo en anglais)'],
+    'themes_h': 'Des centaines d’images en 18 thèmes',
+    'themes_sub': 'De grands dessins sympathiques aux contours épais, faciles à toucher. De nouvelles images arrivent avec les mises à jour gratuites.',
+    'themes': ['Halloween', 'Animaux', 'Dinosaures', 'Licornes', 'Insectes', 'Animaux marins', 'Espace', 'Noël', 'Monstres',
+               'Véhicules', 'Nourriture', 'Fleurs', 'Bâtiments', 'Oiseaux', 'Chantier', 'Musique', 'École', 'Vêtements de bébé'],
+    'parents_h': 'Pour les tout-petits, en toute confiance pour les parents',
+    'checks': [
+        ('Aucune pub, jamais.', 'Rien ne s’affiche par surprise, rien n’essaie de vendre.'),
+        ('Un seul petit prix.', 'Ni abonnement ni achat intégré, rien de verrouillé.'),
+        ('Aucune donnée collectée.', 'Pas de compte, pas de pistage, pas de statistiques.'),
+        ('Entièrement hors ligne.', 'Idéal en voiture et en avion.'),
+        ('Pas de mauvaise réponse.', 'Pas de chrono, pas de score, pas d’échec. Chaque dessin terminé se finit en confettis.'),
+        ('Contrôle parental.', 'Les réglages et les liens vers l’extérieur sont protégés par un calcul que seuls les adultes peuvent faire.'),
+        ('Leurs dessins sont gardés.', 'Les dessins en cours sont conservés et les plus beaux peuvent être enregistrés dans Photos.'),
+    ],
+    'parents_alt': 'Pensé pour les parents : sans pub, sans achat intégré, aucune donnée collectée',
+    'help_h': 'Besoin d’aide ?',
+    'help_p': 'Une question, une idée ou quelque chose qui ne marche pas ? Envoyez un e-mail : vous aurez une réponse, en général sous deux jours ouvrés (en anglais, ou en français avec l’aide d’un traducteur).',
+    'faq_h': 'Les questions des parents',
+    'faq': [
+        ('Comment enregistrer un dessin ?', 'Touchez le bouton rose de l’appareil photo en haut du dessin, puis la grande coche verte. Le dessin est enregistré dans l’app Photos de votre iPad.'),
+        ('L’enregistrement dit qu’il n’a pas accès à Photos. Que faire ?', 'L’accès à Photos est désactivé. Ouvrez l’app Réglages, touchez <strong>Little Color World</strong>, puis <strong>Photos</strong>, et choisissez <strong>Ajouter des photos uniquement</strong>. L’app peut seulement ajouter des images ; elle ne voit jamais les photos de votre iPad.'),
+        ('Les dessins sont-ils perdus si on ferme l’app ?', 'Non. Chaque dessin est enregistré sur l’iPad pendant que votre enfant colorie, il peut donc continuer plus tard. Supprimer l’app supprime aussi ces dessins : enregistrez d’abord les plus beaux dans Photos.'),
+        ('Mon enfant peut-il annuler une erreur ?', 'Oui. La flèche orange annule la dernière action et la flèche violette la rétablit. La gomme efface la couleur d’une zone.'),
+        ('Peut-on couper la musique ou les sons ?', 'Oui. Le bouton musique en haut de l’écran d’accueil coupe la musique. Pour plus d’options, touchez la roue dentée, répondez à la question pour les adultes et désactivez Musique ou Sons des boutons. Le mode silencieux de l’iPad coupe aussi tous les sons.'),
+        ('En quelles langues est l’app ?', 'Français, anglais, espagnol, allemand, portugais, japonais, coréen et chinois traditionnel. Elle suit la langue de votre iPad ; pour en choisir une autre pour cette app seulement, ouvrez Réglages, touchez <strong>Little Color World</strong>, puis <strong>Langue</strong>.'),
+        ('Faut-il Internet ?', 'Non. Tout fonctionne hors ligne, idéal en voiture et en avion.'),
+        ('Pourquoi l’app montre-t-elle un iPad qui tourne ?', 'Little Color World est faite pour un iPad tenu à l’horizontale. Tournez l’iPad et le coloriage reprend là où il s’était arrêté.'),
+        ('Sur quels appareils fonctionne-t-elle ?', 'iPad avec iPadOS 16.4 ou ultérieur.'),
+    ],
+    'made_by': 'Little Color World est créée par Shekhar Kamble',
+    'help': 'Aide',
+    'privacy': 'Politique de confidentialité',
+    'privacy_note': ' (en anglais)',
+    'languages': 'Langues',
+}
+
+T['pt'] = {
+    'title': 'Little Color World: desenhos para colorir para crianças no iPad',
+    'description': '8 atividades divertidas para crianças de 2 a 5 anos no iPad: colorir, cobrir o traço, colorir por números, imagem mágica, ligue os pontos, jogo das sombras, quebra-cabeça e jogo da memória. Sem anúncios, sem assinatura, sem compras no app.',
+    'og_title': 'Little Color World: colorir para os pequenos',
+    'og_description': '8 atividades e centenas de desenhos para crianças de 2 a 5 anos no iPad. Pague uma vez: sem anúncios, sem assinatura, nada para desbloquear.',
+    'icon_alt': 'Ícone do app Little Color World',
+    'lead': '8 atividades divertidas e centenas de desenhos para crianças de 2 a 5 anos, no iPad.<br />Pague uma vez e tudo está incluído.',
+    'soon': 'Em breve na App Store',
+    'promises': ['Sem anúncios', 'Sem assinatura', 'Sem compras no app', 'Nenhum dado coletado', 'Funciona offline'],
+    'act_h': '8 atividades em um app',
+    'act_sub': 'Cada uma é calma, alegre e feita para dedinhos pequenos. Não precisa saber ler.',
+    'acts': [
+        ('Colorir', 'Toque em uma parte e ela se enche de cor. Sem sair da linha, sem errar.'),
+        ('Cobrir o traço', 'Siga uma linha pontilhada com o dedo. Uma setinha mostra onde começar.'),
+        ('Colorir por números', 'Escolha uma tinta e as partes dela brilham suavemente, então até quem não lê consegue combinar.'),
+        ('Imagem mágica', 'Esfregue uma página em branco com o dedo e um desenho colorido aparece, como mágica.'),
+        ('Ligue os pontos', 'Ligue os pontos numerados: 1, 2, 3… e o desenho aparece, pronto para colorir.'),
+        ('Jogo das sombras', 'Arraste cada desenho até a sua sombra. Um primeiro quebra-cabeça de formas.'),
+        ('Quebra-cabeça', 'Monte um desenho com 4, 6 ou 9 peças grandes que se encaixam sozinhas.'),
+        ('Jogo da memória', 'Vire duas cartas de cada vez e encontre os desenhos iguais.'),
+    ],
+    'look_h': 'Dê uma olhada',
+    'gallery_label': 'Telas do app, deslize para o lado para ver mais',
+    'alts': ['Tocar em uma parte do dinossauro enche de cor', 'A coleção de desenhos com temas como Animais, Dinossauros e Espaço',
+             'Colorir por números com um desenho numerado e as tintas certas', 'Imagem mágica: esfregar revela um desenho escondido',
+             'Ligue os pontos numerados', 'Cobrindo um contorno pontilhado com o dedo', 'Quebra-cabeça com peças grandes', 'Jogo da memória com cartas'],
+    'hint': 'Deslize para o lado para ver mais →',
+    'videos_h': 'Veja como funciona',
+    'captions': ['Colorir por números, imagem mágica, ligue os pontos e cobrir o traço (vídeo em inglês)', 'Quebra-cabeça, jogo da memória e jogo das sombras (vídeo em inglês)'],
+    'themes_h': 'Centenas de desenhos em 18 temas',
+    'themes_sub': 'Desenhos grandes e simpáticos com contornos grossos, fáceis de tocar. Desenhos novos chegam em atualizações gratuitas.',
+    'themes': ['Halloween', 'Animais', 'Dinossauros', 'Unicórnios', 'Insetos', 'Animais marinhos', 'Espaço', 'Natal', 'Monstros',
+               'Veículos', 'Comida', 'Flores', 'Construções', 'Pássaros', 'Obras', 'Música', 'Escola', 'Roupas de bebê'],
+    'parents_h': 'Feito para os pequenos, com a confiança dos pais',
+    'checks': [
+        ('Sem anúncios, nunca.', 'Nada aparece de surpresa e nada tenta vender.'),
+        ('Um preço pequeno.', 'Sem assinatura, sem compras no app, nada bloqueado.'),
+        ('Nenhum dado coletado.', 'Sem conta, sem rastreamento, sem estatísticas.'),
+        ('Funciona totalmente offline.', 'Perfeito para viagens de carro e de avião.'),
+        ('Sem resposta errada.', 'Sem cronômetro, sem pontos, sem perder. Todo desenho pronto termina com confete.'),
+        ('Controle para adultos.', 'Os ajustes e os links para fora do app ficam atrás de uma conta que só adultos sabem resolver.'),
+        ('Guarda os desenhos.', 'Os desenhos não terminados ficam salvos, e os favoritos podem ir para Fotos.'),
+    ],
+    'parents_alt': 'Feito para os pais: sem anúncios, sem compras no app, nenhum dado coletado',
+    'help_h': 'Precisa de ajuda?',
+    'help_p': 'Dúvidas, ideias ou algo que não funciona? Mande um e-mail e você terá resposta, geralmente em até dois dias úteis (em inglês, ou em português com ajuda de um tradutor).',
+    'faq_h': 'Perguntas dos pais',
+    'faq': [
+        ('Como salvamos um desenho?', 'Toque no botão rosa da câmera no alto do desenho e depois no grande visto verde. O desenho é salvo no app Fotos do seu iPad.'),
+        ('Ao salvar, diz que não acessa as Fotos. O que fazer?', 'O acesso às Fotos está desligado. Abra o app Ajustes, toque em <strong>Little Color World</strong>, depois em <strong>Fotos</strong>, e escolha <strong>Adicionar Apenas Fotos</strong>. O app só consegue adicionar desenhos; nunca vê as fotos do seu iPad.'),
+        ('Os desenhos se perdem se fecharmos o app?', 'Não. Cada desenho é salvo no iPad enquanto a criança pinta, então ela pode continuar depois. Apagar o app também apaga esses desenhos; salve os favoritos em Fotos antes.'),
+        ('A criança pode desfazer um erro?', 'Sim. A seta laranja desfaz a última mudança e a roxa traz de volta. A borracha tira a tinta de uma parte do desenho.'),
+        ('Dá para desligar a música ou os sons?', 'Sim. O botão de música no alto da tela inicial desliga a música. Para mais opções, toque na engrenagem, responda à pergunta para adultos e desligue Música ou Sons dos botões. O modo silencioso do iPad também desliga todos os sons.'),
+        ('Em quais idiomas está o app?', 'Português, inglês, espanhol, alemão, francês, japonês, coreano e chinês tradicional. Ele segue o idioma do seu iPad; para escolher outro só para este app, abra Ajustes, toque em <strong>Little Color World</strong> e depois em <strong>Idioma</strong>.'),
+        ('Precisa de internet?', 'Não. Tudo funciona offline, pronto para viagens de carro e de avião.'),
+        ('Por que o app mostra um iPad girando?', 'O Little Color World é feito para o iPad na horizontal. Gire o iPad e a pintura continua de onde parou.'),
+        ('Em quais aparelhos funciona?', 'iPad com iPadOS 16.4 ou posterior.'),
+    ],
+    'made_by': 'Little Color World é feito por Shekhar Kamble',
+    'help': 'Ajuda',
+    'privacy': 'Política de privacidade',
+    'privacy_note': ' (em inglês)',
+    'languages': 'Idiomas',
+}
+
+T['ja'] = {
+    'title': 'Little Color World：幼児向けぬりえアプリ（iPad）',
+    'description': '2〜5歳向けのiPadアプリ。ぬりえ、なぞりがき、すうじぬりえ、まほうのえ、てんつなぎ、かげあわせ、パズル、ペアさがしの8つのあそび。広告なし、サブスクなし、アプリ内課金なし。',
+    'og_title': 'Little Color World：幼児向けぬりえ',
+    'og_description': '2〜5歳向けの8つのあそびと、たくさんの絵。一度の購入で、広告なし・サブスクなし・追加購入なし。',
+    'icon_alt': 'Little Color World のアプリアイコン',
+    'lead': '2〜5歳のための8つのあそびと、たくさんの絵。iPad用です。<br />一度買えば、すべてが入っています。',
+    'soon': 'App Store に近日登場',
+    'promises': ['広告なし', 'サブスクなし', 'アプリ内課金なし', 'データ収集なし', 'オフラインで使える'],
+    'act_h': '8つのあそびが1つに',
+    'act_sub': 'どれもやさしく楽しく、小さな指のために作りました。文字が読めなくても大丈夫。',
+    'acts': [
+        ('ぬりえ', 'タップするとその部分に色がつきます。はみ出しも、失敗もありません。'),
+        ('なぞりがき', '点線を指でなぞります。やさしい矢印がスタート地点を教えてくれます。'),
+        ('すうじぬりえ', '色をえらぶと、その色の場所がふんわり光るので、字が読めなくてもできます。'),
+        ('まほうのえ', '白いページを指でこすると、カラフルな絵がまほうのようにあらわれます。'),
+        ('てんつなぎ', '番号の点を1、2、3…とつなぐと、絵があらわれて、ぬりえができます。'),
+        ('かげあわせ', '絵をそのかげまでドラッグ。はじめての形あわせパズルです。'),
+        ('パズル', '4・6・9まいの大きなピースで絵を完成。ピースはぴたっとはまります。'),
+        ('ペアさがし', 'カードを2まいずつめくって、おなじ絵をさがします。'),
+    ],
+    'look_h': 'アプリの画面',
+    'gallery_label': 'アプリの画面。横にスクロールすると続きが見られます',
+    'alts': ['恐竜の一部をタップすると色がつく', 'どうぶつ、きょうりゅう、うちゅうなどのテーマがある絵のコレクション',
+             '番号つきの絵と同じ色の絵の具で遊ぶすうじぬりえ', 'まほうのえ：こすると、かくれた絵があらわれる',
+             'てんつなぎ：番号の点をつなぐ', '点線の輪郭を指でなぞる', '大きなピースのパズル', 'カードのペアさがし'],
+    'hint': '横にスワイプすると続きが見られます →',
+    'videos_h': '動画で見る',
+    'captions': ['すうじぬりえ、まほうのえ、てんつなぎ、なぞりがき（英語版の動画）', 'パズル、ペアさがし、かげあわせ（英語版の動画）'],
+    'themes_h': '18のテーマ、たくさんの絵',
+    'themes_sub': '太い線の大きくてやさしい絵で、タップしやすくなっています。新しい絵は無料アップデートで追加されます。',
+    'themes': ['ハロウィン', 'どうぶつ', 'きょうりゅう', 'ユニコーン', 'むし', 'うみの いきもの', 'うちゅう', 'クリスマス', 'モンスター',
+               'のりもの', 'たべもの', 'おはな', 'たてもの', 'とり', 'こうじの くるま', 'おんがく', 'がっこう', 'ベビーふく'],
+    'parents_h': '小さな子どものために、保護者も安心',
+    'checks': [
+        ('広告は一切なし。', '何も飛び出さず、何も売りこみません。'),
+        ('一度の小さな購入。', 'サブスクなし、アプリ内課金なし、ロックされたものもありません。'),
+        ('データ収集なし。', 'アカウントなし、トラッキングなし、分析ツールなし。'),
+        ('完全オフライン。', '車や飛行機での移動中にもぴったり。'),
+        ('まちがいはありません。', '時間制限も点数も失敗もなし。絵ができると紙ふぶきでお祝いします。'),
+        ('保護者用ロック。', '設定と外部へのリンクは、おとなにしか解けない計算問題で守られています。'),
+        ('作品を保存。', 'とちゅうの絵は保存され、お気に入りは写真に保存できます。'),
+    ],
+    'parents_alt': '保護者のために：広告なし、アプリ内課金なし、データ収集なし',
+    'help_h': 'お困りですか？',
+    'help_p': 'ご質問、ご意見、うまく動かないことがあればメールでお知らせください。通常2営業日以内にお返事します（英語、または翻訳ツールを使った日本語でのお返事になります）。',
+    'faq_h': '保護者の方からのよくある質問',
+    'faq': [
+        ('絵を保存するには？', '絵の上にあるピンクのカメラボタンをタップし、大きな緑のチェックをタップします。iPad の「写真」アプリに保存されます。'),
+        ('保存すると「写真」にアクセスできないと表示されます。', '「写真」へのアクセスがオフになっています。「設定」アプリを開き、<strong>Little Color World</strong>、<strong>写真</strong> の順にタップして <strong>写真の追加のみ</strong> を選んでください。アプリは絵を追加できるだけで、iPad の写真を見ることはありません。'),
+        ('アプリを閉じると絵は消えますか？', 'いいえ。ぬっているあいだ、絵は iPad に保存されるので、あとから続きができます。アプリを削除すると絵も消えるので、お気に入りは先に「写真」に保存してください。'),
+        ('まちがえたら元に戻せますか？', 'はい。オレンジの矢印で直前の操作を取り消し、紫の矢印でやり直せます。けしゴムで一部分の色を消せます。'),
+        ('音楽や効果音は消せますか？', 'はい。ホーム画面の上にある音楽ボタンで音楽を止められます。さらに、歯車をタップしておとな向けの問題に答えると、「音楽」と「ボタンの音」をオフにできます。iPad の消音モードでもすべての音が止まります。'),
+        ('何語に対応していますか？', '日本語、英語、スペイン語、ドイツ語、フランス語、ポルトガル語、韓国語、繁体字中国語です。iPad の言語にあわせて表示されます。このアプリだけ別の言語にするには、「設定」アプリで <strong>Little Color World</strong>、<strong>言語</strong> の順にタップしてください。'),
+        ('インターネットは必要ですか？', 'いいえ。すべてオフラインで使えるので、移動中にもぴったりです。'),
+        ('iPad が回転する絵が出るのはなぜ？', 'Little Color World は iPad を横向きにして使うアプリです。横向きにすると、続きから遊べます。'),
+        ('対応機種は？', 'iPadOS 16.4 以降の iPad。'),
+    ],
+    'made_by': 'Little Color World の開発：Shekhar Kamble',
+    'help': 'サポート',
+    'privacy': 'プライバシーポリシー',
+    'privacy_note': '（英語）',
+    'languages': '言語',
+}
+
+T['ko'] = {
+    'title': 'Little Color World: 유아용 색칠놀이 앱 (iPad)',
+    'description': '2~5세를 위한 iPad 앱. 색칠하기, 따라 그리기, 숫자 색칠, 마법 그림, 점 잇기, 그림자 맞추기, 퍼즐, 짝 맞추기까지 8가지 놀이. 광고 없음, 구독 없음, 앱 내 구매 없음.',
+    'og_title': 'Little Color World: 유아용 색칠놀이',
+    'og_description': '2~5세를 위한 8가지 놀이와 수백 장의 그림. 한 번 구매로 광고도, 구독도, 추가 구매도 없어요.',
+    'icon_alt': 'Little Color World 앱 아이콘',
+    'lead': '2~5세를 위한 8가지 놀이와 수백 장의 그림, iPad용이에요.<br />한 번 구매하면 모든 것이 포함돼요.',
+    'soon': 'App Store 출시 예정',
+    'promises': ['광고 없음', '구독 없음', '앱 내 구매 없음', '데이터 수집 없음', '오프라인 사용'],
+    'act_h': '앱 하나에 8가지 놀이',
+    'act_sub': '모두 차분하고 즐겁게, 작은 손가락을 위해 만들었어요. 글을 몰라도 괜찮아요.',
+    'acts': [
+        ('색칠하기', '한 곳을 누르면 색이 채워져요. 선 밖으로 나갈 걱정도, 틀릴 일도 없어요.'),
+        ('따라 그리기', '점선을 손가락으로 따라가요. 친절한 화살표가 시작할 곳을 알려 줘요.'),
+        ('숫자 색칠', '색을 고르면 그 자리가 은은하게 빛나서, 글을 몰라도 맞출 수 있어요.'),
+        ('마법 그림', '하얀 종이를 손가락으로 문지르면 알록달록한 그림이 마법처럼 나타나요.'),
+        ('점 잇기', '번호 점을 1, 2, 3… 이으면 그림이 나타나고, 바로 색칠할 수 있어요.'),
+        ('그림자 맞추기', '그림을 그림자 위로 끌어다 놓아요. 첫 모양 퍼즐이에요.'),
+        ('퍼즐', '4, 6, 9조각의 큰 조각으로 그림을 완성해요. 조각이 쏙 맞춰져요.'),
+        ('짝 맞추기', '카드를 두 장씩 뒤집어 같은 그림을 찾아요.'),
+    ],
+    'look_h': '미리 보기',
+    'gallery_label': '앱 화면, 옆으로 넘기면 더 볼 수 있어요',
+    'alts': ['공룡의 한 부분을 누르면 색이 채워져요', '동물, 공룡, 우주 같은 주제가 있는 그림 모음', '번호 그림과 같은 색 물감으로 하는 숫자 색칠',
+             '마법 그림: 문지르면 숨은 그림이 나타나요', '점 잇기: 번호 점을 이어요', '점선 윤곽을 손가락으로 따라 그리기', '큰 조각 퍼즐', '카드 짝 맞추기'],
+    'hint': '옆으로 밀어서 더 보기 →',
+    'videos_h': '영상으로 보기',
+    'captions': ['숫자 색칠, 마법 그림, 점 잇기, 따라 그리기 (영어 영상)', '퍼즐, 짝 맞추기, 그림자 맞추기 (영어 영상)'],
+    'themes_h': '18가지 주제, 수백 장의 그림',
+    'themes_sub': '굵은 선의 크고 친근한 그림이라 누르기 쉬워요. 새 그림은 무료 업데이트로 추가돼요.',
+    'themes': ['핼러윈', '동물', '공룡', '유니콘', '곤충', '바다 동물', '우주', '크리스마스', '몬스터',
+               '탈것', '음식', '꽃', '건물', '새', '공사장', '음악', '학교', '아기 옷'],
+    'parents_h': '아이를 위해, 부모님도 안심',
+    'checks': [
+        ('광고는 절대 없어요.', '갑자기 뜨는 것도, 무언가를 팔려는 것도 없어요.'),
+        ('한 번의 작은 구매.', '구독도, 앱 내 구매도, 잠긴 것도 없어요.'),
+        ('데이터 수집 없음.', '계정도, 추적도, 분석 도구도 없어요.'),
+        ('완전한 오프라인.', '자동차나 비행기 여행에 딱이에요.'),
+        ('틀린 답은 없어요.', '시간 제한도, 점수도, 실패도 없어요. 그림을 완성하면 색종이가 쏟아져요.'),
+        ('보호자 잠금.', '설정과 외부 링크는 어른만 풀 수 있는 계산 문제로 보호돼요.'),
+        ('작품을 저장해요.', '그리던 그림은 남아 있고, 마음에 드는 그림은 사진에 저장할 수 있어요.'),
+    ],
+    'parents_alt': '부모님을 위해: 광고 없음, 앱 내 구매 없음, 데이터 수집 없음',
+    'help_h': '도움이 필요하신가요?',
+    'help_p': '질문이나 아이디어가 있거나 잘 안 되는 것이 있다면 이메일을 보내 주세요. 보통 영업일 기준 2일 안에 답장을 드려요 (영어, 또는 번역기를 이용한 한국어로 답장해요).',
+    'faq_h': '부모님들이 자주 묻는 질문',
+    'faq': [
+        ('그림은 어떻게 저장하나요?', '그림 위쪽의 분홍색 카메라 버튼을 누른 다음 큰 초록색 체크를 누르세요. iPad의 사진 앱에 저장돼요.'),
+        ('저장하려는데 사진에 접근할 수 없다고 나와요.', '사진 접근이 꺼져 있어요. 설정 앱을 열고 <strong>Little Color World</strong>, <strong>사진</strong>을 차례로 누른 뒤 <strong>사진 추가만</strong>을 고르세요. 앱은 그림을 추가만 할 수 있고, iPad의 사진은 절대 보지 않아요.'),
+        ('앱을 닫으면 그림이 사라지나요?', '아니요. 색칠하는 동안 그림이 iPad에 저장되니 나중에 이어서 할 수 있어요. 앱을 지우면 그림도 지워지니, 마음에 드는 그림은 먼저 사진에 저장하세요.'),
+        ('아이가 실수를 되돌릴 수 있나요?', '네. 주황색 화살표는 마지막 동작을 취소하고, 보라색 화살표는 다시 되돌려요. 지우개로 한 부분의 색을 지울 수 있어요.'),
+        ('음악이나 효과음을 끌 수 있나요?', '네. 홈 화면 위쪽의 음악 버튼으로 음악을 끌 수 있어요. 더 많은 설정은 톱니바퀴를 누르고 어른용 문제를 푼 뒤 음악이나 버튼 소리를 끄세요. iPad의 무음 모드에서도 모든 소리가 꺼져요.'),
+        ('어떤 언어를 지원하나요?', '한국어, 영어, 스페인어, 독일어, 프랑스어, 포르투갈어, 일본어, 번체 중국어예요. iPad의 언어를 따르고, 이 앱만 다른 언어로 쓰려면 설정 앱에서 <strong>Little Color World</strong>, <strong>언어</strong>를 차례로 누르세요.'),
+        ('인터넷이 필요한가요?', '아니요. 모두 오프라인으로 돼서 여행 중에도 딱이에요.'),
+        ('왜 앱에 iPad가 돌아가는 그림이 나오나요?', 'Little Color World는 iPad를 가로로 들고 쓰는 앱이에요. 가로로 돌리면 하던 곳에서 이어져요.'),
+        ('어떤 기기에서 쓸 수 있나요?', 'iPadOS 16.4 이상의 iPad.'),
+    ],
+    'made_by': 'Little Color World 개발: Shekhar Kamble',
+    'help': '도움말',
+    'privacy': '개인정보 처리방침',
+    'privacy_note': ' (영어)',
+    'languages': '언어',
+}
+
+T['zh'] = {
+    'title': 'Little Color World：幼兒著色畫 App（iPad）',
+    'description': '專為 2 到 5 歲設計的 iPad App：著色、描描看、數字著色、魔法圖畫、連點成畫、影子配對、拼圖和翻牌配對，共 8 種遊戲。沒有廣告、沒有訂閱、沒有 App 內購買。',
+    'og_title': 'Little Color World：幼兒著色畫',
+    'og_description': '為 2 到 5 歲孩子準備的 8 種遊戲和數百張圖畫。一次購買：沒有廣告、沒有訂閱、不用解鎖。',
+    'icon_alt': 'Little Color World App 圖示',
+    'lead': '為 2 到 5 歲孩子準備的 8 種遊戲和數百張圖畫，iPad 專用。<br />一次購買，全部內容都包含在內。',
+    'soon': '即將登上 App Store',
+    'promises': ['沒有廣告', '沒有訂閱', '沒有 App 內購買', '不收集資料', '可離線使用'],
+    'act_h': '一個 App，8 種遊戲',
+    'act_sub': '每一種都溫和、快樂，為小小手指設計。不需要識字。',
+    'acts': [
+        ('著色', '點一下，那個區塊就填滿顏色。不會塗出線，也不會塗錯。'),
+        ('描描看', '用手指沿著虛線描。親切的箭頭會告訴你從哪裡開始。'),
+        ('數字著色', '選一個顏色，對應的區塊就會輕輕發亮，不識字也能配對。'),
+        ('魔法圖畫', '用手指擦一擦白紙，彩色的圖畫就像魔法一樣出現。'),
+        ('連點成畫', '依照 1、2、3… 把點連起來，圖畫就會出現，馬上可以著色。'),
+        ('影子配對', '把每張圖拖到它的影子上。孩子的第一個形狀拼圖。'),
+        ('拼圖', '用 4、6 或 9 片大拼圖拼回一張圖，拼圖片會自動卡好。'),
+        ('翻牌配對', '一次翻兩張卡片，找出一樣的圖。'),
+    ],
+    'look_h': '看看畫面',
+    'gallery_label': 'App 畫面，左右滑動看更多',
+    'alts': ['點一下恐龍的一部分就填滿顏色', '有動物、恐龍、太空等主題的圖畫收藏', '用編號圖畫和相同顏色進行的數字著色',
+             '魔法圖畫：擦一擦就出現隱藏的圖', '連點成畫：把編號的點連起來', '用手指描虛線輪廓', '大片拼圖', '翻牌配對遊戲'],
+    'hint': '左右滑動看更多 →',
+    'videos_h': '影片介紹',
+    'captions': ['數字著色、魔法圖畫、連點成畫和描描看（英文版影片）', '拼圖、翻牌配對和影子配對（英文版影片）'],
+    'themes_h': '18 個主題、數百張圖畫',
+    'themes_sub': '線條粗、尺寸大又可愛的圖畫，很容易點選。新圖畫會透過免費更新加入。',
+    'themes': ['萬聖節', '動物', '恐龍', '獨角獸', '昆蟲', '海洋動物', '太空', '聖誕節', '小怪獸',
+               '交通工具', '食物', '花朵', '建築', '鳥類', '工程車', '音樂', '學校', '寶寶衣服'],
+    'parents_h': '為小小孩設計，讓家長安心',
+    'checks': [
+        ('永遠沒有廣告。', '不會跳出任何東西，也不會推銷。'),
+        ('一次小小的購買。', '沒有訂閱、沒有 App 內購買、沒有鎖住的內容。'),
+        ('不收集任何資料。', '沒有帳號、沒有追蹤、沒有分析工具。'),
+        ('完全離線。', '開車或搭飛機時都很適合。'),
+        ('沒有錯誤答案。', '沒有計時、沒有分數、不會失敗。每完成一張圖都有彩帶慶祝。'),
+        ('家長鎖。', '設定和外部連結都由只有大人會算的算術題保護。'),
+        ('保存作品。', '沒畫完的圖會保留，喜歡的作品可以存到照片。'),
+    ],
+    'parents_alt': '為家長設計：沒有廣告、沒有 App 內購買、不收集資料',
+    'help_h': '需要幫忙嗎？',
+    'help_p': '有問題、想法，或有東西不正常嗎？請寄電子郵件給我們，通常會在兩個工作天內回覆（以英文，或藉助翻譯工具以中文回覆）。',
+    'faq_h': '家長常見問題',
+    'faq': [
+        ('怎麼儲存一張畫？', '點圖畫上方的粉紅色相機按鈕，再點大大的綠色勾勾。圖畫會存到 iPad 的「照片」App。'),
+        ('儲存時說無法取用照片，怎麼辦？', '照片權限已關閉。打開「設定」App，依序點 <strong>Little Color World</strong>、<strong>照片</strong>，選擇 <strong>僅限加入照片</strong>。App 只能加入圖畫，永遠看不到 iPad 上的照片。'),
+        ('關掉 App 後圖畫會不見嗎？', '不會。孩子著色時，圖畫會存在 iPad 上，之後可以繼續。刪除 App 也會刪除這些圖畫，所以請先把喜歡的作品存到照片。'),
+        ('孩子可以復原錯誤嗎？', '可以。橘色箭頭會復原上一步，紫色箭頭可以重做。橡皮擦可以清除某個區塊的顏色。'),
+        ('可以關掉音樂或音效嗎？', '可以。主畫面上方的音樂按鈕可以關掉音樂。更多設定請點齒輪，回答給大人的問題，再關閉「音樂」或「按鈕音效」。iPad 的靜音模式也會關閉所有聲音。'),
+        ('支援哪些語言？', '繁體中文、英文、西班牙文、德文、法文、葡萄牙文、日文和韓文。App 會跟隨 iPad 的語言；若只想讓這個 App 使用其他語言，請打開「設定」，依序點 <strong>Little Color World</strong>、<strong>語言</strong>。'),
+        ('需要網路嗎？', '不需要。全部都能離線使用，外出時也很方便。'),
+        ('為什麼 App 會出現 iPad 轉動的圖？', 'Little Color World 要把 iPad 橫著拿。把 iPad 轉成橫向，就能從剛才的地方繼續。'),
+        ('支援哪些裝置？', '使用 iPadOS 16.4 或更新版本的 iPad。'),
+    ],
+    'made_by': 'Little Color World 由 Shekhar Kamble 製作',
+    'help': '說明',
+    'privacy': '隱私權政策',
+    'privacy_note': '（英文）',
+    'languages': '語言',
+}
+
+
+def e(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+def alternates() -> str:
+    lines = [f'    <link rel="alternate" hreflang="{hl}" href="{BASE}{folder}" />' for _, hl, folder, _, _ in LANGS]
+    lines.append(f'    <link rel="alternate" hreflang="x-default" href="{BASE}" />')
+    return '\n'.join(lines)
+
+
+def structured_data(t: dict, code: str, folder: str) -> str:
+    """The app described for search engines (schema.org MobileApplication). No price or rating until it is live."""
+    data = {
+        '@context': 'https://schema.org',
+        '@type': 'MobileApplication',
+        'name': 'Little Color World',
+        'description': t['description'],
+        'operatingSystem': 'iPadOS 16.4 or later',
+        'applicationCategory': 'EducationalApplication',
+        'contentRating': '4+',
+        'inLanguage': [hl for _, hl, _, _, _ in LANGS],
+        'audience': {'@type': 'PeopleAudience', 'suggestedMinAge': 2, 'suggestedMaxAge': 5},
+        'image': f'{BASE}media/{code}/01-eight-activities.jpg',
+        'url': f'{BASE}{folder}',
+        'author': {'@type': 'Person', 'name': 'Shekhar Kamble'},
+    }
+    return json.dumps(data, ensure_ascii=False, indent=2).replace('\n', '\n    ')
+
+
+def page(code: str, hl: str, folder: str, email: str) -> str:
+    t = T[code]
+    up = '../' if folder else ''
+    media = f'{up}media/{code}/'
+    h1 = ' '.join(''.join(f'<span>{c}</span>' for c in word) for word in 'Little Color World'.split())
+    acts = '\n'.join(f'          <li><b>{EMOJI[i]} {e(n)}</b>{e(d)}</li>' for i, (n, d) in enumerate(t['acts']))
+    gallery = '\n'.join(
+        f'          <img src="{media}{SHOTS[i + 1]}.jpg" alt="{e(a)}" width="1100" height="825" loading="lazy" />'
+        for i, a in enumerate(t['alts']))
+    themes = '\n'.join(f'          <li>{THEME_EMOJI[i]} {e(n)}</li>' for i, n in enumerate(t['themes']))
+    checks = '\n'.join(f'            <li><b>{e(b)}</b> {e(r)}</li>' for b, r in t['checks'])
+    faq = '\n'.join(f'        <details>\n          <summary>{e(q)}</summary>\n          <p>{a}</p>\n        </details>' for q, a in t['faq'])
+    promises = '\n'.join(f'          <li>{e(p)}</li>' for p in t['promises'])
+    # The hero video's captions are burned in, in English, so other languages lead with their own first screenshot.
+    if code == 'en':
+        hero = (f'          <video controls playsinline preload="none" poster="{up}media/1-color.jpg" width="960" height="720">\n'
+                f'            <source src="{up}media/1-color.mp4" type="video/mp4" />\n          </video>')
+    else:
+        hero = f'          <img src="{media}01-eight-activities.jpg" alt="{e(t["act_h"])}" width="1100" height="825" />'
+    langs = ' · '.join(
+        f'<a href="{up}{f}" hreflang="{h}" lang="{h}">{e(name)}</a>' if c != code else f'<b lang="{h}">{e(name)}</b>'
+        for c, h, f, _, name in LANGS)
+    return f'''<!doctype html>
+<!-- Generated by tools/site/build.py: edit the script, not this file. -->
+<html lang="{hl}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{e(t['title'])}</title>
+    <meta name="description" content="{e(t['description'])}" />
+    <link rel="canonical" href="{BASE}{folder}" />
+{alternates()}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{e(t['og_title'])}" />
+    <meta property="og:description" content="{e(t['og_description'])}" />
+    <meta property="og:image" content="{BASE}media/{code}/01-eight-activities.jpg" />
+    <meta property="og:url" content="{BASE}{folder}" />
+    <meta property="og:locale" content="{hl.replace('-', '_')}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="{up}icon.png" />
+    <link rel="apple-touch-icon" href="{up}icon.png" />
+    <link rel="stylesheet" href="{up}style.css" />
+    <script type="application/ld+json">
+    {structured_data(t, code, folder)}
+    </script>
+  </head>
+  <body>
+    <main class="wide">
+      <header class="hero">
+        <img class="app-icon" src="{up}icon.png" alt="{e(t['icon_alt'])}" width="112" height="112" />
+        <h1 aria-label="Little Color World">{h1}</h1>
+        <p class="lead">{t['lead']}</p>
+        <!--
+          App Store link: when the app is live, replace this <span> (the `soon` text in tools/site/build.py) with
+          <a class="store-button" href="https://apps.apple.com/app/id6830079007">…</a> in every language. Apple's
+          official badge can replace the text: https://tools.applemarketingtools.com
+        -->
+        <span class="store-button" aria-disabled="true">{e(t['soon'])}</span>
+        <ul class="promises">
+{promises}
+        </ul>
+        <figure class="hero-video">
+{hero}
+        </figure>
+      </header>
+
+      <section class="block">
+        <h2>{e(t['act_h'])}</h2>
+        <p class="sub">{e(t['act_sub'])}</p>
+        <ul class="activities">
+{acts}
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>{e(t['look_h'])}</h2>
+        <div class="gallery" tabindex="0" aria-label="{e(t['gallery_label'])}">
+{gallery}
+        </div>
+        <p class="hint">{e(t['hint'])}</p>
+      </section>
+
+      <section class="block">
+        <h2>{e(t['videos_h'])}</h2>
+        <div class="videos">
+          <figure>
+            <video controls playsinline preload="none" poster="{up}media/2-activities.jpg" width="960" height="720">
+              <source src="{up}media/2-activities.mp4" type="video/mp4" />
+            </video>
+            <figcaption>{e(t['captions'][0])}</figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" poster="{up}media/3-games.jpg" width="960" height="720">
+              <source src="{up}media/3-games.mp4" type="video/mp4" />
+            </video>
+            <figcaption>{e(t['captions'][1])}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>{e(t['themes_h'])}</h2>
+        <p class="sub">{e(t['themes_sub'])}</p>
+        <ul class="themes">
+{themes}
+        </ul>
+      </section>
+
+      <section class="block parents">
+        <div>
+          <h2>{e(t['parents_h'])}</h2>
+          <ul class="checks">
+{checks}
+          </ul>
+        </div>
+        <img src="{media}10-for-parents.jpg" alt="{e(t['parents_alt'])}" width="1100" height="825" loading="lazy" />
+      </section>
+
+      <section class="block narrow" id="help">
+        <h2>{e(t['help_h'])}</h2>
+        <p>{e(t['help_p'])}</p>
+        <a class="button" href="mailto:{e(email)}?subject=Little%20Color%20World%20support">{e(email)}</a>
+
+        <h2 class="faq-title">{e(t['faq_h'])}</h2>
+{faq}
+      </section>
+
+      <footer>
+        <p>{e(t['made_by'])} · <a href="#help">{e(t['help'])}</a> · <a href="{up}privacy.html">{e(t['privacy'])}</a>{e(t['privacy_note'])}</p>
+        <p class="langs" aria-label="{e(t['languages'])}">{langs}</p>
+      </footer>
+    </main>
+  </body>
+</html>
+'''
+
+
+def sitemap() -> str:
+    alts = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{hl}" href="{BASE}{f}" />' for _, hl, f, _, _ in LANGS)
+    alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}" />'
+    urls = '\n'.join(f'  <url>\n    <loc>{BASE}{f}</loc>\n{alts}\n  </url>' for _, _, f, _, _ in LANGS)
+    return f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{urls}
+  <url>
+    <loc>{BASE}privacy.html</loc>
+  </url>
+</urlset>
+'''
+
+
+def media() -> None:
+    """Web copies (1100 × 825 JPEG) of each language's App Store screenshots."""
+    from PIL import Image
+
+    for code, _, _, store, _ in LANGS:
+        out = os.path.join(SITE, 'media', code)
+        os.makedirs(out, exist_ok=True)
+        for name in SHOTS:
+            img = Image.open(os.path.join(ROOT, 'store', 'ios', store, f'{name}.png')).convert('RGB')
+            img.resize((1100, 825), Image.LANCZOS).save(os.path.join(out, f'{name}.jpg'), quality=82, optimize=True, progressive=True)
+        print(f'media/{code}: {len(SHOTS)} screenshots')
+
+
+def check() -> None:
+    en = T['en']
+    for code, t in T.items():
+        assert set(t) == set(en), (code, set(en) ^ set(t))
+        for k, v in en.items():
+            if isinstance(v, list):
+                assert len(t[k]) == len(v), (code, k)
+
+
+if __name__ == '__main__':
+    check()
+    contact = os.environ.get('LCW_CONTACT_EMAIL', '').strip()
+    if '@' not in contact:
+        sys.exit('Set LCW_CONTACT_EMAIL to the support address shown on the site.')
+    out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else SITE
+    if '--media' in sys.argv:
+        media()
+    for code, hl, folder, _, _ in LANGS:
+        path = os.path.join(out, folder, 'index.html')
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(page(code, hl, folder, contact))
+        print(f'{folder or "/"}index.html')
+    with open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write(sitemap())
+    with open(os.path.join(out, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
+    print('sitemap.xml, robots.txt')

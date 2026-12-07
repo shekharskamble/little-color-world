@@ -1,10 +1,10 @@
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { S, pageTitle } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
 import type { RevealItem } from '@/content/schema/reveal';
 import { prepareRegions } from '@/engine/coloring/hitTest';
@@ -15,6 +15,7 @@ import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebrat
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { loadReveal, saveReveal } from '@/persistence/activityRepository';
+import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
@@ -30,7 +31,8 @@ const MIN_STEP = 6;
 
 // Most iPads have no haptic engine; the calls are harmless there.
 const haptic = {
-  success: () => void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}),
+  // The ta-da and success haptic, the same in every mode (src/ui/feedback.ts).
+  success: finishFeedback,
 };
 
 let nextKey = 1;
@@ -126,16 +128,16 @@ export function RevealScreen({ item, page }: { item: RevealItem; page: ColoringP
   return (
     <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
       <View style={styles.topBar}>
-        <IconButton icon="back" tone="blue" accessibilityLabel="Back" diameter={size.touchPrimary} onPress={() => router.dismissTo('/reveal')} />
-        <RainbowTitle title={page.title} subtitle="Rub to see the colors" />
-        <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} accessibilityLabel="Start again" disabled={rubs.length === 0 && !done} onPress={again} />
+        <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} onPress={() => router.dismissTo('/reveal')} />
+        <RainbowTitle title={pageTitle(page)} subtitle={S.play.reveal} />
+        <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} accessibilityLabel={S.say.startAgain} disabled={rubs.length === 0 && !done} onPress={again} />
       </View>
       <View style={styles.card}>
         <RevealCanvas page={page} fills={fills} rubs={rubs} coverOpacity={cover} onMove={onMove} />
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
-            <IconButton icon="check" tone="green" accessibilityLabel="All done" diameter={120} onPress={() => router.dismissTo('/reveal')} />
+            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} onPress={() => router.dismissTo('/reveal')} />
           </View>
         )}
       </View>

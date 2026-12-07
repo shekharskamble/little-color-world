@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
+import { S } from '@/i18n';
 import { getDotsItem } from '@/content/dots';
 import { getNumberItem } from '@/content/numbers';
 import { getPage } from '@/content/registry';
@@ -17,6 +18,7 @@ import { RevealCover } from '@/features/reveal/RevealCover';
 import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
 import { PageThumbnail } from '@/render/PageThumbnail';
 import { roundedFont } from '@/ui/tokens';
+import { Tappable } from '@/ui/Tappable';
 
 /** The pictures the tiles peek at. */
 const COLOR_PEEK = 'number-unicorn-wings';
@@ -78,15 +80,15 @@ export function HomeTiles() {
   return (
     <View style={styles.rows}>
       <View style={styles.row}>
-        <Tile label="Color" pastel="pink" width={tile} onPress={() => router.push('/themes')}>
+        <Tile label={S.home.color} pastel="pink" width={tile} onPress={() => router.push('/themes')}>
           {color && <PageThumbnail page={color.page} fills={color.fills} fit="content" style={styles.peek} />}
         </Tile>
-        <Tile label="Trace" pastel="blue" width={tile} onPress={() => router.push('/trace')}>
+        <Tile label={S.home.trace} pastel="blue" width={tile} onPress={() => router.push('/trace')}>
           {trace && (
             <PageThumbnail page={trace.page} fit="content" overlay={<TraceInk item={trace.item} state={trace.state} dots />} style={styles.peek} />
           )}
         </Tile>
-        <Tile label="Color by Number" pastel="lilac" width={tile} onPress={() => router.push('/numbers')}>
+        <Tile label={S.home.numbers} pastel="lilac" width={tile} onPress={() => router.push('/numbers')}>
           {number && (
             <PageThumbnail
               page={number.page}
@@ -97,7 +99,7 @@ export function HomeTiles() {
             />
           )}
         </Tile>
-        <Tile label="Magic Reveal" pastel="mint" width={tile} onPress={() => router.push('/reveal')}>
+        <Tile label={S.home.reveal} pastel="mint" width={tile} onPress={() => router.push('/reveal')}>
           {reveal && (
             <PageThumbnail
               page={reveal.page}
@@ -110,16 +112,16 @@ export function HomeTiles() {
         </Tile>
       </View>
       <View style={styles.row}>
-        <Tile label="Dot to Dot" pastel="peach" width={tile} onPress={() => router.push('/dots')}>
+        <Tile label={S.home.dots} pastel="peach" width={tile} onPress={() => router.push('/dots')}>
           {dots && <DotsThumbnail dots={dots.dots} page={dots.page} joined={DOTS_PEEK_JOINED} style={styles.peek} />}
         </Tile>
-        <Tile label="Shadow Match" pastel="aqua" width={tile} onPress={() => router.push('/shadow')}>
+        <Tile label={S.home.shadow} pastel="aqua" width={tile} onPress={() => router.push('/shadow')}>
           <ShadowPeek />
         </Tile>
-        <Tile label="Puzzle" pastel="lemon" width={tile} onPress={() => router.push('/puzzle')}>
+        <Tile label={S.home.puzzle} pastel="lemon" width={tile} onPress={() => router.push('/puzzle')}>
           <PuzzlePeek />
         </Tile>
-        <Tile label="Memory Pairs" pastel="lime" width={tile} onPress={() => router.push('/pairs')}>
+        <Tile label={S.home.pairs} pastel="lime" width={tile} onPress={() => router.push('/pairs')}>
           <PairsPeek />
         </Tile>
       </View>
@@ -171,7 +173,7 @@ type TileProps = { label: string; pastel: keyof typeof PASTELS; width: number; o
 function Tile({ label, pastel, width, onPress, children }: TileProps) {
   const p = PASTELS[pastel];
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
+    <Tappable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
       {({ pressed }) => (
         <View style={[styles.tile, { width, backgroundColor: p.face, borderColor: p.edge, transform: [{ scale: pressed ? 0.96 : 1 }] }]}>
           <View style={[styles.picture, { height: width * PICTURE }]}>{children}</View>
@@ -180,7 +182,7 @@ function Tile({ label, pastel, width, onPress, children }: TileProps) {
           </Text>
         </View>
       )}
-    </Pressable>
+    </Tappable>
   );
 }
 

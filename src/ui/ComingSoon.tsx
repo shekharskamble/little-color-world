@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { IconButton } from './IconButton';
 import { Screen } from './Screen';
 import { colors } from './tokens';
+import { S } from '@/i18n';
 
 /**
  * Explicit placeholder for screens scheduled in a later phase. It is
@@ -12,7 +13,7 @@ import { colors } from './tokens';
 export function ComingSoon({ glyph, phase, title }: { glyph: string; phase: number; title: string }) {
   return (
     <Screen>
-      <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/')} />
+      <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
       <View style={styles.center}>
         <Text style={styles.glyph}>{glyph}</Text>
         <Text style={styles.title}>{title}</Text>

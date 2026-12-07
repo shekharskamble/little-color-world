@@ -2,9 +2,10 @@ import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
+import { S, pageTitle } from '@/i18n';
 import { pieceCell, PUZZLE_SIZES, shuffle, snapsHome, type Box, type PuzzleSize } from '@/engine/games/games';
 import type { Point } from '@/engine/geometry/path';
 import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
@@ -14,10 +15,12 @@ import { Draggable } from '@/features/games/Draggable';
 import type { ColouredPicture } from '@/features/games/pictures';
 import { PictureView } from '@/features/games/PictureViews';
 import { savePuzzleDone } from '@/persistence/activityRepository';
+import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
-import { colors, radius, roundedFont, size } from '@/ui/tokens';
+import { SizePicker } from '@/ui/SizePicker';
+import { colors, radius, size } from '@/ui/tokens';
 
 const SIZES: PuzzleSize[] = [4, 6, 9];
 const PAD = 24;
@@ -32,7 +35,8 @@ const POP_MS = 1000;
 // Most iPads have no haptic engine; the calls are harmless there.
 const haptic = {
   light: () => void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}),
-  success: () => void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}),
+  // The ta-da and success haptic, the same in every mode (src/ui/feedback.ts).
+  success: finishFeedback,
 };
 
 let nextKey = 1;
@@ -127,23 +131,10 @@ export function PuzzleScreen({
   return (
     <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
       <View style={styles.topBar}>
-        <IconButton icon="back" tone="blue" accessibilityLabel="Back" diameter={size.touchPrimary} onPress={() => router.dismissTo('/puzzle')} />
-        <View style={styles.sizes}>
-          {SIZES.map((n) => (
-            <Pressable
-              key={n}
-              accessibilityRole="button"
-              accessibilityLabel={`${n} pieces`}
-              accessibilityState={{ selected: n === pieces }}
-              onPress={() => restart(n)}
-              style={[styles.size, n === pieces && styles.sizeOn]}
-            >
-              <Text style={[styles.sizeText, n === pieces && styles.sizeTextOn]}>{n}</Text>
-            </Pressable>
-          ))}
-        </View>
-        <RainbowTitle title={picture.page.title} subtitle="Put the pieces in place" />
-        <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} accessibilityLabel="Mix up the pieces" onPress={() => restart()} />
+        <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} onPress={() => router.dismissTo('/puzzle')} />
+        <SizePicker sizes={SIZES} value={pieces} onPick={(n) => restart(n)} label={S.say.pieces} />
+        <RainbowTitle title={pageTitle(picture.page)} subtitle={S.play.puzzle} />
+        <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} accessibilityLabel={S.say.mixPieces} onPress={() => restart()} />
       </View>
       <View style={styles.card} onLayout={onLayout}>
         {boardW > 0 && (
@@ -193,7 +184,7 @@ export function PuzzleScreen({
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
-            <IconButton icon="check" tone="green" accessibilityLabel="All done" diameter={120} onPress={() => router.dismissTo('/puzzle')} />
+            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} onPress={() => router.dismissTo('/puzzle')} />
           </View>
         )}
       </View>
@@ -203,20 +194,6 @@ export function PuzzleScreen({
 
 const styles = StyleSheet.create({
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 16 },
-  sizes: { flexDirection: 'row', gap: 10 },
-  size: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: colors.bgCard,
-    borderWidth: 4,
-    borderColor: colors.sand,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sizeOn: { backgroundColor: '#F28C6B', borderColor: '#C4572E' },
-  sizeText: { fontFamily: roundedFont, fontSize: 28, fontWeight: '900', color: colors.ink },
-  sizeTextOn: { color: '#FFFFFF' },
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
   board: { position: 'absolute', borderRadius: 12, borderWidth: 3, borderColor: '#E5DCC8', overflow: 'hidden' },
   ghost: { opacity: 0.18 },

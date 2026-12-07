@@ -3,6 +3,7 @@ import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'reac
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { GestureDetector, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 
+import { S, pageTitle } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
 import type { FillMap, PenId, Stroke } from '@/engine/coloring/history';
 import { hitTest, prepareRegions } from '@/engine/coloring/hitTest';
@@ -143,7 +144,7 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
   const shown = useMemo(() => (live ? [...strokes, live] : strokes), [strokes, live]);
 
   const canvas = (
-    <View style={styles.fill} onLayout={onLayout} accessibilityLabel={`${page.title} coloring page`}>
+    <View style={styles.fill} onLayout={onLayout} accessibilityLabel={S.say.coloringPage(pageTitle(page))}>
       {box.w > 0 && (
         <Canvas style={{ width: box.w, height: box.h }}>
           <PageArtwork page={page} skia={skia} fills={fills} strokes={shown} transform={transform} overlay={overlay} />

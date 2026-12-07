@@ -1,5 +1,6 @@
 import { Modal, StyleSheet, View } from 'react-native';
 
+import { S } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
 import { PageThumbnail } from '@/render/PageThumbnail';
 import { IconButton } from '@/ui/IconButton';
@@ -18,8 +19,8 @@ export function ResetSheet({ visible, page, onConfirm, onCancel }: Props) {
         <View style={styles.sheet}>
           <PageThumbnail page={page} style={styles.preview} />
           <View style={styles.actions}>
-            <IconButton icon="close" accessibilityLabel="Keep my picture" onPress={onCancel} diameter={96} />
-            <IconButton icon="check" tone="green" accessibilityLabel="Clear the picture" onPress={onConfirm} diameter={120} />
+            <IconButton icon="close" accessibilityLabel={S.say.keepPicture} onPress={onCancel} diameter={96} />
+            <IconButton icon="check" tone="green" accessibilityLabel={S.say.clearPicture} onPress={onConfirm} diameter={120} />
           </View>
         </View>
       </View>

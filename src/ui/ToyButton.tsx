@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type Insets, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type Insets, type StyleProp, type ViewStyle } from 'react-native';
 
 import { size, tones, type Tone } from './tokens';
+import { Tappable } from './Tappable';
 
 type Props = {
   accessibilityLabel: string;
@@ -39,7 +40,7 @@ export function ToyButton({
 }: Props) {
   const t = colors ?? tones[tone];
   return (
-    <Pressable
+    <Tappable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled }}
@@ -62,7 +63,7 @@ export function ToyButton({
           </View>
         </>
       )}
-    </Pressable>
+    </Tappable>
   );
 }
 

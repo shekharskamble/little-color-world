@@ -15,8 +15,14 @@
       "requireFullScreen": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "UISupportedInterfaceOrientations": ["UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"],
-        "UISupportedInterfaceOrientations~ipad": ["UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"]
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ],
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ]
       }
     },
     "android": {
@@ -31,7 +37,12 @@
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      ["expo-screen-orientation", { "initialOrientation": "LANDSCAPE" }],
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "LANDSCAPE"
+        }
+      ],
       [
         "expo-media-library",
         {
@@ -39,7 +50,26 @@
           "savePhotosPermission": "Little Color World saves your child's finished pictures to Photos when they tap the big tick. It never looks at your photos.",
           "isAccessMediaLocationEnabled": false
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
       ]
-    ]
+    ],
+    "locales": {
+      "en": "./assets/locales/en.json",
+      "es": "./assets/locales/es.json",
+      "de": "./assets/locales/de.json",
+      "fr": "./assets/locales/fr.json",
+      "pt-BR": "./assets/locales/pt-BR.json",
+      "ja": "./assets/locales/ja.json",
+      "ko": "./assets/locales/ko.json",
+      "zh-Hant": "./assets/locales/zh-Hant.json"
+    }
   }
 }

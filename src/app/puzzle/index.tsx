@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { S, pageTitle } from '@/i18n';
 import { getPuzzleItem } from '@/content/puzzle';
 import { puzzlePicture, puzzlePool } from '@/features/games/pictures';
 import { PictureView } from '@/features/games/PictureViews';
@@ -12,6 +13,7 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { PickerGrid } from '@/ui/PickerGrid';
+import { useMenuMusic } from '@/features/music/useMenuMusic';
 
 const ACCENT = '#E0B640';
 /** Bundled content: the same list for the app's lifetime. */
@@ -19,6 +21,7 @@ const IDS = puzzlePool();
 
 /** Picture Puzzle: pick one of its own pictures (content/puzzle.json). Finished ones carry a check. */
 export default function PuzzlePictures() {
+  useMenuMusic();
   const db = useSQLiteContext();
   const ids = IDS;
   const [finished, setFinished] = useState<ReadonlySet<string>>(new Set());
@@ -38,8 +41,8 @@ export default function PuzzlePictures() {
   return (
     <Screen>
       <View style={styles.header}>
-        <IconButton icon="back" accessibilityLabel="Back" onPress={() => router.dismissTo('/')} />
-        <RainbowTitle subtitle="Pick a picture to puzzle" subtitleFontSize={34} />
+        <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
+        <RainbowTitle subtitle={S.pick.puzzle} subtitleFontSize={34} />
         <View style={styles.headerSpacer} />
       </View>
       <PickerGrid>
@@ -48,7 +51,7 @@ export default function PuzzlePictures() {
           return (
             <CatalogCard
               key={id}
-              label={picture?.page.title ?? id}
+              label={picture ? pageTitle(picture.page) : id}
               hideLabel
               accent={ACCENT}
               done={finished.has(id)}

@@ -76,6 +76,21 @@ export function settleMemory(state: MemoryState): MemoryState {
   return state.open.length === 2 ? { ...state, open: [] } : state;
 }
 
+/**
+ * The table layout that gives the biggest cards, in an area `w` x `h`: every column count that makes full rows is
+ * tried. `gap` is around and between cards; `aspect` is a card's width / height.
+ */
+export function memoryGrid(count: number, w: number, h: number, gap: number, aspect: number): { cols: number; rows: number; cardW: number } {
+  let best = { cols: count, rows: 1, cardW: 0 };
+  for (let cols = 1; cols <= count; cols++) {
+    if (count % cols !== 0) continue;
+    const rows = count / cols;
+    const cardW = Math.max(0, Math.min((w - gap * (cols + 1)) / cols, ((h - gap * (rows + 1)) / rows) * aspect));
+    if (cardW > best.cardW) best = { cols, rows, cardW };
+  }
+  return best;
+}
+
 export function isMemoryDone(state: MemoryState): boolean {
   return state.cards.length > 0 && state.cards.every((c) => c.matched);
 }

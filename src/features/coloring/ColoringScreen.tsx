@@ -10,6 +10,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
+import { S, pageTitle, pageSubtitle } from "@/i18n";
 import type { FillStyle } from "@/content/schema/fill";
 import type { ColoringPage } from "@/content/schema/page";
 import { getTrace } from "@/content/traces";
@@ -20,6 +21,7 @@ import {
   isBlank,
   type Stroke,
 } from "@/engine/coloring/history";
+import { finishFeedback } from "@/ui/feedback";
 import { IconButton } from "@/ui/IconButton";
 import { RainbowTitle } from "@/ui/RainbowTitle";
 import { Screen } from "@/ui/Screen";
@@ -52,10 +54,8 @@ const haptic = {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(
       () => {},
     ),
-  success: () =>
-    void Haptics.notificationAsync(
-      Haptics.NotificationFeedbackType.Success,
-    ).catch(() => {}),
+  // The ta-da and success haptic, the same in every mode (src/ui/feedback.ts).
+  success: finishFeedback,
 };
 
 let nextKey = 1;
@@ -158,7 +158,7 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
         <IconButton
           icon="back"
           tone="blue"
-          accessibilityLabel="Back"
+          accessibilityLabel={S.say.back}
           diameter={TOP_BUTTON}
           // Back always goes up one level (this picture's theme, or its tracing set), however many pictures were opened.
           onPress={() => {
@@ -169,13 +169,13 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
         />
         {/* The picture's name, for a grown-up to read aloud (docs/UX.md: text is never the only cue). */}
         <View style={styles.title}>
-          <RainbowTitle title={page.title} subtitle={page.subtitle} />
+          <RainbowTitle title={pageTitle(page)} subtitle={pageSubtitle(page)} />
         </View>
         <View style={styles.topActions}>
           {/* The owner's yellow toy-camera picture (assets/images/camera.png) on the pink button. */}
           <ToyButton
             tone="pink"
-            accessibilityLabel="Take a photo of my picture"
+            accessibilityLabel={S.say.takePhoto}
             disabled={!ready}
             onPress={takePhoto}
             hitSlop={8}
@@ -187,7 +187,7 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
             icon="undo"
             tone="orange"
             diameter={TOP_BUTTON}
-            accessibilityLabel="Undo"
+            accessibilityLabel={S.say.undo}
             disabled={!canUndo(state)}
             onPress={() => dispatch({ type: "undo" })}
           />
@@ -195,7 +195,7 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
             icon="redo"
             tone="purple"
             diameter={TOP_BUTTON}
-            accessibilityLabel="Redo"
+            accessibilityLabel={S.say.redo}
             disabled={!canRedo(state)}
             onPress={() => dispatch({ type: "redo" })}
           />
@@ -203,7 +203,7 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
             icon="reset"
             tone="teal"
             diameter={TOP_BUTTON}
-            accessibilityLabel="Start over"
+            accessibilityLabel={S.say.startOver}
             disabled={isBlank(state)}
             onPress={() => setConfirmingReset(true)}
           />

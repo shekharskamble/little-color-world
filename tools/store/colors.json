@@ -137,77 +137,6 @@
    "part-11": "#FF94D1"
   }
  },
- "insect-butterfly-01": {
-  "fills": {
-   "part-1": "#FFC93C",
-   "part-3": {
-    "rainbow": [
-     "#8A5CE6",
-     "#FF6FB1",
-     "#FFC93C"
-    ]
-   },
-   "part-2": {
-    "rainbow": [
-     "#8A5CE6",
-     "#FF6FB1",
-     "#FFC93C"
-    ]
-   },
-   "part-5": {
-    "glitter": "#4CC9F0"
-   },
-   "part-4": {
-    "glitter": "#4CC9F0"
-   },
-   "part-18": "#FFF08A",
-   "part-8": "#FFFFFF",
-   "part-9": "#FFF08A",
-   "part-19": "#FFF08A",
-   "part-7": "#FFFFFF",
-   "part-6": "#FFF08A",
-   "part-20": "#FF94D1",
-   "part-16": "#FFF08A",
-   "part-13": "#FF94D1",
-   "part-21": "#FF94D1",
-   "part-17": "#FFF08A",
-   "part-12": "#FF94D1",
-   "part-14": "#8A5CE6",
-   "part-10": "#FFC93C",
-   "part-11": "#8A5CE6",
-   "part-15": "#FFC93C",
-   "part-22": "#8A5CE6",
-   "part-23": "#FF3D8B",
-   "part-24": "#FF3D8B"
-  }
- },
- "sea-orca": {
-  "fills": {
-   "background": {
-    "rainbow": [
-     "#D3ECFF",
-     "#A8DCF5"
-    ]
-   },
-   "part-1": "#3A7BEB",
-   "part-2": "#3A7BEB",
-   "part-14": "#3A7BEB",
-   "part-3": "#FFFFFF",
-   "part-5": "#FFA23F",
-   "part-10": "#FF6FB1",
-   "part-11": "#FFFFFF",
-   "part-6": "#3DBE6B",
-   "part-8": "#FF9E8A",
-   "part-12": "#6CCB3F",
-   "part-17": "#5ED6C0",
-   "part-4": "#3DBE6B",
-   "part-7": "#B5E550",
-   "part-9": "#5ED6C0",
-   "part-15": "#6CCB3F",
-   "part-16": "#FF9E8A",
-   "part-13": "#EAD7B0"
-  }
- },
  "animal-01": {
   "fills": {
    "part-1": "#FFB3D1",
@@ -242,33 +171,6 @@
    "part-4": "#FFC93C",
    "part-5": "#FFD9E4",
    "part-6": "#C68642"
-  }
- },
- "space-70": {
-  "fills": {
-   "background": "#E6D2FF",
-   "part-1": "#FFA23F",
-   "part-2": "#FFE14D",
-   "part-4": "#4CC9F0",
-   "part-17": "#6CCB3F",
-   "part-12": "#6CCB3F",
-   "part-18": "#6CCB3F",
-   "part-15": "#FF94D1",
-   "part-9": "#C8A2FF",
-   "part-6": "#FFB3D1",
-   "part-13": "#FF94D1",
-   "part-7": "#FFA23F",
-   "part-3": "#EAD7B0",
-   "part-16": "#FF8A1F",
-   "part-14": "#FFC93C",
-   "part-10": "#FF7A6B",
-   "part-5": "#FFC93C",
-   "part-11": "#FF8A1F",
-   "part-19": "#FF7A6B",
-   "small-5": "#FFE14D",
-   "small-7": "#FF6FB1",
-   "small-6": "#4CC9F0",
-   "small-3": "#3DBE6B"
   }
  },
  "christmas-11": {
@@ -310,6 +212,112 @@
    "sun": "#FFE14D",
    "cloud": "#FFFFFF",
    "cloud-small": "#FFFFFF"
+  }
+ },
+ "halloween-01": {
+  "fills": {
+   "background": "#8A5CE6",
+   "part-1": "#FF8A1F",
+   "part-2": "#3DBE6B"
+  }
+ },
+ "bug-butterfly": {
+  "fills": {
+   "background": "#CFF5E7",
+   "part-3": "#9B6BF2",
+   "part-4": "#9B6BF2",
+   "part-5": "#FF6FB1",
+   "part-6": "#FF6FB1",
+   "part-1": "#4CC9F0",
+   "part-2": "#4CC9F0",
+   "part-8": "#FFC93C",
+   "part-9": "#FFC93C",
+   "part-7": "#3A7BEB"
+  }
+ },
+ "ocean-clownfish": {
+  "fills": {
+   "background": "#D6ECFF",
+   "part-1": "#FF8A1F",
+   "part-5": "#FFFFFF",
+   "part-7": "#FF8A1F",
+   "part-4": "#FF8A1F",
+   "part-8": "#FFFFFF",
+   "part-11": "#FF8A1F",
+   "part-2": "#FF8A1F",
+   "part-6": "#F26A1B",
+   "part-9": "#F26A1B",
+   "part-3": "#F26A1B",
+   "part-10": "#F26A1B",
+   "part-12": "#F26A1B",
+   "small-2": "#FF8FB8",
+   "small-1": "#FF8A1F"
+  }
+ },
+ "orbit-rocket": {
+  "fills": {
+   "background": "#C8B6FF",
+   "part-1": "#4CC9F0",
+   "part-4": "#E8453C",
+   "part-5": "#E8453C",
+   "part-6": "#E8453C",
+   "part-3": "#FFC93C",
+   "part-8": "#E8453C",
+   "part-7": "#FFC93C",
+   "part-2": "#FF8A1F",
+   "small-1": "#B0B8C8",
+   "small-2": "#B0B8C8",
+   "small-3": "#B0B8C8",
+   "small-4": "#B0B8C8",
+   "small-5": "#B0B8C8"
+  }
+ },
+ "food-03": {
+  "fills": {
+   "background": "#D6ECFF",
+   "part-1": "#FF6FB1",
+   "part-2": "#F2C29B",
+   "part-3": "#D6ECFF",
+   "part-4": "#4CC9F0",
+   "part-5": "#FFC93C",
+   "small-1": "#FFFFFF",
+   "small-2": "#8A5CE6",
+   "small-3": "#3DBE6B",
+   "small-4": "#FFC93C",
+   "small-5": "#4CC9F0",
+   "small-6": "#FF8A1F",
+   "small-7": "#FFFFFF"
+  }
+ },
+ "bloom-daisy": {
+  "fills": {
+   "background": "#D6ECFF",
+   "part-4": "#FFC93C",
+   "part-1": "#3DBE6B",
+   "part-2": "#3DBE6B",
+   "part-17": "#3DBE6B",
+   "part-3": "#FF6FB1",
+   "part-5": "#FF6FB1",
+   "part-6": "#FF6FB1",
+   "part-7": "#FF6FB1",
+   "part-8": "#FF6FB1",
+   "part-9": "#FF6FB1",
+   "part-10": "#FF6FB1",
+   "part-11": "#FF6FB1",
+   "part-12": "#FF6FB1",
+   "part-13": "#FF6FB1",
+   "part-14": "#FF6FB1",
+   "part-15": "#FFB3D1",
+   "part-16": "#FFB3D1",
+   "part-18": "#FFB3D1",
+   "part-19": "#FFB3D1",
+   "part-20": "#FFB3D1",
+   "part-21": "#FFB3D1",
+   "part-22": "#FFB3D1",
+   "part-23": "#FFB3D1",
+   "part-24": "#FFB3D1",
+   "small-1": "#FFB3D1",
+   "small-2": "#FFB3D1"
   }
  }
 }

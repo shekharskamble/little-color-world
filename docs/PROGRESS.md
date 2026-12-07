@@ -1867,3 +1867,191 @@ Media is in `site/media/` (about 19 MB):
 - The App Store button reads "Coming soon to the App Store" and is not a link. When the app is live, swap in the link and Apple's official badge; there is a comment in index.html.
 - The live site is the separate public repo; copy `site/` over (docs/ASO.md "Support and privacy URLs").
 - `privacy.html` must change before shipping the version with the per-launch picture check (decision D7). It still says the app never connects.
+
+## 2026-12-04: A haptic and a sound on every button
+Owner request: haptic feedback and sound for all buttons.
+
+**Built:**
+- `src/ui/feedback.ts` gives a light haptic plus a soft marimba "tok".
+- `src/ui/Tappable.tsx` is a Pressable that gives that feedback on every press.
+- Every button now uses it:
+  - `ToyButton`, which covers `IconButton`, `BigCard` and every round button
+  - `CatalogCard`
+  - the home tiles
+  - Palette paints and tools
+  - the Color by Number paints, reference card and close
+  - the puzzle size buttons
+  - the memory cards
+  - the Snapshot "Open Settings" button
+  - the grown-up gate's keys and Cancel
+- The Number paints and the Memory cards no longer fire their own light haptic, so there's no double buzz.
+- Game moves (fills, strokes, drops, joins) keep their own haptics.
+
+**The sound:**
+- A marimba "tok", picked by the owner from seven options after the first bubble pop didn't sound right. Original, made by `tools/sound/tap.py`, so there's no licence to clear. In `assets/sounds/tap-{1,2,3}.wav`, about 31 KB each.
+- They play C, E and G in turn, at volume 0.6.
+- Silent mode is respected, other audio keeps playing, and nothing plays in the background.
+
+**New dependency:** `expo-audio`, Expo's own, needed to play sound; it has no tracking. The plugin is set with `microphonePermission: false`, `recordAudioAndroid: false` and `enableBackgroundPlayback: false`. After prebuild, Info.plist has neither `NSMicrophoneUsageDescription` nor `UIBackgroundModes`.
+
+**Known:**
+- iPads have no Taptic Engine, so on iPad only the sound is felt; the haptic is for future phone builds.
+- There's no Parents Area switch to turn sounds off yet, because the Parents Area is still a stub.
+- docs/UX.md "Sound and haptics" is updated to match.
+
+## 2026-12-05: A "ta-da" when an activity is finished
+Owner request: a sound when an activity is finished, in every mode. The owner picked a marimba ta-da from five options, so it matches the button taps.
+
+**Built:**
+- `finishFeedback()` in `src/ui/feedback.ts`: the success haptic plus the ta-da (`assets/sounds/finish.wav`, 1.4 s, about 124 KB, volume 0.8). It is made by `tools/sound/finish.py`, original, so there is no licence to clear.
+- It plays at the one finish moment of each of the eight modes, the moment that already fired the success haptic and confetti: Color, Trace, Color by Number, Magic Reveal, Dot to Dot, Shadow Match, Picture Puzzle, Memory Pairs. It never plays on load, undo or redo, which already held for the success haptic.
+- Same rules as the taps: silent mode is respected, other audio keeps playing, nothing plays in the background. If audio is unavailable, the activity still finishes normally.
+
+**Verified:** typecheck, lint and tests (new `finishFeedback` tests in `src/ui/feedback.test.ts`). Hearing it in each mode is for the owner to check on the simulator.
+
+**Next:** the Parents Area switch to turn sounds off (still a stub).
+
+## 2026-12-05: No scroll nudge when a picker opens
+Owner request: remove the animation that glided a picker grid down and back on opening to show there are more items. Removed from `src/ui/PickerGrid.tsx`, so every picker (themes, a theme's pages, Trace, Color by Number, Magic Reveal, Dot to Dot, Puzzle) now opens still. The third of a row peeking out at the bottom stays as the hint that it scrolls. docs/UX.md updated. Verified with typecheck, lint and tests; the owner to check it on the simulator.
+
+## 2026-12-05: Picker cards no longer shrink after appearing
+Owner report: on opening a picker (e.g. Color by Number) the cards appear, then get a little smaller. Cause: `src/ui/Screen.tsx` used the native `SafeAreaView`, which adds the safe-area padding a frame late. The grid first measured 1328x896, then 1328x876, and the cards were resized to the smaller height. Fix: `Screen` now pads with `useSafeAreaInsets()`, known on the first render because Expo Router gives its SafeAreaProvider the window metrics. Same padding as before (safe area + 24, or `bottomPadding`). It applies to every screen.
+
+**Verified:** I logged the grid's size in the simulator. Color by Number, Trace and Puzzle now measure 1328x876 from the first layout, with no second size. Typecheck, lint and tests pass.
+
+## 2026-12-05: Size choices in Memory Pairs and Shadow Match
+Owner request: more tile options for Memory Pairs and Shadow Match, as Picture Puzzle has.
+
+**Built:**
+- `src/ui/SizePicker.tsx`: the round number buttons, taken out of Picture Puzzle and now shared by all three games.
+- Memory Pairs offers 8, 12 or 16 cards (8 to start). `memoryGrid` (src/engine/games/games.ts, tested) picks the full grid that gives the biggest cards.
+- Shadow Match offers 3, 4 or 5 pictures (3 to start). The card keys now include the round, so a new round never reuses a card from another spot.
+- Picking a size deals a new game at that size. Nothing is saved, as before. The pools are big enough: 76 Pairs pictures, 45 Shadow pictures.
+
+**Verified:** typecheck, lint and tests. Simulator screenshots of Pairs at 8 and 16 cards and Shadow at 3 and 5 (taken by briefly changing the starting size, then changing it back): everything fits, with the buttons in the top bar.
+
+## 2026-12-05: Background music on Home
+Owner request: the trailer's music as background music on the home screen.
+
+**Built:**
+- `tools/sound/home_music.py` turns the trailer tune (`tools/store/bouncy.py`) into a seamless loop. It is the first 14 bars, rendered twice with only the second pass kept, so the ringing notes and reverb carry over the seam with no fades. Saved as AAC, `assets/sounds/home-music.m4a`: 28.000 s, 442 KB, with the gapless-playback info iOS uses.
+- `src/ui/music.ts` plays it while Home is focused (`useFocusEffect` in `src/app/index.tsx`), at volume 0.35. It fades in over 1.2 s and out over 0.4 s when leaving, resumes where it left off, and pauses in the background.
+- The audio setup is now shared (`setAppAudioMode` in `src/ui/feedback.ts`): silent mode respected, mixes with other audio, no background audio.
+- Original music, so there is no licence to clear.
+
+**Verified:**
+- `src/ui/music.test.ts` (3 tests) covers the loop, the fades, pausing and resuming, background and foreground, and no audio. Typecheck, lint and tests pass.
+- On the simulator, with temporary logs that are now removed: on Home the player was playing a 28 s file at volume 0.35. On opening Shadow Match it was paused at volume 0. Back on Home it played on from 9.3 s.
+- Hearing it, and the loop seam, is for the owner.
+
+**Known:** it mixes with other audio, so if a parent is playing their own music, both play. There is no in-app off switch yet (Parents Area stub). The silent switch turns it off.
+
+## 2026-12-05: Music on every menu, and a music button
+The owner agreed: the music plays on the menus but not in activities, and a button turns it off.
+
+**Built:**
+- `src/ui/music.ts` now counts the menu screens on show (`holdMenuMusic`). A screen letting go waits 300 ms, so the next menu takes over without a dip.
+- `useMenuMusic()` is on Home and all 8 picker routes. It loads the saved choice on first use; nothing plays until then.
+- `MusicButton` sits top right on Home. It is purple with notes when on, white with the notes crossed out when off. It changes only the music and is saved in `preferences` (new `src/persistence/preferencesRepository.ts`, using the table that already existed).
+- New `music` and `musicOff` icons in `src/ui/icons.ts`.
+
+**Verified:**
+- Tests: `src/ui/music.test.ts` (5) and `preferencesRepository.test.ts` (1). Typecheck, lint and the full suite pass.
+- Simulator, with temporary fade logs since removed, on Home → Color by Number list → a picture → back → themes → Home: one fade in at the start, a fade out only on entering the picture, a fade in back in the list (continuing from 6.4 s), and nothing between menus.
+- With `music=off` written to the simulator's database and the app relaunched: the off button shows and no music starts. Set back to on afterwards.
+- Screenshot: the button sits inside the safe area, top right.
+
+## 2026-12-05: Settings for grown-ups, behind a themed parental gate
+
+**What changed:**
+- Home has a teal six-tooth gear in the top-right corner, with the music button beside it. It opens the parental gate, now redesigned in the Sunny Meadow style (cream card with a sand lip, lock badge, the sum with answer boxes, a 3-column keypad of toy keys, a shake on a wrong answer, a round ✕). The camera sheet's "Open Settings" uses the same gate.
+- Passing it opens Settings (`/parents`, replacing the "Coming soon" placeholder): **Music** and **Button sounds** switches, saved on the device, and **Write a review**, which opens the App Store's review page.
+- Button sounds off silences the taps and the ta-da (`setSoundsOn` in `src/ui/feedback.ts`); haptics stay.
+- Both choices load once at launch (`src/features/settings/loadSettings.ts`), replacing the music-only load in `useMenuMusic`.
+- `APP_STORE_ID` (`src/features/settings/storeLinks.ts`) is 6830079007 (owner 2026-12-05). The review page opens once the app is live.
+
+**How verified:** typecheck, lint, 47 suites and 1557 tests pass (new: the sounds switch in feedback, the sounds preference, the review URL). On the iPad simulator: the gear on Home, the gate (shown by temporarily opening it on launch, since the simulator could not be tapped from here) and the Settings screen by deep link all look right. Not yet checked by hand: entering the answer, the switches and the shake.
+
+**Next:** the owner to try the gate and switches on the simulator.
+
+## 2026-12-06: The app in nine languages, and localised store listings
+
+**What changed:**
+- `src/i18n`: every word the app shows or reads out, in U.S. English, U.K. English ("colour"), Spanish, German, French, Portuguese (Brazil), Japanese, Korean and Traditional Chinese. Screens use `S.…` instead of literals, in about 30 files. The language is picked once at launch from iOS's AppleLanguages (`pickLanguage`), with no new dependency. Theme names are translated. Picture names stay English, and other languages show the theme name as an activity's heading (docs/UX.md "Languages").
+- The parental gate takes a whole translated `prompt` line instead of a `purpose` fragment.
+- `app.json` `locales` + `assets/locales/<lang>.json`: the Photos permission text in each language. This also gives iOS the `.lproj` folders behind the App Store's Languages line and the per-app language setting. `npx expo prebuild --platform ios` creates all eight `.lproj` folders with the translated text (checked). The app on the simulator has not been rebuilt with them yet (`npx expo run:ios`), so the per-app language setting is not yet checked on a device.
+- `tools/store/listings.py` → `docs/ASO_LOCALIZED.md`: name, subtitle, keywords, promotional text, description, What's New and the ten screenshot headlines for English (U.K.), English (Australia), Spanish (Mexico), German, French, Portuguese (Brazil), Japanese, Korean and Traditional Chinese, with every App Store limit checked (keywords counted in bytes).
+- **All translations are drafts by Claude.** None is checked by a native speaker yet.
+
+**How verified:** typecheck, lint, 49 suites and 1603 tests pass. New tests check that every language has every phrase, fills in its numbers and names, and names every theme, plus the language picking (regions, scripts, skipped languages). On the iPad simulator, launched with `-AppleLanguages (de)` and `(ja)`: Home, the theme picker, Settings and a colouring page all show the translated text and fit (the German tile labels shrink a little; the Japanese review title wraps to two lines). Then relaunched in English.
+
+**Next:** a native speaker checks each language (app and listing); rebuild the native app to check the locales; translated screenshots for Spanish, German and Japanese first; remake English screenshot 3 ("15 themes" → 18).
+
+## 2026-12-06: App Store screenshots in every language
+
+**What changed:**
+- All ten iPad 13" screenshots were retaken in nine sets: English (U.S.), English (U.K.), Spanish (Mexico), German, French, Portuguese (Brazil), Japanese, Korean and Traditional Chinese, each with the app running in that language (`store/ios/ipad-13/` and `store/ios/ipad-13-<code>/`).
+- `compose.py` takes a language, reads its headlines from `listings.py` (stars mark the accent-coloured words), uses Hiragino and Apple SD Gothic for Japanese, Korean and Chinese, and shrinks long headlines to fit.
+- New `tools/store/shots.sh` does the whole capture in one run and restores the simulator's database afterwards. `colors.json` drops pictures that no longer exist and colours the new covers: pumpkin, butterfly, clownfish, rocket, donut, daisy.
+- English: screenshot 3 now says 18 themes, Home shows the music and Settings buttons, and the 2026-11-29 set is in `store/ios/retired/2026-12-06/`.
+
+**How verified:** all nine sets were looked at as contact sheets. Every image is 2752 × 2064 and every set has ten. Fixes made along the way:
+- Screenshot 6 was redone with the Christmas tree, dots 1–8 joined, as in the original.
+- The Japanese badges now split at "・".
+- The simulator database was backed up before seeding and restored afterwards.
+
+**Next:** native-speaker checks, which now cover the headlines in the screenshots too. Then upload with the next version.
+
+## 2026-12-07: Parental gate asks a sum instead of a multiplication
+
+**What changed:** owner request: simple addition or subtraction instead of multiplication. `makeGateQuestion` (src/engine/parentalGate.ts) now asks a two-digit sum that always carries (47 + 28) or a difference that always borrows (63 − 19), with two-digit answers, so it stays easy for grown-ups and beyond preschoolers (Kids Category guideline 1.3). VoiceOver reads it in every language ("plus"/"minus", "más"/"menos", たす/ひく…).
+
+**How verified:** typecheck and lint pass. The tests (2,000 random questions) check: both kinds of question appear, the sum always carries or the difference always borrows, every answer has two digits, the number range holds at its extremes, and every language reads the sign. On the simulator the gate showed "82 − 63 =" with two answer boxes. I could not type an answer there (no tap tool); the owner to try it.
+
+## 2026-12-07: Delete key on the gate's keypad
+
+**What changed:** owner request. The gate's keypad has a delete key to the right of 0, with a new `backspace` icon. It removes the last digit, matches the number keys (always full strength, bold ink icon; owner 2026-12-07) and does nothing when nothing is typed, and VoiceOver names it in every language (Delete, Borrar, Löschen, Effacer, Apagar, 消す, 지우기, 刪除).
+
+**How verified:** typecheck, lint and the full test suite pass; the strings test checks every language has the new label. On the simulator the keypad shows 1–9, then 0 and the faded delete key. Typing and deleting not tried there (no tap tool); the owner to try it.
+
+## 2026-12-07: Confetti everywhere a picture is finished; the old star shower removed
+
+**What changed:** owner report: saving a picture still showed the old star shower.
+- I found two places still using it, and both now play the confetti that every other finish uses:
+  - **Saving to Photos** (`SnapshotSheet`): it also plays the ta-da (`finishFeedback`). The sheet now closes when the 5 s confetti ends, or sooner with ✕. With Reduce Motion there is no confetti, and it closes after 2 s as before.
+  - **Finishing Dot to Dot**: with Reduce Motion, no confetti.
+- `showerStars` and its tests were removed, since nothing uses them now. The small star pops on each fill stay.
+- The "Color it!" button in Trace and Dot to Dot was the last untranslated text. It is now `S.play.colorIt` in every language ("Colour it!" in U.K. English).
+
+**How verified:** typecheck, lint and the full test suite pass. A search finds no `showerStars` left. On the simulator, finishing Dot to Dot needs drawing, so the owner should check it and a save to Photos on a device.
+
+## 2026-12-07: Website in eight languages, sitemap and search engine basics
+
+**What changed:**
+- New `tools/site/build.py` generates the site from one template: English plus Spanish, German, French, Portuguese (Brazil), Japanese, Korean and Traditional Chinese, under `/es/` … `/zh-hant/`.
+- Each page has:
+  - hreflang links to the others and a canonical link
+  - its own Open Graph locale
+  - schema.org `MobileApplication` data
+  - a footer language switcher
+  - its own screenshots (`site/media/<code>/`, 1100 × 825 JPEGs from the localised App Store sets)
+  - for non-English pages, a top image of their own screenshot instead of the English-captioned video
+- Also new: `sitemap.xml` (with the language alternates) and `robots.txt`.
+- The English text gained two FAQ entries (turning off music and sounds; languages) and now mentions the sum gate.
+- The support email is read from `LCW_CONTACT_EMAIL`, not stored in the script (a privacy guard refused it in the file). `site/index.html` and the language pages are therefore **not yet regenerated** in the repo: the owner runs the build once with their address.
+- `style.css`: the switcher, and the top screenshot sized like the other images.
+
+**How verified:**
+- A preview build (placeholder email) in a scratch folder was served locally and opened in Safari on the iPad simulator. The German page (top, help and footer with the switcher) and the Japanese page (top) render correctly, with their own screenshots.
+- `sitemap.xml` parses as XML, and the JSON-LD parses.
+- Each page carries 8 language links plus x-default.
+
+**Next:**
+1. The owner runs `LCW_CONTACT_EMAIL=<address> python3 tools/site/build.py`.
+2. Native-speaker check of the page texts.
+3. Publish with the multilingual app version.
+4. Google Search Console setup (docs/ASO.md).
+5. Theme landing pages for themes cleared for marketing.
+
+The old `site/media/0*-*.jpg` and `10-for-parents.jpg` at the media root are no longer used by the pages; delete them only with the owner's OK.
+

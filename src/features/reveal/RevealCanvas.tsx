@@ -4,6 +4,7 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import type { SharedValue } from 'react-native-reanimated';
 
+import { S } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
 import type { FillMap } from '@/engine/coloring/history';
 import type { Point } from '@/engine/geometry/path';
@@ -63,7 +64,7 @@ export function RevealCanvas({ page, fills, rubs, coverOpacity, onMove }: Props)
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   return (
     <GestureDetector gesture={pan}>
-      <View style={styles.fill} onLayout={onLayout} accessibilityLabel="Rub to show the picture">
+      <View style={styles.fill} onLayout={onLayout} accessibilityLabel={S.say.rub}>
         {box.w > 0 && (
           <Canvas style={{ width: box.w, height: box.h }}>
             <PageArtwork page={page} skia={skia} fills={fills} transform={transform} backgroundFrame={frame} />

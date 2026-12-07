@@ -11,6 +11,7 @@ import {
   type ScrollViewInstance,
 } from 'react-native';
 
+import { S, themeTitle } from '@/i18n';
 import { themeCover } from '@/content/registry';
 import type { Theme } from '@/content/schema/page';
 import type { Artwork } from '@/engine/coloring/history';
@@ -76,8 +77,8 @@ export function CatalogPager({ themes, newThemeIds }: { themes: readonly Theme[]
         )}
       </View>
       <View style={styles.arrows}>
-        <IconButton icon="up" tone="orange" accessibilityLabel="Previous categories" disabled={page === 0} onPress={() => goTo(page - 1)} />
-        <IconButton icon="down" tone="orange" accessibilityLabel="More categories" disabled={page >= pages.length - 1} onPress={() => goTo(page + 1)} />
+        <IconButton icon="up" tone="orange" accessibilityLabel={S.say.previousThemes} disabled={page === 0} onPress={() => goTo(page - 1)} />
+        <IconButton icon="down" tone="orange" accessibilityLabel={S.say.moreThemes} disabled={page >= pages.length - 1} onPress={() => goTo(page + 1)} />
       </View>
     </View>
   );
@@ -104,7 +105,7 @@ function ThemeCard({ theme, width, isNew }: { theme: Theme; width: number; isNew
 
   return (
     <CatalogCard
-      label={theme.title}
+      label={themeTitle(theme)}
       accent={theme.color}
       isNew={isNew}
       // A coloured-in background runs to the card's border instead of sitting in a white frame.
