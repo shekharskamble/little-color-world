@@ -34,7 +34,10 @@ export function RainbowTitle({
             ))}
           </Text>
           {titleArt && (
-            <View style={styles.titleArt} pointerEvents="none">
+            <View
+              style={[styles.titleArt, { top: TITLE_ART_DIP - (TITLE_ART * titleArt.viewBox[1]) / titleArt.viewBox[0] }]}
+              pointerEvents="none"
+            >
               <SeasonDrawingView drawing={titleArt} width={TITLE_ART} />
             </View>
           )}
@@ -47,6 +50,11 @@ export function RainbowTitle({
 
 /** Width of the season's drawing on the Home title; it sits on the title's top-right corner. */
 const TITLE_ART = 84;
+/**
+ * How far the drawing's bottom reaches into the title's box. Its top follows from its height, so a tall drawing (a
+ * hanging lantern) rises above the title instead of hanging down beside the last letter (owner 2026-12-08).
+ */
+const TITLE_ART_DIP = 22;
 
 const outline = { textShadowColor: colors.bgCard, textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 6 };
 
@@ -54,6 +62,6 @@ const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: 2 },
   title: { fontFamily: roundedFont, fontSize: 56, fontWeight: '900', letterSpacing: 0.5, ...outline },
   titleBig: { fontSize: 88, textShadowRadius: 10 },
-  titleArt: { position: 'absolute', right: -TITLE_ART * 0.55, top: -TITLE_ART * 0.3 },
+  titleArt: { position: 'absolute', right: -TITLE_ART * 0.55 },
   subtitle: { fontFamily: roundedFont, fontSize: 22, fontWeight: '800', color: colors.ink, ...outline },
 });
