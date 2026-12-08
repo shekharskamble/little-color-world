@@ -20,6 +20,7 @@ Read before non-trivial work, and update when requirements, architecture, or sta
 - `npm run lcw -- number candidates | pick <pageId> | add <file.json> | validate | labels`: Color by Number pictures (`labels` re-saves number spots after a page's artwork changes) (tools/lcw/number.ts)
 - `npm run lcw -- dots add <numberItemId> [count] | redo | validate`: Dot to Dot pictures, dots traced from the page's silhouette (`redo` re-traces after a page's artwork changes) (tools/lcw/dots.ts)
 - `npm run lcw -- trace add <pageId...> | redo`: Trace pictures, the page's outer outline as 2–5 strokes (tools/lcw/trace.ts). `tools/tracing/generate.ts` (letters) keeps them when it rewrites content/trace.json
+- `npm run lcw -- pack build <packId> --version <n> (--theme <id> | --pages a,b) [--items numbers:id,dots:id]`: a CDN pack; it carries every activity entry for its pages (docs/CONTENT_DELIVERY.md)
 - `npx tsx tools/seasons/draw.ts` then `npm run lcw -- pack season <id>`: seasonal backdrops (docs/UX.md "Seasons", docs/CONTENT_DELIVERY.md "Seasons")
 - `npx expo install <pkg>`: **always** use this for native packages; then `npm run doctor`
 - Expo changes every SDK. Check installed `.d.ts` files or https://docs.expo.dev/versions/v58.0.0/ before using an API from memory. Known gotchas: docs/ARCHITECTURE.md §13.

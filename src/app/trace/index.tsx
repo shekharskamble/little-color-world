@@ -8,6 +8,7 @@ import { getPage } from '@/content/registry';
 import { listTraces } from '@/content/traces';
 import type { Artwork } from '@/engine/coloring/history';
 import { restoreTrace } from '@/engine/tracing/trace';
+import { useNewItems } from '@/features/content-updates/newBadges';
 import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
 import { findInProgressColoring } from '@/persistence/artworkRepository';
 import { loadTraces, type SavedTrace } from '@/persistence/tracingRepository';
@@ -20,9 +21,6 @@ import { PickerGrid } from '@/ui/PickerGrid';
 import { useMenuMusic } from '@/features/music/useMenuMusic';
 
 const ACCENT = '#4C8DF0';
-/** Bundled content: the same list for the app's lifetime. */
-const ITEMS = listTraces('pictures');
-
 /**
  * Trace: pick a picture to trace round (owner 2026-11-29: pictures instead of letters; the letter, number and shape
  * sets are kept under /trace/set but not linked). Each card shows the child's colouring and their tracing so far;
@@ -31,6 +29,7 @@ const ITEMS = listTraces('pictures');
 export default function TracePictures() {
   useMenuMusic();
   const db = useSQLiteContext();
+  const { items, isNew, opened } = useNewItems('trace', listTraces('pictures'));
   const [traces, setTraces] = useState<ReadonlyMap<string, SavedTrace>>(new Map());
   const [progress, setProgress] = useState<Record<string, Artwork>>({});
 
@@ -41,7 +40,7 @@ export default function TracePictures() {
         .then((saved) => !cancelled && setTraces(saved))
         .catch((e: unknown) => console.warn('Could not load tracings', e));
       Promise.all(
-        ITEMS.map(async (item) => {
+        items.map(async (item) => {
           const saved = await findInProgressColoring(db, item.colorPageId);
           return [item.colorPageId, { fills: saved?.fills ?? {}, strokes: saved?.strokes ?? [] }] as const;
         }),
@@ -51,7 +50,7 @@ export default function TracePictures() {
       return () => {
         cancelled = true;
       };
-    }, [db]),
+    }, [db, items]),
   );
 
   return (
@@ -62,7 +61,7 @@ export default function TracePictures() {
         <View style={styles.headerSpacer} />
       </View>
       <PickerGrid>
-        {ITEMS.map((item) => {
+        {items.map((item) => {
           const page = getPage(item.colorPageId);
           const saved = traces.get(item.id);
           const traced = saved && restoreTrace(traceGeometry(item).tracks, saved.state, saved.completed);
@@ -73,7 +72,11 @@ export default function TracePictures() {
               hideLabel
               accent={ACCENT}
               done={saved?.completed ?? false}
-              onPress={() => router.push({ pathname: '/trace/[itemId]', params: { itemId: item.id } })}
+              isNew={isNew(item.id)}
+              onPress={() => {
+                opened(item.id);
+                router.push({ pathname: '/trace/[itemId]', params: { itemId: item.id } });
+              }}
               style={styles.card}
             >
               {page ? (

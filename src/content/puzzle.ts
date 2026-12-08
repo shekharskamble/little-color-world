@@ -1,4 +1,6 @@
 import puzzleJson from '../../content/puzzle.json';
+import { modeList } from './modeList';
+import { isBundledItem } from './registry';
 import { RevealItem } from './schema/reveal';
 
 /**
@@ -8,18 +10,22 @@ import { RevealItem } from './schema/reveal';
  */
 export type PuzzleItem = RevealItem;
 
-const ITEMS: readonly PuzzleItem[] = (puzzleJson as unknown[])
+const BUNDLED: readonly PuzzleItem[] = (puzzleJson as unknown[])
   .flatMap((raw) => {
     const parsed = RevealItem.safeParse(raw);
     if (!parsed.success) console.warn('Skipping invalid Picture Puzzle item', parsed.error.issues[0]);
     return parsed.success ? [parsed.data] : [];
   })
+  .filter((i) => isBundledItem('puzzle', i.id, i.pageId))
   .sort((a, b) => a.order - b.order);
 
+const ITEMS = modeList('puzzle', BUNDLED);
+
+/** Bundled and downloaded, by order. */
 export function listPuzzleItems(): readonly PuzzleItem[] {
-  return ITEMS;
+  return ITEMS();
 }
 
 export function getPuzzleItem(id: string): PuzzleItem | undefined {
-  return ITEMS.find((i) => i.id === id);
+  return ITEMS().find((i) => i.id === id);
 }

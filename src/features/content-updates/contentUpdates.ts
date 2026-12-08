@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 
-import { existingContent, installedPacks, setInstalledPacks } from '../../content/registry';
+import { existingContent, getPage, installedPacks, setInstalledPacks } from '../../content/registry';
 import { setDownloadedSeasons } from '../../content/seasons';
 import type { SqlDatabase } from '../../persistence/sql';
 import { contentSource, LIMITS, type ContentSource } from './config';
@@ -40,6 +40,7 @@ export function startContentUpdateCheck(db: SqlDatabase, onInstalled?: (pack: Lo
       publicKeyHex: source.publicKeyHex,
       appVersion: Constants.expoConfig?.version ?? '0.0.0',
       existing: existingContent,
+      getPage,
       seasonFiles: fileSystemSeasonFiles,
       onSeasons: setDownloadedSeasons,
     },

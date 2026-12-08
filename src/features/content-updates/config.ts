@@ -24,7 +24,8 @@ export const DEV_PUBLIC_KEY_HEX = '550430a14f0ba8c7d425d6cf04c787ba0507acf65d5a3
 export const LIMITS = {
   manifestBytes: 256 * 1024,
   signatureBytes: 1024,
-  packIndexBytes: 256 * 1024,
+  /** pack.json also holds the pack's activity entries (number spots, dots, strokes). */
+  packIndexBytes: 1024 * 1024,
   fileBytes: 2 * 1024 * 1024,
   packBytes: 50 * 1024 * 1024,
   seasonBytes: 512 * 1024,

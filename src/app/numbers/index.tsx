@@ -8,6 +8,7 @@ import { listNumberItems } from '@/content/numbers';
 import { getPage } from '@/content/registry';
 import { displayFills, isNumberPictureDone, referenceFills } from '@/engine/colorByNumber/colorByNumber';
 import type { FillMap } from '@/engine/coloring/history';
+import { useNewItems } from '@/features/content-updates/newBadges';
 import { numberSaveId } from '@/features/numbers/NumberScreen';
 import { findInProgressColoring } from '@/persistence/artworkRepository';
 import { PageThumbnail } from '@/render/PageThumbnail';
@@ -27,7 +28,7 @@ const ACCENT = '#F2A93B';
 export default function NumberPictures() {
   useMenuMusic();
   const db = useSQLiteContext();
-  const items = listNumberItems();
+  const { items, isNew, opened } = useNewItems('numbers', listNumberItems());
   const [progress, setProgress] = useState<Record<string, FillMap>>({});
 
   useFocusEffect(
@@ -60,8 +61,12 @@ export default function NumberPictures() {
               label={page ? pageTitle(page) : item.id}
               hideLabel
               accent={ACCENT}
+              isNew={isNew(item.id)}
               done={isNumberPictureDone(item, fills)}
-              onPress={() => router.push({ pathname: '/numbers/[itemId]', params: { itemId: item.id } })}
+              onPress={() => {
+                opened(item.id);
+                router.push({ pathname: '/numbers/[itemId]', params: { itemId: item.id } });
+              }}
               style={styles.card}
             >
               {page ? (

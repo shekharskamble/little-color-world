@@ -7,6 +7,7 @@ import { S, pageTitle } from '@/i18n';
 import { getPage } from '@/content/registry';
 import { listRevealItems } from '@/content/reveal';
 import { revealFills } from '@/engine/reveal/reveal';
+import { useNewItems } from '@/features/content-updates/newBadges';
 import { RevealCover, type Rub } from '@/features/reveal/RevealCover';
 import { loadReveals } from '@/persistence/activityRepository';
 import { PageThumbnail } from '@/render/PageThumbnail';
@@ -29,7 +30,7 @@ const CARD_BLUR = 40;
 export default function RevealPictures() {
   useMenuMusic();
   const db = useSQLiteContext();
-  const items = listRevealItems();
+  const { items, isNew, opened } = useNewItems('reveal', listRevealItems());
   const [finished, setFinished] = useState<ReadonlySet<string>>(new Set());
 
   useFocusEffect(
@@ -60,8 +61,12 @@ export default function RevealPictures() {
               label={page ? pageTitle(page) : item.id}
               hideLabel
               accent={ACCENT}
+              isNew={isNew(item.id)}
               done={finished.has(item.id)}
-              onPress={() => router.push({ pathname: '/reveal/[itemId]', params: { itemId: item.id } })}
+              onPress={() => {
+                opened(item.id);
+                router.push({ pathname: '/reveal/[itemId]', params: { itemId: item.id } });
+              }}
               style={styles.card}
             >
               {page && finished.has(item.id) ? (

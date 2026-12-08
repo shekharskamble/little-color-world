@@ -1,6 +1,12 @@
+import dotsJson from '../../content/dots.json';
+import numbersJson from '../../content/numbers.json';
+import puzzleJson from '../../content/puzzle.json';
 import remoteJson from '../../content/remote.json';
+import revealJson from '../../content/reveal.json';
 import themesJson from '../../content/themes.json';
+import traceJson from '../../content/trace.json';
 import { BUNDLED_PAGES } from './bundledPages';
+import { PACK_MODES, type PackMode, type PackModes } from './schema/pack';
 import { ColoringPage, Theme } from './schema/page';
 
 /**
@@ -17,15 +23,28 @@ import { ColoringPage, Theme } from './schema/page';
  * reads it) but the bundled catalog leaves them out until a pack brings them.
  */
 const remoteThemeIds = new Set<string>(remoteJson.themes);
+/** Activity entries (`<mode>:<id>`) for bundled pages that ship over the CDN only. */
+const remoteItemKeys = new Set<string>((remoteJson as { items?: string[] }).items ?? []);
+
+/**
+ * Whether a bundled activity entry (content/numbers.json and the like) belongs in the app: its page is bundled and it
+ * is not listed as CDN-only. Entries for CDN-only pictures stay in those files for the pack builder, like the pages.
+ */
+export function isBundledItem(mode: PackMode, id: string, pageId: string): boolean {
+  return pageId in BUNDLED_PAGES && !remoteItemKeys.has(`${mode}:${id}`);
+}
 
 const bundledThemes: Theme[] = Theme.array()
   .parse(themesJson)
   .filter((t) => !remoteThemeIds.has(t.id));
 
 /** A downloaded pack whose pages already passed `validatePage`. */
-export type InstalledPack = { id: string; version: number; theme?: Theme; pages: readonly ColoringPage[] };
+export type InstalledPack = { id: string; version: number; theme?: Theme; pages: readonly ColoringPage[]; modes?: PackModes };
+
+const NO_ITEMS: PackModes = { numbers: [], dots: [], reveal: [], puzzle: [], trace: [] };
 
 let installed: readonly InstalledPack[] = [];
+let installedModeItems: PackModes = NO_ITEMS;
 let installedPages = new Map<string, ColoringPage>();
 let themes: Theme[] = sortThemes(bundledThemes);
 let revision = 0;
@@ -40,6 +59,13 @@ function sortThemes(list: Theme[]): Theme[] {
 export function setInstalledPacks(packs: readonly InstalledPack[]): void {
   installed = packs;
   installedPages = new Map(packs.flatMap((p) => p.pages.map((page) => [page.id, page] as const)));
+  installedModeItems = {
+    numbers: packs.flatMap((p) => p.modes?.numbers ?? []),
+    dots: packs.flatMap((p) => p.modes?.dots ?? []),
+    reveal: packs.flatMap((p) => p.modes?.reveal ?? []),
+    puzzle: packs.flatMap((p) => p.modes?.puzzle ?? []),
+    trace: packs.flatMap((p) => p.modes?.trace ?? []),
+  };
   themes = sortThemes([...bundledThemes, ...packs.flatMap((p) => (p.theme ? [p.theme] : []))]);
   for (const id of [...pageCache.keys()]) if (!(id in BUNDLED_PAGES)) pageCache.delete(id);
   revision++;
@@ -48,6 +74,11 @@ export function setInstalledPacks(packs: readonly InstalledPack[]): void {
 
 export function installedPacks(): readonly InstalledPack[] {
   return installed;
+}
+
+/** Activity entries from downloaded packs (src/content/numbers.ts and the like merge them with the bundled ones). */
+export function installedItems<M extends PackMode>(mode: M): PackModes[M] {
+  return installedModeItems[mode];
 }
 
 /** For `useSyncExternalStore`: changes whenever downloaded content changes. */
@@ -60,12 +91,33 @@ export function contentRevision(): number {
   return revision;
 }
 
+type RawItem = { id: string; pageId?: string; colorPageId?: string };
+const rawItems: Record<PackMode, readonly RawItem[]> = {
+  numbers: numbersJson as RawItem[],
+  dots: dotsJson as RawItem[],
+  reveal: revealJson as RawItem[],
+  puzzle: puzzleJson as RawItem[],
+  trace: traceJson as RawItem[],
+};
+/** Activity entry ids the app ships, by mode (a pack may not reuse them). */
+const bundledItemIds = Object.fromEntries(
+  PACK_MODES.map((m) => [m, new Set(rawItems[m].filter((i) => isBundledItem(m, i.id, i.pageId ?? i.colorPageId ?? '')).map((i) => i.id))]),
+) as Record<PackMode, Set<string>>;
+
 /** Ids already taken (checked before a pack installs); `exceptPack` leaves out the pack being upgraded. */
-export function existingContent(exceptPack?: string): { themeIds: Set<string>; pageIds: Set<string> } {
+export function existingContent(exceptPack?: string): {
+  themeIds: Set<string>;
+  pageIds: Set<string>;
+  items: Record<PackMode, Set<string>>;
+} {
   const others = installed.filter((p) => p.id !== exceptPack);
+  const items = Object.fromEntries(
+    PACK_MODES.map((m) => [m, new Set([...bundledItemIds[m], ...others.flatMap((p) => (p.modes?.[m] ?? []).map((i) => i.id))])]),
+  ) as Record<PackMode, Set<string>>;
   return {
     themeIds: new Set([...bundledThemes.map((t) => t.id), ...others.flatMap((p) => (p.theme ? [p.theme.id] : []))]),
     pageIds: new Set([...Object.keys(BUNDLED_PAGES), ...others.flatMap((p) => p.pages.map((page) => page.id))]),
+    items,
   };
 }
 

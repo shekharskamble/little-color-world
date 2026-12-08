@@ -6,7 +6,8 @@ import { ed25519 } from '@noble/curves/ed25519';
 import { bytesToHex } from '@noble/hashes/utils';
 
 import type { Theme } from '../../content/schema/page';
-import { listInstalledPacks, loadNewBadges } from '../../persistence/contentRepository';
+import { ColoringPage } from '../../content/schema/page';
+import { listInstalledPacks, loadNewBadges, markItemSeen } from '../../persistence/contentRepository';
 import { migrate } from '../../persistence/migrations';
 import { openTestDatabase } from '../../test-utils/nodeSqlite';
 import { contentSource } from './config';
@@ -29,7 +30,7 @@ function page(id: string, themeId: string): object {
 const garden: Theme = { id: 'garden', title: 'Garden', color: '#E2609A', emoji: '🌷', order: 20, hidden: false };
 
 /** Builds a signed CDN the way `lcw pack build` + `pack manifest` do, as a url → bytes map. */
-function cdn(packs: { id: string; version: number; theme?: Theme; pages: object[]; minAppVersion?: string }[]) {
+function cdn(packs: { id: string; version: number; theme?: Theme; pages: object[]; minAppVersion?: string; modes?: Record<string, object[]> }[]) {
   const files = new Map<string, Uint8Array>();
   const entries = packs.map((p) => {
     const dir = `packs/${p.id}/${p.version}/`;
@@ -39,7 +40,9 @@ function cdn(packs: { id: string; version: number; theme?: Theme; pages: object[
       files.set(BASE + dir + path, bytes);
       return { id: (pg as { id: string }).id, path, sha256: sha256Hex(bytes), bytes: bytes.length };
     });
-    const index = enc(JSON.stringify({ schemaVersion: 1, id: p.id, version: p.version, ...(p.theme ? { theme: p.theme } : {}), pages: pageFiles }));
+    const index = enc(
+      JSON.stringify({ schemaVersion: 1, id: p.id, version: p.version, ...(p.theme ? { theme: p.theme } : {}), pages: pageFiles, ...(p.modes ? { modes: p.modes } : {}) }),
+    );
     files.set(BASE + dir + 'pack.json', index);
     return { id: p.id, version: p.version, minAppVersion: p.minAppVersion ?? '0.1.0', path: dir + 'pack.json', sha256: sha256Hex(index), bytes: index.length };
   });
@@ -190,5 +193,72 @@ describe('checkForUpdates', () => {
     expect(r.installed.map((p) => p.version)).toEqual([2]);
     expect([...store.dirs.keys()]).toEqual(['content/packs/garden/2']);
     expect([...(await loadNewBadges(db, 5001)).pages].sort()).toEqual(['garden-01', 'garden-02']);
+  });
+});
+
+/** A bundled page and activity entry, re-labelled as new ones (same artwork, so every check still passes). */
+const raw = (file: string) => JSON.parse(readFileSync(join(__dirname, '../../../content', file), 'utf8')) as Record<string, unknown>[];
+const earthPage = () => ({ ...JSON.parse(readFileSync(join(__dirname, '../../../content/pages/orbit-earth.json'), 'utf8')), id: 'space-99', title: 'space-99' });
+const earthNumber = () => ({ ...raw('numbers.json').find((i) => i.id === 'number-earth')!, id: 'number-space-99', pageId: 'space-99' });
+const earthDots = () => ({ ...raw('dots.json').find((i) => i.id === 'dots-earth')!, id: 'dots-space-99', pageId: 'space-99', numberItemId: 'number-space-99' });
+const NO_ITEMS = { numbers: new Set<string>(), dots: new Set<string>(), reveal: new Set<string>(), puzzle: new Set<string>(), trace: new Set<string>() };
+
+describe('activity entries in packs', () => {
+  it('installs pages with Color by Number and Dot to Dot entries, badged NEW until opened', async () => {
+    const { db, store, deps } = await setup(cdn([{ id: 'space-2', version: 1, pages: [earthPage()], modes: { numbers: [earthNumber()], dots: [earthDots()] } }]), {
+      existing: () => ({ themeIds: new Set(['space']), pageIds: new Set(), items: NO_ITEMS }),
+    });
+    const r = await checkForUpdates(deps, () => {});
+    expect(r.failed).toEqual([]);
+    expect(r.installed[0]?.modes?.numbers.map((i) => i.id)).toEqual(['number-space-99']);
+    let badges = await loadNewBadges(db, 2000);
+    expect([...badges.items].sort()).toEqual(['dots:dots-space-99', 'numbers:number-space-99']);
+    await markItemSeen(db, 'numbers:number-space-99', 3000);
+    badges = await loadNewBadges(db, 4000);
+    expect([...badges.items]).toEqual(['dots:dots-space-99']);
+    // Still first in its list for 14 days after arriving.
+    expect([...badges.recentItems.keys()].sort()).toEqual(['dots:dots-space-99', 'numbers:number-space-99']);
+    const loaded = await loadInstalledPacks(db, store, { themeIds: new Set(['space']), pageIds: new Set() });
+    expect(loaded[0]?.modes?.dots.map((i) => i.id)).toEqual(['dots-space-99']);
+  });
+
+  it('installs a pack of entries alone, for a page the app already has', async () => {
+    const page = ColoringPage.parse(earthPage());
+    const item = { ...earthNumber(), id: 'number-space-98' };
+    const { deps } = await setup(cdn([{ id: 'cbn-more', version: 1, pages: [], modes: { numbers: [item] } }]), {
+      existing: () => ({ themeIds: new Set(['space']), pageIds: new Set(['space-99']), items: NO_ITEMS }),
+      getPage: (id) => (id === 'space-99' ? page : null),
+    });
+    const r = await checkForUpdates(deps, () => {});
+    expect(r.failed).toEqual([]);
+    expect(r.installed[0]?.pages).toEqual([]);
+  });
+
+  it.each([
+    ['an entry whose page is nowhere', { numbers: [{ ...earthNumber(), pageId: 'nowhere' }] }, /no page nowhere/],
+    ['number spots for a part the page does not have', { numbers: [{ ...earthNumber(), parts: { 'no-such-part': 1 } }] }, /numbers\/number-space-99/],
+    ['a Dot to Dot entry without its Color by Number picture', { dots: [earthDots()] }, /no Color by Number picture/],
+    ['dots traced from an older version of the page', { numbers: [earthNumber()], dots: [{ ...earthDots(), pageVersion: 99 }] }, /traced from version 99/],
+  ])('refuses %s', async (_, modes, reason) => {
+    const { db, deps } = await setup(cdn([{ id: 'space-2', version: 1, pages: [earthPage()], modes }]), {
+      existing: () => ({ themeIds: new Set(['space']), pageIds: new Set(), items: NO_ITEMS }),
+    });
+    const r = await checkForUpdates(deps, () => {});
+    expect(r.failed[0]?.reason).toMatch(reason);
+    expect(await listInstalledPacks(db)).toEqual([]);
+  });
+
+  it('refuses an entry id the app already has', async () => {
+    const { deps } = await setup(cdn([{ id: 'space-2', version: 1, pages: [earthPage()], modes: { numbers: [earthNumber()] } }]), {
+      existing: () => ({ themeIds: new Set(['space']), pageIds: new Set(), items: { ...NO_ITEMS, numbers: new Set(['number-space-99']) } }),
+    });
+    const r = await checkForUpdates(deps, () => {});
+    expect(r.failed[0]?.reason).toMatch(/already in use/);
+  });
+
+  it('refuses a pack with neither pages nor entries', async () => {
+    const { deps } = await setup(cdn([{ id: 'empty', version: 1, pages: [] }]));
+    const r = await checkForUpdates(deps, () => {});
+    expect(r.failed[0]?.reason).toMatch(/schema/);
   });
 });

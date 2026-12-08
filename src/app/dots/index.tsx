@@ -8,6 +8,7 @@ import { listDotsItems } from '@/content/dots';
 import { getNumberItem } from '@/content/numbers';
 import { getPage } from '@/content/registry';
 import { referenceFills } from '@/engine/colorByNumber/colorByNumber';
+import { useNewItems } from '@/features/content-updates/newBadges';
 import { DotsThumbnail } from '@/features/dots/DotsThumbnail';
 import { loadAllDots, type DotsProgress, type Saved } from '@/persistence/activityRepository';
 import { PageThumbnail } from '@/render/PageThumbnail';
@@ -27,7 +28,7 @@ const ACCENT = '#F28C6B';
 export default function DotsPictures() {
   useMenuMusic();
   const db = useSQLiteContext();
-  const items = listDotsItems();
+  const { items, isNew, opened } = useNewItems('dots', listDotsItems());
   const [progress, setProgress] = useState<ReadonlyMap<string, Saved<DotsProgress>>>(new Map());
 
   useFocusEffect(
@@ -60,8 +61,12 @@ export default function DotsPictures() {
               label={page ? pageTitle(page) : item.id}
               hideLabel
               accent={ACCENT}
+              isNew={isNew(item.id)}
               done={finished}
-              onPress={() => router.push({ pathname: '/dots/[dotsId]', params: { dotsId: item.id } })}
+              onPress={() => {
+                opened(item.id);
+                router.push({ pathname: '/dots/[dotsId]', params: { dotsId: item.id } });
+              }}
               style={styles.card}
             >
               {page && finished && colours ? (

@@ -1,11 +1,12 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { S, pageTitle } from '@/i18n';
-import { getPuzzleItem } from '@/content/puzzle';
-import { puzzlePicture, puzzlePool } from '@/features/games/pictures';
+import { getPuzzleItem, listPuzzleItems } from '@/content/puzzle';
+import { useNewItems } from '@/features/content-updates/newBadges';
+import { puzzlePicture } from '@/features/games/pictures';
 import { PictureView } from '@/features/games/PictureViews';
 import { loadPuzzles } from '@/persistence/activityRepository';
 import { CatalogCard } from '@/ui/CatalogCard';
@@ -17,13 +18,13 @@ import { useMenuMusic } from '@/features/music/useMenuMusic';
 
 const ACCENT = '#E0B640';
 /** Bundled content: the same list for the app's lifetime. */
-const IDS = puzzlePool();
-
 /** Picture Puzzle: pick one of its own pictures (content/puzzle.json). Finished ones carry a check. */
 export default function PuzzlePictures() {
   useMenuMusic();
   const db = useSQLiteContext();
-  const ids = IDS;
+  const { items, isNew, opened } = useNewItems('puzzle', listPuzzleItems());
+  // Only pictures whose page is here (puzzlePool's rule), downloaded ones first.
+  const ids = useMemo(() => items.map((i) => i.id).filter((id) => puzzlePicture(id)), [items]);
   const [finished, setFinished] = useState<ReadonlySet<string>>(new Set());
 
   useFocusEffect(
@@ -54,8 +55,12 @@ export default function PuzzlePictures() {
               label={picture ? pageTitle(picture.page) : id}
               hideLabel
               accent={ACCENT}
+              isNew={isNew(id)}
               done={finished.has(id)}
-              onPress={() => router.push({ pathname: '/puzzle/[itemId]', params: { itemId: id } })}
+              onPress={() => {
+                opened(id);
+                router.push({ pathname: '/puzzle/[itemId]', params: { itemId: id } });
+              }}
               style={styles.card}
             >
               {picture ? <PictureView picture={picture} full style={styles.thumb} /> : undefined}

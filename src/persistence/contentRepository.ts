@@ -8,7 +8,15 @@ export type InstalledPackRow = { packId: string; version: number; path: string; 
  * holds every picture that arrived in the last RECENT_MS, badged or not: they stay at the front of their theme, so a
  * picture does not jump to the back the moment a child opens it.
  */
-export type NewBadges = { themes: ReadonlyMap<string, number>; pages: ReadonlySet<string>; recent: ReadonlyMap<string, number> };
+export type NewBadges = {
+  themes: ReadonlyMap<string, number>;
+  pages: ReadonlySet<string>;
+  recent: ReadonlyMap<string, number>;
+  /** Activity entries (`<mode>:<id>`) not yet opened: they show NEW. */
+  items: ReadonlySet<string>;
+  /** Activity entries that arrived in the last 14 days or are unopened, with when they arrived: they go first. */
+  recentItems: ReadonlyMap<string, number>;
+};
 
 export const RECENT_MS = 14 * 24 * 60 * 60 * 1000;
 
@@ -25,11 +33,22 @@ export async function listInstalledPacks(db: SqlDatabase): Promise<InstalledPack
  */
 export async function recordInstall(
   db: SqlDatabase,
-  pack: { packId: string; version: number; path: string; pages: readonly { id: string; themeId: string }[]; previousPageIds: readonly string[] },
+  pack: {
+    packId: string;
+    version: number;
+    path: string;
+    pages: readonly { id: string; themeId: string }[];
+    previousPageIds: readonly string[];
+    /** Activity entries as `<mode>:<id>` (src/features/content-updates/modes.ts). */
+    items?: readonly string[];
+    previousItems?: readonly string[];
+  },
   now = Date.now(),
 ): Promise<void> {
   const before = new Set(pack.previousPageIds);
   const after = new Set(pack.pages.map((p) => p.id));
+  const itemsBefore = new Set(pack.previousItems ?? []);
+  const itemsAfter = new Set(pack.items ?? []);
   await db.withTransactionAsync(async () => {
     await db.runAsync(
       `INSERT INTO installed_content (pack_id, version, path, installed_at) VALUES (?, ?, ?, ?)
@@ -44,13 +63,18 @@ export async function recordInstall(
       await db.runAsync('INSERT OR IGNORE INTO new_page (page_id, theme_id, added_at) VALUES (?, ?, ?)', p.id, p.themeId, now);
     }
     for (const id of before) if (!after.has(id)) await db.runAsync('DELETE FROM new_page WHERE page_id = ?', id);
+    for (const key of itemsAfter) {
+      if (!itemsBefore.has(key)) await db.runAsync('INSERT OR IGNORE INTO new_item (item_key, added_at) VALUES (?, ?)', key, now);
+    }
+    for (const key of itemsBefore) if (!itemsAfter.has(key)) await db.runAsync('DELETE FROM new_item WHERE item_key = ?', key);
   });
 }
 
-export async function removeInstalledPack(db: SqlDatabase, packId: string, pageIds: readonly string[]): Promise<void> {
+export async function removeInstalledPack(db: SqlDatabase, packId: string, pageIds: readonly string[], itemKeys: readonly string[] = []): Promise<void> {
   await db.withTransactionAsync(async () => {
     await db.runAsync('DELETE FROM installed_content WHERE pack_id = ?', packId);
     for (const id of pageIds) await db.runAsync('DELETE FROM new_page WHERE page_id = ?', id);
+    for (const key of itemKeys) await db.runAsync('DELETE FROM new_item WHERE item_key = ?', key);
   });
 }
 
@@ -67,7 +91,22 @@ export async function loadNewBadges(db: SqlDatabase, now = Date.now()): Promise<
     if (r.page_seen_at === null) pages.add(r.page_id);
     if (r.page_seen_at === null || r.added_at > now - RECENT_MS) recent.set(r.page_id, r.added_at);
   }
-  return { themes, pages, recent };
+  const itemRows = await db.getAllAsync<{ item_key: string; added_at: number; seen_at: number | null }>(
+    'SELECT item_key, added_at, seen_at FROM new_item WHERE seen_at IS NULL OR added_at > ?',
+    now - RECENT_MS,
+  );
+  const items = new Set<string>();
+  const recentItems = new Map<string, number>();
+  for (const r of itemRows) {
+    if (r.seen_at === null) items.add(r.item_key);
+    recentItems.set(r.item_key, r.added_at);
+  }
+  return { themes, pages, recent, items, recentItems };
+}
+
+/** Clears an activity entry's NEW badge (`<mode>:<id>`). */
+export async function markItemSeen(db: SqlDatabase, itemKey: string, now = Date.now()): Promise<void> {
+  await db.runAsync('UPDATE new_item SET seen_at = ? WHERE item_key = ? AND seen_at IS NULL', now, itemKey);
 }
 
 export async function markThemeSeen(db: SqlDatabase, themeId: string, now = Date.now()): Promise<void> {

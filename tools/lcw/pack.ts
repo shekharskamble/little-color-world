@@ -2,6 +2,9 @@
 //   npm run lcw -- pack keygen                                   one-time: signing key into the macOS Keychain
 //   npm run lcw -- pack build <packId> --version 1 --theme <id>  a whole theme (new theme if listed in content/remote.json)
 //   npm run lcw -- pack build <packId> --version 2 --pages a,b   extra pages for existing themes
+//     Either one also carries every Color by Number, Dot to Dot, Magic Reveal, Puzzle and Trace entry for its pages.
+//   npm run lcw -- pack build <packId> --version 1 --items numbers:id,dots:id   entries for pages the app already has
+//     (each listed in content/remote.json "items" so the app bundle leaves it out); combines with --theme/--pages
 //   npm run lcw -- pack season <id> [--min-app 1.1.0]             a seasonal backdrop from content/seasons/<id>.json
 //   npm run lcw -- pack manifest                                 writes + signs content/cdn/v1/manifest.json
 //   npm run lcw -- pack serve [--port 8787]                      serves content/cdn for development builds
@@ -17,11 +20,12 @@ import { ed25519 } from '@noble/curves/ed25519';
 import { sha256 } from '@noble/hashes/sha256';
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils';
 
-import { Manifest, PackId, PackIndex, type ManifestPack, type ManifestSeason, type PackFile } from '../../src/content/schema/pack';
+import { Manifest, PACK_MODES, PackId, PackIndex, PackModes, type ManifestPack, type ManifestSeason, type PackFile, type PackMode } from '../../src/content/schema/pack';
 import { Theme, type ColoringPage } from '../../src/content/schema/page';
 import { Season } from '../../src/content/schema/season';
 import { validatePage } from '../../src/content/schema/validatePage';
 import { PUBLIC_KEY_HEX } from '../../src/features/content-updates/config';
+import { checkModes } from '../../src/features/content-updates/modes';
 
 const ROOT = resolve(__dirname, '../..');
 const PAGES_DIR = join(ROOT, 'content/pages');
@@ -137,19 +141,25 @@ function build(packId: string | undefined, flags: Flags): number {
   const minAppVersion = typeof flags['min-app'] === 'string' ? flags['min-app'] : '0.1.0';
   const themeId = typeof flags.theme === 'string' ? flags.theme : undefined;
   const pageIds = typeof flags.pages === 'string' ? flags.pages.split(',') : undefined;
-  if (!themeId === !pageIds) throw new PackUsageError('Give exactly one of --theme <id> or --pages a,b');
+  const itemKeys = typeof flags.items === 'string' ? flags.items.split(',') : [];
+  if (themeId && pageIds) throw new PackUsageError('Give --theme <id> or --pages a,b, not both');
+  if (!themeId && !pageIds && itemKeys.length === 0) throw new PackUsageError('Give --theme <id>, --pages a,b or --items mode:id,…');
 
   const dir = join(V1, 'packs', packId, String(version));
   if (existsSync(dir)) throw new PackUsageError(`${relative(ROOT, dir)} already exists. Published versions never change: use a new --version.`);
 
-  const remote = JSON.parse(readFileSync(join(ROOT, 'content/remote.json'), 'utf8')) as { themes: string[]; pages: string[] };
+  const remote = JSON.parse(readFileSync(join(ROOT, 'content/remote.json'), 'utf8')) as { themes: string[]; pages: string[]; items?: string[] };
   const themes = Theme.array().parse(JSON.parse(readFileSync(join(ROOT, 'content/themes.json'), 'utf8')));
   const all = readdirSync(PAGES_DIR)
     .filter((f) => f.endsWith('.json'))
     .sort()
     .map((f) => JSON.parse(readFileSync(join(PAGES_DIR, f), 'utf8')) as { id: string; themeId: string });
-  const chosen = themeId ? all.filter((p) => p.themeId === themeId) : pageIds!.map((id) => all.find((p) => p.id === id) ?? missing(id));
-  if (chosen.length === 0) throw new PackUsageError(`No pages for theme ${themeId}`);
+  const chosen = themeId
+    ? all.filter((p) => p.themeId === themeId)
+    : pageIds
+      ? pageIds.map((id) => all.find((p) => p.id === id) ?? missing(id))
+      : [];
+  if (themeId && chosen.length === 0) throw new PackUsageError(`No pages for theme ${themeId}`);
 
   // A theme listed in content/remote.json is not in the app bundle, so the pack brings it.
   let theme: Theme | undefined;
@@ -174,8 +184,28 @@ function build(packId: string | undefined, flags: Flags): number {
     files.push({ id: raw.id, path, ...fingerprint(text) });
     out.push({ path, text });
   }
-  const index: PackIndex = PackIndex.parse({ schemaVersion: 1, id: packId, version, ...(theme ? { theme } : {}), pages: files });
+  const modes = packModes(new Set(chosen.map((p) => p.id)), itemKeys, remote.items ?? []);
+  const pagesById = new Map(all.map((p) => [p.id, p]));
+  const checkPage = (id: string) => {
+    const r = pagesById.get(id) && validatePage(pagesById.get(id));
+    return r && r.ok ? r.page : null;
+  };
+  // The same checks the app runs before installing. Ids used by bundled entries are taken; this pack's own are not.
+  const bundledIds = Object.fromEntries(
+    PACK_MODES.map((m) => [m, new Set(modeFile(m).map((i) => i.id).filter((id) => !modes[m].some((x) => x.id === id)))]),
+  ) as Record<PackMode, Set<string>>;
+  checkModes(modes, { page: checkPage, taken: Object.fromEntries(PACK_MODES.map((m) => [m, new Set()])) as Record<PackMode, Set<string>>, numberItemExists: (id) => bundledIds.numbers.has(id) });
+  const entryCount = PACK_MODES.reduce((n, m) => n + modes[m].length, 0);
+  const index: PackIndex = PackIndex.parse({
+    schemaVersion: 1,
+    id: packId,
+    version,
+    ...(theme ? { theme } : {}),
+    pages: files,
+    ...(entryCount ? { modes } : {}),
+  });
   mkdirSync(join(dir, 'pages'), { recursive: true });
+  if (entryCount) console.log(`Activities: ${PACK_MODES.filter((m) => modes[m].length).map((m) => `${m} ${modes[m].length}`).join(', ')}`);
   for (const f of out) writeFileSync(join(dir, f.path), f.text);
   writeFileSync(join(dir, 'pack.json'), JSON.stringify(index));
   // Not published to the app: build settings the manifest step reads.
@@ -207,6 +237,37 @@ function season(id: string | undefined, flags: Flags): number {
   console.log(`Built ${relative(ROOT, dir)}: "${parsed.name}", ${parsed.dates.map((d) => `${d.from}..${d.to}`).slice(0, 3).join(', ')}${parsed.dates.length > 3 ? ', …' : ''}`);
   console.log('Next: npm run lcw -- pack manifest');
   return 0;
+}
+
+const MODE_FILES: Record<PackMode, string> = {
+  numbers: 'content/numbers.json',
+  dots: 'content/dots.json',
+  reveal: 'content/reveal.json',
+  puzzle: 'content/puzzle.json',
+  trace: 'content/trace.json',
+};
+
+function modeFile(mode: PackMode): { id: string; pageId?: string; colorPageId?: string }[] {
+  return JSON.parse(readFileSync(join(ROOT, MODE_FILES[mode]), 'utf8')) as { id: string; pageId?: string; colorPageId?: string }[];
+}
+
+/**
+ * The activity entries a pack carries: every entry for one of its pages, plus the `--items` named (`<mode>:<id>`),
+ * which must be listed in content/remote.json "items" so the app bundle leaves them out.
+ */
+function packModes(pageIds: ReadonlySet<string>, itemKeys: readonly string[], remoteItems: readonly string[]): PackModes {
+  const wanted = new Set(itemKeys);
+  for (const key of itemKeys) {
+    const [mode, id] = key.split(':');
+    if (!mode || !id || !(PACK_MODES as readonly string[]).includes(mode)) throw new PackUsageError(`--items: "${key}" is not <mode>:<id> (modes: ${PACK_MODES.join(', ')})`);
+    if (!remoteItems.includes(key)) throw new PackUsageError(`${key} would also be in the app bundle; add it to content/remote.json "items" first`);
+    if (!modeFile(mode as PackMode).some((i) => i.id === id)) throw new PackUsageError(`No ${mode} entry ${id} in ${MODE_FILES[mode as PackMode]}`);
+  }
+  return PackModes.parse(
+    Object.fromEntries(
+      PACK_MODES.map((m) => [m, modeFile(m).filter((i) => pageIds.has(i.pageId ?? i.colorPageId ?? '') || wanted.has(`${m}:${i.id}`))]),
+    ),
+  );
 }
 
 function missing(id: string): never {

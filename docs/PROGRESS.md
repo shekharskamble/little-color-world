@@ -2089,3 +2089,16 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 **Not yet:** the production signing key (`PUBLIC_KEY_HEX`) is still empty, so release builds never check the CDN: downloaded seasons (and picture packs) reach no one until the owner runs `npm run lcw -- pack keygen` and the key ships in a build. Built-in seasons work without it. Not tested on a real iPad yet (effect smoothness on older iPads).
 
 **Next:** the owner runs `pack keygen` before the next build; a native check of the effects on an older iPad.
+
+## 2026-12-09: Packs bring pictures to every activity
+
+**What changed:** owner request: push new pictures often, not only to Color but to the other activities too.
+- **Format:** pack.json gained `modes` (Color by Number, Dot to Dot, Magic Reveal, Puzzle, Trace entries). A pack can now carry only entries, for pages the app already has. pack.json may be up to 1 MB.
+- **Checks:** before installing, each entry passes the same check `npm test` runs on bundled ones, against its page (`src/features/content-updates/modes.ts`). A pack installs whole or not at all.
+- **Lists:** each activity's registry merges bundled and downloaded entries (`src/content/modeList.ts`); Shadow Match and Memory Pairs follow. Entries for CDN-only pictures stay out of the app bundle (`isBundledItem`, content/remote.json `items`).
+- **NEW badges:** migration 4 adds `new_item`; downloaded entries are first with NEW in all five pickers until tapped.
+- **Tool:** `pack build` carries every entry for its pages, and `--items mode:id,…` adds entries for pages the app has.
+
+**How verified:** new tests: packs with pages and entries install and are badged, an entries-only pack installs, and five kinds of bad pack are refused (missing page, a part the page lacks, a missing Color by Number picture, dots from an older page version, a reused id, an empty pack); `modeList.test.ts` checks the merged lists and that bundled ids count as taken. A trial `pack build --items numbers:number-earth,dots:dots-earth` produced a 0-page pack with both entries (removed afterwards). Typecheck, lint and all tests pass.
+
+**Not yet:** nothing reaches users until the owner creates the signing key (`pack keygen`) and it ships in a build.

@@ -43,19 +43,21 @@ One-time setup: `npm run lcw -- pack keygen` stores the private key in the login
 
 ## Formats (`src/content/schema/pack.ts`)
 - **Manifest**: `{ schemaVersion: 1, generatedAt, packs: [{ id, version, minAppVersion, path, sha256, bytes }] }`.
-- **pack.json**: `{ schemaVersion: 1, id, version, theme?, pages: [{ id, path, sha256, bytes }] }`. `theme` (a full themes.json entry) is present only when the pack brings a new theme. Page paths are relative to pack.json.
+- **pack.json**: `{ schemaVersion: 1, id, version, theme?, pages: [{ id, path, sha256, bytes }], modes? }`. `theme` (a full themes.json entry) is present only when the pack brings a new theme. Page paths are relative to pack.json. `pages` may be empty when `modes` has entries.
+- **modes** (added 2026-12-08): `{ numbers, dots, reveal, puzzle, trace }`, each a list of that activity's entries exactly as in `content/numbers.json` and the rest, pointing at a page in the pack or one the app already has. Builds from before then ignore it.
 
 ## Client (`src/features/content-updates/`)
 | Rule | Value |
 |---|---|
 | Scheme / host | `https://littlecolorworld-content.web.app/v1/` only (development builds: `http://localhost:8787/v1/`); redirects off the host are refused |
 | Paths | lowercase segments only, no `..` (zod) and resolved URLs must stay under the content root |
-| Sizes | manifest 256 KB, pack.json 256 KB, page 2 MB, pack 50 MB |
+| Sizes | manifest 256 KB, pack.json 1 MB (it holds the activity entries), page 2 MB, pack 50 MB, season 512 KB |
 | Timeout | 15 s per request |
 | Authenticity | Ed25519 signature over the manifest bytes, public key embedded (`@noble/curves`) |
 | Integrity | SHA-256 + exact size of pack.json (from the manifest) and of every page (from pack.json) (`@noble/hashes`) |
 | Validation | zod for every JSON, then `validatePage` (full geometry check) for every page; the file's page id must match |
 | Ids | a pack never reuses a theme or page id the app already has (bundled or another pack); every page's theme must exist |
+| Activity entries | each passes its activity's own check against its page (`validateNumberItem`, `validateDotsItem`, `validateRevealItem`, `validateTrace`), the same ones `npm test` runs on bundled entries; a Dot to Dot entry's Color by Number picture must exist; ids may not reuse one the app or another pack has (`modes.ts`) |
 | Compatibility | packs whose `minAppVersion` is above the app version are skipped |
 
 ## Install (`packStore.ts`, `updater.ts`)
@@ -67,6 +69,12 @@ One-time setup: `npm run lcw -- pack keygen` stores the private key in the login
 ```
 - At launch, packs are read back from disk into the registry before the catalog shows. A pack that is unreadable, or that now clashes with bundled content (an app update shipped the same pictures), is dropped; leftover staging and orphan folders are deleted.
 - Only the newest version of a pack is kept. An upgrade that drops a picture removes it; saved artwork of that picture stays in the database but its page no longer opens. Avoid dropping pictures from a published pack.
+
+## Pictures for the other activities (owner 2026-12-08)
+- **Make the entries as usual:** `lcw number pick/add`, `lcw dots add`, `lcw trace add`, or edit content/reveal.json / puzzle.json. They live in the same files as the bundled ones.
+- **New pages:** `pack build --theme` or `--pages` carries every entry for those pages automatically (their pages are CDN-only, so the app bundle already leaves their entries out).
+- **More activities for pages the app already has:** list each entry as `"<mode>:<id>"` in content/remote.json `items` (the app bundle then leaves it out), and `pack build <packId> --version 1 --items numbers:number-x,dots:dots-x`. `--items` can be added to a `--theme`/`--pages` pack too.
+- **In the app:** each activity's list merges bundled and downloaded entries (`src/content/modeList.ts`); Shadow Match and Memory Pairs follow Color by Number and Dot to Dot. Downloaded entries go first with a NEW badge until tapped (`new_item` table, keyed `<mode>:<id>`), and stay first for 14 days.
 
 ## NEW badges (`new_page` table, `newBadges.ts`)
 - A theme with pictures that arrived and that has not been opened since goes **first in the theme picker** with a NEW badge (newest arrival first). Opening the theme clears its badge.

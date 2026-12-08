@@ -61,6 +61,19 @@ export const MIGRATIONS: readonly Migration[] = [
         );
       `),
   },
+  {
+    // NEW badges for activity entries that downloaded (Color by Number, Dot to Dot, Magic Reveal, Puzzle, Trace),
+    // keyed `<mode>:<id>`; pages keep theirs in new_page.
+    version: 4,
+    up: (db) =>
+      db.execAsync(`
+        CREATE TABLE new_item (
+          item_key TEXT PRIMARY KEY NOT NULL,
+          added_at INTEGER NOT NULL,
+          seen_at INTEGER
+        );
+      `),
+  },
 ];
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1]!.version;
