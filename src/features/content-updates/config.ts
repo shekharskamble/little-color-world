@@ -27,6 +27,7 @@ export const LIMITS = {
   packIndexBytes: 256 * 1024,
   fileBytes: 2 * 1024 * 1024,
   packBytes: 50 * 1024 * 1024,
+  seasonBytes: 512 * 1024,
   timeoutMs: 15_000,
 } as const;
 

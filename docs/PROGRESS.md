@@ -2076,3 +2076,16 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 
 **How verified:** new `pickerLayout.test.ts` checks the iPad 13", 11", 10.9" (10th gen), 10.2" (9th gen) and mini. For both plain lists and theme cards: three full rows, 25–60% of a fourth, three across and never four. On the iPad Pro 13" simulator, the Halloween grid now matches Color by Number. On the iPad (10th generation) simulator (the app installed from the existing build), the theme list and the Halloween grid both show three across with the fourth row peeking. There, theme cards are flatter, so their covers look a little smaller. Typecheck, lint and the full test suite pass.
 
+## 2026-12-08: Seasonal backdrops
+
+**What changed:** owner request: make the app more joyful for festivals without sending an update for review each time (decision D14).
+- **Seasons:** a season dresses the Sunny Meadow on its days: sky and hill colours, which meadow parts stay, vector art pinned to the screen edges, a moving effect, and a drawing on the Home title. Afterwards the meadow returns by itself, offline too. Format and date rules: `src/content/schema/season.ts`.
+- **Built in:** Christmas "Snowy Meadow", Chinese New Year "Lantern Sky" and Halloween "Pumpkin Patch", drawn by `tools/seasons/draw.ts` into `content/seasons/`. The owner chose these looks from two options each; Diwali was left out; every season shows in every country.
+- **Downloads:** the signed manifest gained `seasons`. The launch check downloads, verifies and saves new or changed seasons, and deletes ones no longer listed. New command `npm run lcw -- pack season <id>`; `pack manifest` and `pack deploy` include seasons.
+- **Effects:** snow, lanterns, sparkles and bats (`src/ui/SeasonEffect.tsx`), on the full backdrop only, paused off-screen, still with Reduce Motion.
+
+**How verified:** new tests: `season.test.ts` (date windows including the Christmas year change, overlaps, built-in versus downloaded, schema refusals, every built-in drawing parsed by CanvasKit and kept inside its viewBox) and `seasons.test.ts` (download, skip when unchanged, upgrade, removal, checksum and schema refusals, too-old app, damaged saved file). On the iPad Pro 13" simulator (today, 8 December): Home and the Color list show Christmas with falling snow. With a temporary extra date window, Halloween and Chinese New Year also checked on Home; the Chinese New Year right-hand lanterns were removed after they ran into the Settings button. `pack season` was tried and its output removed. Typecheck, lint and all tests pass.
+
+**Not yet:** the production signing key (`PUBLIC_KEY_HEX`) is still empty, so release builds never check the CDN: downloaded seasons (and picture packs) reach no one until the owner runs `npm run lcw -- pack keygen` and the key ships in a build. Built-in seasons work without it. Not tested on a real iPad yet (effect smoothness on older iPads).
+
+**Next:** the owner runs `pack keygen` before the next build; a native check of the effects on an older iPad.

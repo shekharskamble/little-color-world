@@ -255,7 +255,7 @@ main(process.argv.slice(2)).then(
   (code) => process.exit(code),
   (e: unknown) => {
     if (e instanceof PackUsageError) {
-      console.error(`${e.message}\n\nUsage: npm run lcw -- pack keygen | pack build <packId> --version <n> (--theme <id> | --pages a,b) | pack manifest | pack serve`);
+      console.error(`${e.message}\n\nUsage: npm run lcw -- pack keygen | pack build <packId> --version <n> (--theme <id> | --pages a,b) | pack season <id> | pack manifest | pack serve`);
     } else if (e instanceof NumberUsageError) {
       console.error(`${e.message}\n\nUsage: npm run lcw -- number pick <pageId> | number add <file.json> | number validate | number candidates`);
     } else if (e instanceof TraceUsageError) {

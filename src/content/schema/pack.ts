@@ -24,10 +24,25 @@ export const ManifestPack = z.object({
   bytes: z.number().int().positive(),
 });
 
+/** A seasonal backdrop file (src/content/schema/season.ts). */
+export const ManifestSeason = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]{1,47}$/),
+  version: z.number().int().positive(),
+  minAppVersion: SemVer,
+  path: ContentPath,
+  sha256: Sha256,
+  bytes: z.number().int().positive(),
+});
+
 export const Manifest = z.object({
   schemaVersion: z.literal(1),
   generatedAt: z.string().min(1),
   packs: z.array(ManifestPack).max(500),
+  /**
+   * Added 2026-12-08. Builds from before then ignore it (zod drops unknown keys). A season missing here is removed from the
+   * device, so leaving one out switches it off; built-in seasons stay.
+   */
+  seasons: z.array(ManifestSeason).max(50).default([]),
 });
 
 export const PackFile = z.object({
@@ -49,5 +64,6 @@ export const PackIndex = z.object({
 
 export type ManifestPack = z.infer<typeof ManifestPack>;
 export type Manifest = z.infer<typeof Manifest>;
+export type ManifestSeason = z.infer<typeof ManifestSeason>;
 export type PackFile = z.infer<typeof PackFile>;
 export type PackIndex = z.infer<typeof PackIndex>;

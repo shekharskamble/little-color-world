@@ -205,6 +205,7 @@ CREATE TABLE preferences (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 - **Downloaded** packs: `documentDirectory/content/packs/<packId>/<version>/`, recorded in the `installed_content` table. See CONTENT_DELIVERY.md.
 - `ContentRegistry` merges both, prefers the highest installed version for *new* artwork, and resolves `(pageId, version)` exactly for existing artwork.
 - Pages are loaded lazily by id. The registry index holds only metadata and preview paths.
+- **Seasons (2026-12-08):** `src/content/seasons.ts` holds the built-in seasons merged with downloaded ones (`setDownloadedSeasons`); `useActiveSeason` (`src/ui/SeasonArt.tsx`) picks today's, re-checking at local midnight and when the app returns. See CONTENT_DELIVERY.md "Seasons".
 - **Checks and preloading (2026-11-03):** a bundled page gets only the zod schema check at runtime (27 ms for all pages in Node). The full geometry check (`validatePage`, about 1.5 s for all pages in Node and far slower on an iPad) runs at import (`lcw page validate`) and on every bundled page in `npm test`. Downloaded pages must still get the full check before they join the registry. Each page's Skia paths are built once and shared (`skiaPageFor` in `src/render/useSkiaPage.ts`), and `preloadPages` builds them all after launch in 8 ms slices: theme covers first, then each theme's pages in catalog order.
 
 ## 10. App state
@@ -249,4 +250,5 @@ Navigation depth is at most 3 taps from Home to a canvas.
 - **iPadOS 26 orientation:** `UIRequiresFullScreen` is deprecated (Apple TN3192), and iPadOS 26 can show a landscape-only app upright when the rotation lock is off, even with the Info.plist orientation keys and `ScreenOrientation.lockAsync`. The root layout covers the app with `RotateHint` whenever the window is taller than wide. The simulator (iPadOS 26.2) keeps the app landscape, so it does not reproduce this.
 - **Metro:** never start it with `CI=1`; CI mode turns off file watching, so the app keeps running the old code after edits.
 - **Gesture Handler 3 pan:** a pan with `minDistance: 0` still may not report a touch that never moves. The eraser uses the pan's raw touch callbacks (`onTouchesDown`/`onTouchesUp`), which see still taps and rubs alike.
+- **Skia Canvas and React context:** components inside a `<Canvas>` do not see React context from outside it (Skia's own renderer). Hooks such as `useIsFocused` throw there ("Couldn't find a focus context"), so call them outside the Canvas and pass values in, or give the part its own Canvas (`SeasonEffect`).
 - `react-dom` is pinned to the SDK's React version, because expo-router's optional peer otherwise resolves to a mismatched release.

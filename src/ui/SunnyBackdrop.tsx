@@ -1,9 +1,15 @@
 import { Canvas, Circle, DashPathEffect, Group, LinearGradient, Oval, Path, Rect, vec } from '@shopify/react-native-skia';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 
+import type { MeadowPart } from '@/content/schema/season';
+
+import { SeasonArtGroup, useActiveSeason } from './SeasonArt';
+import { SeasonEffect } from './SeasonEffect';
 import { scenery } from './tokens';
 
 export type Scenery = 'full' | 'sky';
+
+const ALL_PARTS: readonly MeadowPart[] = ['sun', 'clouds', 'birds', 'doodle', 'bushes', 'bugs'];
 
 /**
  * "Sunny Meadow" backdrop (docs/UX.md): warm sky, smiling sun, clouds, two soft
@@ -11,46 +17,86 @@ export type Scenery = 'full' | 'sky';
  * Kept deliberately simple. Drawn as
  * vectors so it is ours to ship, stays sharp on every iPad, and needs no
  * bundled image. `sky` drops the hills and sun for the coloring canvas.
+ *
+ * On a season's days (src/content/schema/season.ts, owner 2026-12-08) the same meadow is dressed for it: the
+ * season's sky and hill colours, only the meadow parts it keeps, its art pinned to the edges, and its moving effect
+ * (full backdrop only).
  */
 export function SunnyBackdrop({ variant = 'full' }: { variant?: Scenery }) {
   const { width: w, height: h } = useWindowDimensions();
+  const season = useActiveSeason();
   const full = variant === 'full';
   const u = Math.min(w, h) / 100; // scale unit so shapes keep their proportions
+  const keep = new Set(season ? season.keep : ALL_PARTS);
+  const art = season ? season.art.filter((a) => full || a.sky) : [];
 
   return (
-    <Canvas style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Rect x={0} y={0} width={w} height={h}>
-        <LinearGradient start={vec(0, 0)} end={vec(0, h)} colors={[scenery.skyTop, scenery.skyBottom]} />
-      </Rect>
+    <>
+      <Canvas style={StyleSheet.absoluteFill} pointerEvents="none">
+        <Rect x={0} y={0} width={w} height={h}>
+          <LinearGradient start={vec(0, 0)} end={vec(0, h)} colors={season ? season.sky : [scenery.skyTop, scenery.skyBottom]} />
+        </Rect>
 
-      <Cloud x={w * 0.84} y={h * 0.11} s={u * 1.1} />
-      <Cloud x={w * 0.15} y={h * 0.26} s={u * 0.8} />
-      {full && <Cloud x={w * 0.95} y={h * 0.52} s={u * 0.7} />}
+        {keep.has('clouds') && (
+          <>
+            <Cloud x={w * 0.84} y={h * 0.11} s={u * 1.1} />
+            <Cloud x={w * 0.15} y={h * 0.26} s={u * 0.8} />
+            {full && <Cloud x={w * 0.95} y={h * 0.52} s={u * 0.7} />}
+          </>
+        )}
 
-      {full && (
-        <>
-          <Sun x={u * 11} y={u * 12} r={u * 5.5} />
-          <Path
-            path={`M ${w * 0.76} ${h * 0.24} q ${u * 4} ${-u * 5} ${u * 7} 0 t ${u * 7} 0 t ${u * 6} ${u * 2}`}
-            style="stroke"
-            strokeWidth={u * 0.45}
-            strokeCap="round"
-            color={scenery.doodle}
-          >
-            <DashPathEffect intervals={[u * 1, u * 1]} />
-          </Path>
-          <Bird x={w * 0.25} y={h * 0.07} s={u * 1.5} />
-          <Bird x={w * 0.29} y={h * 0.11} s={u * 1} />
-          <Bird x={w * 0.725} y={h * 0.06} s={u * 1.2} />
-          <Bird x={w * 0.755} y={h * 0.1} s={u * 0.8} />
-          <Butterfly x={w * 0.028} y={h * 0.6} s={u * 1.2} wing={scenery.butterflyPurple} />
-          <Meadow w={w} h={h} u={u} />
-          <Bee x={w * 0.22} y={h - u * 15} s={u * 1.1} trail={`M ${w * 0.22 - u * 3} ${h - u * 15} q ${-u * 4} ${u * 4} ${-u * 1} ${u * 6} t ${-u * 4} ${u * 3}`} />
-          <Bee x={w * 0.78} y={h - u * 14} s={u} flip trail={`M ${w * 0.78 + u * 3} ${h - u * 14} q ${u * 4} ${u * 4} ${u * 1} ${u * 6} t ${u * 4} ${u * 3}`} />
-          <Butterfly x={w * 0.5} y={h - u * 7} s={u * 0.9} wing={scenery.butterflyPink} />
-        </>
-      )}
-    </Canvas>
+        {art.filter((a) => a.behind).map((a, i) => (
+          <SeasonArtGroup key={`b${i}`} art={a} w={w} h={h} u={u} />
+        ))}
+
+        {full && (
+          <>
+            {keep.has('sun') && <Sun x={u * 11} y={u * 12} r={u * 5.5} />}
+            {keep.has('doodle') && (
+              <Path
+                path={`M ${w * 0.76} ${h * 0.24} q ${u * 4} ${-u * 5} ${u * 7} 0 t ${u * 7} 0 t ${u * 6} ${u * 2}`}
+                style="stroke"
+                strokeWidth={u * 0.45}
+                strokeCap="round"
+                color={scenery.doodle}
+              >
+                <DashPathEffect intervals={[u * 1, u * 1]} />
+              </Path>
+            )}
+            {keep.has('birds') && (
+              <>
+                <Bird x={w * 0.25} y={h * 0.07} s={u * 1.5} />
+                <Bird x={w * 0.29} y={h * 0.11} s={u * 1} />
+                <Bird x={w * 0.725} y={h * 0.06} s={u * 1.2} />
+                <Bird x={w * 0.755} y={h * 0.1} s={u * 0.8} />
+              </>
+            )}
+            {keep.has('bugs') && <Butterfly x={w * 0.028} y={h * 0.6} s={u * 1.2} wing={scenery.butterflyPurple} />}
+            <Meadow
+              w={w}
+              h={h}
+              u={u}
+              back={season ? season.hills[0] : scenery.hillBack}
+              front={season ? season.hills[1] : scenery.hillFront}
+              line={season?.hillLine}
+              bushes={keep.has('bushes')}
+            />
+            {keep.has('bugs') && (
+              <>
+                <Bee x={w * 0.22} y={h - u * 15} s={u * 1.1} trail={`M ${w * 0.22 - u * 3} ${h - u * 15} q ${-u * 4} ${u * 4} ${-u * 1} ${u * 6} t ${-u * 4} ${u * 3}`} />
+                <Bee x={w * 0.78} y={h - u * 14} s={u} flip trail={`M ${w * 0.78 + u * 3} ${h - u * 14} q ${u * 4} ${u * 4} ${u * 1} ${u * 6} t ${u * 4} ${u * 3}`} />
+                <Butterfly x={w * 0.5} y={h - u * 7} s={u * 0.9} wing={scenery.butterflyPink} />
+              </>
+            )}
+          </>
+        )}
+
+        {art.filter((a) => !a.behind).map((a, i) => (
+          <SeasonArtGroup key={`f${i}`} art={a} w={w} h={h} u={u} />
+        ))}
+      </Canvas>
+      {full && season?.effect && <SeasonEffect effect={season.effect} w={w} h={h} u={u} />}
+    </>
   );
 }
 
@@ -92,14 +138,42 @@ function Cloud({ x, y, s }: { x: number; y: number; s: number }) {
   );
 }
 
-function Meadow({ w, h, u }: { w: number; h: number; u: number }) {
+function Meadow({
+  w,
+  h,
+  u,
+  back,
+  front,
+  line,
+  bushes,
+}: {
+  w: number;
+  h: number;
+  u: number;
+  back: string;
+  front: string;
+  line?: string;
+  bushes: boolean;
+}) {
   const base = h * 0.8;
+  const hills = [
+    { d: `M 0 ${base} Q ${w * 0.25} ${base - u * 9} ${w * 0.5} ${base - u * 2} T ${w} ${base - u * 6} V ${h} H 0 Z`, color: back },
+    { d: `M 0 ${base + u * 7} Q ${w * 0.3} ${base - u * 2} ${w * 0.62} ${base + u * 6} T ${w} ${base + u * 4} V ${h} H 0 Z`, color: front },
+  ];
   return (
     <Group>
-      <Path path={`M 0 ${base} Q ${w * 0.25} ${base - u * 9} ${w * 0.5} ${base - u * 2} T ${w} ${base - u * 6} V ${h} H 0 Z`} color={scenery.hillBack} />
-      <Path path={`M 0 ${base + u * 7} Q ${w * 0.3} ${base - u * 2} ${w * 0.62} ${base + u * 6} T ${w} ${base + u * 4} V ${h} H 0 Z`} color={scenery.hillFront} />
-      <Bush x={0} y={h} u={u * 1.2} />
-      <Bush x={w} y={h} u={u * 1.1} />
+      {hills.map((hill, i) => (
+        <Group key={i}>
+          <Path path={hill.d} color={hill.color} />
+          {line && <Path path={hill.d} style="stroke" strokeWidth={u * 0.35} strokeJoin="round" color={line} />}
+        </Group>
+      ))}
+      {bushes && (
+        <>
+          <Bush x={0} y={h} u={u * 1.2} />
+          <Bush x={w} y={h} u={u * 1.1} />
+        </>
+      )}
     </Group>
   );
 }

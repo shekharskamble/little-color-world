@@ -66,6 +66,14 @@ Layered on top of Toy Box controls. Reference: a warm yellow catalog screen with
 - **Hidden themes.** A theme with `"hidden": true` in `content/themes.json` is left out of the catalog. Its pages stay bundled and valid. Shapes is hidden (2026-10-31) until its artwork is reworked.
 - **Theme accents** (`content/themes.json`): Shapes `#2BA89C` (hidden for now, see below), Animals `#5AA9F0`, Vehicles `#F08FB0`, Dinosaurs `#7CC35A`, Unicorns `#F2A93B`, Insects `#A07FE0` (replaced Princesses), Sea Animals `#F07F5A`, Space `#5A62D6`, Food `#2BB3A3`, Christmas `#D64545` (the last three have no pages yet).
 
+## Seasons (owner 2026-12-08)
+On a season's days the Sunny Meadow is dressed for it, then goes back to the meadow by itself (`src/content/schema/season.ts`, drawn in `tools/seasons/draw.ts`). Shown everywhere, in every country. Bright and friendly only: nothing dark or scary for ages 2–5.
+- **What a season changes:** the sky and hill colours (optionally an outline on the hills), which meadow parts stay (sun, clouds, birds, doodle, bushes, bugs), art pinned to the screen's edges, one moving effect, and a small drawing on the Home title's top-right corner. Cards, buttons and layout never change.
+- **Built in:** Christmas "Snowy Meadow" (1 Dec – 2 Jan: snowy hills, a Santa hat on the sun, a snowman, pine trees with presents, falling snow, holly on the title); Chinese New Year "Lantern Sky" (three days before New Year to the Lantern Festival, dates listed to 2030: lanterns hanging top-left, a plum-blossom branch, a mandarin tree, lanterns floating up, a lantern on the title); Halloween "Pumpkin Patch" (15 Oct – 1 Nov: smiling pumpkins, friendly bats flying, a pumpkin on the title). Diwali was considered and left out (owner 2026-12-08).
+- **Placement:** keep art out of the top-right corner (music and settings buttons) and small enough at the bottom corners to sit mostly under the cards, like the meadow's bushes. Check every new season on the Home screen and a picker on the simulator.
+- **Effects** (`src/ui/SeasonEffect.tsx`): snow, lanterns, sparkles, bats. Full backdrop only (never behind the colouring canvas), running only while its screen is showing, and still with Reduce Motion on.
+- **Dates:** on the iPad's own calendar, so a season starts and ends at local midnight. Overlapping seasons: the one that started later wins.
+
 ## Color tokens
 | Token | Value | Use |
 |---|---|---|

@@ -2,6 +2,7 @@
 //   npm run lcw -- pack keygen                                   one-time: signing key into the macOS Keychain
 //   npm run lcw -- pack build <packId> --version 1 --theme <id>  a whole theme (new theme if listed in content/remote.json)
 //   npm run lcw -- pack build <packId> --version 2 --pages a,b   extra pages for existing themes
+//   npm run lcw -- pack season <id> [--min-app 1.1.0]             a seasonal backdrop from content/seasons/<id>.json
 //   npm run lcw -- pack manifest                                 writes + signs content/cdn/v1/manifest.json
 //   npm run lcw -- pack serve [--port 8787]                      serves content/cdn for development builds
 //   npm run lcw -- pack deploy                                   checks the signature, then deploys content/cdn to Firebase Hosting
@@ -16,8 +17,9 @@ import { ed25519 } from '@noble/curves/ed25519';
 import { sha256 } from '@noble/hashes/sha256';
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils';
 
-import { Manifest, PackId, PackIndex, type ManifestPack, type PackFile } from '../../src/content/schema/pack';
+import { Manifest, PackId, PackIndex, type ManifestPack, type ManifestSeason, type PackFile } from '../../src/content/schema/pack';
 import { Theme, type ColoringPage } from '../../src/content/schema/page';
+import { Season } from '../../src/content/schema/season';
 import { validatePage } from '../../src/content/schema/validatePage';
 import { PUBLIC_KEY_HEX } from '../../src/features/content-updates/config';
 
@@ -39,6 +41,8 @@ export async function packCommand(command: string | undefined, args: string[], f
       return keygen(flags.force === true);
     case 'build':
       return build(args[0], flags);
+    case 'season':
+      return season(args[0], flags);
     case 'manifest':
       return manifest();
     case 'serve':
@@ -46,7 +50,7 @@ export async function packCommand(command: string | undefined, args: string[], f
     case 'deploy':
       return deploy(flags['dry-run'] === true);
     default:
-      throw new PackUsageError('Unknown pack command (keygen | build | manifest | serve | deploy)');
+      throw new PackUsageError('Unknown pack command (keygen | build | season | manifest | serve | deploy)');
   }
 }
 
@@ -77,7 +81,13 @@ function deploy(dryRun: boolean): number {
     for (const f of index.pages) checkFingerprint(readFileSync(join(indexPath, '..', f.path), 'utf8'), f, `${p.id}/${f.path}`);
     files += 1 + index.pages.length;
   }
-  const summary = doc.packs.map((p) => `${p.id} v${p.version}`).join(', ') || 'no packs';
+  for (const e of doc.seasons) {
+    const text = readFileSync(join(V1, e.path), 'utf8');
+    checkFingerprint(text, e, e.path);
+    Season.parse(JSON.parse(text));
+    files += 1;
+  }
+  const summary = [...doc.packs, ...doc.seasons].map((p) => `${p.id} v${p.version}`).join(', ') || 'no packs';
   console.log(`Checked ${files} files (${summary}); signature matches the app's production key.`);
   if (dryRun) {
     console.log('Dry run: nothing deployed.');
@@ -176,6 +186,29 @@ function build(packId: string | undefined, flags: Flags): number {
   return 0;
 }
 
+/**
+ * Publishes a seasonal backdrop (src/content/schema/season.ts) from content/seasons/<id>.json, drawn by
+ * tools/seasons/draw.ts. Its `version` comes from the file: raise it there for every change, since published versions
+ * never change. To switch a season off early, publish it with dates that have ended, or leave it out of the next
+ * manifest (only works for seasons the app does not ship itself).
+ */
+function season(id: string | undefined, flags: Flags): number {
+  if (!id) throw new PackUsageError('Give a season id (a file in content/seasons)');
+  const source = join(ROOT, 'content/seasons', `${id}.json`);
+  if (!existsSync(source)) throw new PackUsageError(`No ${relative(ROOT, source)}`);
+  const parsed = Season.parse(JSON.parse(readFileSync(source, 'utf8')));
+  if (parsed.id !== id) throw new PackUsageError(`${relative(ROOT, source)} holds season ${parsed.id}`);
+  const minAppVersion = typeof flags['min-app'] === 'string' ? flags['min-app'] : '0.1.0';
+  const dir = join(V1, 'seasons', id, String(parsed.version));
+  if (existsSync(dir)) throw new PackUsageError(`${relative(ROOT, dir)} already exists. Raise "version" in tools/seasons/draw.ts and redraw.`);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'season.json'), JSON.stringify(parsed));
+  writeFileSync(join(dir, 'release.json'), JSON.stringify({ minAppVersion }));
+  console.log(`Built ${relative(ROOT, dir)}: "${parsed.name}", ${parsed.dates.map((d) => `${d.from}..${d.to}`).slice(0, 3).join(', ')}${parsed.dates.length > 3 ? ', …' : ''}`);
+  console.log('Next: npm run lcw -- pack manifest');
+  return 0;
+}
+
 function missing(id: string): never {
   throw new PackUsageError(`No page ${id} in content/pages`);
 }
@@ -188,9 +221,10 @@ function fingerprint(text: string): { sha256: string; bytes: number } {
 /** Lists the newest built version of every pack, then writes and signs the manifest. */
 function manifest(): number {
   const packsDir = join(V1, 'packs');
-  if (!existsSync(packsDir)) throw new PackUsageError('Nothing built yet (npm run lcw -- pack build …)');
+  const seasonsDir = join(V1, 'seasons');
+  if (!existsSync(packsDir) && !existsSync(seasonsDir)) throw new PackUsageError('Nothing built yet (npm run lcw -- pack build …)');
   const packs: ManifestPack[] = [];
-  for (const id of readdirSync(packsDir).sort()) {
+  for (const id of existsSync(packsDir) ? readdirSync(packsDir).sort() : []) {
     const versions = readdirSync(join(packsDir, id))
       .filter((v) => /^\d+$/.test(v))
       .map(Number)
@@ -203,14 +237,31 @@ function manifest(): number {
     const { minAppVersion } = JSON.parse(readFileSync(join(dir, 'release.json'), 'utf8')) as { minAppVersion: string };
     packs.push({ id, version: latest, minAppVersion, path: `packs/${id}/${latest}/pack.json`, ...fingerprint(text) });
   }
-  const doc: Manifest = Manifest.parse({ schemaVersion: 1, generatedAt: new Date().toISOString(), packs });
+  const seasons: ManifestSeason[] = [];
+  for (const id of existsSync(seasonsDir) ? readdirSync(seasonsDir).sort() : []) {
+    const latest = newestVersion(join(seasonsDir, id));
+    if (latest === undefined) continue;
+    const dir = join(seasonsDir, id, String(latest));
+    const text = readFileSync(join(dir, 'season.json'), 'utf8');
+    Season.parse(JSON.parse(text));
+    const { minAppVersion } = JSON.parse(readFileSync(join(dir, 'release.json'), 'utf8')) as { minAppVersion: string };
+    seasons.push({ id, version: latest, minAppVersion, path: `seasons/${id}/${latest}/season.json`, ...fingerprint(text) });
+  }
+  const doc: Manifest = Manifest.parse({ schemaVersion: 1, generatedAt: new Date().toISOString(), packs, seasons });
   const text = JSON.stringify(doc, null, 2);
   const signature = ed25519.sign(Buffer.from(text, 'utf8'), readSigningKey()!);
   writeFileSync(join(V1, 'manifest.json'), text);
   writeFileSync(join(V1, 'manifest.json.sig'), bytesToHex(signature));
-  console.log(`Signed ${relative(ROOT, join(V1, 'manifest.json'))}: ${packs.map((p) => `${p.id} v${p.version}`).join(', ')}`);
+  console.log(`Signed ${relative(ROOT, join(V1, 'manifest.json'))}: ${[...packs, ...seasons.map((x) => ({ ...x, id: `season ${x.id}` }))].map((p) => `${p.id} v${p.version}`).join(', ')}`);
   console.log('Upload every pack folder first and manifest.json + manifest.json.sig last (docs/CONTENT_DELIVERY.md).');
   return 0;
+}
+
+function newestVersion(dir: string): number | undefined {
+  return readdirSync(dir)
+    .filter((v) => /^\d+$/.test(v))
+    .map(Number)
+    .sort((a, b) => b - a)[0];
 }
 
 /** Development only: serves content/cdn on localhost (the app's DEV_CONTENT_BASE_URL). */

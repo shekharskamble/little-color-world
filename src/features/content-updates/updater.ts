@@ -1,10 +1,12 @@
 import { ColoringPage, Theme } from '../../content/schema/page';
 import { Manifest, PackIndex, type ManifestPack } from '../../content/schema/pack';
+import type { Season } from '../../content/schema/season';
 import { validatePage } from '../../content/schema/validatePage';
 import { listInstalledPacks, recordInstall, removeInstalledPack } from '../../persistence/contentRepository';
 import type { SqlDatabase } from '../../persistence/sql';
 import { LIMITS, type ContentSource } from './config';
 import type { PackStore } from './packStore';
+import { syncSeasons, type SeasonFiles } from './seasons';
 import { checkFile, checkIds, checkSignature, compareVersions, ContentError, contentUrl, parseJson } from './verify';
 
 /** A downloaded pack ready for the registry (same shape as registry's InstalledPack). */
@@ -23,6 +25,10 @@ export type UpdaterDeps = {
   /** The registry's view of ids already in use, leaving out `exceptPack` (the pack being upgraded). */
   existing: (exceptPack?: string) => { themeIds: ReadonlySet<string>; pageIds: ReadonlySet<string> };
   now?: () => number;
+  /** Downloaded seasonal backdrops; without it the manifest's seasons are ignored. */
+  seasonFiles?: SeasonFiles;
+  /** The seasons on the device after the check (downloaded only; built-in ones are merged by the caller). */
+  onSeasons?: (seasons: Season[]) => void;
 };
 
 export type UpdateResult = { installed: LoadedPack[]; failed: { packId: string; reason: string }[] };
@@ -77,6 +83,20 @@ export async function checkForUpdates(deps: UpdaterDeps, onInstalled: (pack: Loa
   checkSignature(manifestBytes, signature, deps.publicKeyHex);
   const manifest = Manifest.safeParse(parseJson(manifestBytes, 'manifest'));
   if (!manifest.success) throw new ContentError('Manifest does not match the schema');
+
+  // Seasons first: they are small, and a new backdrop should not wait behind a 50 MB pack.
+  if (deps.seasonFiles) {
+    try {
+      const synced = await syncSeasons(
+        { files: deps.seasonFiles, fetchBytes: deps.fetchBytes, source: deps.source, appVersion: deps.appVersion },
+        manifest.data.seasons,
+      );
+      deps.onSeasons?.(synced.seasons);
+      result.failed.push(...synced.failed.map((f) => ({ packId: `season:${f.seasonId}`, reason: f.reason })));
+    } catch (e) {
+      result.failed.push({ packId: 'seasons', reason: e instanceof Error ? e.message : String(e) });
+    }
+  }
 
   const current = new Map((await listInstalledPacks(deps.db)).map((r) => [r.packId, r]));
   const wanted = manifest.data.packs.filter(

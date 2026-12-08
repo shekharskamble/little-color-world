@@ -4,7 +4,8 @@
     "ignore": ["**/release.json", "**/README.md", "**/.*"],
     "headers": [
       { "source": "/v1/manifest.json*", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] },
-      { "source": "/v1/packs/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+      { "source": "/v1/packs/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+      { "source": "/v1/seasons/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
     ]
   }
 }

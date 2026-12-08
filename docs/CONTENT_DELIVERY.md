@@ -71,3 +71,12 @@ One-time setup: `npm run lcw -- pack keygen` stores the private key in the login
 ## NEW badges (`new_page` table, `newBadges.ts`)
 - A theme with pictures that arrived and that has not been opened since goes **first in the theme picker** with a NEW badge (newest arrival first). Opening the theme clears its badge.
 - Inside the theme, each new picture has its own NEW badge until it is opened. Pictures that arrived in the last 14 days stay at the front, so a picture does not jump away the moment a child opens it.
+
+## Seasons (owner 2026-12-08)
+Seasonal backdrops (docs/UX.md "Seasons") ride the same signed manifest as picture packs.
+- **Format:** one JSON file per season (`src/content/schema/season.ts`): id, version, name, date windows, sky and hill colours, meadow parts to keep, art (SVG path data in its own viewBox, pinned to a screen edge), an optional effect and title drawing. Data only: path data is limited to path commands and must parse; colours are `#RRGGBB`; an unknown effect fails the schema, so older apps skip seasons they cannot draw.
+- **Manifest:** `seasons: [{ id, version, minAppVersion, path, sha256, bytes }]`, each file at `seasons/<id>/<version>/season.json` (max 512 KB). Builds from before 2026-12-08 ignore the key.
+- **Client** (`seasons.ts`, `seasonFiles.ts`): during the launch check, before packs. New or changed seasons are downloaded, checked (size, SHA-256, schema, id and version) and saved as `documentDirectory/content/seasons/<id>.json`. A season the manifest no longer lists is deleted. A failed download keeps the copy already saved. At launch the saved files are read back; one that no longer parses is deleted.
+- **Built in:** Christmas, Chinese New Year and Halloween ship in the app (`content/seasons/`), so they work offline and without the CDN. A downloaded season replaces a built-in one with the same id only when its version is higher.
+- **Owner workflow:** draw or change a season in `tools/seasons/draw.ts` (raise its `version`), `npx tsx tools/seasons/draw.ts`, then `npm run lcw -- pack season <id>`, `pack manifest`, `pack deploy`. New seasons can use only the effects the installed app knows (snow, lanterns, sparkles, bats).
+- **Switching off early:** a downloaded-only season: leave it out of the manifest (delete its folder under `content/cdn/v1/seasons/` before `pack manifest`). A built-in season: publish a higher version whose dates have ended.

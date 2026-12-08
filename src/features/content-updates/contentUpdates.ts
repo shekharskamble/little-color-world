@@ -1,9 +1,12 @@
 import Constants from 'expo-constants';
 
 import { existingContent, installedPacks, setInstalledPacks } from '../../content/registry';
+import { setDownloadedSeasons } from '../../content/seasons';
 import type { SqlDatabase } from '../../persistence/sql';
 import { contentSource, LIMITS, type ContentSource } from './config';
 import { fileSystemPackStore } from './packStore';
+import { fileSystemSeasonFiles } from './seasonFiles';
+import { loadSavedSeasons } from './seasons';
 import { checkForUpdates, loadInstalledPacks, type FetchBytes, type LoadedPack } from './updater';
 import { ContentError } from './verify';
 
@@ -17,6 +20,8 @@ let started = false;
 export async function loadInstalledContent(db: SqlDatabase): Promise<void> {
   setInstalledPacks([]);
   setInstalledPacks(await loadInstalledPacks(db, fileSystemPackStore, existingContent()));
+  // Downloaded seasonal backdrops; the built-in ones need nothing loaded. A failure leaves just the built-in ones.
+  setDownloadedSeasons(await loadSavedSeasons(fileSystemSeasonFiles).catch(() => []));
 }
 
 /** Starts this launch's update check (once per launch). New packs join the catalog as each one finishes. */
@@ -35,6 +40,8 @@ export function startContentUpdateCheck(db: SqlDatabase, onInstalled?: (pack: Lo
       publicKeyHex: source.publicKeyHex,
       appVersion: Constants.expoConfig?.version ?? '0.0.0',
       existing: existingContent,
+      seasonFiles: fileSystemSeasonFiles,
+      onSeasons: setDownloadedSeasons,
     },
     (pack) => {
       setInstalledPacks([...installedPacks().filter((p) => p.id !== pack.id), pack]);
