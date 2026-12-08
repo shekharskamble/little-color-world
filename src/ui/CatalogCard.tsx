@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Icon } from './Icon';
+import { NewBadge } from './NewBadge';
 import { colors, roundedFont, shadow, tones } from './tokens';
 import { Tappable } from './Tappable';
 import { S } from '@/i18n';
@@ -56,11 +57,7 @@ export function CatalogCard({ label, hideLabel = false, bleed = false, accent, o
               </Text>
             </View>
           )}
-          {isNew && (
-            <View style={styles.newBadge}>
-              <Text style={styles.newText}>{S.badgeNew}</Text>
-            </View>
-          )}
+          {isNew && <NewBadge />}
           {done && !isNew && (
             <View style={styles.doneBadge}>
               <Icon name="check" size={30} color={colors.bgCard} strokeWidth={6} />
@@ -115,22 +112,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pillText: { fontFamily: roundedFont, fontSize: 22, fontWeight: '800', color: colors.bgCard, letterSpacing: 0.3 },
-  // Sits on the top-right corner, tilted like a sticker, so it reads as "something special" without words.
-  newBadge: {
-    position: 'absolute',
-    top: -14,
-    right: -14,
-    paddingHorizontal: 14,
-    height: 40,
-    borderRadius: 20,
-    borderWidth: 4,
-    borderColor: colors.bgCard,
-    backgroundColor: tones.pink.face,
-    alignItems: 'center',
-    justifyContent: 'center',
-    transform: [{ rotate: '8deg' }],
-    ...shadow,
-  },
   doneBadge: {
     position: 'absolute',
     top: -14,
@@ -145,5 +126,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     ...shadow,
   },
-  newText: { fontFamily: roundedFont, fontSize: 18, fontWeight: '900', color: colors.bgCard, letterSpacing: 1 },
 });

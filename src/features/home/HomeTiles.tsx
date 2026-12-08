@@ -5,6 +5,7 @@ import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { S } from '@/i18n';
 import { getDotsItem } from '@/content/dots';
 import { getNumberItem } from '@/content/numbers';
+import { getPuzzleItem } from '@/content/puzzle';
 import { getPage } from '@/content/registry';
 import { getRevealItem } from '@/content/reveal';
 import { getTrace } from '@/content/traces';
@@ -19,6 +20,9 @@ import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
 import { PageThumbnail } from '@/render/PageThumbnail';
 import { roundedFont } from '@/ui/tokens';
 import { Tappable } from '@/ui/Tappable';
+import type { PackMode } from '@/content/schema/pack';
+import { useNewBadges } from '@/features/content-updates/newBadges';
+import { NewBadge } from '@/ui/NewBadge';
 
 /** The pictures the tiles peek at. */
 const COLOR_PEEK = 'number-unicorn-wings';
@@ -67,6 +71,13 @@ const SIDE = 64;
  * original 320 points.
  */
 export function HomeTiles() {
+  // NEW on a tile while it holds a downloaded picture nobody has opened yet (owner 2026-12-09); it goes once all of
+  // them have been opened. Shadow Match and Memory Pairs have no list to open, so they never show it.
+  // Only pictures the app still has count, so a leftover row from a removed pack can never leave NEW on for good.
+  const badges = useNewBadges();
+  const fresh = (mode: PackMode) =>
+    [...badges.items].some((key) => key.startsWith(`${mode}:`) && ITEM_EXISTS[mode](key.slice(mode.length + 1)));
+  const freshPages = [...badges.pages].some((id) => getPage(id) !== null);
   const color = colorPeek();
   const trace = tracePeek();
   const number = numberPeek();
@@ -80,15 +91,15 @@ export function HomeTiles() {
   return (
     <View style={styles.rows}>
       <View style={styles.row}>
-        <Tile label={S.home.color} pastel="pink" width={tile} onPress={() => router.push('/themes')}>
+        <Tile label={S.home.color} pastel="pink" width={tile} isNew={freshPages} onPress={() => router.push('/themes')}>
           {color && <PageThumbnail page={color.page} fills={color.fills} fit="content" style={styles.peek} />}
         </Tile>
-        <Tile label={S.home.trace} pastel="blue" width={tile} onPress={() => router.push('/trace')}>
+        <Tile label={S.home.trace} pastel="blue" width={tile} isNew={fresh('trace')} onPress={() => router.push('/trace')}>
           {trace && (
             <PageThumbnail page={trace.page} fit="content" overlay={<TraceInk item={trace.item} state={trace.state} dots />} style={styles.peek} />
           )}
         </Tile>
-        <Tile label={S.home.numbers} pastel="lilac" width={tile} onPress={() => router.push('/numbers')}>
+        <Tile label={S.home.numbers} pastel="lilac" width={tile} isNew={fresh('numbers')} onPress={() => router.push('/numbers')}>
           {number && (
             <PageThumbnail
               page={number.page}
@@ -99,7 +110,7 @@ export function HomeTiles() {
             />
           )}
         </Tile>
-        <Tile label={S.home.reveal} pastel="mint" width={tile} onPress={() => router.push('/reveal')}>
+        <Tile label={S.home.reveal} pastel="mint" width={tile} isNew={fresh('reveal')} onPress={() => router.push('/reveal')}>
           {reveal && (
             <PageThumbnail
               page={reveal.page}
@@ -112,13 +123,13 @@ export function HomeTiles() {
         </Tile>
       </View>
       <View style={styles.row}>
-        <Tile label={S.home.dots} pastel="peach" width={tile} onPress={() => router.push('/dots')}>
+        <Tile label={S.home.dots} pastel="peach" width={tile} isNew={fresh('dots')} onPress={() => router.push('/dots')}>
           {dots && <DotsThumbnail dots={dots.dots} page={dots.page} joined={DOTS_PEEK_JOINED} style={styles.peek} />}
         </Tile>
         <Tile label={S.home.shadow} pastel="aqua" width={tile} onPress={() => router.push('/shadow')}>
           <ShadowPeek />
         </Tile>
-        <Tile label={S.home.puzzle} pastel="lemon" width={tile} onPress={() => router.push('/puzzle')}>
+        <Tile label={S.home.puzzle} pastel="lemon" width={tile} isNew={fresh('puzzle')} onPress={() => router.push('/puzzle')}>
           <PuzzlePeek />
         </Tile>
         <Tile label={S.home.pairs} pastel="lime" width={tile} onPress={() => router.push('/pairs')}>
@@ -128,6 +139,14 @@ export function HomeTiles() {
     </View>
   );
 }
+
+const ITEM_EXISTS: Record<PackMode, (id: string) => boolean> = {
+  numbers: (id) => getNumberItem(id) !== undefined,
+  dots: (id) => getDotsItem(id) !== undefined,
+  reveal: (id) => getRevealItem(id) !== undefined,
+  puzzle: (id) => getPuzzleItem(id) !== undefined,
+  trace: (id) => getTrace(id) !== undefined,
+};
 
 function colorPeek() {
   const item = getNumberItem(COLOR_PEEK);
@@ -168,18 +187,19 @@ function dotsPeek() {
   return item && page ? { page, dots: item.dots.map(([x, y]) => ({ x, y })) } : null;
 }
 
-type TileProps = { label: string; pastel: keyof typeof PASTELS; width: number; onPress: () => void; children: ReactNode };
+type TileProps = { label: string; pastel: keyof typeof PASTELS; width: number; onPress: () => void; children: ReactNode; isNew?: boolean };
 
-function Tile({ label, pastel, width, onPress, children }: TileProps) {
+function Tile({ label, pastel, width, onPress, children, isNew = false }: TileProps) {
   const p = PASTELS[pastel];
   return (
-    <Tappable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
+    <Tappable accessibilityRole="button" accessibilityLabel={isNew ? S.say.isNew(label) : label} onPress={onPress}>
       {({ pressed }) => (
         <View style={[styles.tile, { width, backgroundColor: p.face, borderColor: p.edge, transform: [{ scale: pressed ? 0.96 : 1 }] }]}>
           <View style={[styles.picture, { height: width * PICTURE }]}>{children}</View>
           <Text style={[styles.label, { color: p.text, fontSize: 29 * (width / TILE) }]} numberOfLines={1} adjustsFontSizeToFit>
             {label}
           </Text>
+          {isNew && <NewBadge />}
         </View>
       )}
     </Tappable>

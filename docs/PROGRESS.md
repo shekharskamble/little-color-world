@@ -2102,3 +2102,12 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 **How verified:** new tests: packs with pages and entries install and are badged, an entries-only pack installs, and five kinds of bad pack are refused (missing page, a part the page lacks, a missing Color by Number picture, dots from an older page version, a reused id, an empty pack); `modeList.test.ts` checks the merged lists and that bundled ids count as taken. A trial `pack build --items numbers:number-earth,dots:dots-earth` produced a 0-page pack with both entries (removed afterwards). Typecheck, lint and all tests pass.
 
 **Not yet:** nothing reaches users until the owner creates the signing key (`pack keygen`) and it ships in a build.
+
+## 2026-12-09: NEW badges on Home and until every new picture is opened
+
+**What changed:** owner request.
+- **Home tiles** (Color, Trace, Color by Number, Magic Reveal, Dot to Dot, Puzzle) show the NEW sticker while they hold a downloaded picture nobody has opened, and lose it once all have been. Only pictures the app still has count.
+- **Themes** in the Color list keep NEW, and their place at the front, until every new picture in them has been opened, not just until the theme opens.
+- The sticker is one shared component, `src/ui/NewBadge.tsx`.
+
+**How verified:** `contentRepository.test.ts` now checks that opening a theme leaves its badge and that it goes when the last new picture opens. On the iPad Pro 13" simulator, with test rows in the app's database marking Earth new in Color, Color by Number and Dot to Dot: the three Home tiles showed NEW and Earth went first with NEW in Color by Number; after Earth was marked opened, Color and Color by Number lost the badge and Dot to Dot kept it. That simulator also had 28 leftover rows from a removed test pack, which led to the "only pictures the app still has" rule. Test rows removed afterwards. Typecheck, lint and all tests pass.

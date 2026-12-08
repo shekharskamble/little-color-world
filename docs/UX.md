@@ -66,6 +66,12 @@ Layered on top of Toy Box controls. Reference: a warm yellow catalog screen with
 - **Hidden themes.** A theme with `"hidden": true` in `content/themes.json` is left out of the catalog. Its pages stay bundled and valid. Shapes is hidden (2026-10-31) until its artwork is reworked.
 - **Theme accents** (`content/themes.json`): Shapes `#2BA89C` (hidden for now, see below), Animals `#5AA9F0`, Vehicles `#F08FB0`, Dinosaurs `#7CC35A`, Unicorns `#F2A93B`, Insects `#A07FE0` (replaced Princesses), Sea Animals `#F07F5A`, Space `#5A62D6`, Food `#2BB3A3`, Christmas `#D64545` (the last three have no pages yet).
 
+## NEW badges (owner 2026-12-09)
+Downloaded pictures are easy to find and the badge goes away by itself once they have been tried.
+- **Picture cards:** a downloaded picture goes first in its list (a theme's pages, or Color by Number, Dot to Dot, Magic Reveal, Puzzle, Trace) with the pink NEW sticker (`src/ui/NewBadge.tsx`) until it is tapped, and stays at the front for 14 days.
+- **Themes:** a theme with new pictures goes first in the Color list with NEW until **every** new picture in it has been opened (until 2026-12-09 it cleared when the theme opened).
+- **Home tiles:** Color, Trace, Color by Number, Magic Reveal, Dot to Dot and Puzzle show NEW while they hold a new picture nobody has opened, and lose it once all have been. Shadow Match and Memory Pairs have no list, so never show it. Only pictures the app still has count, so a removed pack cannot leave a badge on.
+
 ## Seasons (owner 2026-12-08)
 On a season's days the Sunny Meadow is dressed for it, then goes back to the meadow by itself (`src/content/schema/season.ts`, drawn in `tools/seasons/draw.ts`). Shown everywhere, in every country. Bright and friendly only: nothing dark or scary for ages 2–5.
 - **What a season changes:** the sky and hill colours (optionally an outline on the hills), which meadow parts stay (sun, clouds, birds, doodle, bushes, bugs), art pinned to the screen's edges, one moving effect, and a small drawing above the Home title's last letter (its bottom dips 22 pt into the title's box, so a tall drawing like a hanging lantern rises above the title instead of hanging beside the "d", owner 2026-12-08). Cards, buttons and layout never change.

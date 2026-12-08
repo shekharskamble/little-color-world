@@ -24,16 +24,20 @@ describe('contentRepository', () => {
     expect([...b.pages].sort()).toEqual(['flower-01', 'flower-02']);
   });
 
-  it('clears the theme badge when the theme opens, and each picture badge when it opens', async () => {
+  it('clears each picture badge when it opens, and the theme badge once all its new pictures have opened', async () => {
     const db = await freshDb();
     await recordInstall(db, { packId: 'flowers', version: 1, path: 'p', pages: flowers, previousPageIds: [] }, 1000);
     await markThemeSeen(db, 'flowers', 1500);
     let b = await loadNewBadges(db, 2000);
-    expect(b.themes.size).toBe(0);
+    expect(b.themes.size).toBe(1); // opening the theme alone does not clear it
     expect(b.pages.size).toBe(2);
     await markPageSeen(db, 'flower-01', 1600);
     b = await loadNewBadges(db, 2000);
     expect([...b.pages]).toEqual(['flower-02']);
+    expect(b.themes.size).toBe(1);
+    await markPageSeen(db, 'flower-02', 1700);
+    expect((await loadNewBadges(db, 2000)).themes.size).toBe(0);
+    b = await loadNewBadges(db, 2000);
     // A seen picture keeps its place at the front for a while, then falls back into order.
     expect(b.recent.has('flower-01')).toBe(true);
     expect((await loadNewBadges(db, 1000 + RECENT_MS + 1)).recent.has('flower-01')).toBe(false);

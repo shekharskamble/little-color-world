@@ -77,7 +77,7 @@ One-time setup: `npm run lcw -- pack keygen` stores the private key in the login
 - **In the app:** each activity's list merges bundled and downloaded entries (`src/content/modeList.ts`); Shadow Match and Memory Pairs follow Color by Number and Dot to Dot. Downloaded entries go first with a NEW badge until tapped (`new_item` table, keyed `<mode>:<id>`), and stay first for 14 days.
 
 ## NEW badges (`new_page` table, `newBadges.ts`)
-- A theme with pictures that arrived and that has not been opened since goes **first in the theme picker** with a NEW badge (newest arrival first). Opening the theme clears its badge.
+- A theme with new pictures goes **first in the theme picker** with a NEW badge (newest arrival first) until every new picture in it has been opened (owner 2026-12-09; it used to clear when the theme opened). The Home tiles show NEW too (docs/UX.md "NEW badges").
 - Inside the theme, each new picture has its own NEW badge until it is opened. Pictures that arrived in the last 14 days stay at the front, so a picture does not jump away the moment a child opens it.
 
 ## Seasons (owner 2026-12-08)

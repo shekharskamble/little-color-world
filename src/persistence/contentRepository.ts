@@ -79,15 +79,17 @@ export async function removeInstalledPack(db: SqlDatabase, packId: string, pageI
 }
 
 export async function loadNewBadges(db: SqlDatabase, now = Date.now()): Promise<NewBadges> {
-  const rows = await db.getAllAsync<{ page_id: string; theme_id: string; added_at: number; theme_seen_at: number | null; page_seen_at: number | null }>(
-    'SELECT page_id, theme_id, added_at, theme_seen_at, page_seen_at FROM new_page WHERE theme_seen_at IS NULL OR page_seen_at IS NULL OR added_at > ?',
+  const rows = await db.getAllAsync<{ page_id: string; theme_id: string; added_at: number; page_seen_at: number | null }>(
+    'SELECT page_id, theme_id, added_at, page_seen_at FROM new_page WHERE page_seen_at IS NULL OR added_at > ?',
     now - RECENT_MS,
   );
   const themes = new Map<string, number>();
   const pages = new Set<string>();
   const recent = new Map<string, number>();
   for (const r of rows) {
-    if (r.theme_seen_at === null) themes.set(r.theme_id, Math.max(themes.get(r.theme_id) ?? 0, r.added_at));
+    // A theme stays NEW (and first) until every new picture in it has been opened (owner 2026-12-09), not just
+    // until the theme is opened.
+    if (r.page_seen_at === null) themes.set(r.theme_id, Math.max(themes.get(r.theme_id) ?? 0, r.added_at));
     if (r.page_seen_at === null) pages.add(r.page_id);
     if (r.page_seen_at === null || r.added_at > now - RECENT_MS) recent.set(r.page_id, r.added_at);
   }
