@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T14:03:05.895Z",
+  "packs": [
+    {
+      "id": "more-activities",
+      "version": 1,
+      "minAppVersion": "0.1.0",
+      "path": "packs/more-activities/1/pack.json",
+      "sha256": "1b73aedeee9bbbe8c2b8553965892cd42a77486474c00c2454e00fbc1a3af1eb",
+      "bytes": 21854
+    }
+  ],
+  "seasons": []
+}

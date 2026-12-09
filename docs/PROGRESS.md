@@ -2123,3 +2123,11 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 **How verified:** `pack manifest --dev` + `pack serve`, then a fresh launch of the development build on the iPad Pro 13" simulator: "Content check: 1 installed", no failures. Home showed NEW on Trace, Color by Number, Magic Reveal, Dot to Dot and Puzzle; each list opened with its new pictures first, each with NEW. Wizard Frog (Color by Number) and Crab (Dot to Dot) opened and played. Typecheck, lint and all tests pass. The test-signed manifest was not committed.
 
 **Next:** the owner runs `pack keygen`; then the same pack goes to the real CDN (to testers first once the tester list is built).
+
+## 2026-12-09: Production signing key; first pack on the real CDN
+
+**What changed:** the owner created the production signing key (`pack keygen`, in their login Keychain). Its public half is now `PUBLIC_KEY_HEX`, so builds from this one on check the CDN at launch. Build number 3 (`app.json` `ios.buildNumber`, Xcode `CURRENT_PROJECT_VERSION`) for the TestFlight build. `more-activities` v1 signed into the production manifest and deployed to Firebase Hosting.
+
+**How verified:** `pack deploy --dry-run`: 3 files checked, signature matches the app's production key; then `pack deploy`. Still to check: the TestFlight build downloads it (owner).
+
+**Note:** the build in App Store review has no key, so it never reads the CDN; only build 3 onwards does.

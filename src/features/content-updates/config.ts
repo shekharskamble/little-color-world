@@ -18,7 +18,7 @@ export const CONTENT_BASE_URL = `https://${CONTENT_HOST}/v1/`;
 /** Development builds read `npm run lcw -- pack serve` on this Mac instead (plain HTTP, localhost only). */
 export const DEV_CONTENT_BASE_URL = 'http://localhost:8787/v1/';
 
-export const PUBLIC_KEY_HEX = '';
+export const PUBLIC_KEY_HEX = '01dbb4c95a3b3f7da0f72028d6474ea669d47a4eca91e40f4d917e47c5ae712e';
 export const DEV_PUBLIC_KEY_HEX = '4b2b7fa139199673c665c31497f210482a5cfb7b1fb5e3e6dc1129299833c645';
 
 export const LIMITS = {

@@ -118,7 +118,6 @@ function keygen(force: boolean): number {
   return 0;
 }
 
-/** `LCW_SIGNING_KEY` (hex) overrides the Keychain, e.g. for tests. */
 /**
  * The throwaway key for testing on the simulator (`pack manifest --dev`, then `pack serve`). Its public half is
  * DEV_PUBLIC_KEY_HEX, which only development builds trust, and only for localhost. `pack deploy` refuses a manifest
@@ -130,6 +129,7 @@ function readDevKey(): Uint8Array {
   return hexToBytes(readFileSync(file, 'utf8').trim());
 }
 
+/** `LCW_SIGNING_KEY` (hex) overrides the Keychain, e.g. for tests. */
 function readSigningKey(required = true): Uint8Array | null {
   const fromEnv = process.env.LCW_SIGNING_KEY;
   if (fromEnv) return hexToBytes(fromEnv);
