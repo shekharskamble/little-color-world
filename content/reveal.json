@@ -1197,5 +1197,80 @@
    "small-2": "#4CC9F0",
    "small-3": "#4CC9F0"
   }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-christmas-11",
+  "version": 1,
+  "order": 55,
+  "pageId": "christmas-11",
+  "fills": {
+   "part-4": "#E8453C",
+   "part-5": "#E8453C",
+   "part-6": "#A0643C",
+   "small-4": "#E8453C",
+   "part-1": "#3DBE6B",
+   "part-2": "#3DBE6B",
+   "part-3": "#FFC93C",
+   "part-7": "#E8453C",
+   "small-1": "#E8453C",
+   "part-8": "#4CC9F0",
+   "small-2": "#4CC9F0",
+   "small-3": "#FFC93C",
+   "background": "#FFF1C9"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-unicorn-01",
+  "version": 1,
+  "order": 56,
+  "pageId": "unicorn-01",
+  "fills": {
+   "part-11": "#FFC93C",
+   "part-12": "#FFC93C",
+   "small-1": "#FFC93C",
+   "small-3": "#FFC93C",
+   "small-2": "#FFC93C",
+   "small-4": "#FFC93C",
+   "small-5": "#FFC93C",
+   "small-6": "#FFC93C",
+   "small-7": "#8A5CE6",
+   "small-8": "#FF6FB1",
+   "part-1": "#FFB3D1",
+   "part-9": "#FFB3D1",
+   "part-10": "#FFB3D1",
+   "part-5": "#8A5CE6",
+   "part-6": "#8A5CE6",
+   "part-8": "#8A5CE6",
+   "part-4": "#8A5CE6",
+   "part-2": "#4CC9F0",
+   "part-7": "#4CC9F0",
+   "part-3": "#FFC93C",
+   "background": "#CFE8FF"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "reveal-orbit-rocket",
+  "version": 1,
+  "order": 57,
+  "pageId": "orbit-rocket",
+  "fills": {
+   "part-8": "#E8453C",
+   "small-1": "#B0BEC5",
+   "small-2": "#B0BEC5",
+   "small-3": "#B0BEC5",
+   "small-4": "#B0BEC5",
+   "small-5": "#B0BEC5",
+   "part-1": "#4CC9F0",
+   "part-4": "#E8453C",
+   "part-5": "#E8453C",
+   "part-6": "#E8453C",
+   "part-3": "#FFC93C",
+   "part-7": "#FFC93C",
+   "part-2": "#FF8A1F",
+   "background": "#C7B8F5"
+  }
  }
 ]

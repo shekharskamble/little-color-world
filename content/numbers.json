@@ -5110,5 +5110,154 @@
         51
       ]
     }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-bloom-tulip",
+    "version": 1,
+    "order": 77,
+    "pageId": "bloom-tulip",
+    "palette": [
+      "#FFF1C9",
+      "#3DBE6B",
+      "#E8453C",
+      "#FF6FB1"
+    ],
+    "parts": {
+      "background": 1,
+      "part-1": 2,
+      "part-2": 2,
+      "part-3": 3,
+      "part-4": 3,
+      "part-5": 3,
+      "part-7": 4,
+      "part-8": 4,
+      "part-9": 4,
+      "part-10": 4
+    },
+    "preset": {
+      "part-6": "#3DBE6B",
+      "small-1": "#E8453C",
+      "small-2": "#E8453C",
+      "small-3": "#E8453C",
+      "small-4": "#E8453C"
+    },
+    "labels": {
+      "background": [
+        181.3,
+        589.3,
+        178.7
+      ],
+      "part-1": [
+        636.6,
+        504.9,
+        34.6
+      ],
+      "part-2": [
+        384.3,
+        498.9,
+        33.3
+      ],
+      "part-3": [
+        507.9,
+        272,
+        75.2
+      ],
+      "part-4": [
+        631.8,
+        229.4,
+        22.4
+      ],
+      "part-5": [
+        385.2,
+        224.5,
+        22.8
+      ],
+      "part-7": [
+        499.1,
+        82.6,
+        27.5
+      ],
+      "part-8": [
+        572,
+        161.1,
+        23.5
+      ],
+      "part-9": [
+        441.6,
+        160.5,
+        24.3
+      ],
+      "part-10": [
+        523.6,
+        138.8,
+        20
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "number-halloween-25",
+    "version": 1,
+    "order": 78,
+    "pageId": "halloween-25",
+    "palette": [
+      "#C7B8F5",
+      "#3DBE6B",
+      "#A8E06A",
+      "#8A5CE6",
+      "#FFC93C"
+    ],
+    "parts": {
+      "background": 1,
+      "part-1": 2,
+      "part-2": 3,
+      "part-3": 4,
+      "part-5": 2,
+      "part-6": 2,
+      "part-7": 5
+    },
+    "preset": {
+      "part-4": "#8A5CE6",
+      "part-8": "#FFC93C",
+      "part-9": "#3B6FD8"
+    },
+    "labels": {
+      "background": [
+        845.3,
+        178.7,
+        176.3
+      ],
+      "part-1": [
+        620.3,
+        422.6,
+        77.8
+      ],
+      "part-2": [
+        474.5,
+        616.2,
+        60.7
+      ],
+      "part-3": [
+        556.5,
+        141.5,
+        44.6
+      ],
+      "part-5": [
+        655.1,
+        530.5,
+        24.5
+      ],
+      "part-6": [
+        414.1,
+        530.1,
+        22.4
+      ],
+      "part-7": [
+        322.7,
+        494.2,
+        23.1
+      ]
+    }
   }
 ]

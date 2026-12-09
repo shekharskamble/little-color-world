@@ -19,7 +19,7 @@ export const CONTENT_BASE_URL = `https://${CONTENT_HOST}/v1/`;
 export const DEV_CONTENT_BASE_URL = 'http://localhost:8787/v1/';
 
 export const PUBLIC_KEY_HEX = '';
-export const DEV_PUBLIC_KEY_HEX = '550430a14f0ba8c7d425d6cf04c787ba0507acf65d5a3bb55ca1be8f370b8521';
+export const DEV_PUBLIC_KEY_HEX = '4b2b7fa139199673c665c31497f210482a5cfb7b1fb5e3e6dc1129299833c645';
 
 export const LIMITS = {
   manifestBytes: 256 * 1024,

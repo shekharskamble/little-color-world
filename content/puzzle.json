@@ -940,5 +940,74 @@
    "part-7": "#FFC93C",
    "part-8": "#FFF1C9"
   }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-halloween-29",
+  "version": 1,
+  "order": 34,
+  "pageId": "halloween-29",
+  "fills": {
+   "part-5": "#3DBE6B",
+   "part-1": "#FF8A1F",
+   "part-2": "#FFB3D1",
+   "part-3": "#FFB3D1",
+   "part-4": "#FF6FB1",
+   "background": "#C7B8F5"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-animal-04",
+  "version": 1,
+  "order": 35,
+  "pageId": "animal-04",
+  "fills": {
+   "part-12": "#FF8A1F",
+   "part-15": "#FF8A1F",
+   "part-16": "#FF8A1F",
+   "part-17": "#FF8A1F",
+   "small-1": "#A0643C",
+   "small-2": "#A0643C",
+   "part-1": "#FF8A1F",
+   "part-2": "#FF8A1F",
+   "part-11": "#FF8A1F",
+   "part-3": "#E2B07A",
+   "part-5": "#E2B07A",
+   "part-6": "#E2B07A",
+   "part-4": "#FFB3D1",
+   "part-9": "#FFB3D1",
+   "part-10": "#FFB3D1",
+   "part-7": "#FFF1C9",
+   "part-8": "#FFF1C9",
+   "part-13": "#9EA7B0",
+   "part-14": "#9EA7B0",
+   "background": "#CFF5E7"
+  }
+ },
+ {
+  "schemaVersion": 1,
+  "id": "puzzle-dino-18",
+  "version": 1,
+  "order": 36,
+  "pageId": "dino-18",
+  "fills": {
+   "part-12": "#FF8A1F",
+   "small-1": "#E8453C",
+   "small-2": "#E8453C",
+   "small-3": "#2A2733",
+   "part-1": "#FF8A1F",
+   "part-10": "#FFC93C",
+   "part-6": "#FFC93C",
+   "part-5": "#FFC93C",
+   "part-2": "#FFC93C",
+   "part-7": "#FFC93C",
+   "part-9": "#FF6FB1",
+   "part-11": "#FF6FB1",
+   "part-4": "#FF6FB1",
+   "part-8": "#FF6FB1",
+   "part-3": "#FFF1C9",
+   "background": "#CFE8FF"
+  }
  }
 ]

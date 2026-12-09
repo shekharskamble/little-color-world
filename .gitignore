@@ -46,3 +46,6 @@ art/previews/
 # Firebase Hosting deploy cache
 .firebase/
 art/number-picker/
+
+# Throwaway key that signs test manifests for development builds (localhost only)
+.lcw-dev-signing-key

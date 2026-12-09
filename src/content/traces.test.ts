@@ -1,3 +1,4 @@
+import remoteJson from '../../content/remote.json';
 import traceJson from '../../content/trace.json';
 import { flattenPath } from '../engine/geometry/path';
 import { isTraceDone, START, traceMove } from '../engine/tracing/trace';
@@ -8,7 +9,9 @@ import { allTraces } from './traces';
 
 describe('bundled trace items', () => {
   it('all pass the schema check', () => {
-    expect(allTraces()).toHaveLength((traceJson as unknown[]).length);
+    // Download-only entries (content/remote.json "items") are left out of the app; modeList.test.ts checks those.
+    const bundled = (traceJson as { id: string }[]).filter((i) => !remoteJson.items.includes(`trace:${i.id}`));
+    expect(allTraces()).toHaveLength(bundled.length);
   });
 
   it.each(allTraces().map((i) => [i.id, i] as const))('%s lies on its coloring page', (_id, item) => {

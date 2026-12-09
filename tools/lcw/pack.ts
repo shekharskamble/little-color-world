@@ -7,6 +7,7 @@
 //     (each listed in content/remote.json "items" so the app bundle leaves it out); combines with --theme/--pages
 //   npm run lcw -- pack season <id> [--min-app 1.1.0]             a seasonal backdrop from content/seasons/<id>.json
 //   npm run lcw -- pack manifest                                 writes + signs content/cdn/v1/manifest.json
+//   npm run lcw -- pack manifest --dev                           signs with the throwaway test key (.lcw-dev-signing-key) for `pack serve`
 //   npm run lcw -- pack serve [--port 8787]                      serves content/cdn for development builds
 //   npm run lcw -- pack deploy                                   checks the signature, then deploys content/cdn to Firebase Hosting
 // Built files go to content/cdn/v1/ (committed) and are never overwritten: a change is a new version.
@@ -48,7 +49,7 @@ export async function packCommand(command: string | undefined, args: string[], f
     case 'season':
       return season(args[0], flags);
     case 'manifest':
-      return manifest();
+      return manifest(flags.dev === true);
     case 'serve':
       return serve(Number(typeof flags.port === 'string' ? flags.port : 8787));
     case 'deploy':
@@ -118,6 +119,17 @@ function keygen(force: boolean): number {
 }
 
 /** `LCW_SIGNING_KEY` (hex) overrides the Keychain, e.g. for tests. */
+/**
+ * The throwaway key for testing on the simulator (`pack manifest --dev`, then `pack serve`). Its public half is
+ * DEV_PUBLIC_KEY_HEX, which only development builds trust, and only for localhost. `pack deploy` refuses a manifest
+ * signed with it. Kept out of git; a new one can be made at any time (then update DEV_PUBLIC_KEY_HEX).
+ */
+function readDevKey(): Uint8Array {
+  const file = join(ROOT, '.lcw-dev-signing-key');
+  if (!existsSync(file)) throw new PackUsageError('No .lcw-dev-signing-key (docs/CONTENT_DELIVERY.md "Testing on the simulator")');
+  return hexToBytes(readFileSync(file, 'utf8').trim());
+}
+
 function readSigningKey(required = true): Uint8Array | null {
   const fromEnv = process.env.LCW_SIGNING_KEY;
   if (fromEnv) return hexToBytes(fromEnv);
@@ -280,7 +292,7 @@ function fingerprint(text: string): { sha256: string; bytes: number } {
 }
 
 /** Lists the newest built version of every pack, then writes and signs the manifest. */
-function manifest(): number {
+function manifest(dev = false): number {
   const packsDir = join(V1, 'packs');
   const seasonsDir = join(V1, 'seasons');
   if (!existsSync(packsDir) && !existsSync(seasonsDir)) throw new PackUsageError('Nothing built yet (npm run lcw -- pack build …)');
@@ -310,7 +322,7 @@ function manifest(): number {
   }
   const doc: Manifest = Manifest.parse({ schemaVersion: 1, generatedAt: new Date().toISOString(), packs, seasons });
   const text = JSON.stringify(doc, null, 2);
-  const signature = ed25519.sign(Buffer.from(text, 'utf8'), readSigningKey()!);
+  const signature = ed25519.sign(Buffer.from(text, 'utf8'), dev ? readDevKey() : readSigningKey()!);
   writeFileSync(join(V1, 'manifest.json'), text);
   writeFileSync(join(V1, 'manifest.json.sig'), bytesToHex(signature));
   console.log(`Signed ${relative(ROOT, join(V1, 'manifest.json'))}: ${[...packs, ...seasons.map((x) => ({ ...x, id: `season ${x.id}` }))].map((p) => `${p.id} v${p.version}`).join(', ')}`);

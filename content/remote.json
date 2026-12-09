@@ -1,5 +1,20 @@
 {
   "themes": [],
   "pages": [],
-  "items": []
+  "items": [
+    "numbers:number-bloom-tulip",
+    "numbers:number-halloween-25",
+    "dots:dots-crab",
+    "dots:dots-sailboat",
+    "dots:dots-pterodactyl",
+    "reveal:reveal-christmas-11",
+    "reveal:reveal-unicorn-01",
+    "reveal:reveal-orbit-rocket",
+    "puzzle:puzzle-halloween-29",
+    "puzzle:puzzle-animal-04",
+    "puzzle:puzzle-dino-18",
+    "trace:trace-picture-music-maracas",
+    "trace:trace-picture-orbit-earth",
+    "trace:trace-picture-animal-17"
+  ]
 }

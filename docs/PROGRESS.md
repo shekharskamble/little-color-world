@@ -2111,3 +2111,15 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 - The sticker is one shared component, `src/ui/NewBadge.tsx`.
 
 **How verified:** `contentRepository.test.ts` now checks that opening a theme leaves its badge and that it goes when the last new picture opens. On the iPad Pro 13" simulator, with test rows in the app's database marking Earth new in Color, Color by Number and Dot to Dot: the three Home tiles showed NEW and Earth went first with NEW in Color by Number; after Earth was marked opened, Color and Color by Number lost the badge and Dot to Dot kept it. That simulator also had 28 leftover rows from a removed test pack, which led to the "only pictures the app still has" rule. Test rows removed afterwards. Typecheck, lint and all tests pass.
+
+## 2026-12-09: First CDN trial: 14 new activity pictures, end to end on the simulator
+
+**What changed:** owner request: test the CDN with new pictures in the activities besides Color.
+- **New entries (download-only, listed in content/remote.json `items`):** Color by Number: Tulip (bloom-tulip), Wizard Frog (halloween-25), coloured with their Magic Reveal colours. Dot to Dot: Crab, Sailboat, Pterodactyl (`lcw dots add`). Magic Reveal: christmas-11, unicorn-01, orbit-rocket. Puzzle: halloween-29, animal-04, dino-18 (both with their Color by Number colours). Trace: maracas, Earth, animal-17 (`lcw trace add`).
+- **Pack:** `more-activities` v1 (0 pages, 14 entries) in content/cdn/v1/packs, ready to publish once the production key exists.
+- **Test key:** the old development signing key's private half was lost; a new throwaway pair was made (`.lcw-dev-signing-key`, git-ignored; `DEV_PUBLIC_KEY_HEX` updated). New `pack manifest --dev` signs with it.
+- **Test:** `modeList.test.ts` now checks every download-only entry against its page, since the per-activity tests only see bundled ones.
+
+**How verified:** `pack manifest --dev` + `pack serve`, then a fresh launch of the development build on the iPad Pro 13" simulator: "Content check: 1 installed", no failures. Home showed NEW on Trace, Color by Number, Magic Reveal, Dot to Dot and Puzzle; each list opened with its new pictures first, each with NEW. Wizard Frog (Color by Number) and Crab (Dot to Dot) opened and played. Typecheck, lint and all tests pass. The test-signed manifest was not committed.
+
+**Next:** the owner runs `pack keygen`; then the same pack goes to the real CDN (to testers first once the tester list is built).
