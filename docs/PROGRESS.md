@@ -2131,3 +2131,9 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 **How verified:** `pack deploy --dry-run`: 3 files checked, signature matches the app's production key; then `pack deploy`. Still to check: the TestFlight build downloads it (owner).
 
 **Note:** the build in App Store review has no key, so it never reads the CDN; only build 3 onwards does.
+
+## 2026-12-14: 1.0 approved; next is 1.0.1
+
+**What changed:** the owner reports the app is approved on the App Store. That build predates seasons, activity downloads and the signing key, so its users get no CDN content and no Christmas backdrop. The next version is set to **1.0.1, build 4** (`app.json`, Xcode `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION`). Info.plist now reads both from the Xcode settings: it had 0.1.0 and build 1 written in by an earlier `expo prebuild`, so the build number 3 set on 2026-12-09 never reached a build.
+
+**Next:** archive 1.0.1 (4), test the CDN pack on TestFlight, write What's New in every language, submit.
