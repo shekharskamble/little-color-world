@@ -21,6 +21,7 @@ import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { SizePicker } from '@/ui/SizePicker';
 import { colors, radius, size } from '@/ui/tokens';
+import { useActivityMusic } from '@/features/music/useMenuMusic';
 
 const SIZES: PuzzleSize[] = [4, 6, 9];
 const PAD = 24;
@@ -57,6 +58,7 @@ export function PuzzleScreen({
   /** Screenshots only (src/features/games/demo.ts): a 4-piece puzzle with this many pieces already in place. */
   demoPlaced?: number | null;
 }) {
+  useActivityMusic();
   const db = useSQLiteContext();
   const [pieces, setPieces] = useState<PuzzleSize>(4);
   const [deal, setDeal] = useState(0);

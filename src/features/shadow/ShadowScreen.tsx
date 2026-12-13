@@ -19,6 +19,7 @@ import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { SizePicker } from '@/ui/SizePicker';
 import { colors, radius, size } from '@/ui/tokens';
+import { useActivityMusic } from '@/features/music/useMenuMusic';
 
 /** Pictures per round (owner 2026-12-05: more choices, as in Picture Puzzle); 3, few and big, for the youngest. */
 const SIZES = [3, 4, 5] as const;
@@ -41,6 +42,7 @@ let nextKey = 1;
  * home, confetti plays and the arrow deals a new round. Rounds are random and nothing is saved.
  */
 export function ShadowScreen() {
+  useActivityMusic();
   const [count, setCount] = useState<Count>(3);
   const [round, setRound] = useState(() => shadowRound(shadowPool(), 3));
   // Part of each card's key, so a new round never reuses a card that sat somewhere else.

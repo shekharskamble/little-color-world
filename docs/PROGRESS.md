@@ -2137,3 +2137,9 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 **What changed:** the owner reports the app is approved on the App Store. That build predates seasons, activity downloads and the signing key, so its users get no CDN content and no Christmas backdrop. The next version is set to **1.0.1, build 4** (`app.json`, Xcode `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION`). Info.plist now reads both from the Xcode settings: it had 0.1.0 and build 1 written in by an earlier `expo prebuild`, so the build number 3 set on 2026-12-09 never reached a build.
 
 **Next:** archive 1.0.1 (4), test the CDN pack on TestFlight, write What's New in every language, submit.
+
+## 2026-12-14: Music in the activities
+
+**What changed:** the owner's 5-year-old asked for music while doing the activities. The menu tune now carries on into every activity (Color, Trace, Color by Number, Magic Reveal, Dot to Dot, Shadow Match, Puzzle, Memory Pairs) at about half the volume (0.18 against 0.35), gliding down and up over 0.6 s without restarting, and dips under the finish ta-da. The music button and Settings switch turn it off everywhere. Three calmer activity tunes (marimba, music box, kalimba) were made and listened to first; the owner chose one tune throughout, only quieter, so nothing changes but the volume.
+
+**How verified:** new `src/ui/music.test.ts` (fake player): menu level, activity level, back to menu with a single play() call (no restart), off means silent, and the dip under the ta-da and back. On the simulator every activity opens normally. Not yet heard on a device: the owner to listen on TestFlight.

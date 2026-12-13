@@ -23,6 +23,7 @@ import { colors, radius, size } from '@/ui/tokens';
 
 import { RevealCanvas } from './RevealCanvas';
 import type { Rub } from './RevealCover';
+import { useActivityMusic } from '@/features/music/useMenuMusic';
 
 const POP_MS = 1000;
 const FADE_MS = 900;
@@ -44,6 +45,7 @@ let nextKey = 1;
  * even if they start it again.
  */
 export function RevealScreen({ item, page }: { item: RevealItem; page: ColoringPage }) {
+  useActivityMusic();
   const db = useSQLiteContext();
   const fills = useMemo(() => revealFills(item), [item]);
   const [, , pw, ph] = page.viewBox;

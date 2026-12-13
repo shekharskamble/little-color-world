@@ -26,6 +26,7 @@ import { ToyButton } from '@/ui/ToyButton';
 import { colors, radius, roundedFont, size, tones } from '@/ui/tokens';
 
 import { DotsCanvas } from './DotsCanvas';
+import { useActivityMusic } from '@/features/music/useMenuMusic';
 
 const POP_MS = 1000;
 const FADE_MS = 1200;
@@ -57,6 +58,7 @@ export function DotsScreen({
   /** Screenshots only (src/features/games/demo.ts): start with this many dots joined. */
   demoJoined?: number | null;
 }) {
+  useActivityMusic();
   const db = useSQLiteContext();
   const dots = useMemo(() => item.dots.map(([x, y]) => ({ x, y })), [item]);
   // The picture on plain paper: its background colour would stop short of the canvas's margin, like a box.

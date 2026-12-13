@@ -99,9 +99,19 @@ export function tapFeedback(): void {
 }
 
 /** Success haptic plus the ta-da. Call once, when an activity is finished. */
+let finishListener: (() => void) | null = null;
+
+/** Called whenever the ta-da plays (the music dips under it, src/ui/music.ts). */
+export function onFinishSound(listener: () => void): void {
+  finishListener = listener;
+}
+
 export function finishFeedback(): void {
   void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
   if (!soundsOn) return;
   const all = ready();
-  if (all) replay(all.finish);
+  if (all) {
+    replay(all.finish);
+    finishListener?.();
+  }
 }

@@ -25,6 +25,7 @@ import { colors, radius, roundedFont, size, tones } from '@/ui/tokens';
 
 import { TraceCanvas } from './TraceCanvas';
 import { inkColor, traceGeometry } from './TraceInk';
+import { useActivityMusic } from '@/features/music/useMenuMusic';
 
 const POP_MS = 1000;
 /** Tracing changes many times a second; it is saved this long after the finger stops, and on leaving. */
@@ -44,6 +45,7 @@ let nextKey = 1;
  * Progress is saved as the child traces and restored on reopening (a finished item reopens finished).
  */
 export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPage }) {
+  useActivityMusic();
   const db = useSQLiteContext();
   const { tracks } = traceGeometry(item);
   const [state, setState] = useState(START);

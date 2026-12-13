@@ -19,6 +19,7 @@ import { SizePicker } from '@/ui/SizePicker';
 import { colors, radius, size } from '@/ui/tokens';
 
 import { FlipCard } from './FlipCard';
+import { useActivityMusic } from '@/features/music/useMenuMusic';
 
 /** Cards on the table (owner 2026-12-05: more choices, as in Picture Puzzle); 8 for the youngest. */
 const SIZES = [8, 12, 16] as const;
@@ -46,6 +47,7 @@ let nextKey = 1;
  * and the arrow deals again. Nothing is saved.
  */
 export function PairsScreen({ demoFound = null }: { demoFound?: number | null }) {
+  useActivityMusic();
   const [cards, setCards] = useState<Cards>(8);
   const [state, setState] = useState(() => {
     const dealt = dealMemory(picturePool(), 4);

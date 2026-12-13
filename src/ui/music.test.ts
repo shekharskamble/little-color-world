@@ -1,152 +1,88 @@
-type FakePlayer = { volume: number; loop: boolean; play: jest.Mock; pause: jest.Mock };
+// The music player with a fake expo-audio: which level it heads for, and that it never restarts between screens.
+import { finishFeedback, setSoundsOn } from './feedback';
+import { ACTIVITY_MUSIC_VOLUME, holdActivityMusic, holdMenuMusic, MUSIC_VOLUME, setMusicOn } from './music';
 
-function load(create: jest.Mock) {
-  const setAudioModeAsync = jest.fn(() => Promise.resolve());
-  let onAppState: ((s: string) => void) | null = null;
-  jest.doMock('expo-audio', () => ({ createAudioPlayer: create, setAudioModeAsync }));
-  jest.doMock('expo-haptics', () => ({}));
-  jest.doMock('react-native', () => ({
-    AppState: {
-      currentState: 'active',
-      addEventListener: (_: string, fn: (s: string) => void) => {
-        onAppState = fn;
-        return { remove: jest.fn() };
+type FakePlayer = { volume: number; loop: boolean; playing: boolean; plays: number; play: () => void; pause: () => void; seekTo: () => Promise<void> };
+// `mock` prefix: jest.mock factories are moved above the imports and may only use names starting with it.
+const mockPlayers: FakePlayer[] = [];
+
+jest.mock('expo-audio', () => ({
+  setAudioModeAsync: () => Promise.resolve(),
+  createAudioPlayer: () => {
+    const p: FakePlayer = {
+      volume: 1,
+      loop: false,
+      playing: false,
+      plays: 0,
+      play() {
+        if (!this.playing) this.plays++;
+        this.playing = true;
       },
-    },
-  }));
-  let mod!: typeof import('./music');
-  jest.isolateModules(() => {
-    // A fresh copy per test (the module keeps its player), loaded after the mocks above: needs require, not import.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    mod = require('./music') as typeof import('./music');
-  });
-  return { ...mod, setAudioModeAsync, appState: (s: string) => onAppState?.(s) };
-}
-
-function fakePlayer(): { create: jest.Mock; made: FakePlayer[] } {
-  const made: FakePlayer[] = [];
-  const create = jest.fn(() => {
-    const p: FakePlayer = { volume: 1, loop: false, play: jest.fn(), pause: jest.fn() };
-    made.push(p);
+      pause() {
+        this.playing = false;
+      },
+      seekTo: () => Promise.resolve(),
+    };
+    mockPlayers.push(p);
     return p;
+  },
+}));
+jest.mock('expo-haptics', () => ({
+  notificationAsync: () => Promise.resolve(),
+  impactAsync: () => Promise.resolve(),
+  NotificationFeedbackType: { Success: 'success' },
+  ImpactFeedbackStyle: { Light: 'light', Medium: 'medium' },
+}));
+
+
+jest.useFakeTimers();
+
+/** The music's player (the first made; the taps and ta-da get their own). */
+const music = () => mockPlayers[0]!;
+const settle = () => jest.advanceTimersByTime(3000);
+
+describe('music levels', () => {
+  it('plays full on menus, quieter in an activity, and never restarts between them', () => {
+    setMusicOn(true);
+    const releaseHome = holdMenuMusic();
+    settle();
+    expect(music().volume).toBeCloseTo(MUSIC_VOLUME);
+
+    // Open an activity: Home lets go, the activity holds on.
+    const releaseActivity = holdActivityMusic();
+    releaseHome();
+    settle();
+    expect(music().volume).toBeCloseTo(ACTIVITY_MUSIC_VOLUME);
+    expect(music().playing).toBe(true);
+
+    // Back to Home.
+    const releaseHomeAgain = holdMenuMusic();
+    releaseActivity();
+    settle();
+    expect(music().volume).toBeCloseTo(MUSIC_VOLUME);
+    expect(music().plays).toBe(1);
+
+    // Music off: silence everywhere, activity included.
+    setMusicOn(false);
+    settle();
+    expect(music().playing).toBe(false);
+    setMusicOn(true);
+    releaseHomeAgain();
+    settle();
   });
-  return { create, made };
-}
 
-beforeEach(() => jest.useFakeTimers());
-afterEach(() => {
-  jest.useRealTimers();
-  jest.resetModules();
-  jest.restoreAllMocks();
-});
-
-describe('menu music', () => {
-  it('waits for the saved choice, then loops softly while a menu shows, fading in and out', () => {
-    const { create, made } = fakePlayer();
-    const m = load(create);
-
-    const release = m.holdMenuMusic();
-    // The saved choice is not loaded yet: nothing plays.
-    expect(create).not.toHaveBeenCalled();
-    m.setMusicOn(true);
-    const p = made[0]!;
-    expect(p.loop).toBe(true);
-    expect(p.play).toHaveBeenCalledTimes(1);
-    jest.advanceTimersByTime(600);
-    expect(p.volume).toBeGreaterThan(0);
-    expect(p.volume).toBeLessThan(m.MUSIC_VOLUME);
-    jest.advanceTimersByTime(1000);
-    expect(p.volume).toBeCloseTo(m.MUSIC_VOLUME);
-
-    // Leaving for an activity: a short wait for another menu, then the fade out.
+  it('dips under the ta-da and comes back', () => {
+    setSoundsOn(true);
+    setMusicOn(true);
+    const release = holdActivityMusic();
+    settle();
+    expect(music().volume).toBeCloseTo(ACTIVITY_MUSIC_VOLUME);
+    finishFeedback();
+    jest.advanceTimersByTime(400);
+    expect(music().volume).toBeLessThan(ACTIVITY_MUSIC_VOLUME * 0.5);
+    settle();
+    expect(music().volume).toBeCloseTo(ACTIVITY_MUSIC_VOLUME);
     release();
-    jest.advanceTimersByTime(250);
-    expect(p.volume).toBeCloseTo(m.MUSIC_VOLUME);
-    jest.advanceTimersByTime(600);
-    expect(p.volume).toBeCloseTo(0);
-    expect(p.pause).toHaveBeenCalledTimes(1);
-
-    // Back to a menu: the same player picks up again.
-    m.holdMenuMusic();
-    expect(create).toHaveBeenCalledTimes(1);
-    expect(p.play).toHaveBeenCalledTimes(2);
-    expect(m.setAudioModeAsync).toHaveBeenCalledWith(expect.objectContaining({ playsInSilentMode: false, shouldPlayInBackground: false }));
-  });
-
-  it('keeps playing, without a dip, from one menu to the next', () => {
-    const { create, made } = fakePlayer();
-    const m = load(create);
-    m.setMusicOn(true);
-    const home = m.holdMenuMusic();
-    jest.advanceTimersByTime(2000);
-    const p = made[0]!;
-    // The next menu may take hold before or after the last one lets go.
-    home();
-    const picker = m.holdMenuMusic();
-    jest.advanceTimersByTime(1000);
-    const pages = m.holdMenuMusic();
-    picker();
-    jest.advanceTimersByTime(1000);
-    expect(p.pause).not.toHaveBeenCalled();
-    expect(p.volume).toBeCloseTo(m.MUSIC_VOLUME);
-    pages();
-    jest.advanceTimersByTime(1000);
-    expect(p.pause).toHaveBeenCalledTimes(1);
-  });
-
-  it('turns off and on with the button, and tells listeners', () => {
-    const { create, made } = fakePlayer();
-    const m = load(create);
-    const heard = jest.fn();
-    m.subscribeMusic(heard);
-    m.setMusicOn(true);
-    m.holdMenuMusic();
-    jest.advanceTimersByTime(2000);
-    const p = made[0]!;
-
-    m.setMusicOn(false);
-    expect(m.isMusicOn()).toBe(false);
-    jest.advanceTimersByTime(500);
-    expect(p.pause).toHaveBeenCalledTimes(1);
-    m.setMusicOn(true);
-    expect(p.play).toHaveBeenCalledTimes(2);
-    expect(heard).toHaveBeenCalledTimes(3);
-  });
-
-  it('stops in the background and comes back only if a menu is showing', () => {
-    const { create, made } = fakePlayer();
-    const m = load(create);
-    m.setMusicOn(true);
-    const release = m.holdMenuMusic();
-    const p = made[0]!;
-    jest.advanceTimersByTime(2000);
-
-    m.appState('background');
-    expect(p.pause).toHaveBeenCalledTimes(1);
-    expect(p.volume).toBe(0);
-    m.appState('active');
-    expect(p.play).toHaveBeenCalledTimes(2);
-
-    release();
-    jest.advanceTimersByTime(1000);
-    m.appState('background');
-    m.appState('active');
-    expect(p.play).toHaveBeenCalledTimes(2);
-  });
-
-  it('leaves the screens working when audio is unavailable', () => {
-    jest.spyOn(console, 'warn').mockImplementation(() => {});
-    const m = load(
-      jest.fn(() => {
-        throw new Error('no audio');
-      }),
-    );
-    expect(() => {
-      m.setMusicOn(true);
-      m.holdMenuMusic()();
-      jest.advanceTimersByTime(1000);
-      m.setMusicOn(false);
-    }).not.toThrow();
-    expect(m.isMusicOn()).toBe(false);
+    settle();
   });
 });

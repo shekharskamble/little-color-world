@@ -24,6 +24,7 @@ import { colors, radius, roundedFont, shadow, size } from '@/ui/tokens';
 
 import { NumberLabels } from './NumberLabels';
 import { Tappable } from '@/ui/Tappable';
+import { useActivityMusic } from '@/features/music/useMenuMusic';
 
 const TOP_BUTTON = size.touchPrimary;
 const PAINT = 76;
@@ -47,6 +48,7 @@ let nextKey = 1;
  * shows the child's picture beside the reference.
  */
 export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringPage }) {
+  useActivityMusic();
   const { state, dispatch, ready } = useColoringSession(page, numberSaveId(item));
   const [picked, setPicked] = useState(1);
   const [pops, setPops] = useState<Celebration[]>([]);

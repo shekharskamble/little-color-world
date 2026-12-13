@@ -37,6 +37,7 @@ import { BRUSH_WIDTH, INITIAL_TOOL, PENCIL_WIDTH, bucketFill, finishFor, strokeP
 import { ResetSheet } from "./ResetSheet";
 import { SnapshotSheet } from "./SnapshotSheet";
 import { useColoringSession } from "./useColoringSession";
+import { useActivityMusic } from "@/features/music/useMenuMusic";
 
 /** The card's 3D lip, the same as the palette panel's so their bottoms line up. */
 const CARD_LIP = size.lip;
@@ -67,6 +68,7 @@ const strokeStarFill = (stroke: Stroke): FillStyle =>
     : { type: "solid", color: stroke.color };
 
 export function ColoringScreen({ page }: { page: ColoringPage }) {
+  useActivityMusic();
   const { state, dispatch, ready } = useColoringSession(page);
   const [tool, setTool] = useState<Tool>(INITIAL_TOOL);
   const [confirmingReset, setConfirmingReset] = useState(false);
