@@ -134,7 +134,7 @@ Still no ads, no subscriptions and no in-app purchases.
 | 7 | 07-trace | Trace, then colour | Follow the dotted line around each picture |
 | 8 | 08-puzzles | Picture puzzles | Big pieces that snap into place |
 | 9 | 09-memory | Memory & matching | Memory pairs and shadow match games |
-| 10 | 10-for-parents | Made for ages 2 to 5 | No ads · No in-app purchases · No tracking · Works offline |
+| 10 | 10-for-parents | Made for ages 2 to 5 | No ads · No in-app purchases · No tracking · Works offline · 8 languages |
 
 ## English (Australia) (`en-AU`)
 
@@ -242,7 +242,7 @@ Still no ads, no subscriptions and no in-app purchases.
 | 7 | 07-trace | Trace, then colour | Follow the dotted line around each picture |
 | 8 | 08-puzzles | Picture puzzles | Big pieces that snap into place |
 | 9 | 09-memory | Memory & matching | Memory pairs and shadow match games |
-| 10 | 10-for-parents | Made for ages 2 to 5 | No ads · No in-app purchases · No tracking · Works offline |
+| 10 | 10-for-parents | Made for ages 2 to 5 | No ads · No in-app purchases · No tracking · Works offline · 8 languages |
 
 ## Spanish (Mexico) (`es-MX`)
 
@@ -321,7 +321,7 @@ Sigue sin anuncios, sin suscripciones y sin compras dentro de la app.
 | 7 | 07-trace | Repasa y colorea | Sigue la línea punteada de cada dibujo |
 | 8 | 08-puzzles | Rompecabezas | Piezas grandes que encajan solas |
 | 9 | 09-memory | Parejas y sombras | Juegos de memoria y de encontrar la sombra |
-| 10 | 10-for-parents | Para niños de 2 a 5 años | Sin anuncios · Sin compras en la app · Sin rastreo · Sin conexión |
+| 10 | 10-for-parents | Para niños de 2 a 5 años | Sin anuncios · Sin compras en la app · Sin rastreo · Sin conexión · 8 idiomas |
 
 ## German (`de-DE`)
 
@@ -400,7 +400,7 @@ Weiterhin ohne Werbung, ohne Abo und ohne In-App-Käufe.
 | 7 | 07-trace | Nachspuren und ausmalen | Der gepunkteten Linie um jedes Bild folgen |
 | 8 | 08-puzzles | Bilder-Puzzle | Große Teile, die von selbst einrasten |
 | 9 | 09-memory | Paare und Schatten | Paare finden und Bilder ihrem Schatten zuordnen |
-| 10 | 10-for-parents | Für Kinder von 2 bis 5 | Keine Werbung · Keine In-App-Käufe · Kein Tracking · Offline |
+| 10 | 10-for-parents | Für Kinder von 2 bis 5 | Keine Werbung · Keine In-App-Käufe · Kein Tracking · Offline · 8 Sprachen |
 
 ## French (`fr-FR`)
 
@@ -479,7 +479,7 @@ Toujours sans pub, sans abonnement et sans achat intégré.
 | 7 | 07-trace | Trace, puis colorie | Suis la ligne pointillée autour de chaque dessin |
 | 8 | 08-puzzles | Puzzles | De grosses pièces qui s’emboîtent toutes seules |
 | 9 | 09-memory | Paires et ombres | Jeu des paires et jeu des ombres |
-| 10 | 10-for-parents | Pour les 2 à 5 ans | Sans pub · Sans achat intégré · Sans pistage · Hors ligne |
+| 10 | 10-for-parents | Pour les 2 à 5 ans | Sans pub · Sans achat intégré · Sans pistage · Hors ligne · 8 langues |
 
 ## Portuguese (Brazil) (`pt-BR`)
 
@@ -558,7 +558,7 @@ Continua sem anúncios, sem assinaturas e sem compras no app.
 | 7 | 07-trace | Cubra o traço e pinte | Siga a linha pontilhada de cada desenho |
 | 8 | 08-puzzles | Quebra-cabeças | Peças grandes que se encaixam sozinhas |
 | 9 | 09-memory | Memória e sombras | Jogo da memória e jogo das sombras |
-| 10 | 10-for-parents | Para crianças de 2 a 5 anos | Sem anúncios · Sem compras no app · Sem rastreamento · Offline |
+| 10 | 10-for-parents | Para crianças de 2 a 5 anos | Sem anúncios · Sem compras no app · Sem rastreamento · Offline · 8 idiomas |
 
 ## Japanese (`ja`)
 
@@ -637,7 +637,7 @@ Little Color World が日本語に対応しました！スペイン語、ドイ�
 | 7 | 07-trace | なぞって、ぬろう | 点線にそって、絵のまわりをなぞろう |
 | 8 | 08-puzzles | えあわせパズル | 大きなピースがぴたっとはまる |
 | 9 | 09-memory | ペアさがし＆かげあわせ | おなじ絵とかげを見つけよう |
-| 10 | 10-for-parents | 2〜5歳のために | 広告なし・課金なし・トラッキングなし・オフライン |
+| 10 | 10-for-parents | 2〜5歳のために | 広告なし・課金なし・トラッキングなし・オフライン・8言語 |
 
 ## Korean (`ko`)
 
@@ -716,7 +716,7 @@ iPad 전용으로 설계되었어요.
 | 7 | 07-trace | 따라 그리고 색칠해요 | 그림 둘레의 점선을 따라가요 |
 | 8 | 08-puzzles | 그림 퍼즐 | 큰 조각이 쏙쏙 맞춰져요 |
 | 9 | 09-memory | 짝 맞추기 & 그림자 | 같은 그림과 그림자를 찾아요 |
-| 10 | 10-for-parents | 2~5세를 위해 | 광고 없음 · 앱 내 구매 없음 · 추적 없음 · 오프라인 |
+| 10 | 10-for-parents | 2~5세를 위해 | 광고 없음 · 앱 내 구매 없음 · 추적 없음 · 오프라인 · 8개 언어 |
 
 ## Chinese (Traditional) (`zh-Hant`)
 
@@ -795,4 +795,4 @@ Little Color World 現在有繁體中文版了！也支援西班牙文、德文�
 | 7 | 07-trace | 描一描，再著色 | 沿著每張圖的虛線描描看 |
 | 8 | 08-puzzles | 圖畫拼圖 | 大大的拼圖片，一放就卡好 |
 | 9 | 09-memory | 翻牌與影子配對 | 找出一樣的圖和對應的影子 |
-| 10 | 10-for-parents | 專為 2 到 5 歲設計 | 無廣告 · 無 App 內購買 · 無追蹤 · 可離線 |
+| 10 | 10-for-parents | 專為 2 到 5 歲設計 | 無廣告 · 無 App 內購買 · 無追蹤 · 可離線 · 8 種語言 |

@@ -122,7 +122,7 @@ Still no ads, no subscriptions and no in-app purchases.""",
         ('*Trace*, then colour', 'Follow the dotted line around each picture'),
         ('Picture *puzzles*', 'Big pieces that snap into place'),
         ('*Memory* & matching', 'Memory pairs and shadow match games'),
-        ('Made for *ages 2 to 5*', 'No ads · No in-app purchases · No tracking · Works offline'),
+        ('Made for *ages 2 to 5*', 'No ads · No in-app purchases · No tracking · Works offline · 8 languages'),
     ],
 }
 L['English (U.K.)'] = {**UK, 'code': 'en-GB', 'note': 'U.K. and Ireland. Australia and New Zealand also search this listing.'}
@@ -192,7 +192,7 @@ Sigue sin anuncios, sin suscripciones y sin compras dentro de la app.""",
         ('*Repasa* y colorea', 'Sigue la línea punteada de cada dibujo'),
         ('*Rompecabezas*', 'Piezas grandes que encajan solas'),
         ('*Parejas* y sombras', 'Juegos de memoria y de encontrar la sombra'),
-        ('Para niños *de 2 a 5 años*', 'Sin anuncios · Sin compras en la app · Sin rastreo · Sin conexión'),
+        ('Para niños *de 2 a 5 años*', 'Sin anuncios · Sin compras en la app · Sin rastreo · Sin conexión · 8 idiomas'),
     ],
 }
 
@@ -259,7 +259,7 @@ Weiterhin ohne Werbung, ohne Abo und ohne In-App-Käufe.""",
         ('*Nachspuren* und ausmalen', 'Der gepunkteten Linie um jedes Bild folgen'),
         ('Bilder-*Puzzle*', 'Große Teile, die von selbst einrasten'),
         ('*Paare* und Schatten', 'Paare finden und Bilder ihrem Schatten zuordnen'),
-        ('Für Kinder *von 2 bis 5*', 'Keine Werbung · Keine In-App-Käufe · Kein Tracking · Offline'),
+        ('Für Kinder *von 2 bis 5*', 'Keine Werbung · Keine In-App-Käufe · Kein Tracking · Offline · 8 Sprachen'),
     ],
 }
 
@@ -326,7 +326,7 @@ Toujours sans pub, sans abonnement et sans achat intégré.""",
         ('*Trace*, puis colorie', 'Suis la ligne pointillée autour de chaque dessin'),
         ('*Puzzles*', 'De grosses pièces qui s’emboîtent toutes seules'),
         ('*Paires* et ombres', 'Jeu des paires et jeu des ombres'),
-        ('Pour les *2 à 5 ans*', 'Sans pub · Sans achat intégré · Sans pistage · Hors ligne'),
+        ('Pour les *2 à 5 ans*', 'Sans pub · Sans achat intégré · Sans pistage · Hors ligne · 8 langues'),
     ],
 }
 
@@ -393,7 +393,7 @@ Continua sem anúncios, sem assinaturas e sem compras no app.""",
         ('*Cubra o traço* e pinte', 'Siga a linha pontilhada de cada desenho'),
         ('*Quebra-cabeças*', 'Peças grandes que se encaixam sozinhas'),
         ('*Memória* e sombras', 'Jogo da memória e jogo das sombras'),
-        ('Para crianças *de 2 a 5 anos*', 'Sem anúncios · Sem compras no app · Sem rastreamento · Offline'),
+        ('Para crianças *de 2 a 5 anos*', 'Sem anúncios · Sem compras no app · Sem rastreamento · Offline · 8 idiomas'),
     ],
 }
 
@@ -460,7 +460,7 @@ iPad 専用に設計。""",
         ('*なぞって*、ぬろう', '点線にそって、絵のまわりをなぞろう'),
         ('えあわせ*パズル*', '大きなピースがぴたっとはまる'),
         ('*ペアさがし*＆かげあわせ', 'おなじ絵とかげを見つけよう'),
-        ('*2〜5歳*のために', '広告なし・課金なし・トラッキングなし・オフライン'),
+        ('*2〜5歳*のために', '広告なし・課金なし・トラッキングなし・オフライン・8言語'),
     ],
 }
 
@@ -527,7 +527,7 @@ iPad 전용으로 설계되었어요.""",
         ('*따라 그리고* 색칠해요', '그림 둘레의 점선을 따라가요'),
         ('그림 *퍼즐*', '큰 조각이 쏙쏙 맞춰져요'),
         ('*짝 맞추기* & 그림자', '같은 그림과 그림자를 찾아요'),
-        ('*2~5세*를 위해', '광고 없음 · 앱 내 구매 없음 · 추적 없음 · 오프라인'),
+        ('*2~5세*를 위해', '광고 없음 · 앱 내 구매 없음 · 추적 없음 · 오프라인 · 8개 언어'),
     ],
 }
 
@@ -594,7 +594,7 @@ L['Chinese (Traditional)'] = {
         ('*描一描*，再著色', '沿著每張圖的虛線描描看'),
         ('圖畫*拼圖*', '大大的拼圖片，一放就卡好'),
         ('*翻牌*與影子配對', '找出一樣的圖和對應的影子'),
-        ('專為 *2 到 5 歲*設計', '無廣告 · 無 App 內購買 · 無追蹤 · 可離線'),
+        ('專為 *2 到 5 歲*設計', '無廣告 · 無 App 內購買 · 無追蹤 · 可離線 · 8 種語言'),
     ],
 }
 

@@ -3,7 +3,8 @@
 # app's database, captures the ten screens with the app in each language, composes them (compose.py) and restores the
 # database as it was.
 #
-# Needs: the iPad Pro 13-inch (M4) simulator booted and turned landscape, a development build of the app on it (the
+# Needs: the iPad Pro 13-inch (M4) simulator booted and turned landscape, no season showing (store shots show the
+# plain meadow: shoot outside the season windows in content/seasons, or move them aside for the shoot), a development build of the app on it (the
 # ?demo= links are development-only), the dev server running, and a Python with Pillow.
 #
 # Usage: SIM_UDID=<device> DEV_URL=<the expo dev-client link> PY=<python with Pillow> WORK=<empty dir> tools/store/shots.sh
@@ -39,6 +40,10 @@ art('trace:trace-picture-dino-15','tracing','trace-picture-dino-15',1,{'v':2,'st
 rubs=[[150,250,900,230,150,330,900,320,180,410,880,400,200,480,860,470]]
 db.execute("INSERT OR REPLACE INTO activity_progress (activity,item_id,item_version,state_json,completed,updated_at) VALUES ('reveal','reveal-ocean-turtle',1,?,0,1)",(json.dumps({'v':1,'rubs':rubs}),)); n+=1
 db.execute("INSERT INTO preferences (key,value) VALUES ('music','on') ON CONFLICT(key) DO UPDATE SET value='on'")
+# No NEW badges in the shots (a test download may have left some); the database is restored afterwards.
+for t in ('new_page', 'new_item'):
+    try: db.execute(f'DELETE FROM {t}')
+    except sqlite3.OperationalError: pass
 db.commit(); print(n,'rows seeded')
 PY
 for pair in "en-US|en-US" "en-GB|en-GB" "es-MX|es-MX" "de-DE|de-DE" "fr-FR|fr-FR" "pt-BR|pt-BR" "ja|ja-JP" "ko|ko-KR" "zh-Hant|zh-Hant-TW"; do

@@ -2152,3 +2152,12 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 - **Privacy policy** (effective 14 December 2026): describes 1.0.1's launch check for new pictures and seasonal backgrounds (plain downloads from Firebase Hosting, run by Google, which sees the IP address like any web server; nothing about the child is sent), the review button, and the addition/subtraction gate. It had promised downloads only on a tap and described a multiplication gate.
 
 **How verified:** rebuilt with `tools/site/build.py`; the diff holds only these changes. The App Store link returned 404 and Apple's lookup found no listing on 2026-12-14, so publishing waits until the app shows in the store.
+
+## 2026-12-14: 1.0.1 store page: languages and fresh screenshots
+
+**What changed:** owner decisions: every language ships with 1.0.1 without waiting for native checks (D13 revised), and the store page should show the app is localised.
+- The App Store's Languages line is read from the build (the `.lproj` folders); `CFBundleLocalizations` now also lists the eight (Info.plist and app.json, so it survives a prebuild).
+- Every description gains "Speaks 8 languages" (in each language, its own first), and What's New opens with the languages.
+- All nine screenshot sets re-shot: screenshot 3 says 18 themes with Christmas first, screenshot 10 gains an "8 languages" badge. `shots.sh` now clears NEW badges in its copy of the data; the Christmas backdrop was paused for the shoot and restored.
+
+**How verified:** `listings.py` checks every limit; the run composed all nine sets; a contact sheet of screenshots 1, 3 and 10 (English, German, Japanese, French) shows the meadow, no badges, Christmas first and the new badge.

@@ -32,7 +32,7 @@ SHOTS = [
     ('09-memory', 'pairs', [('Memory', PINK), (' & matching', INK)], 'Memory pairs and shadow match games'),
     ('10-for-parents', 'unicorn', [('Made for ', INK), ('ages 2 to 5', PURPLE)], None),
 ]
-BADGES = ['No ads', 'No in-app purchases', 'No tracking', 'Works offline']
+BADGES = ['No ads', 'No in-app purchases', 'No tracking', 'Works offline', '8 languages']
 
 
 def _system_font(name: str) -> str:
