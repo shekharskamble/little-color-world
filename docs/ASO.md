@@ -106,6 +106,7 @@ MADE FOR LITTLE ONES, TRUSTED BY PARENTS
 • No subscriptions and no in-app purchases
 • No accounts, no tracking, no data collected
 • Works fully offline: perfect for car trips and flights
+• New pictures arrive free, straight into the app
 • No reading needed
 • Links out of the app sit behind a grown-up gate
 
@@ -113,9 +114,27 @@ Designed for iPad.
 ```
 (3,095 characters of the 4,000 allowed. Refreshed 2026-12-02: 18 themes, a section on the new themes, and a short "helps them grow" section that names skills without making learning claims. The description does not affect search ranking; it is written for parents deciding to buy, so it opens with the value: eight activities, nothing else to buy.)
 
-### What's New (this version)
+### What's New (1.0.1, drafted 2026-12-14)
 ```
-New themes: Music, School and Baby Clothes, with pictures in every activity. That's 18 themes and hundreds of pictures to color, trace, uncover, join and match. Still no ads, no subscriptions, no in-app purchases.
+Little Color World now speaks Spanish, German, French, Portuguese, Japanese, Korean and Chinese.
+
+• Festive backgrounds: a snowy Christmas meadow now, then Chinese New Year and Halloween in their seasons.
+• New pictures arrive by themselves, free, in every activity, with a NEW badge. The first 14 are waiting.
+• Soft music in the menus and while playing. Turn it off with the music button or in Settings.
+• A Settings screen for grown-ups, behind a grown-up gate: music, button sounds and a place to leave a review.
+• Playful sounds on every button.
+• Choose how many cards in Memory Pairs and pictures in Shadow Match.
+• Smoother lists and lots of small fixes.
+
+Still no ads, no subscriptions and no in-app purchases.
+```
+(1.0, approved 2026-12-14, said: "New themes: Music, School and Baby Clothes, with pictures in every activity. That's 18 themes and hundreds of pictures to color, trace, uncover, join and match. Still no ads, no subscriptions, no in-app purchases.")
+
+### Notes for App Review (1.0.1)
+```
+What's new for review: when the iPad is online, the app checks once per launch for new pictures and seasonal backgrounds at https://littlecolorworld-content.web.app (our own static files on Firebase Hosting). These are plain downloads of signed data files (pictures and colours, never code); no identifiers or user data are sent, and nothing downloads in the background. The App Privacy answer stays "Data Not Collected".
+
+Grown-up gate: the gear on the home screen opens Settings after a two-digit addition or subtraction question (for example 47 + 28). Settings holds the music and button-sound switches and a "Write a review" button that opens the App Store. The only other link out (to the iPad's Settings, when Photos access was turned off) is behind the same gate.
 ```
 
 ## Other languages
@@ -275,6 +294,15 @@ The new build, screenshots and app previews show all eight activities. We're hap
 - [x] Re-shoot the screenshots and preview video to show the eight activities, not only colouring (2026-11-29: ten screenshots, three preview videos).
 - [ ] **Owner:** check that the name "Little Color World: Coloring" is free in App Store Connect (decision D9).
 - [ ] Re-shoot screenshots and the video if the coloring screen changes visibly before release.
+
+## Releasing 1.0.1 (prepared 2026-12-14)
+1. TestFlight build 1.0.1 (4): music level in activities, the Christmas backdrop, the CDN pack (open, close fully, reopen: NEW on five Home tiles).
+2. App Store Connect → **+ Version** 1.0.1 → select build 4.
+3. English (U.S.): paste **What's New** and the **description** above (new line: "New pictures arrive free, straight into the app"). Promotional text: the Christmas line above (changeable any time, no review).
+4. **Other languages** (decision D13): each one that a native speaker has checked (docs/ASO_LOCALIZED.md table) goes in now: App Information → Localizable Information (name, subtitle, privacy URL), then on the 1.0.1 page its description, keywords, promotional text, What's New and screenshots (`store/ios/ipad-13-<code>/`). Unchecked ones wait for 1.0.2.
+5. App Review Information → Notes: the 1.0.1 notes above.
+6. App Privacy stays "Data Not Collected"; age rating and Kids category unchanged.
+7. Submit. After approval, check the store page and the website button again.
 
 ## How the screenshots and video were made
 Scripts are in `tools/store/`:

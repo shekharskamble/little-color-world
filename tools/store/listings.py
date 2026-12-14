@@ -87,6 +87,7 @@ MADE FOR LITTLE ONES, TRUSTED BY PARENTS
 • No subscriptions and no in-app purchases
 • No accounts, no tracking, no data collected
 • Works fully offline: perfect for car journeys and flights
+• New pictures arrive free, straight into the app
 • No reading needed
 • Settings and links out of the app sit behind a grown-up gate
 
@@ -99,7 +100,17 @@ UK = {
     'keywords': 'book,pages,kids,baby,preschool,learning,colour,number,memory,matching,jigsaw,dot,unicorn,dinosaur',
     'promo': '8 activities in one: colour, trace, colour by number, magic reveal, dot to dot, shadow match, puzzles and memory. No ads, no subscriptions, no in-app purchases.',
     'description': UK_DESCRIPTION,
-    'whats_new': "New for grown-ups: a Settings screen behind a grown-up gate, to turn the music and button sounds on or off. Soft menu music and playful button sounds. Choose how many cards in Memory Pairs and pictures in Shadow Match. Little Color World is now also in Spanish, German, French, Portuguese, Japanese, Korean and Chinese.",
+    'whats_new': """Little Color World now speaks Spanish, German, French, Portuguese, Japanese, Korean and Chinese.
+
+• Festive backgrounds: a snowy Christmas meadow now, then Chinese New Year and Halloween in their seasons.
+• New pictures arrive by themselves, free, in every activity, with a NEW badge. The first 14 are waiting.
+• Soft music in the menus and while playing. Turn it off with the music button or in Settings.
+• A Settings screen for grown-ups, behind a grown-up gate: music, button sounds and a place to leave a review.
+• Playful sounds on every button.
+• Choose how many cards in Memory Pairs and pictures in Shadow Match.
+• Smoother lists and lots of small fixes.
+
+Still no ads, no subscriptions and no in-app purchases.""",
     'shots': [
         ('*8 activities* in one app', 'Colour, trace, puzzles, memory games and more'),
         ('Tap to *colour!*', 'Hundreds of happy pictures for little hands'),
@@ -153,11 +164,22 @@ PARA LOS MÁS PEQUEÑOS, CON LA CONFIANZA DE LOS PADRES
 • Sin suscripciones ni compras dentro de la app
 • Sin cuentas, sin rastreo, sin recopilar datos
 • Funciona sin conexión
+• Llegan dibujos nuevos gratis, directo a la app
 • No hace falta saber leer
 • Los ajustes y los enlaces están protegidos con un control para adultos
 
 Diseñada para iPad.""",
-    'whats_new': 'Novedades para adultos: una pantalla de Ajustes protegida con un control para adultos, para encender o apagar la música y los sonidos de los botones. Música suave en los menús y sonidos alegres en los botones. Elige cuántas cartas en Parejas y cuántos dibujos en Sombras. ¡Y Little Color World ya está en español!',
+    'whats_new': """¡Little Color World ya está en español! También en alemán, francés, portugués, japonés, coreano y chino.
+
+• Fondos de temporada: una pradera nevada en Navidad y, después, Año Nuevo Chino y Halloween en sus fechas.
+• Llegan dibujos nuevos solos y gratis, en todas las actividades, con la etiqueta NUEVO. Ya hay 14 esperándote.
+• Música suave en los menús y mientras juegan. Puedes apagarla con el botón de música o en Ajustes.
+• Una pantalla de Ajustes protegida con un control para adultos: música, sonidos de los botones y un lugar para dejar una reseña.
+• Sonidos alegres en cada botón.
+• Elige cuántas cartas en Parejas y cuántos dibujos en Sombras.
+• Listas más fluidas y muchas pequeñas mejoras.
+
+Sigue sin anuncios, sin suscripciones y sin compras dentro de la app.""",
     'shots': [
         ('*8 actividades* en una app', 'Colorear, repasar, rompecabezas, parejas y más'),
         ('¡Toca para *colorear!*', 'Cientos de dibujos alegres para manos pequeñas'),
@@ -208,11 +230,22 @@ FÜR DIE KLEINSTEN, MIT GUTEM GEFÜHL FÜR ELTERN
 • Kein Abo, keine In-App-Käufe
 • Kein Konto, kein Tracking, keine Datenerfassung
 • Funktioniert komplett offline
+• Neue Bilder kommen kostenlos direkt in die App
 • Kein Lesen nötig
 • Einstellungen und Links sind durch eine Elternsperre geschützt
 
 Für das iPad entwickelt.""",
-    'whats_new': 'Neu für Eltern: Einstellungen hinter einer Elternsperre, um Musik und Tasten-Töne ein- oder auszuschalten. Sanfte Musik in den Menüs und fröhliche Töne bei jeder Taste. Wähle, wie viele Karten bei „Paare finden“ und wie viele Bilder beim Schattenspiel. Und Little Color World gibt es jetzt auch auf Deutsch!',
+    'whats_new': """Little Color World gibt es jetzt auf Deutsch! Und auch auf Spanisch, Französisch, Portugiesisch, Japanisch, Koreanisch und Chinesisch.
+
+• Festliche Hintergründe: jetzt eine verschneite Weihnachtswiese, später Chinesisches Neujahr und Halloween zur passenden Zeit.
+• Neue Bilder kommen von selbst und kostenlos, in allen Spielen, mit dem Zeichen NEU. Die ersten 14 warten schon.
+• Sanfte Musik in den Menüs und beim Spielen. Ausschalten geht mit der Musiktaste oder in den Einstellungen.
+• Einstellungen hinter einer Elternsperre: Musik, Tasten-Töne und eine Möglichkeit, eine Bewertung zu schreiben.
+• Fröhliche Töne bei jeder Taste.
+• Wähle, wie viele Karten bei „Paare finden“ und wie viele Bilder beim Schattenspiel.
+• Flüssigere Listen und viele kleine Verbesserungen.
+
+Weiterhin ohne Werbung, ohne Abo und ohne In-App-Käufe.""",
     'shots': [
         ('*8 Spiele* in einer App', 'Ausmalen, Nachspuren, Puzzle, Paare finden und mehr'),
         ('Tippen und *ausmalen!*', 'Hunderte fröhliche Bilder für kleine Hände'),
@@ -263,11 +296,22 @@ POUR LES TOUT-PETITS, EN TOUTE CONFIANCE POUR LES PARENTS
 • Ni abonnement ni achat intégré
 • Pas de compte, pas de pistage, aucune donnée collectée
 • Fonctionne entièrement hors ligne
+• De nouveaux dessins arrivent gratuitement dans l’app
 • Pas besoin de savoir lire
 • Réglages et liens protégés par un contrôle parental
 
 Conçu pour iPad.""",
-    'whats_new': 'Nouveau pour les parents : des réglages protégés par un contrôle parental, pour activer ou couper la musique et les sons des boutons. Une douce musique dans les menus et des sons joyeux sur chaque bouton. Choisissez le nombre de cartes du jeu des paires et d’images du jeu des ombres. Et Little Color World parle maintenant français !',
+    'whats_new': """Little Color World parle maintenant français ! Et aussi espagnol, allemand, portugais, japonais, coréen et chinois.
+
+• Des fonds de saison : une prairie enneigée pour Noël, puis le Nouvel An chinois et Halloween le moment venu.
+• De nouveaux dessins arrivent tout seuls, gratuitement, dans toutes les activités, avec l’étiquette NOUVEAU. Les 14 premiers vous attendent.
+• Une douce musique dans les menus et pendant le jeu. Coupez-la avec le bouton musique ou dans les Réglages.
+• Des Réglages protégés par un contrôle parental : musique, sons des boutons et un endroit pour laisser un avis.
+• Des sons joyeux sur chaque bouton.
+• Choisissez le nombre de cartes du jeu des paires et d’images du jeu des ombres.
+• Des listes plus fluides et plein de petites améliorations.
+
+Toujours sans pub, sans abonnement et sans achat intégré.""",
     'shots': [
         ('*8 activités* en une seule app', 'Coloriage, tracé, puzzles, jeu des paires et plus'),
         ('Touche pour *colorier !*', 'Des centaines d’images joyeuses pour les petites mains'),
@@ -318,11 +362,22 @@ FEITO PARA OS PEQUENOS, COM A CONFIANÇA DOS PAIS
 • Sem assinaturas e sem compras no app
 • Sem conta, sem rastreamento, nenhum dado coletado
 • Funciona totalmente offline
+• Desenhos novos chegam de graça, direto no app
 • Não precisa saber ler
 • Ajustes e links protegidos por um controle para adultos
 
 Feito para iPad.""",
-    'whats_new': 'Novidades para os pais: Ajustes protegidos por um controle para adultos, para ligar ou desligar a música e os sons dos botões. Música suave nos menus e sons alegres nos botões. Escolha quantas cartas no jogo da memória e quantos desenhos no jogo das sombras. E o Little Color World agora fala português!',
+    'whats_new': """O Little Color World agora fala português! E também espanhol, alemão, francês, japonês, coreano e chinês.
+
+• Fundos de época: um campo com neve no Natal e, depois, Ano-Novo Chinês e Halloween nas suas datas.
+• Desenhos novos chegam sozinhos e de graça, em todas as atividades, com a etiqueta NOVO. Os primeiros 14 já estão esperando.
+• Música suave nos menus e durante as brincadeiras. Desligue no botão de música ou em Ajustes.
+• Ajustes protegidos por um controle para adultos: música, sons dos botões e um lugar para deixar uma avaliação.
+• Sons alegres em cada botão.
+• Escolha quantas cartas no jogo da memória e quantos desenhos no jogo das sombras.
+• Listas mais suaves e muitas pequenas melhorias.
+
+Continua sem anúncios, sem assinaturas e sem compras no app.""",
     'shots': [
         ('*8 atividades* em um app', 'Colorir, cobrir o traço, quebra-cabeça, memória e mais'),
         ('Toque para *colorir!*', 'Centenas de desenhos alegres para mãos pequenas'),
@@ -373,11 +428,22 @@ L['Japanese'] = {
 • サブスクなし、アプリ内課金なし
 • アカウントなし、トラッキングなし、データ収集なし
 • オフラインで使えます
+• 新しい絵が無料で自動的に届きます
 • 文字が読めなくても遊べます
 • 設定と外部リンクは保護者用ロックつき
 
 iPad 専用に設計。""",
-    'whats_new': '保護者向けの「せってい」画面を追加しました（保護者用ロックつき）。音楽とボタンの音をオン・オフできます。メニューにやさしい音楽、ボタンに楽しい音がつきました。ペアさがしのカードの数、かげあわせの絵の数をえらべます。そして Little Color World が日本語に対応しました！',
+    'whats_new': """Little Color World が日本語に対応しました！スペイン語、ドイツ語、フランス語、ポルトガル語、韓国語、中国語にも対応しています。
+
+・季節の背景：いまは雪のクリスマス。春節やハロウィンもその季節に登場します。
+・新しい絵が無料で自動的に届きます。すべてのあそびに「NEW」マークつきで。最初の14枚がもう届いています。
+・メニューとあそびの間に、やさしい音楽。音楽ボタンや「せってい」でオフにできます。
+・保護者用ロックつきの「せってい」画面：音楽、ボタンの音、レビューを書く場所。
+・ボタンに楽しい音がつきました。
+・ペアさがしのカードの数、かげあわせの絵の数をえらべます。
+・リストがなめらかになり、細かな改善もたくさん。
+
+これまでどおり、広告なし、サブスクなし、追加購入なし。""",
     'shots': [
         ('*8つのあそび*が1つに', 'ぬりえ、なぞりがき、パズル、ペアさがし など'),
         ('タップして*ぬりえ！*', '小さな手にぴったりの、たくさんの楽しい絵'),
@@ -428,11 +494,22 @@ L['Korean'] = {
 • 구독 없음, 앱 내 구매 없음
 • 계정 없음, 추적 없음, 데이터 수집 없음
 • 오프라인에서도 사용 가능
+• 새 그림이 무료로 앱에 바로 들어와요
 • 글을 몰라도 놀 수 있어요
 • 설정과 외부 링크는 보호자 잠금으로 보호
 
 iPad 전용으로 설계되었어요.""",
-    'whats_new': '보호자 잠금으로 보호되는 설정 화면이 생겼어요. 음악과 버튼 소리를 켜고 끌 수 있어요. 메뉴에는 부드러운 음악이, 버튼에는 즐거운 소리가 나와요. 짝 맞추기의 카드 수와 그림자 맞추기의 그림 수를 고를 수 있어요. 그리고 이제 Little Color World를 한국어로 즐길 수 있어요!',
+    'whats_new': """이제 Little Color World를 한국어로 즐길 수 있어요! 스페인어, 독일어, 프랑스어, 포르투갈어, 일본어, 중국어도 지원해요.
+
+• 계절 배경: 지금은 눈 내린 크리스마스 들판, 설날과 핼러윈에도 그때에 맞는 배경이 나와요.
+• 새 그림이 무료로 저절로 들어와요. 모든 놀이에 NEW 표시와 함께요. 첫 14개가 기다리고 있어요.
+• 메뉴와 놀이 중에 부드러운 음악이 나와요. 음악 버튼이나 설정에서 끌 수 있어요.
+• 보호자 잠금으로 보호되는 설정 화면: 음악, 버튼 소리, 리뷰를 남기는 곳.
+• 버튼마다 즐거운 소리.
+• 짝 맞추기의 카드 수와 그림자 맞추기의 그림 수를 고를 수 있어요.
+• 더 부드러운 목록과 여러 가지 작은 개선.
+
+여전히 광고 없음, 구독 없음, 추가 구매 없음.""",
     'shots': [
         ('앱 하나에 *8가지 놀이*', '색칠하기, 따라 그리기, 퍼즐, 짝 맞추기 등'),
         ('톡 누르면 *색칠* 끝!', '작은 손을 위한 수백 장의 즐거운 그림'),
@@ -483,11 +560,22 @@ L['Chinese (Traditional)'] = {
 • 沒有訂閱，沒有 App 內購買
 • 沒有帳號、沒有追蹤、不收集任何資料
 • 完全離線也能玩
+• 新圖畫會免費自動加入
 • 不需要識字
 • 設定和外部連結都有家長鎖保護
 
 專為 iPad 設計。""",
-    'whats_new': '新增家長設定（有家長鎖保護），可以開關音樂和按鈕音效。選單有輕柔的音樂，按鈕有好玩的音效。翻牌配對可以選卡片數量，影子配對可以選圖片數量。Little Color World 現在也有繁體中文版了！',
+    'whats_new': """Little Color World 現在有繁體中文版了！也支援西班牙文、德文、法文、葡萄牙文、日文和韓文。
+
+• 節慶背景：現在是下雪的聖誕草地，農曆新年和萬聖節也會在當季出現。
+• 新圖畫會免費自動加入每一種遊戲，並標上「新」。第一批 14 張已經在等你了。
+• 選單和遊戲時有輕柔的音樂，可以用音樂按鈕或在「設定」裡關掉。
+• 有家長鎖保護的「設定」畫面：音樂、按鈕音效，還有留下評論的地方。
+• 每個按鈕都有好玩的音效。
+• 翻牌配對可以選卡片數量，影子配對可以選圖片數量。
+• 清單更流暢，還有許多小改進。
+
+一樣沒有廣告、沒有訂閱、不用另外購買。""",
     'shots': [
         ('一個 App，*8 種遊戲*', '著色、描描看、拼圖、翻牌配對等等'),
         ('點一下就*著色！*', '數百張快樂的圖畫，適合小小手'),
