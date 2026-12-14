@@ -126,16 +126,17 @@ Still no ads, no subscriptions and no in-app purchases.""",
     ],
 }
 L['English (U.K.)'] = {**UK, 'code': 'en-GB', 'note': 'U.K. and Ireland. Australia and New Zealand also search this listing.'}
-L['English (Australia)'] = {**UK, 'code': 'en-AU', 'note': 'Australia and New Zealand show this one. Same text as the U.K.'}
+L['English (Australia)'] = {**UK, 'code': 'en-AU', 'note': 'NOT ADDED (2026-12-14): App Store Connect refused the name as already used by another app. Australia and New Zealand show the English (U.K.) page instead. Kept for reference.'}
 
 # ---------------------------------------------------------------------------------------------------------------------
 L['Spanish (Mexico)'] = {
     'code': 'es-MX',
     'note': 'Mexico and Latin America; the U.S. store searches it too. Replaces the draft in docs/ASO.md.',
-    'name': 'Little Color World: Colorear',
+    # 'Little Color World: Colorear' was refused as already used by another app (2026-12-14); "colorear" moved to the keywords.
+    'name': 'Little Color World: Pintar',
     'subtitle': 'Dibujos para pintar para niños',
     # No word from the name or subtitle (colorear, dibujos, pintar, niños).
-    'keywords': 'bebés,juegos,infantil,preescolar,colores,números,rompecabezas,memoria,puntos,unicornio,dinosaurio',
+    'keywords': 'bebés,juegos,colorear,preescolar,colores,números,rompecabezas,memoria,puntos,unicornio,dinosaurio',
     'promo': '8 actividades en una: colorear, repasar, colorear por números, imagen mágica, unir puntos, sombras, rompecabezas y parejas. Sin anuncios ni suscripciones.',
     'description': """Ocho actividades divertidas, cientos de dibujos y nada más que comprar. Little Color World es un mundo creativo, tranquilo y alegre para manos pequeñas, hecho para niños de 2 a 5 años.
 

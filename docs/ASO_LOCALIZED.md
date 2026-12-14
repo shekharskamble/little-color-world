@@ -138,7 +138,7 @@ Still no ads, no subscriptions and no in-app purchases.
 
 ## English (Australia) (`en-AU`)
 
-Australia and New Zealand show this one. Same text as the U.K.
+NOT ADDED (2026-12-14): App Store Connect refused the name as already used by another app. Australia and New Zealand show the English (U.K.) page instead. Kept for reference.
 
 | Field | Text | Length |
 |---|---|---|
@@ -250,9 +250,9 @@ Mexico and Latin America; the U.S. store searches it too. Replaces the draft in 
 
 | Field | Text | Length |
 |---|---|---|
-| Name | `Little Color World: Colorear` | 28/30 |
+| Name | `Little Color World: Pintar` | 26/30 |
 | Subtitle | `Dibujos para pintar para niños` | 30/30 |
-| Keywords | `bebés,juegos,infantil,preescolar,colores,números,rompecabezas,memoria,puntos,unicornio,dinosaurio` | 99/100 bytes |
+| Keywords | `bebés,juegos,colorear,preescolar,colores,números,rompecabezas,memoria,puntos,unicornio,dinosaurio` | 99/100 bytes |
 | Promotional text | `8 actividades en una: colorear, repasar, colorear por números, imagen mágica, unir puntos, sombras, rompecabezas y parejas. Sin anuncios ni suscripciones.` | 154/170 |
 
 ### Description (2134/4000)
