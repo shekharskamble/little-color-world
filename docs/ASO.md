@@ -107,6 +107,7 @@ MADE FOR LITTLE ONES, TRUSTED BY PARENTS
 • No accounts, no tracking, no data collected
 • Works fully offline: perfect for car trips and flights
 • New pictures arrive free, straight into the app
+• Speaks 8 languages: English, Spanish, German, French, Portuguese, Japanese, Korean and Chinese
 • No reading needed
 • Links out of the app sit behind a grown-up gate
 
@@ -299,7 +300,8 @@ The new build, screenshots and app previews show all eight activities. We're hap
 1. TestFlight build 1.0.1 (4): music level in activities, the Christmas backdrop, the CDN pack (open, close fully, reopen: NEW on five Home tiles).
 2. App Store Connect → **+ Version** 1.0.1 → select build 4.
 3. English (U.S.): paste **What's New** and the **description** above (new line: "New pictures arrive free, straight into the app"). Promotional text: the Christmas line above (changeable any time, no review).
-4. **Other languages** (decision D13): each one that a native speaker has checked (docs/ASO_LOCALIZED.md table) goes in now: App Information → Localizable Information (name, subtitle, privacy URL), then on the 1.0.1 page its description, keywords, promotional text, What's New and screenshots (`store/ios/ipad-13-<code>/`). Unchecked ones wait for 1.0.2.
+4. **Other languages** (decision D13, revised 2026-12-14: all of them now): for each language in docs/ASO_LOCALIZED.md, App Information → Localizable Information (name, subtitle, privacy URL), then on the 1.0.1 page its description, keywords, promotional text, What's New and screenshots (`store/ios/ipad-13-<code>/`). English (U.K.) and English (Australia) share the U.K. text and screenshots.
+   The page's **Languages** line comes from the build itself (the `.lproj` folders and `CFBundleLocalizations`), so 1.0.1 lists all eight automatically.
 5. App Review Information → Notes: the 1.0.1 notes above.
 6. App Privacy stays "Data Not Collected"; age rating and Kids category unchanged.
 7. Submit. After approval, check the store page and the website button again.
