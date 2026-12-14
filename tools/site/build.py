@@ -25,6 +25,8 @@ import sys
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 SITE = os.path.join(ROOT, 'site')
 BASE = 'https://littlecolorworld.app/'
+# Live since 2026-12-14 (Apple ID 6830079007). The App Store picks the visitor's own country and language.
+APP_STORE_URL = 'https://apps.apple.com/app/id6830079007'
 
 # (code, hreflang, folder on the site, store screenshot folder, name in its own language)
 LANGS = [
@@ -51,7 +53,7 @@ T['en'] = {
     'og_description': '8 playful activities and hundreds of pictures for ages 2 to 5 on iPad. Pay once: no ads, no subscriptions, nothing to unlock.',
     'icon_alt': 'Little Color World app icon',
     'lead': '8 playful activities and hundreds of pictures for ages 2 to 5, on iPad.<br />Pay once, and everything is included.',
-    'soon': 'Coming soon to the App Store',
+    'store': 'Download on the App Store',
     'promises': ['No ads', 'No subscriptions', 'No in-app purchases', 'No data collected', 'Works offline'],
     'act_h': '8 activities in one app',
     'act_sub': 'Each one is gentle, joyful and made for little fingers. No reading needed.',
@@ -99,7 +101,7 @@ T['en'] = {
         ('Can my child undo a mistake?', 'Yes. The orange arrow undoes the last change and the purple arrow brings it back. The eraser clears paint from one part of the picture.'),
         ('Can we turn the music or sounds off?', "Yes. The music button at the top of the home screen turns the music off. For more, tap the gear, answer the grown-ups question, and switch off Music or Button sounds. The iPad's silent mode turns all sound off too."),
         ('Which languages does it speak?', "English, Spanish, German, French, Portuguese, Japanese, Korean and Traditional Chinese. It follows your iPad's language; to choose another one just for this app, open the Settings app, tap <strong>Little Color World</strong>, then <strong>Language</strong>."),
-        ('Does it need the internet?', 'No. Everything works offline, so it is ready for car trips and flights.'),
+        ('Does it need the internet?', 'No. Everything works offline, so it is ready for car trips and flights. When the iPad is online, the app quietly checks for new pictures as it opens. It sends nothing about you or your child.'),
         ('Why does the app show a picture of an iPad turning?', 'Little Color World is made for an iPad held sideways. Turn the iPad to landscape and coloring carries on where it left off.'),
         ('Which devices does it work on?', 'iPad with iPadOS 16.4 or later.'),
     ],
@@ -117,7 +119,7 @@ T['es'] = {
     'og_description': '8 actividades y cientos de dibujos para niños de 2 a 5 años en iPad. Pagas una vez: sin anuncios, sin suscripciones, nada que desbloquear.',
     'icon_alt': 'Ícono de la app Little Color World',
     'lead': '8 actividades divertidas y cientos de dibujos para niños de 2 a 5 años, en iPad.<br />Pagas una sola vez y todo está incluido.',
-    'soon': 'Muy pronto en el App Store',
+    'store': 'Descárgala en el App Store',
     'promises': ['Sin anuncios', 'Sin suscripciones', 'Sin compras en la app', 'Sin recopilar datos', 'Funciona sin conexión'],
     'act_h': '8 actividades en una app',
     'act_sub': 'Cada una es tranquila, alegre y hecha para deditos pequeños. No hace falta saber leer.',
@@ -165,7 +167,7 @@ T['es'] = {
         ('¿Mi hijo puede deshacer un error?', 'Sí. La flecha naranja deshace el último cambio y la morada lo recupera. El borrador quita la pintura de una parte del dibujo.'),
         ('¿Se puede apagar la música o los sonidos?', 'Sí. El botón de música arriba en la pantalla de inicio apaga la música. Para más opciones, toca el engrane, responde la pregunta para adultos y apaga Música o Sonidos de botones. El modo silencio del iPad también apaga todo el sonido.'),
         ('¿En qué idiomas está?', 'Español, inglés, alemán, francés, portugués, japonés, coreano y chino tradicional. Sigue el idioma de tu iPad; para elegir otro solo para esta app, abre Ajustes, toca <strong>Little Color World</strong> y luego <strong>Idioma</strong>.'),
-        ('¿Necesita internet?', 'No. Todo funciona sin conexión, así que está lista para viajes en coche y en avión.'),
+        ('¿Necesita internet?', 'No. Todo funciona sin conexión, así que está lista para viajes en coche y en avión. Cuando el iPad tiene conexión, la app busca dibujos nuevos al abrirse, sin enviar nada sobre ti ni sobre tu hijo.'),
         ('¿Por qué la app muestra un iPad que gira?', 'Little Color World está hecha para usar el iPad de lado. Gira el iPad en horizontal y el dibujo sigue donde se quedó.'),
         ('¿En qué dispositivos funciona?', 'iPad con iPadOS 16.4 o posterior.'),
     ],
@@ -183,7 +185,7 @@ T['de'] = {
     'og_description': '8 fröhliche Spiele und Hunderte Bilder für Kinder von 2 bis 5 auf dem iPad. Einmal zahlen: keine Werbung, kein Abo, nichts freizuschalten.',
     'icon_alt': 'App-Symbol von Little Color World',
     'lead': '8 fröhliche Spiele und Hunderte Bilder für Kinder von 2 bis 5 Jahren, auf dem iPad.<br />Einmal zahlen, und alles ist dabei.',
-    'soon': 'Bald im App Store',
+    'store': 'Laden im App Store',
     'promises': ['Keine Werbung', 'Kein Abo', 'Keine In-App-Käufe', 'Keine Datenerfassung', 'Funktioniert offline'],
     'act_h': '8 Spiele in einer App',
     'act_sub': 'Jedes ist sanft, fröhlich und für kleine Finger gemacht. Lesen ist nicht nötig.',
@@ -231,7 +233,7 @@ T['de'] = {
         ('Kann mein Kind einen Fehler rückgängig machen?', 'Ja. Der orange Pfeil nimmt die letzte Änderung zurück, der lila Pfeil holt sie wieder. Der Radiergummi entfernt die Farbe von einer Fläche.'),
         ('Kann man Musik und Töne ausschalten?', 'Ja. Die Musiktaste oben auf dem Startbildschirm schaltet die Musik aus. Für mehr tippe auf das Zahnrad, beantworte die Frage für Erwachsene und schalte Musik oder Tasten-Töne aus. Auch der Stummmodus des iPads schaltet alle Töne aus.'),
         ('In welchen Sprachen gibt es die App?', 'Deutsch, Englisch, Spanisch, Französisch, Portugiesisch, Japanisch, Koreanisch und traditionelles Chinesisch. Sie folgt der Sprache deines iPads; für eine andere Sprache nur für diese App öffne die Einstellungen, tippe auf <strong>Little Color World</strong> und dann auf <strong>Sprache</strong>.'),
-        ('Braucht die App Internet?', 'Nein. Alles funktioniert offline, ideal für Autofahrten und Flüge.'),
+        ('Braucht die App Internet?', 'Nein. Alles funktioniert offline, ideal für Autofahrten und Flüge. Ist das iPad online, schaut die App beim Öffnen nach neuen Bildern. Dabei sendet sie nichts über Sie oder Ihr Kind.'),
         ('Warum zeigt die App ein sich drehendes iPad?', 'Little Color World ist für ein quer gehaltenes iPad gemacht. Dreh das iPad ins Querformat, und es geht genau dort weiter.'),
         ('Auf welchen Geräten läuft die App?', 'iPad mit iPadOS 16.4 oder neuer.'),
     ],
@@ -249,7 +251,7 @@ T['fr'] = {
     'og_description': '8 activités et des centaines d’images pour les 2 à 5 ans sur iPad. Un seul paiement : sans pub, sans abonnement, rien à débloquer.',
     'icon_alt': 'Icône de l’app Little Color World',
     'lead': '8 activités joyeuses et des centaines d’images pour les 2 à 5 ans, sur iPad.<br />Un seul paiement, et tout est inclus.',
-    'soon': 'Bientôt sur l’App Store',
+    'store': 'Télécharger dans l’App Store',
     'promises': ['Sans pub', 'Sans abonnement', 'Sans achat intégré', 'Aucune donnée collectée', 'Fonctionne hors ligne'],
     'act_h': '8 activités dans une seule app',
     'act_sub': 'Chacune est douce, joyeuse et pensée pour les petits doigts. Pas besoin de savoir lire.',
@@ -296,7 +298,7 @@ T['fr'] = {
         ('Mon enfant peut-il annuler une erreur ?', 'Oui. La flèche orange annule la dernière action et la flèche violette la rétablit. La gomme efface la couleur d’une zone.'),
         ('Peut-on couper la musique ou les sons ?', 'Oui. Le bouton musique en haut de l’écran d’accueil coupe la musique. Pour plus d’options, touchez la roue dentée, répondez à la question pour les adultes et désactivez Musique ou Sons des boutons. Le mode silencieux de l’iPad coupe aussi tous les sons.'),
         ('En quelles langues est l’app ?', 'Français, anglais, espagnol, allemand, portugais, japonais, coréen et chinois traditionnel. Elle suit la langue de votre iPad ; pour en choisir une autre pour cette app seulement, ouvrez Réglages, touchez <strong>Little Color World</strong>, puis <strong>Langue</strong>.'),
-        ('Faut-il Internet ?', 'Non. Tout fonctionne hors ligne, idéal en voiture et en avion.'),
+        ('Faut-il Internet ?', 'Non. Tout fonctionne hors ligne, idéal en voiture et en avion. Quand l’iPad est connecté, l’app vérifie à l’ouverture s’il y a de nouveaux dessins, sans rien envoyer sur vous ni sur votre enfant.'),
         ('Pourquoi l’app montre-t-elle un iPad qui tourne ?', 'Little Color World est faite pour un iPad tenu à l’horizontale. Tournez l’iPad et le coloriage reprend là où il s’était arrêté.'),
         ('Sur quels appareils fonctionne-t-elle ?', 'iPad avec iPadOS 16.4 ou ultérieur.'),
     ],
@@ -314,7 +316,7 @@ T['pt'] = {
     'og_description': '8 atividades e centenas de desenhos para crianças de 2 a 5 anos no iPad. Pague uma vez: sem anúncios, sem assinatura, nada para desbloquear.',
     'icon_alt': 'Ícone do app Little Color World',
     'lead': '8 atividades divertidas e centenas de desenhos para crianças de 2 a 5 anos, no iPad.<br />Pague uma vez e tudo está incluído.',
-    'soon': 'Em breve na App Store',
+    'store': 'Baixar na App Store',
     'promises': ['Sem anúncios', 'Sem assinatura', 'Sem compras no app', 'Nenhum dado coletado', 'Funciona offline'],
     'act_h': '8 atividades em um app',
     'act_sub': 'Cada uma é calma, alegre e feita para dedinhos pequenos. Não precisa saber ler.',
@@ -361,7 +363,7 @@ T['pt'] = {
         ('A criança pode desfazer um erro?', 'Sim. A seta laranja desfaz a última mudança e a roxa traz de volta. A borracha tira a tinta de uma parte do desenho.'),
         ('Dá para desligar a música ou os sons?', 'Sim. O botão de música no alto da tela inicial desliga a música. Para mais opções, toque na engrenagem, responda à pergunta para adultos e desligue Música ou Sons dos botões. O modo silencioso do iPad também desliga todos os sons.'),
         ('Em quais idiomas está o app?', 'Português, inglês, espanhol, alemão, francês, japonês, coreano e chinês tradicional. Ele segue o idioma do seu iPad; para escolher outro só para este app, abra Ajustes, toque em <strong>Little Color World</strong> e depois em <strong>Idioma</strong>.'),
-        ('Precisa de internet?', 'Não. Tudo funciona offline, pronto para viagens de carro e de avião.'),
+        ('Precisa de internet?', 'Não. Tudo funciona offline, pronto para viagens de carro e de avião. Quando o iPad está conectado, o app procura desenhos novos ao abrir, sem enviar nada sobre você ou seu filho.'),
         ('Por que o app mostra um iPad girando?', 'O Little Color World é feito para o iPad na horizontal. Gire o iPad e a pintura continua de onde parou.'),
         ('Em quais aparelhos funciona?', 'iPad com iPadOS 16.4 ou posterior.'),
     ],
@@ -379,7 +381,7 @@ T['ja'] = {
     'og_description': '2〜5歳向けの8つのあそびと、たくさんの絵。一度の購入で、広告なし・サブスクなし・追加購入なし。',
     'icon_alt': 'Little Color World のアプリアイコン',
     'lead': '2〜5歳のための8つのあそびと、たくさんの絵。iPad用です。<br />一度買えば、すべてが入っています。',
-    'soon': 'App Store に近日登場',
+    'store': 'App Store からダウンロード',
     'promises': ['広告なし', 'サブスクなし', 'アプリ内課金なし', 'データ収集なし', 'オフラインで使える'],
     'act_h': '8つのあそびが1つに',
     'act_sub': 'どれもやさしく楽しく、小さな指のために作りました。文字が読めなくても大丈夫。',
@@ -426,7 +428,7 @@ T['ja'] = {
         ('まちがえたら元に戻せますか？', 'はい。オレンジの矢印で直前の操作を取り消し、紫の矢印でやり直せます。けしゴムで一部分の色を消せます。'),
         ('音楽や効果音は消せますか？', 'はい。ホーム画面の上にある音楽ボタンで音楽を止められます。さらに、歯車をタップしておとな向けの問題に答えると、「音楽」と「ボタンの音」をオフにできます。iPad の消音モードでもすべての音が止まります。'),
         ('何語に対応していますか？', '日本語、英語、スペイン語、ドイツ語、フランス語、ポルトガル語、韓国語、繁体字中国語です。iPad の言語にあわせて表示されます。このアプリだけ別の言語にするには、「設定」アプリで <strong>Little Color World</strong>、<strong>言語</strong> の順にタップしてください。'),
-        ('インターネットは必要ですか？', 'いいえ。すべてオフラインで使えるので、移動中にもぴったりです。'),
+        ('インターネットは必要ですか？', 'いいえ。すべてオフラインで使えるので、移動中にもぴったりです。iPad がオンラインのときは、アプリを開いたときに新しい絵がないか確認します。お子さまやご家族の情報は何も送りません。'),
         ('iPad が回転する絵が出るのはなぜ？', 'Little Color World は iPad を横向きにして使うアプリです。横向きにすると、続きから遊べます。'),
         ('対応機種は？', 'iPadOS 16.4 以降の iPad。'),
     ],
@@ -444,7 +446,7 @@ T['ko'] = {
     'og_description': '2~5세를 위한 8가지 놀이와 수백 장의 그림. 한 번 구매로 광고도, 구독도, 추가 구매도 없어요.',
     'icon_alt': 'Little Color World 앱 아이콘',
     'lead': '2~5세를 위한 8가지 놀이와 수백 장의 그림, iPad용이에요.<br />한 번 구매하면 모든 것이 포함돼요.',
-    'soon': 'App Store 출시 예정',
+    'store': 'App Store에서 다운로드',
     'promises': ['광고 없음', '구독 없음', '앱 내 구매 없음', '데이터 수집 없음', '오프라인 사용'],
     'act_h': '앱 하나에 8가지 놀이',
     'act_sub': '모두 차분하고 즐겁게, 작은 손가락을 위해 만들었어요. 글을 몰라도 괜찮아요.',
@@ -490,7 +492,7 @@ T['ko'] = {
         ('아이가 실수를 되돌릴 수 있나요?', '네. 주황색 화살표는 마지막 동작을 취소하고, 보라색 화살표는 다시 되돌려요. 지우개로 한 부분의 색을 지울 수 있어요.'),
         ('음악이나 효과음을 끌 수 있나요?', '네. 홈 화면 위쪽의 음악 버튼으로 음악을 끌 수 있어요. 더 많은 설정은 톱니바퀴를 누르고 어른용 문제를 푼 뒤 음악이나 버튼 소리를 끄세요. iPad의 무음 모드에서도 모든 소리가 꺼져요.'),
         ('어떤 언어를 지원하나요?', '한국어, 영어, 스페인어, 독일어, 프랑스어, 포르투갈어, 일본어, 번체 중국어예요. iPad의 언어를 따르고, 이 앱만 다른 언어로 쓰려면 설정 앱에서 <strong>Little Color World</strong>, <strong>언어</strong>를 차례로 누르세요.'),
-        ('인터넷이 필요한가요?', '아니요. 모두 오프라인으로 돼서 여행 중에도 딱이에요.'),
+        ('인터넷이 필요한가요?', '아니요. 모두 오프라인으로 돼서 여행 중에도 딱이에요. iPad가 온라인일 때는 앱을 열 때 새 그림이 있는지 확인해요. 아이나 가족에 대한 정보는 아무것도 보내지 않아요.'),
         ('왜 앱에 iPad가 돌아가는 그림이 나오나요?', 'Little Color World는 iPad를 가로로 들고 쓰는 앱이에요. 가로로 돌리면 하던 곳에서 이어져요.'),
         ('어떤 기기에서 쓸 수 있나요?', 'iPadOS 16.4 이상의 iPad.'),
     ],
@@ -508,7 +510,7 @@ T['zh'] = {
     'og_description': '為 2 到 5 歲孩子準備的 8 種遊戲和數百張圖畫。一次購買：沒有廣告、沒有訂閱、不用解鎖。',
     'icon_alt': 'Little Color World App 圖示',
     'lead': '為 2 到 5 歲孩子準備的 8 種遊戲和數百張圖畫，iPad 專用。<br />一次購買，全部內容都包含在內。',
-    'soon': '即將登上 App Store',
+    'store': '在 App Store 下載',
     'promises': ['沒有廣告', '沒有訂閱', '沒有 App 內購買', '不收集資料', '可離線使用'],
     'act_h': '一個 App，8 種遊戲',
     'act_sub': '每一種都溫和、快樂，為小小手指設計。不需要識字。',
@@ -554,7 +556,7 @@ T['zh'] = {
         ('孩子可以復原錯誤嗎？', '可以。橘色箭頭會復原上一步，紫色箭頭可以重做。橡皮擦可以清除某個區塊的顏色。'),
         ('可以關掉音樂或音效嗎？', '可以。主畫面上方的音樂按鈕可以關掉音樂。更多設定請點齒輪，回答給大人的問題，再關閉「音樂」或「按鈕音效」。iPad 的靜音模式也會關閉所有聲音。'),
         ('支援哪些語言？', '繁體中文、英文、西班牙文、德文、法文、葡萄牙文、日文和韓文。App 會跟隨 iPad 的語言；若只想讓這個 App 使用其他語言，請打開「設定」，依序點 <strong>Little Color World</strong>、<strong>語言</strong>。'),
-        ('需要網路嗎？', '不需要。全部都能離線使用，外出時也很方便。'),
+        ('需要網路嗎？', '不需要。全部都能離線使用，外出時也很方便。iPad 連上網路時，App 開啟後會檢查有沒有新圖畫，不會傳送任何關於您或孩子的資料。'),
         ('為什麼 App 會出現 iPad 轉動的圖？', 'Little Color World 要把 iPad 橫著拿。把 iPad 轉成橫向，就能從剛才的地方繼續。'),
         ('支援哪些裝置？', '使用 iPadOS 16.4 或更新版本的 iPad。'),
     ],
@@ -577,7 +579,7 @@ def alternates() -> str:
 
 
 def structured_data(t: dict, code: str, folder: str) -> str:
-    """The app described for search engines (schema.org MobileApplication). No price or rating until it is live."""
+    """The app described for search engines (schema.org MobileApplication), with its App Store link. No price or rating."""
     data = {
         '@context': 'https://schema.org',
         '@type': 'MobileApplication',
@@ -591,6 +593,8 @@ def structured_data(t: dict, code: str, folder: str) -> str:
         'image': f'{BASE}media/{code}/01-eight-activities.jpg',
         'url': f'{BASE}{folder}',
         'author': {'@type': 'Person', 'name': 'Shekhar Kamble'},
+        'downloadUrl': APP_STORE_URL,
+        'installUrl': APP_STORE_URL,
     }
     return json.dumps(data, ensure_ascii=False, indent=2).replace('\n', '\n    ')
 
@@ -647,12 +651,7 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
         <img class="app-icon" src="{up}icon.png" alt="{e(t['icon_alt'])}" width="112" height="112" />
         <h1 aria-label="Little Color World">{h1}</h1>
         <p class="lead">{t['lead']}</p>
-        <!--
-          App Store link: when the app is live, replace this <span> (the `soon` text in tools/site/build.py) with
-          <a class="store-button" href="https://apps.apple.com/app/id6830079007">…</a> in every language. Apple's
-          official badge can replace the text: https://tools.applemarketingtools.com
-        -->
-        <span class="store-button" aria-disabled="true">{e(t['soon'])}</span>
+        <a class="store-button" href="{APP_STORE_URL}">{e(t['store'])}</a>
         <ul class="promises">
 {promises}
         </ul>

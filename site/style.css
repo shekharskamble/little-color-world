@@ -67,7 +67,8 @@ main.wide { max-width: 1040px; }
   font-weight: 800;
   text-decoration: none;
 }
-span.store-button { opacity: 0.85; cursor: default; }
+.store-button:hover { background: #1f1f1f; }
+.store-button:focus-visible { outline: 3px solid var(--soft); outline-offset: 3px; }
 .hero-video, .videos figure { margin: 28px 0 0; }
 video, .hero-video img, .gallery img, .parents img {
   display: block;

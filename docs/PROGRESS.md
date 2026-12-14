@@ -2143,3 +2143,12 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 **What changed:** the owner's 5-year-old asked for music while doing the activities. The menu tune now carries on into every activity (Color, Trace, Color by Number, Magic Reveal, Dot to Dot, Shadow Match, Puzzle, Memory Pairs) at about half the volume (0.18 against 0.35), gliding down and up over 0.6 s without restarting, and dips under the finish ta-da. The music button and Settings switch turn it off everywhere. Three calmer activity tunes (marimba, music box, kalimba) were made and listened to first; the owner chose one tune throughout, only quieter, so nothing changes but the volume.
 
 **How verified:** new `src/ui/music.test.ts` (fake player): menu level, activity level, back to menu with a single play() call (no restart), off means silent, and the dip under the ta-da and back. On the simulator every activity opens normally. Not yet heard on a device: the owner to listen on TestFlight.
+
+## 2026-12-14: Website for the live app
+
+**What changed:** owner request after approval.
+- **Store button:** "Coming soon" becomes a "Download on the App Store" link (apps.apple.com/app/id6830079007) in all eight languages; the page's search-engine details carry the link too.
+- **"Does it need the internet?":** still no, now adding that the app quietly checks for new pictures when online and sends nothing about the family (all eight languages; drafts for the native check).
+- **Privacy policy** (effective 14 December 2026): describes 1.0.1's launch check for new pictures and seasonal backgrounds (plain downloads from Firebase Hosting, run by Google, which sees the IP address like any web server; nothing about the child is sent), the review button, and the addition/subtraction gate. It had promised downloads only on a tap and described a multiplication gate.
+
+**How verified:** rebuilt with `tools/site/build.py`; the diff holds only these changes. The App Store link returned 404 and Apple's lookup found no listing on 2026-12-14, so publishing waits until the app shows in the store.
