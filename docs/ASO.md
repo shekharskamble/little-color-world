@@ -115,16 +115,16 @@ Designed for iPad.
 ```
 (3,095 characters of the 4,000 allowed. Refreshed 2026-12-02: 18 themes, a section on the new themes, and a short "helps them grow" section that names skills without making learning claims. The description does not affect search ranking; it is written for parents deciding to buy, so it opens with the value: eight activities, nothing else to buy.)
 
-### What's New (1.0.1, drafted 2026-12-14)
+### What's New (1.0.1, revised 2026-12-14 for the English-only page: Christmas first)
 ```
-Little Color World now speaks Spanish, German, French, Portuguese, Japanese, Korean and Chinese.
+Merry Christmas! A snowy Christmas meadow is here, with Chinese New Year and Halloween backgrounds to come in their seasons.
 
-• Festive backgrounds: a snowy Christmas meadow now, then Chinese New Year and Halloween in their seasons.
-• New pictures arrive by themselves, free, in every activity, with a NEW badge. The first 14 are waiting.
-• Soft music in the menus and while playing. Turn it off with the music button or in Settings.
+• New pictures arrive by themselves, free, in every activity, marked NEW. The first 14 are waiting for you.
+• Soft music while playing, not just in the menus. Turn it off with the music button or in Settings.
 • A Settings screen for grown-ups, behind a grown-up gate: music, button sounds and a place to leave a review.
 • Playful sounds on every button.
 • Choose how many cards in Memory Pairs and pictures in Shadow Match.
+• The app now also speaks Spanish, German, French, Portuguese, Japanese, Korean and Chinese: it follows your iPad's language.
 • Smoother lists and lots of small fixes.
 
 Still no ads, no subscriptions and no in-app purchases.
