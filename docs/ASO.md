@@ -306,6 +306,8 @@ The new build, screenshots and app previews show all eight activities. We're hap
 6. App Privacy stays "Data Not Collected"; age rating and Kids category unchanged.
 7. Submit. After approval, check the store page and the website button again.
 
+**What actually went in (2026-12-14):** App Store Connect refused every new localisation's name as "already being used", even the app's own primary name and a katakana name, so 1.0.1 ships with **English (U.S.) only** (the owner also removed English (U.K.) for now). The app itself still speaks all eight languages and the page's Languages line lists them. Support request to Apple pending; add the localised pages (docs/ASO_LOCALIZED.md, screenshots in store/ios/ipad-13-<code>/) with 1.0.2 once the names save.
+
 ## How the screenshots and video were made
 Scripts are in `tools/store/`:
 1. `colors.json` lists the pictures and the colour of each part. `npx tsx tools/store/colorize.ts <out dir> tools/store/colors.json` renders a preview of each and writes `seed.json`: coloured artwork rows in the app's own save format. Small parts (spots, toes) take a darker shade of the part under them. Part names come from `npm run lcw -- page preview <id>` (the `.debug.png` labels each part).
