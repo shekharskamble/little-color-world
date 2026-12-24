@@ -5,6 +5,7 @@ import type { ColoringPage } from '@/content/schema/page';
 import { PageThumbnail } from '@/render/PageThumbnail';
 import { IconButton } from '@/ui/IconButton';
 import { colors, radius, shadow } from '@/ui/tokens';
+import { RAIL_BUTTON } from '@/ui/compact';
 
 type Props = { visible: boolean; page: ColoringPage; onConfirm: () => void; onCancel: () => void };
 
@@ -19,8 +20,8 @@ export function ResetSheet({ visible, page, onConfirm, onCancel }: Props) {
         <View style={styles.sheet}>
           <PageThumbnail page={page} style={styles.preview} />
           <View style={styles.actions}>
-            <IconButton icon="close" accessibilityLabel={S.say.keepPicture} onPress={onCancel} diameter={96} />
-            <IconButton icon="check" tone="green" accessibilityLabel={S.say.clearPicture} onPress={onConfirm} diameter={120} />
+            <IconButton icon="close" accessibilityLabel={S.say.keepPicture} onPress={onCancel} diameter={96} compactDiameter={RAIL_BUTTON} />
+            <IconButton icon="check" tone="green" accessibilityLabel={S.say.clearPicture} onPress={onConfirm} diameter={120} compactDiameter={RAIL_BUTTON} />
           </View>
         </View>
       </View>

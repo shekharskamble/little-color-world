@@ -206,7 +206,7 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
               icon="check"
               tone="green"
               accessibilityLabel={S.say.allDone}
-              diameter={96}
+              diameter={96} compactDiameter={RAIL_BUTTON}
               onPress={() =>
                 item.set === 'pictures' ? router.dismissTo('/trace') : router.dismissTo({ pathname: '/trace/set/[set]', params: { set: item.set } })
               }

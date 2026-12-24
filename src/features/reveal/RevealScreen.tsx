@@ -151,7 +151,7 @@ export function RevealScreen({ item, page }: { item: RevealItem; page: ColoringP
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
-            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} onPress={() => router.dismissTo('/reveal')} />
+            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/reveal')} />
           </View>
         )}
       </View>

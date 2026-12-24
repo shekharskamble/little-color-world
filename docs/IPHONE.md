@@ -93,3 +93,12 @@ the page's exact 4:3 shape (`FitPage`, `fitPageBox`, tested), as big as the spac
 screen also reaches into the home bar's strip (`Screen overHomeBar`, a 6 pt margin), so the canvas fills the height; a
 swipe up from the very bottom edge still goes home, as in any app. iPad Colouring and Color by Number compared with the
 reference: identical.
+
+**Finish buttons and the grown-up gate (2026-12-24, owner):** the big green check and next buttons shown when an activity
+is finished (120 or 96 pt on iPad), and the buttons in the start-again and photo sheets, are RAIL_BUTTON (48) on phone,
+like every other button. The grown-up gate's keypad (four rows of 72 pt keys) was taller than a phone, so the card ran off
+the screen and cropped its close button; on phone the keys are 52 pt and the card about 280 pt tall, with the close button
+fully on screen (checked on the 17 Pro and SE; the iPad gate looks as before). Development builds can open the gate with
+`littlecolorworld:///?gate=1`, for screenshots.
+
+Not yet looked at on phone: the start-again and photo sheets' pictures (only their buttons are sized).

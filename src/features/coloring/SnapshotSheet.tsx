@@ -19,6 +19,7 @@ import { finishFeedback } from '@/ui/feedback';
 import { ConfettiLayer } from './Confetti';
 import { savePictureToPhotos } from './savePicture';
 import { Tappable } from '@/ui/Tappable';
+import { RAIL_BUTTON } from '@/ui/compact';
 
 /** Saved pictures are twice the page size (2048 × 1536 for a standard page): sharp when printed or zoomed. */
 const EXPORT_SCALE = 2;
@@ -131,7 +132,7 @@ export function SnapshotSheet({ page, fills, strokes, onClose }: Props) {
             {status === 'failed' && <Text style={styles.note}>{S.photos.failed}</Text>}
           </View>
           <View style={styles.actions}>
-            <IconButton icon="close" accessibilityLabel={S.say.backToColoring} onPress={onClose} diameter={96} />
+            <IconButton icon="close" accessibilityLabel={S.say.backToColoring} onPress={onClose} diameter={96} compactDiameter={RAIL_BUTTON} />
             {status !== 'denied' && (
               <IconButton
                 icon="check"
@@ -139,7 +140,7 @@ export function SnapshotSheet({ page, fills, strokes, onClose }: Props) {
                 accessibilityLabel={S.say.savePicture}
                 onPress={() => void save()}
                 disabled={!image || status === 'saving' || status === 'saved'}
-                diameter={120}
+                diameter={120} compactDiameter={RAIL_BUTTON}
               />
             )}
           </View>

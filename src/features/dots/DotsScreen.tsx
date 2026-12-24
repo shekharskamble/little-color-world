@@ -177,7 +177,7 @@ export function DotsScreen({
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
-            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={96} onPress={() => router.dismissTo('/dots')} />
+            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={96} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/dots')} />
           </View>
         )}
       </View>

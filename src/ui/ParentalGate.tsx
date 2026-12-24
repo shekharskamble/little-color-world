@@ -5,6 +5,7 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { S } from '@/i18n';
 import { isGateAnswer, makeGateQuestion, typeDigit } from '@/engine/parentalGate';
 
+import { RAIL_BUTTON, useCompact } from './compact';
 import { Icon } from './Icon';
 import { IconButton } from './IconButton';
 import { colors, roundedFont, size } from './tokens';
@@ -42,6 +43,9 @@ export function ParentalGate({ prompt, onPass, onCancel }: Props) {
   const [wrong, setWrong] = useState(false);
   const [shake] = useState(() => new Animated.Value(0));
   const reduceMotion = useReducedMotion();
+  // A phone in landscape (compact.ts): smaller keys and text so the card and its close button fit the screen (owner
+  // 2026-12-24: the close button was cropped). The iPad card is unchanged.
+  const c = useCompact();
 
   const wobble = () => {
     if (reduceMotion) return;
@@ -79,45 +83,45 @@ export function ParentalGate({ prompt, onPass, onCancel }: Props) {
 
   return (
     <View style={styles.backdrop} accessibilityViewIsModal>
-      <Animated.View style={[styles.card, { transform: [{ translateX: shake }] }]}>
-        <View style={styles.left}>
-          <View style={styles.lockBadge}>
-            <Icon name="lock" size={40} color="#FFFFFF" strokeWidth={5} />
+      <Animated.View style={[styles.card, c && styles.cardC, { transform: [{ translateX: shake }] }]}>
+        <View style={[styles.left, c && styles.leftC]}>
+          <View style={[styles.lockBadge, c && styles.lockBadgeC]}>
+            <Icon name="lock" size={c ? 26 : 40} color="#FFFFFF" strokeWidth={c ? 4 : 5} />
           </View>
-          <Text style={styles.title}>{S.gate.title}</Text>
-          <Text style={styles.body}>{prompt}</Text>
-          <View style={styles.sum} accessible accessibilityLabel={S.gate.question(question.a, question.op, question.b)}>
-            <Text style={styles.sumText}>
+          <Text style={[styles.title, c && styles.titleC]}>{S.gate.title}</Text>
+          <Text style={[styles.body, c && styles.bodyC]}>{prompt}</Text>
+          <View style={[styles.sum, c && styles.sumC]} accessible accessibilityLabel={S.gate.question(question.a, question.op, question.b)}>
+            <Text style={[styles.sumText, c && styles.sumTextC]}>
               {question.a} {question.op} {question.b} =
             </Text>
             <View style={styles.slots}>
               {Array.from({ length: slots }, (_, i) => (
-                <View key={i} style={[styles.slot, i === typed.length && styles.slotNext]}>
-                  <Text style={styles.slotText}>{typed[i] ?? ''}</Text>
+                <View key={i} style={[styles.slot, c && styles.slotC, i === typed.length && styles.slotNext]}>
+                  <Text style={[styles.slotText, c && styles.slotTextC]}>{typed[i] ?? ''}</Text>
                 </View>
               ))}
             </View>
           </View>
-          <Text style={[styles.wrong, !wrong && styles.hidden]} accessibilityLiveRegion="polite">
+          <Text style={[styles.wrong, c && styles.wrongC, !wrong && styles.hidden]} accessibilityLiveRegion="polite">
             {S.gate.wrong}
           </Text>
         </View>
 
-        <View style={styles.pad}>
+        <View style={[styles.pad, c && styles.padC]}>
           {ROWS.map((row, r) => (
-            <View key={r} style={styles.padRow}>
+            <View key={r} style={[styles.padRow, c && styles.padRowC]}>
               {/* The last row: an empty space, 0, then delete, as on a phone keypad. */}
-              {r === ROWS.length - 1 && <View style={styles.key} />}
+              {r === ROWS.length - 1 && <View style={c ? styles.keyC : styles.key} />}
               {row.map((d) => (
                 <ToyButton
                   key={d}
                   accessibilityLabel={String(d)}
                   onPress={() => press(d)}
                   colors={KEY_COLORS}
-                  borderRadius={20}
-                  style={styles.key}
+                  borderRadius={c ? 14 : 20}
+                  style={c ? styles.keyC : styles.key}
                 >
-                  <Text style={styles.keyText}>{d}</Text>
+                  <Text style={[styles.keyText, c && styles.keyTextC]}>{d}</Text>
                 </ToyButton>
               ))}
               {r === ROWS.length - 1 && (
@@ -125,17 +129,17 @@ export function ParentalGate({ prompt, onPass, onCancel }: Props) {
                   accessibilityLabel={S.gate.delete}
                   onPress={erase}
                   colors={KEY_COLORS}
-                  borderRadius={20}
-                  style={styles.key}
+                  borderRadius={c ? 14 : 20}
+                  style={c ? styles.keyC : styles.key}
                 >
-                  <Icon name="backspace" size={42} color={colors.ink} strokeWidth={6} />
+                  <Icon name="backspace" size={c ? 30 : 42} color={colors.ink} strokeWidth={c ? 4.5 : 6} />
                 </ToyButton>
               )}
             </View>
           ))}
         </View>
 
-        <IconButton icon="close" accessibilityLabel={S.gate.cancel} onPress={onCancel} diameter={size.touchMin} style={styles.close} />
+        <IconButton icon="close" accessibilityLabel={S.gate.cancel} onPress={onCancel} diameter={size.touchMin} compactDiameter={RAIL_BUTTON} style={c ? styles.closeC : styles.close} />
       </Animated.View>
     </View>
   );
@@ -143,6 +147,9 @@ export function ParentalGate({ prompt, onPass, onCancel }: Props) {
 
 const KEY = 72;
 const GAP = 12;
+/** Keys and their gap on a phone. */
+const KEY_C = 52;
+const KEY_GAP_C = 8;
 
 const styles = StyleSheet.create({
   backdrop: {
@@ -199,4 +206,20 @@ const styles = StyleSheet.create({
   key: { width: KEY, height: KEY },
   keyText: { fontFamily: roundedFont, fontSize: 32, fontWeight: '800', color: colors.ink },
   close: { position: 'absolute', top: -24, right: -24 },
+  // Phone (compact): about 280 points tall, so it fits a 375-point screen with room for the close button.
+  cardC: { gap: 22, paddingVertical: 14, paddingHorizontal: 22, borderRadius: 26, borderWidth: 3, borderBottomWidth: 8 },
+  leftC: { width: 230, gap: 4 },
+  lockBadgeC: { width: 48, height: 48, borderRadius: 24, borderBottomWidth: 4, marginBottom: 2 },
+  titleC: { fontSize: 20 },
+  bodyC: { fontSize: 13 },
+  sumC: { gap: 8, marginTop: 6 },
+  sumTextC: { fontSize: 30 },
+  slotC: { width: 38, height: 46, borderRadius: 10 },
+  slotTextC: { fontSize: 26 },
+  wrongC: { fontSize: 13, marginTop: 2 },
+  padC: { gap: KEY_GAP_C },
+  padRowC: { gap: KEY_GAP_C },
+  keyC: { width: KEY_C, height: KEY_C },
+  keyTextC: { fontSize: 24 },
+  closeC: { position: 'absolute', top: -14, right: -14 },
 });

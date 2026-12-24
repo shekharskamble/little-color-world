@@ -199,7 +199,7 @@ export function PuzzleScreen({
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
-            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} onPress={() => router.dismissTo('/puzzle')} />
+            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/puzzle')} />
           </View>
         )}
       </View>

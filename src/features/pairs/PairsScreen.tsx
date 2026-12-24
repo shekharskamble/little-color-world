@@ -145,7 +145,7 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={[styles.finish, compact && styles.finishCompact]}>
-            <IconButton icon="next" tone="green" accessibilityLabel={S.say.playAgain} diameter={120} onPress={() => deal()} />
+            <IconButton icon="next" tone="green" accessibilityLabel={S.say.playAgain} diameter={120} compactDiameter={RAIL_BUTTON} onPress={() => deal()} />
           </View>
         )}
       </View>

@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,7 +22,9 @@ import { size } from '@/ui/tokens';
 export default function Home() {
   useMenuMusic();
   const insets = useSafeAreaInsets();
-  const [gate, setGate] = useState(false);
+  // Development builds only: `?gate=1` opens the grown-up gate straight away, for screenshots (like ?demo=).
+  const { gate: gateParam } = useLocalSearchParams<{ gate?: string }>();
+  const [gate, setGate] = useState(__DEV__ && gateParam === '1');
   // A phone in landscape (src/ui/compact.ts): corner buttons closer to the corner, title and tiles closer together.
   const compact = useCompact();
   const corner = buttonDiameter(CORNER_BUTTON, compact, size.touchMin);

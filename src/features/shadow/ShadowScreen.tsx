@@ -138,7 +138,7 @@ export function ShadowScreen() {
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={[styles.finish, compact && styles.finishCompact]}>
-            <IconButton icon="next" tone="green" accessibilityLabel={S.say.moreShadows} diameter={120} onPress={() => newRound()} />
+            <IconButton icon="next" tone="green" accessibilityLabel={S.say.moreShadows} diameter={120} compactDiameter={RAIL_BUTTON} onPress={() => newRound()} />
           </View>
         )}
       </View>

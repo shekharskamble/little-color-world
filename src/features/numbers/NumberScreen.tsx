@@ -206,7 +206,7 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
                 <PageThumbnail page={page} fills={displayFills(item, state.fills, null)} fit="content" style={[styles.finishThumb, compact && styles.finishThumbCompact]} />
                 <PageThumbnail page={page} fills={reference} fit="content" style={[styles.finishThumb, compact && styles.finishThumbCompact]} />
               </View>
-              <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} onPress={() => router.dismissTo('/numbers')} />
+              <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/numbers')} />
             </View>
           </View>
         )}
