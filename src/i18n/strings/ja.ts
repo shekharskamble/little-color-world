@@ -95,7 +95,7 @@ export const ja: Strings = {
     title: 'せってい',
     sound: 'サウンド',
     music: '音楽',
-    musicDetail: 'ホーム画面と絵のリストで流れるメロディー。あそびの最中は静かです。',
+    musicDetail: 'ホーム画面と絵のリストで流れるメロディー。あそびの最中は小さな音で流れます。',
     sounds: 'ボタンの音',
     soundsDetail: 'ボタンを押したときのやさしい音と、絵ができたときのファンファーレ。',
     silent: 'iPadの消音モードでも、すべての音が止まります。',

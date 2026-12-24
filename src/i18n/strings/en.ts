@@ -100,7 +100,7 @@ export const en = {
     title: 'Settings',
     sound: 'Sound',
     music: 'Music',
-    musicDetail: 'The tune on the home screen and the picture lists. Activities stay quiet.',
+    musicDetail: 'The tune on the home screen and the picture lists, played softer during activities.',
     sounds: 'Button sounds',
     soundsDetail: 'The soft tap on every button and the ta-da when a picture is finished.',
     silent: "The iPad's silent mode turns all sound off too.",

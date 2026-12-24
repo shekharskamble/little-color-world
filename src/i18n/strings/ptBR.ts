@@ -92,7 +92,7 @@ export const ptBR: Strings = {
     title: 'Ajustes',
     sound: 'Som',
     music: 'Música',
-    musicDetail: 'A melodia da tela inicial e das listas de desenhos. As atividades ficam em silêncio.',
+    musicDetail: 'A melodia da tela inicial e das listas de desenhos, mais baixa durante as atividades.',
     sounds: 'Sons dos botões',
     soundsDetail: 'O toque suave de cada botão e a fanfarra quando um desenho fica pronto.',
     silent: 'O modo silencioso do iPad também desliga todos os sons.',

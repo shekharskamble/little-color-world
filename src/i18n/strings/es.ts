@@ -95,7 +95,7 @@ export const es: Strings = {
     title: 'Ajustes',
     sound: 'Sonido',
     music: 'Música',
-    musicDetail: 'La melodía de la pantalla de inicio y de las listas de dibujos. Las actividades son tranquilas.',
+    musicDetail: 'La melodía de la pantalla de inicio y de las listas de dibujos, más suave durante las actividades.',
     sounds: 'Sonidos de botones',
     soundsDetail: 'El toque suave de cada botón y la fanfarria al terminar un dibujo.',
     silent: 'El modo silencio del iPad también apaga todos los sonidos.',

@@ -95,7 +95,7 @@ export const de: Strings = {
     title: 'Einstellungen',
     sound: 'Ton',
     music: 'Musik',
-    musicDetail: 'Die Melodie auf dem Startbildschirm und in den Bilderlisten. Beim Spielen bleibt es ruhig.',
+    musicDetail: 'Die Melodie auf dem Startbildschirm und in den Bilderlisten, beim Spielen etwas leiser.',
     sounds: 'Tasten-Töne',
     soundsDetail: 'Das sanfte Tippen bei jeder Taste und die Fanfare, wenn ein Bild fertig ist.',
     silent: 'Der Stummmodus des iPads schaltet ebenfalls alle Töne aus.',

@@ -95,7 +95,7 @@ export const zhHant: Strings = {
     title: '設定',
     sound: '聲音',
     music: '音樂',
-    musicDetail: '主畫面和圖片清單的背景音樂。遊戲時保持安靜。',
+    musicDetail: '主畫面和圖片清單的背景音樂，遊戲時會小聲播放。',
     sounds: '按鈕音效',
     soundsDetail: '每個按鈕的輕柔音效，以及完成一張畫時的歡呼聲。',
     silent: 'iPad 的靜音模式也會關閉所有聲音。',
