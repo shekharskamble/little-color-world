@@ -18,6 +18,7 @@ import { colors, roundedFont, tones } from '@/ui/tokens';
 import { ToyButton } from '@/ui/ToyButton';
 
 import { APP_STORE_ID, reviewUrl } from './storeLinks';
+import { HeaderSpacer } from '@/ui/HeaderSpacer';
 
 /**
  * Settings for grown-ups (owner 2026-12-05), behind the parental gate on Home. Sound: the menu music and the button
@@ -52,7 +53,7 @@ export function SettingsScreen() {
       <View style={styles.header}>
         <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
         <RainbowTitle title={S.settings.title} />
-        <View style={styles.headerSpacer} />
+        <HeaderSpacer />
       </View>
 
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
@@ -156,7 +157,6 @@ function SwitchRow({
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
-  headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
   body: { flexGrow: 1, justifyContent: 'center', paddingVertical: 16, gap: 20 },
   // Both cards stretch to the taller one's height (owner 2026-12-05: same size).
   cards: { flexDirection: 'row', gap: 24, justifyContent: 'center', alignItems: 'stretch' },

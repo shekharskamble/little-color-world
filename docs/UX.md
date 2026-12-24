@@ -66,6 +66,9 @@ Layered on top of Toy Box controls. Reference: a warm yellow catalog screen with
 - **Hidden themes.** A theme with `"hidden": true` in `content/themes.json` is left out of the catalog. Its pages stay bundled and valid. Shapes is hidden (2026-10-31) until its artwork is reworked.
 - **Theme accents** (`content/themes.json`): Shapes `#2BA89C` (hidden for now, see below), Animals `#5AA9F0`, Vehicles `#F08FB0`, Dinosaurs `#7CC35A`, Unicorns `#F2A93B`, Insects `#A07FE0` (replaced Princesses), Sea Animals `#F07F5A`, Space `#5A62D6`, Food `#2BB3A3`, Christmas `#D64545` (the last three have no pages yet).
 
+## Compact layout: iPhone (2026-12-24)
+On a screen under 600 points tall (every iPhone in landscape, no iPad), `src/ui/compact.ts` switches the shared pieces to compact sizes: less padding, smaller round buttons (never under 48 pt), half-size titles, smaller badges and card frames; Home sizes its tiles from the space left; lists show one row and part of the next. The iPad layout must stay pixel-identical: check it before and after any compact change (docs/IPHONE.md).
+
 ## NEW badges (owner 2026-12-09)
 Downloaded pictures are easy to find and the badge goes away by itself once they have been tried.
 - **Picture cards:** a downloaded picture goes first in its list (a theme's pages, or Color by Number, Dot to Dot, Magic Reveal, Puzzle, Trace) with the pink NEW sticker (`src/ui/NewBadge.tsx`) until it is tapped, and stays at the front for 14 days.

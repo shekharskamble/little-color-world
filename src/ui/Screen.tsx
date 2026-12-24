@@ -2,9 +2,12 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useCompact } from './compact';
 import { SunnyBackdrop, type Scenery } from './SunnyBackdrop';
 
 const PAD = 24;
+/** On a phone in landscape (compact.ts): every point of height counts. */
+const COMPACT_PAD = 10;
 
 /**
  * Every screen sits on the Sunny Meadow backdrop; `sky` is the quieter variant for the canvas. `overlay` is drawn
@@ -27,6 +30,7 @@ export function Screen({
   bottomPadding?: number;
 }) {
   const insets = useSafeAreaInsets();
+  const pad = useCompact() ? COMPACT_PAD : PAD;
   return (
     <View style={styles.root}>
       <SunnyBackdrop variant={scenery} />
@@ -34,10 +38,10 @@ export function Screen({
         style={[
           styles.root,
           {
-            paddingTop: insets.top + PAD,
-            paddingBottom: insets.bottom + (bottomPadding ?? PAD),
-            paddingLeft: insets.left + PAD,
-            paddingRight: insets.right + PAD,
+            paddingTop: insets.top + pad,
+            paddingBottom: insets.bottom + (bottomPadding ?? pad),
+            paddingLeft: insets.left + pad,
+            paddingRight: insets.right + pad,
           },
         ]}
       >

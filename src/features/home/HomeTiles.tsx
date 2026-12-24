@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { StyleSheet, Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 
 import { S } from '@/i18n';
 import { getDotsItem } from '@/content/dots';
@@ -18,6 +18,7 @@ import { NumberLabels } from '@/features/numbers/NumberLabels';
 import { RevealCover } from '@/features/reveal/RevealCover';
 import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
 import { PageThumbnail } from '@/render/PageThumbnail';
+import { useCompact } from '@/ui/compact';
 import { roundedFont } from '@/ui/tokens';
 import { Tappable } from '@/ui/Tappable';
 import type { PackMode } from '@/content/schema/pack';
@@ -62,6 +63,26 @@ const CHROME = 74;
 const ABOVE = 210;
 /** Screen width taken by the edges and the screen's padding. */
 const SIDE = 64;
+/** Compact layout (a phone in landscape, src/ui/compact.ts): gaps between tiles and rows. */
+const COMPACT_GAP = 12;
+/**
+ * A compact tile's height for its width t: the picture, plus its frame and word scaled with the tile (padding 14 + 10,
+ * gap 8 and a 29 pt word at line height 1.25, all times t / TILE), plus a 3 pt border on each side.
+ */
+const COMPACT_TILE_SHARE = PICTURE + (32 + 29 * 1.25) / TILE;
+
+/**
+ * The biggest compact tile that fits two rows of four in a w × h box (measured, since a phone has no room for the iPad's
+ * fixed allowance above the tiles). Exported for tests.
+ */
+export function compactTileWidth(w: number, h: number): number {
+  if (w <= 0 || h <= 0) return 0;
+  const perHeight = (h - COMPACT_GAP) / 2;
+  // A tile is COMPACT_TILE_SHARE × t + 6 tall: solve for the t that fills half the height.
+  const byHeight = (perHeight - 6) / COMPACT_TILE_SHARE;
+  const byWidth = (w - COMPACT_GAP * (PER_ROW - 1)) / PER_ROW;
+  return Math.max(0, Math.floor(Math.min(TILE, byHeight, byWidth)));
+}
 
 /**
  * Home's eight activities as tiles in two rows of four (docs/UX.md "Home"), each a sneak peek of what's inside: a
@@ -84,13 +105,16 @@ export function HomeTiles() {
   const reveal = revealPeek();
   const dots = dotsPeek();
   const { width, height } = useWindowDimensions();
+  const compact = useCompact();
+  const [box, setBox] = useState({ w: 0, h: 0 });
   const fitsHeight = (height - ABOVE - ROW_GAP - CHROME * 2) / (PICTURE * 2);
   const fitsWidth = (width - SIDE * 2 - GAP * (PER_ROW - 1)) / PER_ROW;
-  const tile = Math.floor(Math.min(TILE, fitsHeight, fitsWidth));
+  // iPad: as before, from the window. Phone: from the space actually left under the title.
+  const tile = compact ? compactTileWidth(box.w, box.h) : Math.floor(Math.min(TILE, fitsHeight, fitsWidth));
 
-  return (
-    <View style={styles.rows}>
-      <View style={styles.row}>
+  const rows = (
+    <View style={[styles.rows, compact && styles.rowsCompact]}>
+      <View style={[styles.row, compact && styles.rowCompact]}>
         <Tile label={S.home.color} pastel="pink" width={tile} isNew={freshPages} onPress={() => router.push('/themes')}>
           {color && <PageThumbnail page={color.page} fills={color.fills} fit="content" style={styles.peek} />}
         </Tile>
@@ -122,7 +146,7 @@ export function HomeTiles() {
           )}
         </Tile>
       </View>
-      <View style={styles.row}>
+      <View style={[styles.row, compact && styles.rowCompact]}>
         <Tile label={S.home.dots} pastel="peach" width={tile} isNew={fresh('dots')} onPress={() => router.push('/dots')}>
           {dots && <DotsThumbnail dots={dots.dots} page={dots.page} joined={DOTS_PEEK_JOINED} style={styles.peek} />}
         </Tile>
@@ -136,6 +160,13 @@ export function HomeTiles() {
           <PairsPeek />
         </Tile>
       </View>
+    </View>
+  );
+  if (!compact) return rows;
+  const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
+  return (
+    <View style={styles.compactBox} onLayout={onLayout}>
+      {tile > 0 && rows}
     </View>
   );
 }
@@ -191,11 +222,17 @@ type TileProps = { label: string; pastel: keyof typeof PASTELS; width: number; o
 
 function Tile({ label, pastel, width, onPress, children, isNew = false }: TileProps) {
   const p = PASTELS[pastel];
+  const compact = useCompact();
+  // Compact: the frame scales with the tile (compactTileHeight); the iPad keeps its fixed frame.
+  const s = width / TILE;
+  const frame = compact
+    ? { padding: 14 * s, paddingBottom: 10 * s, gap: 8 * s, borderRadius: Math.max(14, 36 * s), borderWidth: 3 }
+    : null;
   return (
     <Tappable accessibilityRole="button" accessibilityLabel={isNew ? S.say.isNew(label) : label} onPress={onPress}>
       {({ pressed }) => (
-        <View style={[styles.tile, { width, backgroundColor: p.face, borderColor: p.edge, transform: [{ scale: pressed ? 0.96 : 1 }] }]}>
-          <View style={[styles.picture, { height: width * PICTURE }]}>{children}</View>
+        <View style={[styles.tile, frame, { width, backgroundColor: p.face, borderColor: p.edge, transform: [{ scale: pressed ? 0.96 : 1 }] }]}>
+          <View style={[styles.picture, compact && { borderRadius: Math.max(10, 24 * s) }, { height: width * PICTURE }]}>{children}</View>
           <Text style={[styles.label, { color: p.text, fontSize: 29 * (width / TILE) }]} numberOfLines={1} adjustsFontSizeToFit>
             {label}
           </Text>
@@ -208,7 +245,10 @@ function Tile({ label, pastel, width, onPress, children, isNew = false }: TilePr
 
 const styles = StyleSheet.create({
   rows: { gap: ROW_GAP, alignItems: 'center' },
+  rowsCompact: { gap: COMPACT_GAP },
   row: { flexDirection: 'row', gap: GAP },
+  rowCompact: { gap: COMPACT_GAP },
+  compactBox: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
   tile: { padding: 14, paddingBottom: 10, gap: 8, borderRadius: 36, borderWidth: 4, alignItems: 'center' },
   picture: { alignSelf: 'stretch', borderRadius: 24, backgroundColor: '#FFFFFF', overflow: 'hidden' },
   peek: { flex: 1 },

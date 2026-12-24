@@ -18,6 +18,7 @@ import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { PickerGrid } from '@/ui/PickerGrid';
 import { useMenuMusic } from '@/features/music/useMenuMusic';
+import { HeaderSpacer } from '@/ui/HeaderSpacer';
 
 const ACCENT = '#F28C6B';
 
@@ -48,7 +49,7 @@ export default function DotsPictures() {
       <View style={styles.header}>
         <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
         <RainbowTitle subtitle={S.pick.dots} subtitleFontSize={34} />
-        <View style={styles.headerSpacer} />
+        <HeaderSpacer />
       </View>
       <PickerGrid>
         {items.map((item) => {
@@ -84,7 +85,6 @@ export default function DotsPictures() {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
-  headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
   card: { width: '100%', height: '100%' },
   thumb: { flex: 1, alignSelf: 'stretch' },
 });

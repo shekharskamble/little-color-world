@@ -17,6 +17,7 @@ import { Screen } from '@/ui/Screen';
 import { colors, roundedFont } from '@/ui/tokens';
 import { PickerGrid } from '@/ui/PickerGrid';
 import { useMenuMusic } from '@/features/music/useMenuMusic';
+import { HeaderSpacer } from '@/ui/HeaderSpacer';
 
 export default function PageSelection() {
   useMenuMusic();
@@ -61,7 +62,7 @@ export default function PageSelection() {
       <View style={styles.header}>
         <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/themes')} />
         <RainbowTitle title={theme ? themeTitle(theme) : ''} />
-        <View style={styles.headerSpacer} />
+        <HeaderSpacer />
       </View>
       {pages.length === 0 ? (
         // Stub: no bundled pages for this theme yet (artwork pipeline, Phase 3). Shown openly, never as a broken screen.
@@ -97,7 +98,6 @@ export default function PageSelection() {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
-  headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
   card: { width: '100%', height: '100%' },
   thumb: { flex: 1, alignSelf: 'stretch' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 20, paddingBottom: 48 },

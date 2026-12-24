@@ -30,9 +30,25 @@ activities). Fixed in all eight languages on this branch; ships with the next ve
 
 ## Approach
 1. One "compact" size class when the window is short (height under about 600 points, which is every phone in
-   landscape and no iPad): smaller buttons (still at least 60 pt for small fingers), smaller titles, tighter padding.
+   landscape and no iPad): smaller buttons (at least 48 pt for small fingers; Apple's minimum is 44), smaller titles, tighter padding.
    A single hook decides it, so the iPad keeps its current sizes untouched.
 2. Fix the screens in the order above (Home, pickers, colouring first: what a child sees first).
 3. Check every screen on the 17 Pro and SE simulators after each step, and the iPad 13" for no change.
 4. Then: `app.json` `isTabletOnly: false` (so a prebuild keeps iPhone), iPhone 6.9" screenshots, TestFlight on the
    owner's phone, release as 1.1 with the new keywords (docs/ASO.md).
+
+## Status
+**Step 1 (2026-12-24): compact mode, Home and the picture lists.** `src/ui/compact.ts` decides compact (window under
+600 points tall). In compact: screen padding 10 (was 24), round buttons at 68% (at least 48 pt), titles about half size,
+smaller NEW and done badges, a shared `HeaderSpacer` the width of the back button. Home measures the space under the
+title and fits two rows of four tiles whose frames scale with them (`compactTileWidth`). The picture lists show one full
+row and part of the next (`pickerCardSize(…, compact)`), flattening the cards slightly when a row would land exactly on
+the bottom edge, so a strip always peeks; compact catalog cards have a thinner frame and a smaller name pill.
+
+Verified: on the iPhone 17 Pro and SE simulators, Home shows all eight tiles with their pictures and every list shows
+big cards with the theme names readable. `pickerLayout.test.ts` covers five phone sizes. **iPad unchanged:** every
+screen captured on the iPad Pro 13" before and after (Reduce Motion on, so the snow stands still) and compared pixel by
+pixel: 11 identical; Memory Pairs, Puzzle and Shadow Match differ only in the pictures they shuffle in, with identical
+layout.
+
+**Next:** colouring, Color by Number, then the activity top bars (Shadow Match, Puzzle, Memory Pairs, Trace).

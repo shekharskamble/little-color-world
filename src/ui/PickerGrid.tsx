@@ -1,7 +1,8 @@
 import { Children, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
-import { PICKER_GAP as GAP, PICKER_PAD_TOP as PAD_TOP, pickerCardSize } from './pickerLayout';
+import { useCompact } from './compact';
+import { COMPACT_GAP, COMPACT_PAD_TOP, PICKER_GAP as GAP, PICKER_PAD_TOP as PAD_TOP, pickerCardSize } from './pickerLayout';
 
 type Props = {
   /** Most of the width a card may take, as a share (0.27 for three across). */
@@ -22,13 +23,15 @@ export function PickerGrid({ share = 0.27, labeled = false, children }: Props) {
   const [box, setBox] = useState({ w: 0, h: 0 });
 
   // Three across; flatter, or on a short screen narrower, so a strip of the next row always shows (pickerLayout.ts).
-  const { width, height } = pickerCardSize(box.w, box.h, share, labeled);
+  // A phone in landscape: one row and half the next (pickerLayout.ts); the iPad as before.
+  const compact = useCompact();
+  const { width, height } = pickerCardSize(box.w, box.h, share, labeled, compact);
 
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   return (
     <ScrollView
       style={styles.scroll}
-      contentContainerStyle={styles.grid}
+      contentContainerStyle={[styles.grid, compact && styles.gridCompact]}
       showsVerticalScrollIndicator={false}
       onLayout={onLayout}
     >
@@ -49,4 +52,5 @@ const styles = StyleSheet.create({
     paddingTop: PAD_TOP,
     paddingBottom: 32,
   },
+  gridCompact: { gap: COMPACT_GAP, paddingTop: COMPACT_PAD_TOP, paddingBottom: 16 },
 });

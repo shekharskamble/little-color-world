@@ -1,5 +1,6 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 
+import { buttonDiameter, useCompact } from './compact';
 import { Icon } from './Icon';
 import type { IconName } from './icons';
 import { ToyButton } from './ToyButton';
@@ -16,7 +17,8 @@ type Props = {
 };
 
 export function IconButton({ icon, accessibilityLabel, onPress, disabled = false, diameter = 80, tone = 'white', style }: Props) {
-  const d = Math.max(diameter, size.touchMin);
+  // Smaller on a phone in landscape (compact.ts); unchanged on iPad.
+  const d = buttonDiameter(diameter, useCompact(), size.touchMin);
   return (
     <ToyButton
       accessibilityLabel={accessibilityLabel}
@@ -26,7 +28,7 @@ export function IconButton({ icon, accessibilityLabel, onPress, disabled = false
       hitSlop={8}
       style={[{ width: d, height: d + size.lip }, style]}
     >
-      <Icon name={icon} size={d * (d >= 88 ? 0.56 : 0.5)} color={tones[tone].icon} strokeWidth={d >= 88 ? 6 : d >= 80 ? 5.5 : 4.5} />
+      <Icon name={icon} size={d * (d >= 88 ? 0.56 : 0.5)} color={tones[tone].icon} strokeWidth={d >= 88 ? 6 : d >= 80 ? 5.5 : d >= 60 ? 4.5 : 3.5} />
     </ToyButton>
   );
 }

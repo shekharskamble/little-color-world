@@ -10,6 +10,7 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { useMenuMusic } from '@/features/music/useMenuMusic';
+import { HeaderSpacer } from '@/ui/HeaderSpacer';
 
 export default function ThemeSelection() {
   useMenuMusic();
@@ -23,7 +24,7 @@ export default function ThemeSelection() {
       <View style={styles.header}>
         <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
         <RainbowTitle subtitle={S.pick.color} subtitleFontSize={34} />
-        <View style={styles.headerSpacer} />
+        <HeaderSpacer />
       </View>
       <CatalogGrid themes={themes} newThemeIds={badges.themes} />
     </Screen>
@@ -32,5 +33,4 @@ export default function ThemeSelection() {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
-  headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
 });

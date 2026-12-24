@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { S } from '@/i18n';
 
+import { useCompact } from './compact';
 import { colors, roundedFont, shadow, tones } from './tokens';
 
 /**
@@ -9,9 +10,10 @@ import { colors, roundedFont, shadow, tones } from './tokens';
  * catalog cards and on the Home tiles (docs/UX.md "NEW badges").
  */
 export function NewBadge() {
+  const compact = useCompact();
   return (
-    <View style={styles.badge} pointerEvents="none">
-      <Text style={styles.text}>{S.badgeNew}</Text>
+    <View style={[styles.badge, compact && styles.badgeCompact]} pointerEvents="none">
+      <Text style={[styles.text, compact && styles.textCompact]}>{S.badgeNew}</Text>
     </View>
   );
 }
@@ -32,5 +34,8 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '8deg' }],
     ...shadow,
   },
+  // A phone in landscape (compact.ts): a smaller sticker for the smaller cards.
+  badgeCompact: { top: -9, right: -9, paddingHorizontal: 9, height: 26, borderRadius: 13, borderWidth: 3 },
+  textCompact: { fontSize: 12 },
   text: { fontFamily: roundedFont, fontSize: 18, fontWeight: '900', color: colors.bgCard, letterSpacing: 1 },
 });

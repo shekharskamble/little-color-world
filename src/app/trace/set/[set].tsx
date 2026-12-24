@@ -19,6 +19,7 @@ import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { colors, roundedFont } from '@/ui/tokens';
 import { useMenuMusic } from '@/features/music/useMenuMusic';
+import { HeaderSpacer } from '@/ui/HeaderSpacer';
 
 /**
  * One set's items. Each thumbnail shows the child's work on it: their coloring, and over it the crayon ink of their
@@ -69,7 +70,7 @@ export default function TraceItems() {
       <View style={styles.header}>
         <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/trace')} />
         <RainbowTitle title={info?.title ?? ''} />
-        <View style={styles.headerSpacer} />
+        <HeaderSpacer />
       </View>
       {items.length === 0 ? (
         // Stub while the set's items are being generated (tools/tracing/generate.ts); said openly, never a broken screen.
@@ -114,7 +115,6 @@ export default function TraceItems() {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
-  headerSpacer: { width: 80 }, // mirrors the back button so the title stays centered
   scroll: { flex: 1 },
   grid: { flexGrow: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 32, alignContent: 'center', justifyContent: 'center', paddingTop: 16, paddingBottom: 32 },
   card: { width: '17%', aspectRatio: 4 / 3 },

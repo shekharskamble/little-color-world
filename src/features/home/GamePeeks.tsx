@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { colouredPicture, puzzlePicture } from '@/features/games/pictures';
 import { PictureView, ShadowView } from '@/features/games/PictureViews';
 import { Icon } from '@/ui/Icon';
+import { useCompact } from '@/ui/compact';
 
 /** The pictures the game tiles peek at. */
 const SHADOW_PEEK = 'number-rocket';
@@ -54,6 +55,8 @@ export function PuzzlePeek() {
 
 /** Memory Pairs' peek: two matching cards face up, two face down. */
 export function PairsPeek() {
+  // Smaller Home tiles on a phone (src/ui/compact.ts): tighter spacing so the four cards stay two by two.
+  const compact = useCompact();
   const picture = colouredPicture(PAIRS_PEEK);
   if (!picture) return null;
   const face = <PictureView picture={picture} full style={styles.fill} />;
@@ -63,9 +66,9 @@ export function PairsPeek() {
     </View>
   );
   return (
-    <View style={styles.cards}>
+    <View style={[styles.cards, compact && styles.cardsCompact]}>
       {[face, back, back, face].map((side, i) => (
-        <View key={i} style={styles.card}>
+        <View key={i} style={[styles.card, compact && styles.cardCompact]}>
           {side}
         </View>
       ))}
@@ -82,5 +85,7 @@ const styles = StyleSheet.create({
   whole: { position: 'absolute', width: '200%', height: '200%' },
   cards: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', padding: 8, gap: 8 },
   card: { width: '47%', height: '46%', borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: '#F3E4BF' },
+  cardsCompact: { padding: 4, gap: 4 },
+  cardCompact: { width: '44%', height: '43%', borderRadius: 6 },
   back: { backgroundColor: CARD_BACK, alignItems: 'center', justifyContent: 'center' },
 });
