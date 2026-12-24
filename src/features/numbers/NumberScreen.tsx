@@ -19,7 +19,9 @@ import { PageThumbnail } from '@/render/PageThumbnail';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
+import { RAIL_BUTTON, useCompact } from '@/ui/compact';
 import { Screen } from '@/ui/Screen';
+import { TitleFlash } from '@/ui/TitleFlash';
 import { colors, radius, roundedFont, shadow, size } from '@/ui/tokens';
 
 import { NumberLabels } from './NumberLabels';
@@ -28,6 +30,8 @@ import { useActivityMusic } from '@/features/music/useMenuMusic';
 
 const TOP_BUTTON = size.touchPrimary;
 const PAINT = 76;
+/** On a phone in landscape (docs/IPHONE.md): six paints in two columns beside the picture. */
+const PAINT_COMPACT = 52;
 const POP_MS = 1000;
 
 // Most iPads have no haptic engine; the calls are harmless there.
@@ -50,6 +54,7 @@ let nextKey = 1;
 export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringPage }) {
   useActivityMusic();
   const { state, dispatch, ready } = useColoringSession(page, numberSaveId(item));
+  const compact = useCompact();
   const [picked, setPicked] = useState(1);
   const [pops, setPops] = useState<Celebration[]>([]);
   const [confetti, setConfetti] = useState<number | null>(null);
@@ -82,20 +87,56 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
     }
   };
 
+  const backButton = (
+    <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={TOP_BUTTON} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/numbers')} />
+  );
+  const undoButton = (
+    <IconButton
+      icon="undo"
+      tone="orange"
+      diameter={TOP_BUTTON}
+      compactDiameter={RAIL_BUTTON}
+      accessibilityLabel={S.say.undo}
+      disabled={!canUndo(state)}
+      onPress={() => dispatch({ type: 'undo' })}
+    />
+  );
+  const resetButton = (
+    <IconButton
+      icon="reset"
+      tone="teal"
+      diameter={TOP_BUTTON}
+      compactDiameter={RAIL_BUTTON}
+      accessibilityLabel={S.say.startOver}
+      disabled={isBlank(state)}
+      onPress={() => setConfirmingReset(true)}
+    />
+  );
+
   return (
     <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
-      <View style={styles.topBar}>
-        <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={TOP_BUTTON} onPress={() => router.dismissTo('/numbers')} />
-        <View style={styles.title}>
-          <RainbowTitle title={pageTitle(page)} subtitle={S.play.numbers} />
+      {/* A phone in landscape (docs/IPHONE.md, "side rails") has no title bar: its buttons go down the left. */}
+      {!compact && (
+        <View style={styles.topBar}>
+          {backButton}
+          <View style={styles.title}>
+            <RainbowTitle title={pageTitle(page)} subtitle={S.play.numbers} />
+          </View>
+          <View style={styles.topActions}>
+            {undoButton}
+            {resetButton}
+          </View>
         </View>
-        <View style={styles.topActions}>
-          <IconButton icon="undo" tone="orange" diameter={TOP_BUTTON} accessibilityLabel={S.say.undo} disabled={!canUndo(state)} onPress={() => dispatch({ type: 'undo' })} />
-          <IconButton icon="reset" tone="teal" diameter={TOP_BUTTON} accessibilityLabel={S.say.startOver} disabled={isBlank(state)} onPress={() => setConfirmingReset(true)} />
-        </View>
-      </View>
-      <View style={styles.body}>
-        <View style={styles.canvasCard}>
+      )}
+      <View style={[styles.body, compact && styles.bodyCompact]}>
+        {compact && (
+          <View style={styles.compactRail}>
+            {backButton}
+            {undoButton}
+            {resetButton}
+          </View>
+        )}
+        <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
           <ColoringCanvas
             page={page}
             fills={shown}
@@ -109,12 +150,17 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
           />
           <CelebrationLayer items={pops} onDone={donePop} />
         </View>
-        <View style={styles.side}>
+        <View style={[styles.side, compact && styles.sideCompact]}>
           {/* The finished picture to copy; a tap shows it big. */}
-          <Tappable accessibilityRole="button" accessibilityLabel={S.say.showBig} onPress={() => setShowReference(true)} style={styles.referenceCard}>
+          <Tappable
+            accessibilityRole="button"
+            accessibilityLabel={S.say.showBig}
+            onPress={() => setShowReference(true)}
+            style={[styles.referenceCard, compact && styles.referenceCardCompact]}
+          >
             <PageThumbnail page={page} fills={reference} fit="content" style={styles.referenceThumb} />
           </Tappable>
-          <View style={styles.paints}>
+          <View style={[styles.paints, compact && styles.paintsCompact]}>
             {item.palette.map((color, i) => {
               const n = i + 1;
               const on = n === picked;
@@ -125,9 +171,9 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
                   accessibilityLabel={S.say.paintNumber(n)}
                   accessibilityState={{ selected: on }}
                   onPress={() => setPicked(n)}
-                  style={[styles.paint, { backgroundColor: color }, on && styles.paintOn]}
+                  style={[styles.paint, compact && styles.paintCompact, { backgroundColor: color }, on && (compact ? styles.paintOnCompact : styles.paintOn)]}
                 >
-                  <OutlinedNumber n={n} />
+                  <OutlinedNumber n={n} small={compact} />
                 </Tappable>
               );
             })}
@@ -143,16 +189,17 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
         {finished && (
           // Their picture beside the reference: a happy ending whatever colours they used (no grading, docs/UX.md).
           <View style={[StyleSheet.absoluteFill, styles.backdrop]}>
-            <View style={styles.finishCard}>
-              <View style={styles.finishPictures}>
-                <PageThumbnail page={page} fills={displayFills(item, state.fills, null)} fit="content" style={styles.finishThumb} />
-                <PageThumbnail page={page} fills={reference} fit="content" style={styles.finishThumb} />
+            <View style={[styles.finishCard, compact && styles.finishCardCompact]}>
+              <View style={[styles.finishPictures, compact && styles.finishPicturesCompact]}>
+                <PageThumbnail page={page} fills={displayFills(item, state.fills, null)} fit="content" style={[styles.finishThumb, compact && styles.finishThumbCompact]} />
+                <PageThumbnail page={page} fills={reference} fit="content" style={[styles.finishThumb, compact && styles.finishThumbCompact]} />
               </View>
               <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} onPress={() => router.dismissTo('/numbers')} />
             </View>
           </View>
         )}
       </View>
+      {compact && <TitleFlash title={pageTitle(page)} subtitle={S.play.numbers} />}
       <ResetSheet
         visible={confirmingReset}
         page={page}
@@ -171,15 +218,18 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
 const OUTLINE = [-2, 0, 2].flatMap((x) => [-2, 0, 2].map((y) => ({ x, y }))).filter((o) => o.x !== 0 || o.y !== 0);
 
 /** A paint's number: white with a thin ink outline, the same on every colour, light or dark (owner 2026-11-26). */
-function OutlinedNumber({ n }: { n: number }) {
+function OutlinedNumber({ n, small = false }: { n: number; small?: boolean }) {
   return (
     <View accessible={false}>
       {OUTLINE.map((o, i) => (
-        <Text key={i} style={[styles.paintNumber, styles.paintNumberOutline, { transform: [{ translateX: o.x }, { translateY: o.y }] }]}>
+        <Text
+          key={i}
+          style={[styles.paintNumber, small && styles.paintNumberCompact, styles.paintNumberOutline, { transform: [{ translateX: o.x }, { translateY: o.y }] }]}
+        >
           {n}
         </Text>
       ))}
-      <Text style={styles.paintNumber}>{n}</Text>
+      <Text style={[styles.paintNumber, small && styles.paintNumberCompact]}>{n}</Text>
     </View>
   );
 }
@@ -212,4 +262,17 @@ const styles = StyleSheet.create({
   finishCard: { backgroundColor: colors.bgCard, borderRadius: radius.card, padding: 32, alignItems: 'center', gap: 28, ...shadow },
   finishPictures: { flexDirection: 'row', gap: 32 },
   finishThumb: { width: 360, height: 270, borderRadius: 20, borderWidth: 3, borderColor: colors.sand, overflow: 'hidden' },
+  // Phone (compact) layout, docs/IPHONE.md.
+  bodyCompact: { gap: 8 },
+  compactRail: { justifyContent: 'space-between', alignItems: 'center', paddingVertical: 2 },
+  canvasCardCompact: { borderRadius: 22, borderBottomWidth: 4 },
+  sideCompact: { width: 2 * PAINT_COMPACT + 28, gap: 8 },
+  referenceCardCompact: { width: 2 * PAINT_COMPACT + 28, height: 84, borderRadius: 14, borderWidth: 3, padding: 4 },
+  paintsCompact: { gap: 10, alignContent: 'flex-start' },
+  paintCompact: { width: PAINT_COMPACT, height: PAINT_COMPACT, borderRadius: PAINT_COMPACT / 2, borderWidth: 3 },
+  paintOnCompact: { borderColor: colors.ink, borderWidth: 4, transform: [{ scale: 1.08 }] },
+  paintNumberCompact: { fontSize: 24 },
+  finishCardCompact: { padding: 14, gap: 10, borderRadius: 24 },
+  finishPicturesCompact: { gap: 14 },
+  finishThumbCompact: { width: 200, height: 150, borderRadius: 14 },
 });

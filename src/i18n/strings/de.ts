@@ -76,6 +76,7 @@ export const de: Strings = {
     noPictures: 'Noch keine Bilder',
     tools: { bucket: 'Farbeimer', brush: 'Pinsel', pencil: 'Buntstift', eraser: 'Radiergummi' },
     finishes: { plain: 'Farben', glitter: 'Glitzerfarben', pattern: 'Muster', rainbow: 'Regenbögen' },
+    paintStyles: 'Malarten und Pinselgrößen',
   },
   badgeNew: 'NEU',
   photos: {

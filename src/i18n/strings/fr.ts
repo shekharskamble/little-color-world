@@ -77,6 +77,7 @@ export const fr: Strings = {
     noPictures: 'Pas encore d’images',
     tools: { bucket: 'Pot de peinture', brush: 'Pinceau', pencil: 'Crayon', eraser: 'Gomme' },
     finishes: { plain: 'Couleurs', glitter: 'Couleurs pailletées', pattern: 'Motifs', rainbow: 'Arcs-en-ciel' },
+    paintStyles: 'Styles de peinture et tailles de pinceau',
   },
   badgeNew: 'NOUVEAU',
   photos: {

@@ -73,6 +73,7 @@ export const ko: Strings = {
     noPictures: '아직 그림이 없어요',
     tools: { bucket: '페인트 통', brush: '붓', pencil: '색연필', eraser: '지우개' },
     finishes: { plain: '색깔', glitter: '반짝이 색깔', pattern: '무늬', rainbow: '무지개' },
+    paintStyles: '칠하기 종류와 붓 굵기',
   },
   badgeNew: 'NEW',
   photos: {

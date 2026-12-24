@@ -76,6 +76,7 @@ export const es: Strings = {
     noPictures: 'Todavía no hay dibujos',
     tools: { bucket: 'Bote de pintura', brush: 'Pincel', pencil: 'Lápiz', eraser: 'Borrador' },
     finishes: { plain: 'Colores', glitter: 'Colores con brillantina', pattern: 'Estampados', rainbow: 'Arcoíris' },
+    paintStyles: 'Estilos de pintura y tamaños de pincel',
   },
   badgeNew: 'NUEVO',
   photos: {

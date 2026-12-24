@@ -76,6 +76,7 @@ export const zhHant: Strings = {
     noPictures: '還沒有圖片',
     tools: { bucket: '油漆桶', brush: '畫筆', pencil: '色鉛筆', eraser: '橡皮擦' },
     finishes: { plain: '顏色', glitter: '亮晶晶的顏色', pattern: '花紋', rainbow: '彩虹' },
+    paintStyles: '塗色樣式和筆刷大小',
   },
   badgeNew: '新',
   photos: {

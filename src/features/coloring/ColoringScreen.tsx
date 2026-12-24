@@ -24,7 +24,9 @@ import {
 import { finishFeedback } from "@/ui/feedback";
 import { IconButton } from "@/ui/IconButton";
 import { RainbowTitle } from "@/ui/RainbowTitle";
+import { RAIL_BUTTON, useCompact } from "@/ui/compact";
 import { Screen } from "@/ui/Screen";
+import { TitleFlash } from "@/ui/TitleFlash";
 import { ToyButton } from "@/ui/ToyButton";
 import { colors, radius, size } from "@/ui/tokens";
 
@@ -33,6 +35,7 @@ import { popStars } from "./celebrationStars";
 import { ConfettiLayer } from "./Confetti";
 import { ColoringCanvas } from "./ColoringCanvas";
 import { Palette, type Tool } from "./Palette";
+import { PaletteCompact } from "./PaletteCompact";
 import { BRUSH_WIDTH, INITIAL_TOOL, PENCIL_WIDTH, bucketFill, finishFor, strokePen } from "./swatches";
 import { ResetSheet } from "./ResetSheet";
 import { SnapshotSheet } from "./SnapshotSheet";
@@ -70,6 +73,7 @@ const strokeStarFill = (stroke: Stroke): FillStyle =>
 export function ColoringScreen({ page }: { page: ColoringPage }) {
   useActivityMusic();
   const { state, dispatch, ready } = useColoringSession(page);
+  const compact = useCompact();
   const [tool, setTool] = useState<Tool>(INITIAL_TOOL);
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [snapping, setSnapping] = useState(false);
@@ -149,89 +153,83 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
   };
   const closeSnapshot = useCallback(() => setSnapping(false), []);
 
-  return (
-    <Screen
-      scenery="sky"
-      // A slimmer bottom margin than other screens, so the picture gets the room.
-      bottomPadding={8}
-      overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}
+  // Back always goes up one level (this picture's theme, or its tracing set), however many pictures were opened.
+  const goBack = () => {
+    const traced = getTrace(page.id);
+    if (traced) router.dismissTo({ pathname: "/trace/set/[set]", params: { set: traced.set } });
+    else router.dismissTo({ pathname: "/themes/[themeId]", params: { themeId: page.themeId } });
+  };
+  const backButton = (
+    <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={TOP_BUTTON} compactDiameter={RAIL_BUTTON} onPress={goBack} />
+  );
+  // The owner's yellow toy-camera picture (assets/images/camera.png) on the pink button.
+  const cameraButton = (
+    <ToyButton
+      tone="pink"
+      accessibilityLabel={S.say.takePhoto}
+      disabled={!ready}
+      onPress={takePhoto}
+      hitSlop={8}
+      style={compact ? styles.cameraButtonCompact : styles.cameraButton}
     >
-      <View style={styles.topBar}>
-        <IconButton
-          icon="back"
-          tone="blue"
-          accessibilityLabel={S.say.back}
-          diameter={TOP_BUTTON}
-          // Back always goes up one level (this picture's theme, or its tracing set), however many pictures were opened.
-          onPress={() => {
-            const traced = getTrace(page.id);
-            if (traced) router.dismissTo({ pathname: "/trace/set/[set]", params: { set: traced.set } });
-            else router.dismissTo({ pathname: "/themes/[themeId]", params: { themeId: page.themeId } });
-          }}
-        />
-        {/* The picture's name, for a grown-up to read aloud (docs/UX.md: text is never the only cue). */}
-        <View style={styles.title}>
-          <RainbowTitle title={pageTitle(page)} subtitle={pageSubtitle(page)} />
-        </View>
-        <View style={styles.topActions}>
-          {/* The owner's yellow toy-camera picture (assets/images/camera.png) on the pink button. */}
-          <ToyButton
-            tone="pink"
-            accessibilityLabel={S.say.takePhoto}
-            disabled={!ready}
-            onPress={takePhoto}
-            hitSlop={8}
-            style={styles.cameraButton}
-          >
-            <Image source={CAMERA_PICTURE} style={styles.cameraPicture} accessible={false} />
-          </ToyButton>
-          <IconButton
-            icon="undo"
-            tone="orange"
-            diameter={TOP_BUTTON}
-            accessibilityLabel={S.say.undo}
-            disabled={!canUndo(state)}
-            onPress={() => dispatch({ type: "undo" })}
-          />
-          <IconButton
-            icon="redo"
-            tone="purple"
-            diameter={TOP_BUTTON}
-            accessibilityLabel={S.say.redo}
-            disabled={!canRedo(state)}
-            onPress={() => dispatch({ type: "redo" })}
-          />
-          <IconButton
-            icon="reset"
-            tone="teal"
-            diameter={TOP_BUTTON}
-            accessibilityLabel={S.say.startOver}
-            disabled={isBlank(state)}
-            onPress={() => setConfirmingReset(true)}
-          />
-        </View>
-      </View>
-      <View style={styles.body}>
-        {/* The card fills the space beside the palette, top to bottom; the page is centred inside it. */}
-        <View style={styles.canvasCard}>
-          <ColoringCanvas
-            page={page}
-            fills={state.fills}
-            strokes={state.strokes}
-            enabled={ready}
-            brush={brush}
-            eraser={tool.tool === "eraser"}
-            onRegionTap={onRegionTap}
-            onStroke={onStroke}
-          />
-          <CelebrationLayer items={pops} onDone={donePop} />
-          <Animated.View
-            pointerEvents="none"
-            style={[StyleSheet.absoluteFill, styles.flash, flashStyle]}
-          />
-        </View>
-        <Palette tool={tool} onChange={setTool} />
-      </View>
+      <Image source={CAMERA_PICTURE} style={compact ? styles.cameraPictureCompact : styles.cameraPicture} accessible={false} />
+    </ToyButton>
+  );
+  const undoButton = (
+    <IconButton
+      icon="undo"
+      tone="orange"
+      diameter={TOP_BUTTON}
+      compactDiameter={RAIL_BUTTON}
+      accessibilityLabel={S.say.undo}
+      disabled={!canUndo(state)}
+      onPress={() => dispatch({ type: "undo" })}
+    />
+  );
+  const redoButton = (
+    <IconButton
+      icon="redo"
+      tone="purple"
+      diameter={TOP_BUTTON}
+      compactDiameter={RAIL_BUTTON}
+      accessibilityLabel={S.say.redo}
+      disabled={!canRedo(state)}
+      onPress={() => dispatch({ type: "redo" })}
+    />
+  );
+  const resetButton = (
+    <IconButton
+      icon="reset"
+      tone="teal"
+      diameter={TOP_BUTTON}
+      compactDiameter={RAIL_BUTTON}
+      accessibilityLabel={S.say.startOver}
+      disabled={isBlank(state)}
+      onPress={() => setConfirmingReset(true)}
+    />
+  );
+  // The card fills the space beside the palette, top to bottom; the page is centred inside it.
+  const canvasCard = (
+    <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
+      <ColoringCanvas
+        page={page}
+        fills={state.fills}
+        strokes={state.strokes}
+        enabled={ready}
+        brush={brush}
+        eraser={tool.tool === "eraser"}
+        onRegionTap={onRegionTap}
+        onStroke={onStroke}
+      />
+      <CelebrationLayer items={pops} onDone={donePop} />
+      <Animated.View
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, styles.flash, flashStyle]}
+      />
+    </View>
+  );
+  const sheets = (
+    <>
       <ResetSheet
         visible={confirmingReset}
         page={page}
@@ -249,6 +247,57 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
           onClose={closeSnapshot}
         />
       )}
+    </>
+  );
+  const confettiLayer = <ConfettiLayer playKey={confetti} onDone={doneConfetti} />;
+
+  // A phone in landscape (docs/IPHONE.md, "side rails"): the buttons in a column on the left, the picture full height,
+  // the phone palette on the right; the picture's name shows briefly instead of a title bar.
+  if (compact) {
+    return (
+      <Screen scenery="sky" bottomPadding={8} overlay={confettiLayer}>
+        <View style={styles.compactBody}>
+          <View style={styles.compactRail}>
+            {backButton}
+            {cameraButton}
+            {undoButton}
+            {redoButton}
+            {resetButton}
+          </View>
+          {canvasCard}
+          <PaletteCompact tool={tool} onChange={setTool} />
+        </View>
+        <TitleFlash title={pageTitle(page)} subtitle={pageSubtitle(page)} />
+        {sheets}
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen
+      scenery="sky"
+      // A slimmer bottom margin than other screens, so the picture gets the room.
+      bottomPadding={8}
+      overlay={confettiLayer}
+    >
+      <View style={styles.topBar}>
+        {backButton}
+        {/* The picture's name, for a grown-up to read aloud (docs/UX.md: text is never the only cue). */}
+        <View style={styles.title}>
+          <RainbowTitle title={pageTitle(page)} subtitle={pageSubtitle(page)} />
+        </View>
+        <View style={styles.topActions}>
+          {cameraButton}
+          {undoButton}
+          {redoButton}
+          {resetButton}
+        </View>
+      </View>
+      <View style={styles.body}>
+        {canvasCard}
+        <Palette tool={tool} onChange={setTool} />
+      </View>
+      {sheets}
     </Screen>
   );
 }
@@ -276,4 +325,10 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   flash: { backgroundColor: "#FFFFFF" },
+  // Phone (compact) layout: one row, buttons down the left, all RAIL_BUTTON sized.
+  compactBody: { flex: 1, flexDirection: "row", gap: 8 },
+  compactRail: { justifyContent: "space-between", alignItems: "center", paddingVertical: 2 },
+  canvasCardCompact: { borderRadius: 22, borderBottomWidth: 4 },
+  cameraButtonCompact: { width: RAIL_BUTTON, height: RAIL_BUTTON + size.lip },
+  cameraPictureCompact: { width: RAIL_BUTTON * 0.66, height: RAIL_BUTTON * 0.66 },
 });

@@ -73,6 +73,7 @@ export const ptBR: Strings = {
     noPictures: 'Ainda não há desenhos',
     tools: { bucket: 'Balde de tinta', brush: 'Pincel', pencil: 'Lápis', eraser: 'Borracha' },
     finishes: { plain: 'Cores', glitter: 'Cores com glitter', pattern: 'Estampas', rainbow: 'Arco-íris' },
+    paintStyles: 'Estilos de tinta e tamanhos de pincel',
   },
   badgeNew: 'NOVO',
   photos: {

@@ -21,6 +21,9 @@ export const COMPACT_BUTTON_SCALE = 0.68;
 /** Big enough for a small finger on a phone (Apple's minimum is 44). */
 export const COMPACT_TOUCH_MIN = 48;
 
+/** Every round button in a phone activity's side rails (docs/IPHONE.md: one size, so nothing looks mismatched). */
+export const RAIL_BUTTON = 48;
+
 /** A round button's diameter for the layout in use. */
 export function buttonDiameter(diameter: number, compact: boolean, touchMin: number): number {
   return compact ? Math.max(Math.round(diameter * COMPACT_BUTTON_SCALE), COMPACT_TOUCH_MIN) : Math.max(diameter, touchMin);

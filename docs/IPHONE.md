@@ -51,4 +51,21 @@ screen captured on the iPad Pro 13" before and after (Reduce Motion on, so the s
 pixel: 11 identical; Memory Pairs, Puzzle and Shadow Match differ only in the pictures they shuffle in, with identical
 layout.
 
-**Next:** colouring, Color by Number, then the activity top bars (Shadow Match, Puzzle, Memory Pairs, Trace).
+**Step 2 (2026-12-24): phone layouts for Colouring, Color by Number, Shadow Match and Memory Pairs.** Owner chose the
+"side rails" direction from mock-ups (https://claude.ai/artifact/2qVSFW4JbNDhPPdasLNwbi): no title bar on phone, every
+round button 48 pt (`RAIL_BUTTON`, IconButton `compactDiameter`), back and history on the left, what you play with on
+the right, the name shown briefly on opening (`TitleFlash`).
+- **Colouring:** left column back, camera, undo, redo, reset; picture full height; `PaletteCompact` on the right (a
+  scrolling board of paint balls and the four tools; plain/glitter/pattern/rainbow and brush sizes open from a style
+  button, closing on any pick). The iPad `Palette` is untouched.
+- **Color by Number:** back, undo, reset on the left; the finished picture and number paints (two columns) on the right.
+- **Shadow Match:** back and a vertical 3/4/5 picker on the left, next on the right; the cards use the full height.
+- **Memory Pairs:** back and restart left, a vertical 8/12/16 picker right; with the full height `memoryGrid` picks the
+  wide grids (8 × 2 for 16 cards).
+
+Verified on the 17 Pro and SE simulators (screens captured). iPad: all 14 screens re-captured and compared with the
+reference: 11 pixel-identical, and Memory Pairs, Shadow Match and Puzzle identical in layout (only the shuffled pictures
+differ, checked side by side).
+
+**Next:** the top bars of Puzzle, Trace, Dot to Dot and Magic Reveal; then `isTabletOnly: false`, a TestFlight build on
+the owner's phone, iPhone screenshots.

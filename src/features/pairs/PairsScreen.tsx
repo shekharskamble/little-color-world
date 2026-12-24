@@ -13,7 +13,9 @@ import { colouredPicture, picturePool } from '@/features/games/pictures';
 import { PictureView } from '@/features/games/PictureViews';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
+import { RAIL_BUTTON, useCompact } from '@/ui/compact';
 import { RainbowTitle } from '@/ui/RainbowTitle';
+import { TitleFlash } from '@/ui/TitleFlash';
 import { Screen } from '@/ui/Screen';
 import { SizePicker } from '@/ui/SizePicker';
 import { colors, radius, size } from '@/ui/tokens';
@@ -25,6 +27,8 @@ import { useActivityMusic } from '@/features/music/useMenuMusic';
 const SIZES = [8, 12, 16] as const;
 type Cards = (typeof SIZES)[number];
 const GAP = 24;
+/** On a phone in landscape (docs/IPHONE.md): a smaller gap, so the wide grids (6 × 2, 8 × 2) keep big cards. */
+const GAP_COMPACT = 10;
 /** Card width / height. */
 const CARD_ASPECT = 0.85;
 /** How long a wrong pair stays face up, so the child can see both. */
@@ -48,6 +52,8 @@ let nextKey = 1;
  */
 export function PairsScreen({ demoFound = null }: { demoFound?: number | null }) {
   useActivityMusic();
+  const compact = useCompact();
+  const gap = compact ? GAP_COMPACT : GAP;
   const [cards, setCards] = useState<Cards>(8);
   const [state, setState] = useState(() => {
     const dealt = dealMemory(picturePool(), 4);
@@ -77,10 +83,10 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
   }, [state.open]);
 
   const onLayout = (e: LayoutChangeEvent) => setArea({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
-  const { cols: COLS, rows, cardW } = memoryGrid(state.cards.length, area.w, area.h, GAP, CARD_ASPECT);
+  const { cols: COLS, rows, cardW } = memoryGrid(state.cards.length, area.w, area.h, gap, CARD_ASPECT);
   const cardH = cardW / CARD_ASPECT;
-  const left = (area.w - (cardW * COLS + GAP * (COLS - 1))) / 2;
-  const top = (area.h - (cardH * rows + GAP * (rows - 1))) / 2;
+  const left = (area.w - (cardW * COLS + gap * (COLS - 1))) / 2;
+  const top = (area.h - (cardH * rows + gap * (rows - 1))) / 2;
 
   const flip = (i: number) => {
     const next = flipMemory(state, i);
@@ -89,8 +95,8 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
     const found = next.cards[i]!.matched && !state.cards[i]!.matched;
     // The card's press already gave the tap (src/ui/Tappable.tsx).
     if (!found) return;
-    const x = left + (i % COLS) * (cardW + GAP) + cardW / 2;
-    const y = top + Math.floor(i / COLS) * (cardH + GAP) + cardH / 2;
+    const x = left + (i % COLS) * (cardW + gap) + cardW / 2;
+    const y = top + Math.floor(i / COLS) * (cardH + gap) + cardH / 2;
     setPops((p) => [...p, { key: nextKey++, stars: popStars(x, y, still), duration: POP_MS }]);
     if (isMemoryDone(next)) {
       haptic.success();
@@ -103,15 +109,16 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
     setState(dealMemory(picturePool(), n / 2));
   };
 
-  return (
-    <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
-      <View style={styles.topBar}>
-        <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} onPress={() => router.dismissTo('/')} />
-        <SizePicker sizes={SIZES} value={cards} onPick={deal} label={S.say.cards} />
-        <RainbowTitle title={S.home.pairs} subtitle={S.play.pairs} />
-        <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} accessibilityLabel={S.say.newCards} onPress={() => deal()} />
-      </View>
-      <View style={styles.card} onLayout={onLayout}>
+  const backButton = (
+    <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/')} />
+  );
+  const resetButton = (
+    <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} compactDiameter={RAIL_BUTTON} accessibilityLabel={S.say.newCards} onPress={() => deal()} />
+  );
+  const sizePicker = <SizePicker sizes={SIZES} value={cards} onPick={deal} label={S.say.cards} vertical={compact} />;
+
+  const table = (
+      <View style={[styles.card, compact && styles.cardCompact]} onLayout={onLayout}>
         {cardW > 0 &&
           state.cards.map((c, i) => {
             const picture = colouredPicture(c.picture);
@@ -125,8 +132,8 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
                 onPress={() => flip(i)}
                 style={{
                   position: 'absolute',
-                  left: left + (i % COLS) * (cardW + GAP),
-                  top: top + Math.floor(i / COLS) * (cardH + GAP),
+                  left: left + (i % COLS) * (cardW + gap),
+                  top: top + Math.floor(i / COLS) * (cardH + gap),
                   width: cardW,
                   height: cardH,
                 }}
@@ -137,11 +144,40 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
           })}
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
-          <View style={styles.finish}>
+          <View style={[styles.finish, compact && styles.finishCompact]}>
             <IconButton icon="next" tone="green" accessibilityLabel={S.say.playAgain} diameter={120} onPress={() => deal()} />
           </View>
         )}
       </View>
+  );
+
+  // A phone in landscape (docs/IPHONE.md, "wide grid"): back and restart down the left, the 8/12/16 choice on the right,
+  // the table the whole height; memoryGrid then picks the wide grids (4 × 2, 6 × 2, 8 × 2) that give the biggest cards.
+  if (compact) {
+    return (
+      <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+        <View style={styles.compactBody}>
+          <View style={styles.compactRail}>
+            {backButton}
+            {resetButton}
+          </View>
+          {table}
+          <View style={[styles.compactRail, styles.compactRailMiddle]}>{sizePicker}</View>
+        </View>
+        <TitleFlash title={S.home.pairs} subtitle={S.play.pairs} />
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+      <View style={styles.topBar}>
+        {backButton}
+        {sizePicker}
+        <RainbowTitle title={S.home.pairs} subtitle={S.play.pairs} />
+        {resetButton}
+      </View>
+      {table}
     </Screen>
   );
 }
@@ -151,4 +187,10 @@ const styles = StyleSheet.create({
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
   fill: { flex: 1 },
   finish: { position: 'absolute', right: 32, bottom: 32 },
+  // Phone (compact) layout, docs/IPHONE.md.
+  compactBody: { flex: 1, flexDirection: 'row', gap: 8 },
+  compactRail: { justifyContent: 'space-between', alignItems: 'center', paddingVertical: 2 },
+  compactRailMiddle: { justifyContent: 'center' },
+  cardCompact: { borderRadius: 22, borderWidth: 4 },
+  finishCompact: { right: 12, bottom: 12 },
 });

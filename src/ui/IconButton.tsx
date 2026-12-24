@@ -12,13 +12,16 @@ type Props = {
   onPress: () => void;
   disabled?: boolean;
   diameter?: number;
+  /** On a phone in landscape, this exact size instead of the scaled `diameter` (the side rails' RAIL_BUTTON). */
+  compactDiameter?: number;
   tone?: Tone;
   style?: StyleProp<ViewStyle>;
 };
 
-export function IconButton({ icon, accessibilityLabel, onPress, disabled = false, diameter = 80, tone = 'white', style }: Props) {
+export function IconButton({ icon, accessibilityLabel, onPress, disabled = false, diameter = 80, compactDiameter, tone = 'white', style }: Props) {
   // Smaller on a phone in landscape (compact.ts); unchanged on iPad.
-  const d = buttonDiameter(diameter, useCompact(), size.touchMin);
+  const compact = useCompact();
+  const d = compact && compactDiameter !== undefined ? compactDiameter : buttonDiameter(diameter, compact, size.touchMin);
   return (
     <ToyButton
       accessibilityLabel={accessibilityLabel}

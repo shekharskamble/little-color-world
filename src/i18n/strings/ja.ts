@@ -76,6 +76,7 @@ export const ja: Strings = {
     noPictures: 'まだ えが ありません',
     tools: { bucket: 'ペンキ', brush: 'ふで', pencil: 'いろえんぴつ', eraser: 'けしゴム' },
     finishes: { plain: 'いろ', glitter: 'キラキラの いろ', pattern: 'もよう', rainbow: 'にじ' },
+    paintStyles: 'ぬりかたとふでのふとさ',
   },
   badgeNew: 'NEW',
   photos: {

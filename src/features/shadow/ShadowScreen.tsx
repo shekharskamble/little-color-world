@@ -15,7 +15,9 @@ import { colouredPicture, shadowPool } from '@/features/games/pictures';
 import { PictureView, ShadowView } from '@/features/games/PictureViews';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
+import { RAIL_BUTTON, useCompact } from '@/ui/compact';
 import { RainbowTitle } from '@/ui/RainbowTitle';
+import { TitleFlash } from '@/ui/TitleFlash';
 import { Screen } from '@/ui/Screen';
 import { SizePicker } from '@/ui/SizePicker';
 import { colors, radius, size } from '@/ui/tokens';
@@ -25,6 +27,8 @@ import { useActivityMusic } from '@/features/music/useMenuMusic';
 const SIZES = [3, 4, 5] as const;
 type Count = (typeof SIZES)[number];
 const GAP = 40;
+/** On a phone in landscape (docs/IPHONE.md): the gap between cards. */
+const GAP_COMPACT = 14;
 const POP_MS = 1000;
 
 // Most iPads have no haptic engine; the calls are harmless there.
@@ -43,6 +47,8 @@ let nextKey = 1;
  */
 export function ShadowScreen() {
   useActivityMusic();
+  const compact = useCompact();
+  const gap = compact ? GAP_COMPACT : GAP;
   const [count, setCount] = useState<Count>(3);
   const [round, setRound] = useState(() => shadowRound(shadowPool(), 3));
   // Part of each card's key, so a new round never reuses a card that sat somewhere else.
@@ -58,11 +64,11 @@ export function ShadowScreen() {
 
   const onLayout = (e: LayoutChangeEvent) => setArea({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   // Square cells in two rows: shadows on top, cards below, centred.
-  const cell = Math.max(0, Math.min((area.w - GAP * (count + 1)) / count, (area.h - GAP * 3) / 2));
-  const left = (area.w - (cell * count + GAP * (count - 1))) / 2;
-  const top = (area.h - (cell * 2 + GAP)) / 2;
-  const slots: Box[] = round.shadows.map((_, i) => ({ x: left + i * (cell + GAP), y: top, width: cell, height: cell }));
-  const homes = round.cards.map((_, i) => ({ x: left + i * (cell + GAP), y: top + cell + GAP }));
+  const cell = Math.max(0, Math.min((area.w - gap * (count + 1)) / count, (area.h - gap * 3) / 2));
+  const left = (area.w - (cell * count + gap * (count - 1))) / 2;
+  const top = (area.h - (cell * 2 + gap)) / 2;
+  const slots: Box[] = round.shadows.map((_, i) => ({ x: left + i * (cell + gap), y: top, width: cell, height: cell }));
+  const homes = round.cards.map((_, i) => ({ x: left + i * (cell + gap), y: top + cell + gap }));
 
   const drop = (picture: string, centre: Point): Point | null => {
     const slot = dropTarget(slots, centre, cell * 0.2);
@@ -89,21 +95,22 @@ export function ShadowScreen() {
     setDeal((d) => d + 1);
   };
 
-  return (
-    <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
-      <View style={styles.topBar}>
-        <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} onPress={() => router.dismissTo('/')} />
-        <SizePicker sizes={SIZES} value={count} onPick={newRound} label={S.say.pictures} />
-        <RainbowTitle title={S.home.shadow} subtitle={S.play.shadow} />
-        <IconButton icon="next" tone="green" diameter={size.touchPrimary} accessibilityLabel={S.say.newPictures} onPress={() => newRound()} />
-      </View>
-      <View style={styles.card} onLayout={onLayout}>
+  const backButton = (
+    <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/')} />
+  );
+  const nextButton = (
+    <IconButton icon="next" tone="green" diameter={size.touchPrimary} compactDiameter={RAIL_BUTTON} accessibilityLabel={S.say.newPictures} onPress={() => newRound()} />
+  );
+  const sizePicker = <SizePicker sizes={SIZES} value={count} onPick={newRound} label={S.say.pictures} vertical={compact} />;
+
+  const card = (
+      <View style={[styles.card, compact && styles.cardCompact]} onLayout={onLayout}>
         {cell > 0 && (
           <>
             {round.shadows.map((id, i) => {
               const picture = colouredPicture(id);
               return (
-                <View key={`s-${deal}-${id}`} style={[styles.slot, { left: slots[i]!.x, top: slots[i]!.y, width: cell, height: cell }]}>
+                <View key={`s-${deal}-${id}`} style={[styles.slot, compact && styles.slotCompact, { left: slots[i]!.x, top: slots[i]!.y, width: cell, height: cell }]}>
                   {picture && <ShadowView picture={picture} style={styles.fill} />}
                 </View>
               );
@@ -120,7 +127,7 @@ export function ShadowScreen() {
                   locked={placed.has(id)}
                   onDrop={(centre) => drop(id, centre)}
                 >
-                  <View style={[styles.picture, placed.has(id) && styles.pictureHome]}>
+                  <View style={[styles.picture, compact && styles.pictureCompact, placed.has(id) && styles.pictureHome]}>
                     {picture && <PictureView picture={picture} style={styles.fill} />}
                   </View>
                 </Draggable>
@@ -130,11 +137,40 @@ export function ShadowScreen() {
         )}
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
-          <View style={styles.finish}>
+          <View style={[styles.finish, compact && styles.finishCompact]}>
             <IconButton icon="next" tone="green" accessibilityLabel={S.say.moreShadows} diameter={120} onPress={() => newRound()} />
           </View>
         )}
       </View>
+  );
+
+  // A phone in landscape (docs/IPHONE.md, "two rows, full height"): back and the 3/4/5 choice down the left, next on the
+  // right, so the cards get the whole height; the name shows briefly instead of a title bar.
+  if (compact) {
+    return (
+      <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+        <View style={styles.compactBody}>
+          <View style={styles.compactRail}>
+            {backButton}
+            {sizePicker}
+          </View>
+          {card}
+          <View style={[styles.compactRail, styles.compactRailEnd]}>{nextButton}</View>
+        </View>
+        <TitleFlash title={S.home.shadow} subtitle={S.play.shadow} />
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+      <View style={styles.topBar}>
+        {backButton}
+        {sizePicker}
+        <RainbowTitle title={S.home.shadow} subtitle={S.play.shadow} />
+        {nextButton}
+      </View>
+      {card}
     </Screen>
   );
 }
@@ -147,4 +183,12 @@ const styles = StyleSheet.create({
   pictureHome: { borderColor: '#9EDDC4' },
   fill: { flex: 1 },
   finish: { position: 'absolute', right: 32, bottom: 32 },
+  // Phone (compact) layout, docs/IPHONE.md.
+  compactBody: { flex: 1, flexDirection: 'row', gap: 8 },
+  compactRail: { alignItems: 'center', gap: 14, paddingVertical: 2 },
+  compactRailEnd: { justifyContent: 'flex-end' },
+  cardCompact: { borderRadius: 22, borderWidth: 4 },
+  slotCompact: { borderRadius: 18, borderWidth: 3, padding: 8 },
+  pictureCompact: { borderRadius: 18, borderWidth: 3, padding: 8 },
+  finishCompact: { right: 12, bottom: 12 },
 });

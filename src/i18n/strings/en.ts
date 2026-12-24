@@ -80,6 +80,7 @@ export const en = {
     noPictures: 'No pictures yet',
     tools: { bucket: 'Paint bucket', brush: 'Brush', pencil: 'Pencil', eraser: 'Eraser' },
     finishes: { plain: 'Colors', glitter: 'Glitter colors', pattern: 'Patterns', rainbow: 'Rainbows' },
+    paintStyles: 'Paint styles and brush sizes',
   },
   /** The NEW badge on just-downloaded themes and pictures. Keep it to one short word. */
   badgeNew: 'NEW',
