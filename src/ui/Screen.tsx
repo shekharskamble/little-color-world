@@ -8,6 +8,8 @@ import { SunnyBackdrop, type Scenery } from './SunnyBackdrop';
 const PAD = 24;
 /** On a phone in landscape (compact.ts): every point of height counts. */
 const COMPACT_PAD = 10;
+/** With `overHomeBar`: the margin left at the bottom edge, below the content. */
+const HOME_BAR_MARGIN = 6;
 
 /**
  * Every screen sits on the Sunny Meadow backdrop; `sky` is the quieter variant for the canvas. `overlay` is drawn
@@ -23,11 +25,17 @@ export function Screen({
   scenery = 'full',
   overlay,
   bottomPadding,
+  overHomeBar = false,
 }: {
   children: ReactNode;
   scenery?: Scenery;
   overlay?: ReactNode;
   bottomPadding?: number;
+  /**
+   * Let the content reach down into the home bar's strip, keeping only a thin margin (phone canvases, docs/IPHONE.md:
+   * owner 2026-12-24, "a space below canvas"). The home bar then sits over the content's bottom edge.
+   */
+  overHomeBar?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const pad = useCompact() ? COMPACT_PAD : PAD;
@@ -39,7 +47,7 @@ export function Screen({
           styles.root,
           {
             paddingTop: insets.top + pad,
-            paddingBottom: insets.bottom + (bottomPadding ?? pad),
+            paddingBottom: overHomeBar ? HOME_BAR_MARGIN : insets.bottom + (bottomPadding ?? pad),
             paddingLeft: insets.left + pad,
             paddingRight: insets.right + pad,
           },

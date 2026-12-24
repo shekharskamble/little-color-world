@@ -85,3 +85,11 @@ yet tried by hand), iPhone screenshots.
 title, phone-sized cards and text, so both cards and the footer fit on the SE and 17 Pro without scrolling. The silent
 note no longer says "the iPad's" (all eight languages). iPad Settings compared with the reference: identical apart from
 that line of text.
+
+**Whole picture on the phone canvas (2026-12-24, owner: "svgs are cutting", "a space below canvas"):** the canvas covers
+its card edge to edge (`fitCover`), and on iPad the card is close to the page's shape, but on a phone it was not, so the
+top and bottom (17 Pro) or the sides (SE) were cropped. In compact layout Colouring and Color by Number now give the card
+the page's exact 4:3 shape (`FitPage`, `fitPageBox`, tested), as big as the space allows, so the whole picture shows. The
+screen also reaches into the home bar's strip (`Screen overHomeBar`, a 6 pt margin), so the canvas fills the height; a
+swipe up from the very bottom edge still goes home, as in any app. iPad Colouring and Color by Number compared with the
+reference: identical.

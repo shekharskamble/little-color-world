@@ -20,6 +20,7 @@ import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
+import { FitPage } from '@/ui/FitPage';
 import { Screen } from '@/ui/Screen';
 import { SideRail } from '@/ui/SideRail';
 import { colors, radius, roundedFont, shadow, size } from '@/ui/tokens';
@@ -113,8 +114,25 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
     />
   );
 
+  const canvasCard = (
+    <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
+      <ColoringCanvas
+        page={page}
+        fills={shown}
+        strokes={[]}
+        enabled={ready}
+        brush={null}
+        eraser={false}
+        onRegionTap={onRegionTap}
+        onStroke={() => {}}
+        overlay={<NumberLabels item={item} labels={labels} fills={state.fills} />}
+      />
+      <CelebrationLayer items={pops} onDone={donePop} />
+    </View>
+  );
+
   return (
-    <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+    <Screen scenery="sky" bottomPadding={8} overHomeBar={compact} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
       {/* A phone in landscape (docs/IPHONE.md, "side rails") has no title bar: its buttons go down the left. */}
       {!compact && (
         <View style={styles.topBar}>
@@ -136,20 +154,14 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
             {resetButton}
           </SideRail>
         )}
-        <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
-          <ColoringCanvas
-            page={page}
-            fills={shown}
-            strokes={[]}
-            enabled={ready}
-            brush={null}
-            eraser={false}
-            onRegionTap={onRegionTap}
-            onStroke={() => {}}
-            overlay={<NumberLabels item={item} labels={labels} fills={state.fills} />}
-          />
-          <CelebrationLayer items={pops} onDone={donePop} />
-        </View>
+        {/* On a phone the card takes the page's shape, so the whole picture shows (the canvas covers its card). */}
+        {compact ? (
+          <FitPage aspect={page.viewBox[2] / page.viewBox[3]} extraHeight={4}>
+            {canvasCard}
+          </FitPage>
+        ) : (
+          canvasCard
+        )}
         <View style={[styles.side, compact && styles.sideCompact]}>
           {/* The finished picture to copy; a tap shows it big. */}
           <Tappable

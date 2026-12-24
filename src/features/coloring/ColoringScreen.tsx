@@ -25,6 +25,7 @@ import { finishFeedback } from "@/ui/feedback";
 import { IconButton } from "@/ui/IconButton";
 import { RainbowTitle } from "@/ui/RainbowTitle";
 import { RAIL_BUTTON, useCompact } from "@/ui/compact";
+import { FitPage } from "@/ui/FitPage";
 import { Screen } from "@/ui/Screen";
 import { ToyButton } from "@/ui/ToyButton";
 import { colors, radius, size } from "@/ui/tokens";
@@ -43,6 +44,8 @@ import { useActivityMusic } from "@/features/music/useMenuMusic";
 
 /** The card's 3D lip, the same as the palette panel's so their bottoms line up. */
 const CARD_LIP = size.lip;
+/** The card's lip on a phone. */
+const COMPACT_CARD_LIP = 4;
 const POP_MS = 1000;
 /** Top-bar buttons: big, and each its own bright colour so a child can tell them apart without reading. */
 const TOP_BUTTON = size.touchPrimary;
@@ -254,7 +257,7 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
   // the phone palette on the right; no title on phone (owner 2026-12-24).
   if (compact) {
     return (
-      <Screen scenery="sky" bottomPadding={8} overlay={confettiLayer}>
+      <Screen scenery="sky" bottomPadding={8} overHomeBar overlay={confettiLayer}>
         <View style={styles.compactBody}>
           <View style={styles.compactRail}>
             {backButton}
@@ -263,7 +266,10 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
             {redoButton}
             {resetButton}
           </View>
-          {canvasCard}
+          {/* The card takes the page's shape, so the whole picture shows (the canvas covers its card). */}
+          <FitPage aspect={page.viewBox[2] / page.viewBox[3]} extraHeight={COMPACT_CARD_LIP}>
+            {canvasCard}
+          </FitPage>
           <PaletteCompact tool={tool} onChange={setTool} />
         </View>
         {sheets}
@@ -326,7 +332,7 @@ const styles = StyleSheet.create({
   // Phone (compact) layout: one row, buttons down the left, all RAIL_BUTTON sized.
   compactBody: { flex: 1, flexDirection: "row", gap: 8 },
   compactRail: { justifyContent: "space-between", alignItems: "center", paddingVertical: 2 },
-  canvasCardCompact: { borderRadius: 22, borderBottomWidth: 4 },
+  canvasCardCompact: { borderRadius: 22, borderBottomWidth: COMPACT_CARD_LIP },
   cameraButtonCompact: { width: RAIL_BUTTON, height: RAIL_BUTTON + size.lip },
   cameraPictureCompact: { width: RAIL_BUTTON * 0.66, height: RAIL_BUTTON * 0.66 },
 });
