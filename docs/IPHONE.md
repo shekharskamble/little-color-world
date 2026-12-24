@@ -67,5 +67,16 @@ Verified on the 17 Pro and SE simulators (screens captured). iPad: all 14 screen
 reference: 11 pixel-identical, and Memory Pairs, Shadow Match and Puzzle identical in layout (only the shuffled pictures
 differ, checked side by side).
 
-**Next:** the top bars of Puzzle, Trace, Dot to Dot and Magic Reveal; then `isTabletOnly: false`, a TestFlight build on
-the owner's phone, iPhone screenshots.
+**Step 3 (2026-12-24): one rule for every activity.** Owner feedback on step 2: keep Colouring, drop the name shown on
+opening (`TitleFlash` removed), and in every other activity put **all** the buttons in the left column, stacked from
+the top with an even gap (`SideRail`, gap 12), not spread down the screen. So: Color by Number (back, undo, reset),
+Shadow Match (back, next, 3/4/5), Memory Pairs (back, restart, 8/12/16), Puzzle (back, mix, 4/6/9), Trace and Dot to
+Dot (back, the round green "colour it" button when done, restart), Magic Reveal (back, restart). Colouring keeps its
+five buttons spread down the full height. No titles on phone anywhere in the activities.
+
+Verified: all eight activities captured on the 17 Pro and SE simulators. iPad: re-captured and compared with the
+reference: Colouring, Color by Number, Dot to Dot, Magic Reveal, Trace and the rest pixel-identical; Memory Pairs,
+Shadow Match and Puzzle differ only inside the play area (shuffled pictures), their headers identical.
+
+**Next:** `isTabletOnly: false`, a TestFlight build on the owner's phone (tapping, dragging and the style box are not
+yet tried by hand), iPhone screenshots.

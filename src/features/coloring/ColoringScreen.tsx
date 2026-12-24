@@ -26,7 +26,6 @@ import { IconButton } from "@/ui/IconButton";
 import { RainbowTitle } from "@/ui/RainbowTitle";
 import { RAIL_BUTTON, useCompact } from "@/ui/compact";
 import { Screen } from "@/ui/Screen";
-import { TitleFlash } from "@/ui/TitleFlash";
 import { ToyButton } from "@/ui/ToyButton";
 import { colors, radius, size } from "@/ui/tokens";
 
@@ -252,7 +251,7 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
   const confettiLayer = <ConfettiLayer playKey={confetti} onDone={doneConfetti} />;
 
   // A phone in landscape (docs/IPHONE.md, "side rails"): the buttons in a column on the left, the picture full height,
-  // the phone palette on the right; the picture's name shows briefly instead of a title bar.
+  // the phone palette on the right; no title on phone (owner 2026-12-24).
   if (compact) {
     return (
       <Screen scenery="sky" bottomPadding={8} overlay={confettiLayer}>
@@ -267,7 +266,6 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
           {canvasCard}
           <PaletteCompact tool={tool} onChange={setTool} />
         </View>
-        <TitleFlash title={pageTitle(page)} subtitle={pageSubtitle(page)} />
         {sheets}
       </Screen>
     );

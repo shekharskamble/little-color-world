@@ -26,6 +26,8 @@ import { colors, radius, roundedFont, size, tones } from '@/ui/tokens';
 import { TraceCanvas } from './TraceCanvas';
 import { inkColor, traceGeometry } from './TraceInk';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
+import { RAIL_BUTTON, useCompact } from '@/ui/compact';
+import { SideRail } from '@/ui/SideRail';
 
 const POP_MS = 1000;
 /** Tracing changes many times a second; it is saved this long after the finger stops, and on leaving. */
@@ -46,6 +48,8 @@ let nextKey = 1;
  */
 export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPage }) {
   useActivityMusic();
+  // A phone in landscape (docs/IPHONE.md): the buttons in a column on the left, no title bar.
+  const compact = useCompact();
   const db = useSQLiteContext();
   const { tracks } = traceGeometry(item);
   const [state, setState] = useState(START);
@@ -124,6 +128,37 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
 
   return (
     <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+      <View style={compact ? styles.compactBody : styles.column}>
+      {compact ? (
+        <SideRail>
+          <IconButton
+            icon="back"
+            tone="blue"
+            accessibilityLabel={S.say.back}
+            compactDiameter={RAIL_BUTTON}
+            onPress={() =>
+              item.set === 'pictures' ? router.dismissTo('/trace') : router.dismissTo({ pathname: '/trace/set/[set]', params: { set: item.set } })
+            }
+          />
+          {done && (
+            <IconButton
+              icon="palette"
+              tone="green"
+              compactDiameter={RAIL_BUTTON}
+              accessibilityLabel={S.say.nowColorIt}
+              onPress={() => router.push({ pathname: '/color/[pageId]', params: { pageId: item.colorPageId } })}
+            />
+          )}
+          <IconButton
+            icon="reset"
+            tone="teal"
+            compactDiameter={RAIL_BUTTON}
+            accessibilityLabel={S.say.traceAgain}
+            disabled={state.stroke === 0 && state.progress === 0}
+            onPress={() => update(START)}
+          />
+        </SideRail>
+      ) : (
       <View style={styles.topBar}>
         <IconButton
           icon="back"
@@ -161,7 +196,8 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
           />
         </View>
       </View>
-      <View style={styles.card}>
+      )}
+      <View style={[styles.card, compact && styles.cardCompact]}>
         <TraceCanvas item={item} page={page} tracks={tracks} state={state} onMove={onMove} done={done} />
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
@@ -178,11 +214,16 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
           </View>
         )}
       </View>
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  column: { flex: 1 },
+  // Phone (compact) layout, docs/IPHONE.md.
+  compactBody: { flex: 1, flexDirection: 'row', gap: 8 },
+  cardCompact: { borderRadius: 22, borderWidth: 4 },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
   title: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },

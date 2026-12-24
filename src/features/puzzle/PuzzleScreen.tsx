@@ -22,6 +22,8 @@ import { Screen } from '@/ui/Screen';
 import { SizePicker } from '@/ui/SizePicker';
 import { colors, radius, size } from '@/ui/tokens';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
+import { RAIL_BUTTON, useCompact } from '@/ui/compact';
+import { SideRail } from '@/ui/SideRail';
 
 const SIZES: PuzzleSize[] = [4, 6, 9];
 const PAD = 24;
@@ -59,6 +61,8 @@ export function PuzzleScreen({
   demoPlaced?: number | null;
 }) {
   useActivityMusic();
+  // A phone in landscape (docs/IPHONE.md): the buttons in a column on the left, no title bar.
+  const compact = useCompact();
   const db = useSQLiteContext();
   const [pieces, setPieces] = useState<PuzzleSize>(4);
   const [deal, setDeal] = useState(0);
@@ -132,13 +136,22 @@ export function PuzzleScreen({
 
   return (
     <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+      <View style={compact ? styles.compactBody : styles.column}>
+      {compact ? (
+        <SideRail>
+          <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/puzzle')} />
+          <IconButton icon="reset" tone="teal" compactDiameter={RAIL_BUTTON} accessibilityLabel={S.say.mixPieces} onPress={() => restart()} />
+          <SizePicker sizes={SIZES} value={pieces} onPick={(n) => restart(n)} label={S.say.pieces} vertical />
+        </SideRail>
+      ) : (
       <View style={styles.topBar}>
         <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} onPress={() => router.dismissTo('/puzzle')} />
         <SizePicker sizes={SIZES} value={pieces} onPick={(n) => restart(n)} label={S.say.pieces} />
         <RainbowTitle title={pageTitle(picture.page)} subtitle={S.play.puzzle} />
         <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} accessibilityLabel={S.say.mixPieces} onPress={() => restart()} />
       </View>
-      <View style={styles.card} onLayout={onLayout}>
+      )}
+      <View style={[styles.card, compact && styles.cardCompact]} onLayout={onLayout}>
         {boardW > 0 && (
           <>
             <View style={[styles.board, { left: board.x, top: board.y, width: board.width, height: board.height }]}>
@@ -190,11 +203,16 @@ export function PuzzleScreen({
           </View>
         )}
       </View>
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  column: { flex: 1 },
+  // Phone (compact) layout, docs/IPHONE.md.
+  compactBody: { flex: 1, flexDirection: 'row', gap: 8 },
+  cardCompact: { borderRadius: 22, borderWidth: 4 },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, gap: 16 },
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
   board: { position: 'absolute', borderRadius: 12, borderWidth: 3, borderColor: '#E5DCC8', overflow: 'hidden' },

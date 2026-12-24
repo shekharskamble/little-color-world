@@ -24,6 +24,8 @@ import { colors, radius, size } from '@/ui/tokens';
 import { RevealCanvas } from './RevealCanvas';
 import type { Rub } from './RevealCover';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
+import { RAIL_BUTTON, useCompact } from '@/ui/compact';
+import { SideRail } from '@/ui/SideRail';
 
 const POP_MS = 1000;
 const FADE_MS = 900;
@@ -46,6 +48,8 @@ let nextKey = 1;
  */
 export function RevealScreen({ item, page }: { item: RevealItem; page: ColoringPage }) {
   useActivityMusic();
+  // A phone in landscape (docs/IPHONE.md): the buttons in a column on the left, no title bar.
+  const compact = useCompact();
   const db = useSQLiteContext();
   const fills = useMemo(() => revealFills(item), [item]);
   const [, , pw, ph] = page.viewBox;
@@ -129,12 +133,20 @@ export function RevealScreen({ item, page }: { item: RevealItem; page: ColoringP
 
   return (
     <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+      <View style={compact ? styles.compactBody : styles.column}>
+      {compact ? (
+        <SideRail>
+          <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/reveal')} />
+          <IconButton icon="reset" tone="teal" compactDiameter={RAIL_BUTTON} accessibilityLabel={S.say.startAgain} disabled={rubs.length === 0 && !done} onPress={again} />
+        </SideRail>
+      ) : (
       <View style={styles.topBar}>
         <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} onPress={() => router.dismissTo('/reveal')} />
         <RainbowTitle title={pageTitle(page)} subtitle={S.play.reveal} />
         <IconButton icon="reset" tone="teal" diameter={size.touchPrimary} accessibilityLabel={S.say.startAgain} disabled={rubs.length === 0 && !done} onPress={again} />
       </View>
-      <View style={styles.card}>
+      )}
+      <View style={[styles.card, compact && styles.cardCompact]}>
         <RevealCanvas page={page} fills={fills} rubs={rubs} coverOpacity={cover} onMove={onMove} />
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
@@ -143,11 +155,16 @@ export function RevealScreen({ item, page }: { item: RevealItem; page: ColoringP
           </View>
         )}
       </View>
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  column: { flex: 1 },
+  // Phone (compact) layout, docs/IPHONE.md.
+  compactBody: { flex: 1, flexDirection: 'row', gap: 8 },
+  cardCompact: { borderRadius: 22, borderWidth: 4 },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
   finish: { position: 'absolute', right: 32, bottom: 32 },

@@ -17,7 +17,7 @@ import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
 import { RainbowTitle } from '@/ui/RainbowTitle';
-import { TitleFlash } from '@/ui/TitleFlash';
+import { SideRail } from '@/ui/SideRail';
 import { Screen } from '@/ui/Screen';
 import { SizePicker } from '@/ui/SizePicker';
 import { colors, radius, size } from '@/ui/tokens';
@@ -144,20 +144,19 @@ export function ShadowScreen() {
       </View>
   );
 
-  // A phone in landscape (docs/IPHONE.md, "two rows, full height"): back and the 3/4/5 choice down the left, next on the
-  // right, so the cards get the whole height; the name shows briefly instead of a title bar.
+  // A phone in landscape (docs/IPHONE.md, "two rows, full height"): back, next and the 3/4/5 choice down the left, so the
+  // cards get the whole height; no title on phone (owner 2026-12-24).
   if (compact) {
     return (
       <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
         <View style={styles.compactBody}>
-          <View style={styles.compactRail}>
+          <SideRail>
             {backButton}
+            {nextButton}
             {sizePicker}
-          </View>
+          </SideRail>
           {card}
-          <View style={[styles.compactRail, styles.compactRailEnd]}>{nextButton}</View>
         </View>
-        <TitleFlash title={S.home.shadow} subtitle={S.play.shadow} />
       </Screen>
     );
   }
@@ -185,8 +184,6 @@ const styles = StyleSheet.create({
   finish: { position: 'absolute', right: 32, bottom: 32 },
   // Phone (compact) layout, docs/IPHONE.md.
   compactBody: { flex: 1, flexDirection: 'row', gap: 8 },
-  compactRail: { alignItems: 'center', gap: 14, paddingVertical: 2 },
-  compactRailEnd: { justifyContent: 'flex-end' },
   cardCompact: { borderRadius: 22, borderWidth: 4 },
   slotCompact: { borderRadius: 18, borderWidth: 3, padding: 8 },
   pictureCompact: { borderRadius: 18, borderWidth: 3, padding: 8 },

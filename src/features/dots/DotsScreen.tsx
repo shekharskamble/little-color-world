@@ -27,6 +27,8 @@ import { colors, radius, roundedFont, size, tones } from '@/ui/tokens';
 
 import { DotsCanvas } from './DotsCanvas';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
+import { RAIL_BUTTON, useCompact } from '@/ui/compact';
+import { SideRail } from '@/ui/SideRail';
 
 const POP_MS = 1000;
 const FADE_MS = 1200;
@@ -59,6 +61,8 @@ export function DotsScreen({
   demoJoined?: number | null;
 }) {
   useActivityMusic();
+  // A phone in landscape (docs/IPHONE.md): the buttons in a column on the left, no title bar.
+  const compact = useCompact();
   const db = useSQLiteContext();
   const dots = useMemo(() => item.dots.map(([x, y]) => ({ x, y })), [item]);
   // The picture on plain paper: its background colour would stop short of the canvas's margin, like a box.
@@ -122,6 +126,22 @@ export function DotsScreen({
 
   return (
     <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
+      <View style={compact ? styles.compactBody : styles.column}>
+      {compact ? (
+        <SideRail>
+          <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/dots')} />
+          {done && (
+            <IconButton
+              icon="palette"
+              tone="green"
+              compactDiameter={RAIL_BUTTON}
+              accessibilityLabel={S.say.nowColorIt}
+              onPress={() => router.push({ pathname: '/color/[pageId]', params: { pageId: page.id } })}
+            />
+          )}
+          <IconButton icon="reset" tone="teal" compactDiameter={RAIL_BUTTON} accessibilityLabel={S.say.startAgain} disabled={joined === 1} onPress={again} />
+        </SideRail>
+      ) : (
       <View style={styles.topBar}>
         <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={size.touchPrimary} onPress={() => router.dismissTo('/dots')} />
         <View style={styles.title} pointerEvents="none">
@@ -151,7 +171,8 @@ export function DotsScreen({
           />
         </View>
       </View>
-      <View style={styles.card}>
+      )}
+      <View style={[styles.card, compact && styles.cardCompact]}>
         <DotsCanvas page={page} dots={dots} joined={joined} fills={fills} shown={shown} onMove={onMove} />
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
@@ -160,11 +181,16 @@ export function DotsScreen({
           </View>
         )}
       </View>
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  column: { flex: 1 },
+  // Phone (compact) layout, docs/IPHONE.md.
+  compactBody: { flex: 1, flexDirection: 'row', gap: 8 },
+  cardCompact: { borderRadius: 22, borderWidth: 4 },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
   title: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },

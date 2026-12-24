@@ -15,7 +15,7 @@ import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
 import { RainbowTitle } from '@/ui/RainbowTitle';
-import { TitleFlash } from '@/ui/TitleFlash';
+import { SideRail } from '@/ui/SideRail';
 import { Screen } from '@/ui/Screen';
 import { SizePicker } from '@/ui/SizePicker';
 import { colors, radius, size } from '@/ui/tokens';
@@ -151,20 +151,19 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
       </View>
   );
 
-  // A phone in landscape (docs/IPHONE.md, "wide grid"): back and restart down the left, the 8/12/16 choice on the right,
-  // the table the whole height; memoryGrid then picks the wide grids (4 × 2, 6 × 2, 8 × 2) that give the biggest cards.
+  // A phone in landscape (docs/IPHONE.md, "wide grid"): back, restart and the 8/12/16 choice down the left, the table
+  // the whole height; memoryGrid then picks the wide grids (4 × 2, 6 × 2, 8 × 2) that give the biggest cards.
   if (compact) {
     return (
       <Screen scenery="sky" bottomPadding={8} overlay={<ConfettiLayer playKey={confetti} onDone={doneConfetti} />}>
         <View style={styles.compactBody}>
-          <View style={styles.compactRail}>
+          <SideRail>
             {backButton}
             {resetButton}
-          </View>
+            {sizePicker}
+          </SideRail>
           {table}
-          <View style={[styles.compactRail, styles.compactRailMiddle]}>{sizePicker}</View>
         </View>
-        <TitleFlash title={S.home.pairs} subtitle={S.play.pairs} />
       </Screen>
     );
   }
@@ -189,8 +188,6 @@ const styles = StyleSheet.create({
   finish: { position: 'absolute', right: 32, bottom: 32 },
   // Phone (compact) layout, docs/IPHONE.md.
   compactBody: { flex: 1, flexDirection: 'row', gap: 8 },
-  compactRail: { justifyContent: 'space-between', alignItems: 'center', paddingVertical: 2 },
-  compactRailMiddle: { justifyContent: 'center' },
   cardCompact: { borderRadius: 22, borderWidth: 4 },
   finishCompact: { right: 12, bottom: 12 },
 });

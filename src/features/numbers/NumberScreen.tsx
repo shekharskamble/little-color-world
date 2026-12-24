@@ -21,7 +21,7 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
 import { Screen } from '@/ui/Screen';
-import { TitleFlash } from '@/ui/TitleFlash';
+import { SideRail } from '@/ui/SideRail';
 import { colors, radius, roundedFont, shadow, size } from '@/ui/tokens';
 
 import { NumberLabels } from './NumberLabels';
@@ -130,11 +130,11 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
       )}
       <View style={[styles.body, compact && styles.bodyCompact]}>
         {compact && (
-          <View style={styles.compactRail}>
+          <SideRail>
             {backButton}
             {undoButton}
             {resetButton}
-          </View>
+          </SideRail>
         )}
         <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
           <ColoringCanvas
@@ -199,7 +199,6 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
           </View>
         )}
       </View>
-      {compact && <TitleFlash title={pageTitle(page)} subtitle={S.play.numbers} />}
       <ResetSheet
         visible={confirmingReset}
         page={page}
@@ -264,7 +263,6 @@ const styles = StyleSheet.create({
   finishThumb: { width: 360, height: 270, borderRadius: 20, borderWidth: 3, borderColor: colors.sand, overflow: 'hidden' },
   // Phone (compact) layout, docs/IPHONE.md.
   bodyCompact: { gap: 8 },
-  compactRail: { justifyContent: 'space-between', alignItems: 'center', paddingVertical: 2 },
   canvasCardCompact: { borderRadius: 22, borderBottomWidth: 4 },
   sideCompact: { width: 2 * PAINT_COMPACT + 28, gap: 8 },
   referenceCardCompact: { width: 2 * PAINT_COMPACT + 28, height: 84, borderRadius: 14, borderWidth: 3, padding: 4 },
