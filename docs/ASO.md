@@ -27,10 +27,12 @@ How it compares with what parents usually find in this category (general pattern
 
 | Field | Text | Length |
 |---|---|---|
-| Name | `Little Color World: Coloring` | 28/30 |
-| Subtitle | `Toddler Games: Puzzle & Paint` | 29/30 |
-| Keywords | `book,pages,kids,baby,preschool,learning,number,memory,matching,jigsaw,dot,unicorn,dinosaur,art,girls` | 100/100 |
+| Name | `Little Color World: Kids Paint` (live since 1.0; the owner's choice, replacing the planned "Coloring") | 30/30 |
+| Subtitle | `Coloring Games for Toddlers` (live) | 27/30 |
+| Keywords | Live: `book,pages,kids,baby,girls,preschool,learning,number,memory,matching,jigsaw,dot,unicorn,dinosaur`. **Next version (proposed 2026-12-24):** `book,pages,baby,girls,preschool,number,puzzle,memory,matching,dot,unicorn,dinosaur,art,2,3,year,old` | 99/100 |
 | Promotional text | `New: Music, School and Baby Clothes themes! 8 activities and hundreds of pictures for one small price. No ads, no subscriptions, nothing to unlock.` | 147/170 |
+
+**Keywords for the next version (2026-12-24):** the live name and subtitle already hold kids, paint, coloring, games and toddlers, so "kids" is dropped from the keywords (a repeat earns nothing). "puzzle" comes back (the old subtitle had it; "toddler puzzle games" is a big search) in place of "jigsaw"; "2, 3, year, old" catch "games for 2 year olds" and "3 year old"; "art" for "kids art"; "learning" goes for room. "coloring" with "book"/"pages" still forms "coloring book" and "coloring pages". Keywords only change with a new version.
 
 Keyword field rules followed: commas without spaces; no word repeated from the name or subtitle; singular forms; no competitor or brand names (2.3.7); no "app" or "free". Apple combines words across the name, subtitle and keywords, so each keyword is picked for the searches it completes (revised 2026-11-29 after a second look; "art" added 2026-12-02):
 - **book, pages:** with "Coloring" in the name, "coloring book" and "coloring pages", the biggest searches in the category.
