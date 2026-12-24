@@ -19,6 +19,8 @@ import { ToyButton } from '@/ui/ToyButton';
 
 import { APP_STORE_ID, reviewUrl } from './storeLinks';
 import { HeaderSpacer } from '@/ui/HeaderSpacer';
+import { RAIL_BUTTON, useCompact } from '@/ui/compact';
+import { SideRail } from '@/ui/SideRail';
 
 /**
  * Settings for grown-ups (owner 2026-12-05), behind the parental gate on Home. Sound: the menu music and the button
@@ -47,17 +49,25 @@ export function SettingsScreen() {
   };
 
   const version = Constants.expoConfig?.version;
+  // A phone in landscape (docs/IPHONE.md): back in a left column, no title, phone-sized cards, so it all fits without
+  // scrolling (owner 2026-12-24). The iPad keeps its title bar and sizes.
+  const compact = useCompact();
+  const back = <IconButton icon="back" accessibilityLabel={S.say.back} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/')} />;
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <IconButton icon="back" accessibilityLabel={S.say.back} onPress={() => router.dismissTo('/')} />
-        <RainbowTitle title={S.settings.title} />
-        <HeaderSpacer />
-      </View>
+      {!compact && (
+        <View style={styles.header}>
+          {back}
+          <RainbowTitle title={S.settings.title} />
+          <HeaderSpacer />
+        </View>
+      )}
 
-      <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
-        <View style={styles.cards}>
+      <View style={compact ? styles.compactBody : styles.column}>
+      {compact && <SideRail>{back}</SideRail>}
+      <ScrollView contentContainerStyle={[styles.body, compact && styles.bodyCompact]} showsVerticalScrollIndicator={false}>
+        <View style={[styles.cards, compact && styles.cardsCompact]}>
           <Card title={S.settings.sound}>
             <SwitchRow
               icon="music"
@@ -76,22 +86,22 @@ export function SettingsScreen() {
               value={sounds}
               onChange={toggleSounds}
             />
-            <Text style={styles.note}>{S.settings.silent}</Text>
+            <Text style={[styles.note, compact && styles.noteCompact]}>{S.settings.silent}</Text>
           </Card>
 
           {(APP_STORE_ID || __DEV__) && (
             <Card title={S.settings.reviewTitle}>
-              <Text style={styles.detail}>{S.settings.reviewBody}</Text>
+              <Text style={[styles.detail, compact && styles.detailCompact]}>{S.settings.reviewBody}</Text>
               <ToyButton
                 accessibilityLabel={S.settings.reviewSay}
                 onPress={review}
                 disabled={!APP_STORE_ID}
                 tone="yellow"
-                style={styles.reviewButton}
-                contentStyle={styles.reviewFace}
+                style={compact ? styles.reviewButtonCompact : styles.reviewButton}
+                contentStyle={compact ? styles.reviewFaceCompact : styles.reviewFace}
               >
-                <Icon name="star" size={30} color={tones.yellow.icon} />
-                <Text style={styles.reviewText}>{S.settings.review}</Text>
+                <Icon name="star" size={compact ? 22 : 30} color={tones.yellow.icon} />
+                <Text style={[styles.reviewText, compact && styles.reviewTextCompact]}>{S.settings.review}</Text>
               </ToyButton>
               {!APP_STORE_ID && (
                 <Text style={styles.devNote}>
@@ -103,19 +113,21 @@ export function SettingsScreen() {
           )}
         </View>
 
-        <Text style={styles.footer}>
+        <Text style={[styles.footer, compact && styles.footerCompact]}>
           {S.settings.promise}
           {version ? `  ·  ${S.settings.version(version)}` : ''}
         </Text>
       </ScrollView>
+      </View>
     </Screen>
   );
 }
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
+  const compact = useCompact();
   return (
-    <View style={styles.card}>
-      <Text style={styles.cardTitle}>{title}</Text>
+    <View style={[styles.card, compact && styles.cardCompact]}>
+      <Text style={[styles.cardTitle, compact && styles.cardTitleCompact]}>{title}</Text>
       {children}
     </View>
   );
@@ -136,14 +148,15 @@ function SwitchRow({
   value: boolean;
   onChange: (on: boolean) => void;
 }) {
+  const compact = useCompact();
   return (
-    <View style={styles.row}>
-      <View style={[styles.badge, { backgroundColor: tones[tone].face, borderBottomColor: tones[tone].lip }]}>
-        <Icon name={icon} size={30} color="#FFFFFF" strokeWidth={4.5} />
+    <View style={[styles.row, compact && styles.rowCompact]}>
+      <View style={[styles.badge, compact && styles.badgeCompact, { backgroundColor: tones[tone].face, borderBottomColor: tones[tone].lip }]}>
+        <Icon name={icon} size={compact ? 22 : 30} color="#FFFFFF" strokeWidth={compact ? 3.5 : 4.5} />
       </View>
       <View style={styles.rowText}>
-        <Text style={styles.rowTitle}>{title}</Text>
-        <Text style={styles.detail}>{detail}</Text>
+        <Text style={[styles.rowTitle, compact && styles.rowTitleCompact]}>{title}</Text>
+        <Text style={[styles.detail, compact && styles.detailCompact]}>{detail}</Text>
       </View>
       <Switch
         value={value}
@@ -184,4 +197,20 @@ const styles = StyleSheet.create({
   reviewText: { fontFamily: roundedFont, fontSize: 22, fontWeight: '800', color: tones.yellow.icon },
   devNote: { fontSize: 13, color: '#C4572E' },
   footer: { textAlign: 'center', fontSize: 15, color: colors.inkSoft },
+  column: { flex: 1 },
+  // Phone (compact) layout, docs/IPHONE.md: everything fits in a 375–440 point tall screen.
+  compactBody: { flex: 1, flexDirection: 'row', gap: 10 },
+  bodyCompact: { paddingVertical: 2, gap: 8 },
+  cardsCompact: { gap: 12 },
+  cardCompact: { padding: 14, gap: 8, borderRadius: 22, borderWidth: 3, borderBottomWidth: 6 },
+  cardTitleCompact: { fontSize: 18 },
+  rowCompact: { gap: 10 },
+  badgeCompact: { width: 40, height: 40, borderRadius: 20, borderBottomWidth: 3 },
+  rowTitleCompact: { fontSize: 15 },
+  detailCompact: { fontSize: 12, lineHeight: 15 },
+  noteCompact: { fontSize: 12, marginTop: 0 },
+  reviewButtonCompact: { height: 50, alignSelf: 'flex-start' },
+  reviewFaceCompact: { flexDirection: 'row', gap: 8, paddingHorizontal: 18 },
+  reviewTextCompact: { fontSize: 16 },
+  footerCompact: { fontSize: 12 },
 });

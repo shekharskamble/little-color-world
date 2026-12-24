@@ -99,7 +99,7 @@ export const es: Strings = {
     musicDetail: 'La melodía de la pantalla de inicio y de las listas de dibujos, más suave durante las actividades.',
     sounds: 'Sonidos de botones',
     soundsDetail: 'El toque suave de cada botón y la fanfarria al terminar un dibujo.',
-    silent: 'El modo silencio del iPad también apaga todos los sonidos.',
+    silent: 'El modo silencio también apaga todos los sonidos.',
     reviewTitle: '¿Te gusta Little Color World?',
     reviewBody: 'Una reseña corta ayuda a otras familias a encontrar la app y nos ayuda a seguir creando dibujos nuevos.',
     review: 'Escribir una reseña',

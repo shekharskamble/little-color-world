@@ -104,7 +104,7 @@ export const en = {
     musicDetail: 'The tune on the home screen and the picture lists, played softer during activities.',
     sounds: 'Button sounds',
     soundsDetail: 'The soft tap on every button and the ta-da when a picture is finished.',
-    silent: "The iPad's silent mode turns all sound off too.",
+    silent: 'Silent mode turns all sound off too.',
     reviewTitle: 'Enjoying Little Color World?',
     reviewBody: 'A short review helps other families find the app, and helps us keep making new pictures.',
     review: 'Write a review',

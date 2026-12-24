@@ -100,7 +100,7 @@ export const fr: Strings = {
     musicDetail: 'La mélodie de l’écran d’accueil et des listes d’images, plus douce pendant les activités.',
     sounds: 'Sons des boutons',
     soundsDetail: 'Le petit son de chaque bouton et la fanfare quand un dessin est fini.',
-    silent: 'Le mode silencieux de l’iPad coupe aussi tous les sons.',
+    silent: 'Le mode silencieux coupe aussi tous les sons.',
     reviewTitle: 'Vous aimez Little Color World ?',
     reviewBody: 'Un petit avis aide d’autres familles à trouver l’app et nous aide à créer de nouvelles images.',
     review: 'Écrire un avis',

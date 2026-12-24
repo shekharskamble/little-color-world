@@ -99,7 +99,7 @@ export const de: Strings = {
     musicDetail: 'Die Melodie auf dem Startbildschirm und in den Bilderlisten, beim Spielen etwas leiser.',
     sounds: 'Tasten-Töne',
     soundsDetail: 'Das sanfte Tippen bei jeder Taste und die Fanfare, wenn ein Bild fertig ist.',
-    silent: 'Der Stummmodus des iPads schaltet ebenfalls alle Töne aus.',
+    silent: 'Der Stummmodus schaltet ebenfalls alle Töne aus.',
     reviewTitle: 'Gefällt dir Little Color World?',
     reviewBody: 'Eine kurze Bewertung hilft anderen Familien, die App zu finden, und hilft uns, weiter neue Bilder zu machen.',
     review: 'Bewertung schreiben',

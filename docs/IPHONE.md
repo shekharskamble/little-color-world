@@ -80,3 +80,8 @@ Shadow Match and Puzzle differ only inside the play area (shuffled pictures), th
 
 **Next:** `isTabletOnly: false`, a TestFlight build on the owner's phone (tapping, dragging and the style box are not
 yet tried by hand), iPhone screenshots.
+
+**Settings (2026-12-24, owner: it needed scrolling on the phone):** compact layout: back in the left side rail, no
+title, phone-sized cards and text, so both cards and the footer fit on the SE and 17 Pro without scrolling. The silent
+note no longer says "the iPad's" (all eight languages). iPad Settings compared with the reference: identical apart from
+that line of text.

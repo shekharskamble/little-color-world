@@ -96,7 +96,7 @@ export const ko: Strings = {
     musicDetail: '홈 화면과 그림 목록에서 나오는 노래예요. 놀이 중에는 작게 나와요.',
     sounds: '버튼 소리',
     soundsDetail: '버튼을 누를 때 나는 부드러운 소리와 그림을 완성했을 때의 축하 소리예요.',
-    silent: 'iPad의 무음 모드에서도 모든 소리가 꺼져요.',
+    silent: '무음 모드에서도 모든 소리가 꺼져요.',
     reviewTitle: 'Little Color World가 마음에 드시나요?',
     reviewBody: '짧은 리뷰가 다른 가족들이 앱을 찾는 데 도움이 되고, 새 그림을 계속 만드는 데 힘이 돼요.',
     review: '리뷰 쓰기',

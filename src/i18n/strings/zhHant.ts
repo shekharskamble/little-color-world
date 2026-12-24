@@ -99,7 +99,7 @@ export const zhHant: Strings = {
     musicDetail: '主畫面和圖片清單的背景音樂，遊戲時會小聲播放。',
     sounds: '按鈕音效',
     soundsDetail: '每個按鈕的輕柔音效，以及完成一張畫時的歡呼聲。',
-    silent: 'iPad 的靜音模式也會關閉所有聲音。',
+    silent: '靜音模式也會關閉所有聲音。',
     reviewTitle: '喜歡 Little Color World 嗎？',
     reviewBody: '一則簡短的評論能幫助其他家庭找到這個 App，也讓我們能繼續製作新圖片。',
     review: '撰寫評論',

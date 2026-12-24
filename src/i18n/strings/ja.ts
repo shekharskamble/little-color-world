@@ -99,7 +99,7 @@ export const ja: Strings = {
     musicDetail: 'ホーム画面と絵のリストで流れるメロディー。あそびの最中は小さな音で流れます。',
     sounds: 'ボタンの音',
     soundsDetail: 'ボタンを押したときのやさしい音と、絵ができたときのファンファーレ。',
-    silent: 'iPadの消音モードでも、すべての音が止まります。',
+    silent: '消音モードでも、すべての音が止まります。',
     reviewTitle: 'Little Color World を楽しんでいますか？',
     reviewBody: '短いレビューが、ほかのご家族がアプリを見つける助けになり、新しい絵づくりの励みになります。',
     review: 'レビューを書く',
