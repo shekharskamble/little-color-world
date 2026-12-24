@@ -6,7 +6,8 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { S, pageTitle } from '@/i18n';
-import { pieceCell, PUZZLE_SIZES, shuffle, snapsHome, type Box, type PuzzleSize } from '@/engine/games/games';
+import { pieceCell, puzzleBoardWidth, PUZZLE_SIZES, shuffle, snapsHome, type Box, type PuzzleSize } from '@/engine/games/games';
+import { jigsawEdges, KNOB } from '@/engine/games/jigsaw';
 import type { Point } from '@/engine/geometry/path';
 import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
 import { popStars } from '@/features/coloring/celebrationStars';
@@ -15,6 +16,7 @@ import { Draggable } from '@/features/games/Draggable';
 import type { ColouredPicture } from '@/features/games/pictures';
 import { PictureView } from '@/features/games/PictureViews';
 import { savePuzzleDone } from '@/persistence/activityRepository';
+import { JigsawGuide, JigsawPiece, useBoardArt } from './JigsawPiece';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
@@ -66,6 +68,8 @@ export function PuzzleScreen({
   const db = useSQLiteContext();
   const [pieces, setPieces] = useState<PuzzleSize>(4);
   const [deal, setDeal] = useState(0);
+  // Which way each knob points; a new set for every new deal (src/engine/games/jigsaw.ts).
+  const [edges, setEdges] = useState(() => jigsawEdges(PUZZLE_SIZES[4].rows, PUZZLE_SIZES[4].cols, Math.random));
   const [area, setArea] = useState({ w: 0, h: 0 });
   const [placed, setPlaced] = useState<ReadonlySet<number>>(() => new Set(Array.from({ length: Math.min(demoPlaced ?? 0, 3) }, (_, i) => i)));
   const [rest, setRest] = useState<ReadonlyMap<number, Point>>(new Map());
@@ -79,29 +83,34 @@ export function PuzzleScreen({
   const onLayout = (e: LayoutChangeEvent) => setArea({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   // At most half the space, so the pieces beside it always have room for a block at least two pieces wide (on the
   // iPad mini a wider board left them one overlapping column).
-  const boardW = Math.max(0, Math.min(area.w * BOARD_SHARE - PAD * 2, (area.w - PAD * 3 - TRAY_GAP) / 2, (area.h - PAD * 2) * ASPECT));
+  // Shrinks a little when needed so the waiting jigsaw pieces never overlap (puzzleBoardWidth).
+  const boardW = puzzleBoardWidth(area.w, area.h, pieces, { pad: PAD, trayGap: TRAY_GAP, share: BOARD_SHARE, aspect: ASPECT, knob: KNOB });
   const board: Box = { x: PAD, y: (area.h - boardW / ASPECT) / 2, width: boardW, height: boardW / ASPECT };
   const { rows, cols } = PUZZLE_SIZES[pieces];
   const pw = boardW / cols;
   const ph = board.height / rows;
+  // Knobs reach this far past a piece's cell, so waiting pieces keep that much more room between them.
+  const knob = KNOB * Math.min(pw, ph);
+  const art = useBoardArt(picture, board.width, board.height);
 
   // Where each piece starts: a tidy block right of the board, small even gaps, centred in the space (owner
   // 2026-11-29: spreading rows to the top and bottom left a gap). Pieces overlap only if there isn't room.
   const starts = useMemo(() => {
-    const trayX = board.x + board.width + PAD;
+    const trayGap = TRAY_GAP + knob;
+    const trayX = board.x + board.width + PAD + knob;
     const trayW = Math.max(pw, area.w - trayX - PAD);
     const trayH = area.h - PAD * 2;
-    const across = Math.max(1, Math.min(pieces, Math.floor((trayW + TRAY_GAP) / (pw + TRAY_GAP))));
+    const across = Math.max(1, Math.min(pieces, Math.floor((trayW + trayGap) / (pw + trayGap))));
     const down = Math.ceil(pieces / across);
     // Step between pieces: their size plus a gap, squeezed (overlapping) when the block would not fit.
-    const stepX = across > 1 ? Math.min(pw + TRAY_GAP, (trayW - pw) / (across - 1)) : 0;
-    const stepY = down > 1 ? Math.min(ph + TRAY_GAP, (trayH - ph) / (down - 1)) : 0;
+    const stepX = across > 1 ? Math.min(pw + trayGap, (trayW - pw) / (across - 1)) : 0;
+    const stepY = down > 1 ? Math.min(ph + trayGap, (trayH - ph) / (down - 1)) : 0;
     const left = trayX + (trayW - (pw + stepX * (across - 1))) / 2;
     const top = PAD + (trayH - (ph + stepY * (down - 1))) / 2;
     const spots = Array.from({ length: pieces }, (_, k) => ({ x: left + (k % across) * stepX, y: top + Math.floor(k / across) * stepY }));
     // A new `deal` (mix up) jumbles them again.
     return deal >= 0 ? shuffle(spots) : spots;
-  }, [pieces, deal, area.w, area.h, board.x, board.width, pw, ph]);
+  }, [pieces, deal, area.w, area.h, board.x, board.width, pw, ph, knob]);
 
   const drop = (i: number, centre: Point): Point | null => {
     const cell = pieceCell(board, pieces, i);
@@ -129,6 +138,7 @@ export function PuzzleScreen({
 
   const restart = (next: PuzzleSize = pieces) => {
     setPieces(next);
+    setEdges(jigsawEdges(PUZZLE_SIZES[next].rows, PUZZLE_SIZES[next].cols, Math.random));
     setPlaced(new Set());
     setRest(new Map());
     setDeal((d) => d + 1);
@@ -159,10 +169,7 @@ export function PuzzleScreen({
               <View style={[StyleSheet.absoluteFill, styles.ghost]}>
                 <PictureView picture={picture} full style={styles.fill} />
               </View>
-              {Array.from({ length: pieces }, (_, i) => {
-                const c = pieceCell({ x: 0, y: 0, width: board.width, height: board.height }, pieces, i);
-                return <View key={i} style={[styles.cell, { left: c.x, top: c.y, width: c.width, height: c.height }]} />;
-              })}
+              <JigsawGuide edges={edges} rows={rows} cols={cols} width={board.width} height={board.height} />
             </View>
             {Array.from({ length: pieces }, (_, i) => {
               const at = rest.get(i) ?? starts[i]!;
@@ -178,19 +185,7 @@ export function PuzzleScreen({
                   locked={home}
                   onDrop={(centre) => drop(i, centre)}
                 >
-                  <View style={[styles.piece, !home && styles.pieceLoose]}>
-                    <View
-                      style={{
-                        position: 'absolute',
-                        left: -(i % cols) * pw,
-                        top: -Math.floor(i / cols) * ph,
-                        width: board.width,
-                        height: board.height,
-                      }}
-                    >
-                      <PictureView picture={picture} full style={styles.fill} />
-                    </View>
-                  </View>
+                  <JigsawPiece picture={picture} art={art} edges={edges} rows={rows} cols={cols} index={i} width={pw} height={ph} loose={!home} />
                 </Draggable>
               );
             })}
@@ -217,16 +212,6 @@ const styles = StyleSheet.create({
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
   board: { position: 'absolute', borderRadius: 12, borderWidth: 3, borderColor: '#E5DCC8', overflow: 'hidden' },
   ghost: { opacity: 0.18 },
-  cell: { position: 'absolute', borderWidth: 1, borderColor: '#E5DCC8', borderStyle: 'dashed' },
-  piece: { flex: 1, overflow: 'hidden', borderRadius: 6 },
-  pieceLoose: {
-    borderWidth: 3,
-    borderColor: '#FFFFFF',
-    shadowColor: '#2A2733',
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 3 },
-  },
   fill: { flex: 1 },
   finish: { position: 'absolute', right: 32, bottom: 32 },
 });

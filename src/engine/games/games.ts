@@ -102,6 +102,34 @@ export const PUZZLE_SIZES = { 4: { rows: 2, cols: 2 }, 6: { rows: 2, cols: 3 }, 
 export type PuzzleSize = keyof typeof PUZZLE_SIZES;
 
 /** The board cell of piece `i` (row-major), inside a board box. */
+/**
+ * The puzzle board's width in a w × h play area (the board left, the waiting pieces in a block to its right). Jigsaw
+ * knobs reach past each piece (src/engine/games/jigsaw.ts), so the waiting pieces need room between them: the board
+ * shrinks (to 60% at most) until every piece has its own spot, never overlapping another (owner 2026-12-24).
+ */
+export function puzzleBoardWidth(
+  w: number,
+  h: number,
+  size: PuzzleSize,
+  o: { pad: number; trayGap: number; share: number; aspect: number; knob: number },
+): number {
+  const { rows, cols } = PUZZLE_SIZES[size];
+  const max = Math.max(0, Math.min(w * o.share - o.pad * 2, (w - o.pad * 3 - o.trayGap) / 2, (h - o.pad * 2) * o.aspect));
+  for (let k = 1; k >= 0.6 - 1e-9; k -= 0.05) {
+    const board = max * k;
+    const pw = board / cols;
+    const ph = board / o.aspect / rows;
+    const knob = o.knob * Math.min(pw, ph);
+    const gap = o.trayGap + knob;
+    const trayW = w - (o.pad + board + o.pad + knob) - o.pad;
+    const trayH = h - o.pad * 2;
+    const across = Math.max(1, Math.min(size, Math.floor((trayW + gap) / (pw + gap))));
+    const down = Math.ceil(size / across);
+    if (down * ph + (down - 1) * gap <= trayH && across * pw + (across - 1) * gap <= trayW) return board;
+  }
+  return max * 0.6;
+}
+
 export function pieceCell(board: Box, size: PuzzleSize, i: number): Box {
   const { rows, cols } = PUZZLE_SIZES[size];
   const width = board.width / cols;

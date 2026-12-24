@@ -66,6 +66,9 @@ Layered on top of Toy Box controls. Reference: a warm yellow catalog screen with
 - **Hidden themes.** A theme with `"hidden": true` in `content/themes.json` is left out of the catalog. Its pages stay bundled and valid. Shapes is hidden (2026-10-31) until its artwork is reworked.
 - **Theme accents** (`content/themes.json`): Shapes `#2BA89C` (hidden for now, see below), Animals `#5AA9F0`, Vehicles `#F08FB0`, Dinosaurs `#7CC35A`, Unicorns `#F2A93B`, Insects `#A07FE0` (replaced Princesses), Sea Animals `#F07F5A`, Space `#5A62D6`, Food `#2BB3A3`, Christmas `#D64545` (the last three have no pages yet).
 
+## Jigsaw puzzle pieces (owner 2026-12-24, iPad and iPhone)
+Picture Puzzle's pieces are real jigsaw shapes: every edge between two pieces has a round knob on one piece and the matching hole on its neighbour; the puzzle's outer edges are straight (`src/engine/games/jigsaw.ts`, a new set of knobs on every deal). Each piece draws the board's picture clipped to its outline (`src/features/puzzle/JigsawPiece.tsx`): loose pieces have a white edge and a soft shadow, placed ones a faint seam; the board shows the outlines dashed. Dropping and snapping are unchanged (a piece's cell, not its knobs, counts). Knobs need room, so the board shrinks a little when needed (`puzzleBoardWidth`) until every waiting piece has its own spot: with 4 pieces it is about 15% smaller than before.
+
 ## Compact layout: iPhone (2026-12-24)
 On a screen under 600 points tall (every iPhone in landscape, no iPad), `src/ui/compact.ts` switches the shared pieces to compact sizes: less padding, smaller round buttons (never under 48 pt), half-size titles, smaller badges and card frames; Home sizes its tiles from the space left; lists show one row and part of the next. The iPad layout must stay pixel-identical: check it before and after any compact change (docs/IPHONE.md).
 
