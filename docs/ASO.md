@@ -14,7 +14,7 @@ How it compares with what parents usually find in this category (general pattern
 | Price model | Free download, then subscription, ads or paid unlocks | One small purchase, everything included forever |
 | Ads | Common in free apps | None, ever |
 | Activities | Usually one (coloring, or puzzles, or tracing) | Eight: color, trace, color by number, magic reveal, dot to dot, shadow match, puzzle, memory |
-| Pictures | A few free, the rest locked | Hundreds in 18 themes, all unlocked; new ones in free updates |
+| Pictures | A few free, the rest locked | 600+ in 18 themes, all unlocked; new ones added free |
 | Paints | Plain colours; extras often paid | 69 colours, glitter, 8 patterns, 12 rainbow blends |
 | For under-5s | Often timers, scores or text to read | No timers, scores, failing or reading |
 | Privacy | Analytics and ad SDKs common | No accounts, no tracking, no data collected |
@@ -30,7 +30,7 @@ How it compares with what parents usually find in this category (general pattern
 | Name | `Little Color World: Kids Paint` (live since 1.0; the owner's choice, replacing the planned "Coloring") | 30/30 |
 | Subtitle | `Coloring Games for Toddlers` (live) | 27/30 |
 | Keywords | Live: `book,pages,kids,baby,girls,preschool,learning,number,memory,matching,jigsaw,dot,unicorn,dinosaur`. **Next version (proposed 2026-12-24):** `book,pages,baby,girls,preschool,number,puzzle,memory,matching,dot,unicorn,dinosaur,art,2,3,year,old` | 99/100 |
-| Promotional text | `New: Music, School and Baby Clothes themes! 8 activities and hundreds of pictures for one small price. No ads, no subscriptions, nothing to unlock.` | 147/170 |
+| Promotional text | `600+ pictures to color in 18 themes, all included, with new ones added free. 8 activities, no ads, no subscriptions, nothing to unlock.` | 135/170 |
 
 **Keywords for the next version (2026-12-24):** the live name and subtitle already hold kids, paint, coloring, games and toddlers, so "kids" is dropped from the keywords (a repeat earns nothing). "puzzle" comes back (the old subtitle had it; "toddler puzzle games" is a big search) in place of "jigsaw"; "2, 3, year, old" catch "games for 2 year olds" and "3 year old"; "art" for "kids art"; "learning" goes for room. "coloring" with "book"/"pages" still forms "coloring book" and "coloring pages". Keywords only change with a new version.
 
@@ -48,7 +48,7 @@ Keyword field rules followed: commas without spaces; no word repeated from the n
 
 ### Description
 ```
-Eight playful activities, hundreds of pictures, and nothing else to buy. Little Color World is a calm, joyful creative world for little hands, made for ages 2 to 5.
+Eight playful activities, 600+ pictures, and nothing else to buy. Little Color World is a calm, joyful creative world for little hands, made for ages 2 to 5.
 
 Most apps for toddlers are free to download, then show ads, push a subscription or lock the best pictures. Little Color World is one small purchase that unlocks everything, forever: every activity, every picture and every new picture we add.
 
@@ -78,7 +78,7 @@ Put a picture back together from 4, 6 or 9 big pieces that snap into place.
 MEMORY PAIRS
 Turn over two cards at a time and find the pictures that match.
 
-HUNDREDS OF PICTURES IN 18 THEMES
+600+ PICTURES IN 18 THEMES, MORE ADDED FREE
 Animals, Dinosaurs, Unicorns, Insects, Sea Animals, Birds, Space, Monsters, Vehicles, Construction, Buildings, Food, Flowers, Music, School, Baby Clothes, Christmas and Halloween. Big, friendly drawings with chunky outlines that are easy to tap. New pictures arrive in free updates.
 
 NEW: MUSIC, SCHOOL AND BABY CLOTHES
@@ -116,6 +116,20 @@ MADE FOR LITTLE ONES, TRUSTED BY PARENTS
 Designed for iPad.
 ```
 (3,095 characters of the 4,000 allowed. Refreshed 2026-12-02: 18 themes, a section on the new themes, and a short "helps them grow" section that names skills without making learning claims. The description does not affect search ranking; it is written for parents deciding to buy, so it opens with the value: eight activities, nothing else to buy.)
+
+### What's New (1.1, drafted 2026-12-25)
+```
+Little Color World is now on iPhone! One purchase works on your iPhone and iPad.
+
+• Made for phones: big pictures, and every button in one easy column.
+• Puzzle pieces are real jigsaw shapes now, on iPad too.
+• 600+ pictures to color in 18 themes, with new ones added free.
+• A snowy Christmas meadow, with Chinese New Year and Halloween in their seasons.
+• Soft music while playing; turn it off with the music button or in Settings.
+• The app now also speaks Spanish, German, French, Portuguese, Japanese, Korean and Chinese.
+
+Still no ads, no subscriptions and no in-app purchases.
+```
 
 ### What's New (1.0.1, revised 2026-12-14 for the English-only page: Christmas first)
 ```
@@ -194,16 +208,18 @@ Only use pictures whose licence covers marketing (art/PROVENANCE.md). **Never sh
 
 | # | File | Headline | Line under it | Shows |
 |---|---|---|---|---|
-| 1 | 01-eight-activities.png | 8 activities in one app | Color, trace, puzzles, memory games and more | Home with all eight tiles |
-| 2 | 02-tap-to-color.png | Tap to color! | Hundreds of happy pictures for little hands | Sail Dino, coloured |
-| 3 | 03-library.png | A huge picture library | 18 themes, all included: dinosaurs, unicorns, space and more | Theme catalog, every cover coloured, next row peeking |
-| 4 | 04-color-by-number.png | Color by number | Matching paints glow, so no reading is needed | Flower Birdie, body coloured, numbers on the rest |
-| 5 | 05-magic-reveal.png | Magic reveal | Rub to uncover a hidden picture | Sea Turtle, upper half rubbed out of its blurred cover |
-| 6 | 06-dot-to-dot.png | Dot to dot | Join 1, 2, 3 to make a picture | Christmas tree, dots 1–8 joined |
-| 7 | 07-trace.png | Trace, then color | Follow the dotted line around each picture | Spotty Long Neck, outline mostly traced |
-| 8 | 08-puzzles.png | Picture puzzles | Big pieces that snap into place | Piglet and Cupcake, 2 of 4 pieces placed |
+| 1 | 01-eight-activities.png | 8 activities in one app | 600+ pictures to color, trace, puzzle and match | Home with all eight tiles (Trace last since 2026-12-25) |
+| 2 | 02-for-parents.png | Made for ages 2 to 5 | No ads · No in-app purchases · No tracking · Works offline · 8 languages | Flying Unicorn with glitter wings and rainbow mane |
+| 3 | 03-tap-to-color.png | Tap to color! | Hundreds of happy pictures for little hands | Sail Dino, coloured |
+| 4 | 04-library.png | 600+ pictures to color | 18 themes, all included, and new pictures added free | Theme catalog, every cover coloured, next row peeking |
+| 5 | 05-color-by-number.png | Color by number | Matching paints glow, so no reading is needed | Flower Birdie, body coloured, numbers on the rest |
+| 6 | 06-magic-reveal.png | Magic reveal | Rub to uncover a hidden picture | Sea Turtle, upper half rubbed out of its blurred cover |
+| 7 | 07-dot-to-dot.png | Dot to dot | Join 1, 2, 3 to make a picture | Christmas tree, dots 1–8 joined |
+| 8 | 08-puzzles.png | Picture puzzles | Big pieces that snap into place | Piglet and Cupcake, 2 of 4 jigsaw pieces placed |
 | 9 | 09-memory.png | Memory & matching | Memory pairs and shadow match games | Memory Pairs, two pairs found |
-| 10 | 10-for-parents.png | Made for ages 2 to 5 | No ads · No in-app purchases · No tracking · Works offline | Flying Unicorn with glitter wings and rainbow mane |
+| 10 | 10-trace.png | Trace, then color | Follow the dotted line around each picture | Spotty Long Neck, outline mostly traced |
+
+**2026-12-25 (version 1.1):** captions say 600+ pictures with new ones added free; the unicorn ("Made for ages 2 to 5") moved to second and Trace to last (owner), matching Trace's new last place on Home. The same ten shots are made for the iPhone 6.9" display in `store/ios/iphone-69[-code]/` (2868 × 1320, `PHONE=1` in tools/store/shots.sh).
 
 **2026-11-29:** the whole set was remade for the eight-activity app; the 2026-11-23 set is kept in `store/ios/retired/2026-11-23/`.
 

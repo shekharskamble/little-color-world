@@ -86,16 +86,22 @@ export function PaletteCompact({ tool, onChange }: { tool: Tool; onChange: (tool
             </View>
           </Ring>
         ))}
-        {hasStyles && (
-          <Ring label={S.say.paintStyles} selected={stylesOpen} size={STYLE} onPress={() => setStylesOpen((o) => !o)}>
-            <View style={[styles.round, styles.toolButton, { width: STYLE, height: STYLE, borderRadius: STYLE / 2 }]}>
-              {finish === 'plain' ? <Icon name="star" size={24} color="#F5B82E" strokeWidth={3} /> : <FillDot fill={bucketFill(finish, tool)} size={STYLE - 10} />}
-            </View>
-          </Ring>
-        )}
+        {/* Always there, so the rail never changes shape; greyed out when the tool has no styles (the pencil, the
+            eraser), owner 2026-12-25. */}
+        <Ring
+          label={S.say.paintStyles}
+          selected={stylesOpen && hasStyles}
+          size={STYLE}
+          disabled={!hasStyles}
+          onPress={() => setStylesOpen((o) => !o)}
+        >
+          <View style={[styles.round, styles.toolButton, { width: STYLE, height: STYLE, borderRadius: STYLE / 2 }, !hasStyles && styles.off]}>
+            {finish === 'plain' ? <Icon name="star" size={24} color="#F5B82E" strokeWidth={3} /> : <FillDot fill={bucketFill(finish, tool)} size={STYLE - 10} />}
+          </View>
+        </Ring>
       </View>
 
-      {stylesOpen && (
+      {stylesOpen && hasStyles && (
         <View style={styles.box}>
           {finishes.length > 1 && (
             <View style={styles.boxRow}>
@@ -157,6 +163,7 @@ function Ring({
   selected,
   size: d,
   gapColor,
+  disabled = false,
   onPress,
   children,
 }: {
@@ -165,6 +172,7 @@ function Ring({
   selected: boolean;
   size: number;
   gapColor?: string;
+  disabled?: boolean;
   onPress: () => void;
   children: React.ReactNode;
 }) {
@@ -173,7 +181,8 @@ function Ring({
     <Tappable
       accessibilityRole={role}
       accessibilityLabel={label}
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, disabled }}
+      disabled={disabled}
       onPress={onPress}
       style={{ width: outer, height: outer, alignItems: 'center', justifyContent: 'center' }}
     >
@@ -208,6 +217,7 @@ const styles = StyleSheet.create({
   round: { alignItems: 'center', justifyContent: 'center' },
   toolButton: { backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: EDGE },
   toolPicture: { width: 34, height: 34 },
+  off: { opacity: 0.35 },
   // The style box opens to the left of the rails, over the picture's edge, and closes on any pick.
   box: {
     position: 'absolute',

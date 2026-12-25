@@ -31,7 +31,12 @@ export function IconButton({ icon, accessibilityLabel, onPress, disabled = false
       hitSlop={8}
       style={[{ width: d, height: d + size.lip }, style]}
     >
-      <Icon name={icon} size={d * (d >= 88 ? 0.56 : 0.5)} color={tones[tone].icon} strokeWidth={d >= 88 ? 6 : d >= 80 ? 5.5 : d >= 60 ? 4.5 : 3.5} />
+      {compact ? (
+        // Phone: a bolder line (owner 2026-12-25: the icons looked too thin), about 3 points like the iPad's buttons.
+        <Icon name={icon} size={d * 0.54} color={tones[tone].icon} strokeWidth={6} />
+      ) : (
+        <Icon name={icon} size={d * (d >= 88 ? 0.56 : 0.5)} color={tones[tone].icon} strokeWidth={d >= 88 ? 6 : d >= 80 ? 5.5 : d >= 60 ? 4.5 : 3.5} />
+      )}
     </ToyButton>
   );
 }

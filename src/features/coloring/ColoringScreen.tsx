@@ -27,6 +27,7 @@ import { RainbowTitle } from "@/ui/RainbowTitle";
 import { RAIL_BUTTON, useCompact } from "@/ui/compact";
 import { FitPage } from "@/ui/FitPage";
 import { Screen } from "@/ui/Screen";
+import { SIDE_RAIL_GAP } from "@/ui/SideRail";
 import { ToyButton } from "@/ui/ToyButton";
 import { colors, radius, size } from "@/ui/tokens";
 
@@ -331,7 +332,8 @@ const styles = StyleSheet.create({
   flash: { backgroundColor: "#FFFFFF" },
   // Phone (compact) layout: one row, buttons down the left, all RAIL_BUTTON sized.
   compactBody: { flex: 1, flexDirection: "row", gap: 8 },
-  compactRail: { justifyContent: "space-between", alignItems: "center", paddingVertical: 2 },
+  // Stacked from the top with the other activities' gap (owner 2026-12-25), not spread down the height.
+  compactRail: { alignItems: "center", gap: SIDE_RAIL_GAP, paddingTop: 2 },
   canvasCardCompact: { borderRadius: 22, borderBottomWidth: COMPACT_CARD_LIP },
   cameraButtonCompact: { width: RAIL_BUTTON, height: RAIL_BUTTON + size.lip },
   cameraPictureCompact: { width: RAIL_BUTTON * 0.66, height: RAIL_BUTTON * 0.66 },

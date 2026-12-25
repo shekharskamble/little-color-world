@@ -118,11 +118,6 @@ export function HomeTiles() {
         <Tile label={S.home.color} pastel="pink" width={tile} isNew={freshPages} onPress={() => router.push('/themes')}>
           {color && <PageThumbnail page={color.page} fills={color.fills} fit="content" style={styles.peek} />}
         </Tile>
-        <Tile label={S.home.trace} pastel="blue" width={tile} isNew={fresh('trace')} onPress={() => router.push('/trace')}>
-          {trace && (
-            <PageThumbnail page={trace.page} fit="content" overlay={<TraceInk item={trace.item} state={trace.state} dots />} style={styles.peek} />
-          )}
-        </Tile>
         <Tile label={S.home.numbers} pastel="lilac" width={tile} isNew={fresh('numbers')} onPress={() => router.push('/numbers')}>
           {number && (
             <PageThumbnail
@@ -145,11 +140,11 @@ export function HomeTiles() {
             />
           )}
         </Tile>
-      </View>
-      <View style={[styles.row, compact && styles.rowCompact]}>
         <Tile label={S.home.dots} pastel="peach" width={tile} isNew={fresh('dots')} onPress={() => router.push('/dots')}>
           {dots && <DotsThumbnail dots={dots.dots} page={dots.page} joined={DOTS_PEEK_JOINED} style={styles.peek} />}
         </Tile>
+      </View>
+      <View style={[styles.row, compact && styles.rowCompact]}>
         <Tile label={S.home.shadow} pastel="aqua" width={tile} onPress={() => router.push('/shadow')}>
           <ShadowPeek />
         </Tile>
@@ -158,6 +153,11 @@ export function HomeTiles() {
         </Tile>
         <Tile label={S.home.pairs} pastel="lime" width={tile} onPress={() => router.push('/pairs')}>
           <PairsPeek />
+        </Tile>
+        <Tile label={S.home.trace} pastel="blue" width={tile} isNew={fresh('trace')} onPress={() => router.push('/trace')}>
+          {trace && (
+            <PageThumbnail page={trace.page} fit="content" overlay={<TraceInk item={trace.item} state={trace.state} dots />} style={styles.peek} />
+          )}
         </Tile>
       </View>
     </View>

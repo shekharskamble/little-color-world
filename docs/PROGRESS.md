@@ -2161,3 +2161,14 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 - All nine screenshot sets re-shot: screenshot 3 says 18 themes with Christmas first, screenshot 10 gains an "8 languages" badge. `shots.sh` now clears NEW badges in its copy of the data; the Christmas backdrop was paused for the shoot and restored.
 
 **How verified:** `listings.py` checks every limit; the run composed all nine sets; a contact sheet of screenshots 1, 3 and 10 (English, German, Japanese, French) shows the meadow, no badges, Christmas first and the new badge.
+
+## 2026-12-25: iPhone polish, build 8, store assets for 1.1
+
+**What changed:**
+- iPhone (docs/IPHONE.md step 4): Colouring's buttons stacked at the top, bolder icons on phone buttons, the phone style button greyed out instead of hidden for the pencil and eraser. Trace is the last Home tile on both devices (owner).
+- Store assets for 1.1 (docs/ASO.md): captions say **600+ pictures** with new ones added free (screenshots 1 and 4, every language), new promotional text, description and What's New (`tools/store/listings.py`). Order changed (owner): the unicorn "Made for ages 2 to 5" is second, Trace last. `compose.py --phone` and `PHONE=1 shots.sh` make the iPhone 6.9" sets (2868 × 1320, `store/ios/iphone-69[-code]/`).
+- Screenshot tooling: `shots.sh` relaunches the app per shot with `-LCWScreenshots 1 -LCWRoute <path>` (development builds only, src/app/_layout.tsx) instead of opening links, because iPhone simulators ask "Open in…?" for every link. The same flag hides the LogBox banner and the seasonal backdrop (src/ui/SeasonArt.tsx), so the season files are no longer edited for a shoot.
+- Logged a Word Search idea as D16 in docs/ROADMAP.md (after the iPhone release).
+- Build 1.1.0 (8).
+
+**How verified:** typecheck, lint, 1695 tests. iPad screens compared with the reference (docs/IPHONE.md step 4). Screenshot sets: see the next entry once shot.

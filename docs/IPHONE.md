@@ -71,8 +71,8 @@ differ, checked side by side).
 opening (`TitleFlash` removed), and in every other activity put **all** the buttons in the left column, stacked from
 the top with an even gap (`SideRail`, gap 12), not spread down the screen. So: Color by Number (back, undo, reset),
 Shadow Match (back, next, 3/4/5), Memory Pairs (back, restart, 8/12/16), Puzzle (back, mix, 4/6/9), Trace and Dot to
-Dot (back, the round green "colour it" button when done, restart), Magic Reveal (back, restart). Colouring keeps its
-five buttons spread down the full height. No titles on phone anywhere in the activities.
+Dot (back, the round green "colour it" button when done, restart), Magic Reveal (back, restart). (Colouring kept its
+five buttons spread down the full height until step 4.) No titles on phone anywhere in the activities.
 
 Verified: all eight activities captured on the 17 Pro and SE simulators. iPad: re-captured and compared with the
 reference: Colouring, Color by Number, Dot to Dot, Magic Reveal, Trace and the rest pixel-identical; Memory Pairs,
@@ -102,3 +102,16 @@ fully on screen (checked on the 17 Pro and SE; the iPad gate looks as before). D
 `littlecolorworld:///?gate=1`, for screenshots.
 
 Not yet looked at on phone: the start-again and photo sheets' pictures (only their buttons are sized).
+
+**Step 4 (2026-12-25): owner feedback from TestFlight build 7.** Colouring's five buttons are now stacked from the top
+like every other activity (gap 12). On phone every round button's icon is drawn bolder (stroke 6 on the 48-point grid,
+about 3 points, icon 54% of the button). The phone palette's style button stays for every tool and is greyed out
+(not pressable) for the pencil and eraser instead of disappearing (the iPad palette still hides its finishes for the
+pencil, unchanged). Home: Trace moved to the last tile (both devices): Color, Color by Number, Magic Reveal, Dot to Dot
+/ Shadow Match, Puzzle, Memory Pairs, Trace.
+
+Verified: Colouring captured on the 16 Pro Max simulator (stacked buttons, bolder icons); the greyed style button not
+yet tried by tap (the simulator can't be tapped from here). iPad: all 14 screens compared with the reference: Colouring,
+Color by Number, Dot to Dot, Magic Reveal, Trace and the lists pixel-identical; Home differs by the new tile order (two
+rows of four); Puzzle by the jigsaw pieces; Memory Pairs and Shadow Match by shuffle; Settings by the earlier "Silent
+mode" wording.

@@ -1,9 +1,15 @@
 import { Canvas, Group, Path, Skia, type SkPath } from '@shopify/react-native-skia';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform, Settings } from 'react-native';
 
 import { allSeasons, subscribeSeasons } from '@/content/seasons';
 import { activeSeason, localDay, msUntilMidnight, type Season, type SeasonArt, type SeasonDrawing } from '@/content/schema/season';
+
+/**
+ * Development builds only: store screenshots are taken on the plain meadow, whatever the date (tools/store/shots.sh
+ * launches with `-LCWScreenshots 1`), so the content files never need editing for a shoot.
+ */
+const SCREENSHOTS = __DEV__ && Platform.OS === 'ios' && Boolean(Settings.get('LCWScreenshots'));
 
 /** The season showing today, or null for the plain meadow. Re-checks at local midnight and when the app comes back. */
 export function useActiveSeason(): Season | null {
@@ -26,7 +32,7 @@ export function useActiveSeason(): Season | null {
       sub.remove();
     };
   }, []);
-  return useMemo(() => activeSeason(seasons, day), [seasons, day]);
+  return useMemo(() => (SCREENSHOTS ? null : activeSeason(seasons, day)), [seasons, day]);
 }
 
 type Prepared = { path: SkPath; fill?: string; stroke?: string; width: number; opacity: number }[];

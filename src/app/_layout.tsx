@@ -1,9 +1,9 @@
-import { Stack } from 'expo-router';
+import { router, Stack, useRootNavigationState } from 'expo-router';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import { SQLiteProvider, useSQLiteContext } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
-import { Suspense, useEffect } from 'react';
-import { useWindowDimensions, View } from 'react-native';
+import { Suspense, useEffect, useRef } from 'react';
+import { LogBox, Platform, Settings, useWindowDimensions, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { loadInstalledContent, startContentUpdateCheck } from '@/features/content-updates/contentUpdates';
@@ -14,6 +14,10 @@ import { RotateHint } from '@/ui/RotateHint';
 import { colors } from '@/ui/tokens';
 
 export { ErrorBoundary } from 'expo-router';
+
+// Development builds only: the App Store screenshot script (tools/store/shots.sh) launches the app with
+// `-LCWScreenshots 1`, which hides the warnings banner so it never appears in a store screenshot.
+if (__DEV__ && Platform.OS === 'ios' && Settings.get('LCWScreenshots')) LogBox.ignoreAllLogs(true);
 
 export default function RootLayout() {
   // Landscape only. app.json already locks native builds; this also covers Expo Go and any runtime change.
@@ -41,6 +45,7 @@ export default function RootLayout() {
           useSuspense
         >
           <ContentUpdateCheck />
+          {__DEV__ && <ScreenshotStart />}
           <Stack
             screenOptions={{
               headerShown: false,
@@ -72,5 +77,23 @@ function ContentUpdateCheck() {
     startContentUpdateCheck(db, (pack) => preloadPageList(pack.pages));
     return stop;
   }, [db]);
+  return null;
+}
+
+/**
+ * Development builds only: the screenshot script (tools/store/shots.sh) relaunches the app with `-LCWRoute <path>` for
+ * each shot, and this opens that screen. Links from the command line would do the same, but iPhone simulators ask
+ * "Open in Little Color World?" every time, and the question would be in the screenshot.
+ */
+function ScreenshotStart() {
+  const nav = useRootNavigationState();
+  const done = useRef(false);
+  useEffect(() => {
+    if (done.current || !nav?.key || Platform.OS !== 'ios') return;
+    done.current = true;
+    const route = Settings.get('LCWRoute');
+    // `as never`: typed routes accept only known path literals, and this one comes from the command line.
+    if (typeof route === 'string' && route.length > 0) router.replace(route.startsWith('/') ? (route as never) : (`/${route}` as never));
+  }, [nav?.key]);
   return null;
 }
