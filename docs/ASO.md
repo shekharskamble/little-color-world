@@ -198,7 +198,7 @@ To publish: on github.com create a public, empty repo named `littlecolorworld`; 
 - **Not Games:** the Games charts are much harder to rank in, and the app has no goals or levels.
 - **Age rating:** answer "None" to every content question, which gives 4+.
 - **App Privacy:** "Data Not Collected". The only permission is add-only access to Photos for saving pictures, which collects nothing.
-- **Price:** US$0.99 (docs/PRODUCT.md). Paid apps convert less often than free ones, so the screenshots and promotional text carry the "no ads, no purchases" promise that justifies the price.
+- **Price:** free from 2026-12-24 until 2027-01-15 (owner decision 2026-12-25), then US$0.99 again (docs/PRODUCT.md). Set it as a scheduled price change in App Store Connect (Pricing and Availability → the price schedule, new price from 15 January) so it switches by itself. On 15 January the website's "Free, with everything included" wording goes back to a pay-once line (tools/site/build.py, `lead`, `og_description` and the price check, all eight languages). Paid apps convert less often than free ones, so the screenshots and promotional text carry the "no ads, no purchases" promise that justifies the price.
 
 ## Screenshots: iPad 13" (2752 × 2064, landscape)
 In `store/ios/ipad-13/`, in upload order. App Store Connect scales them for smaller iPads. They are real screens from the app on the iPad Pro 13-inch (M4) simulator (no mock-ups), with a headline above each, on the app's Sunny Meadow yellow. The first two or three matter most: they show in search results.
