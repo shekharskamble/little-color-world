@@ -13,14 +13,16 @@
 //     crossfades between shots and an end card. The plan (made by tools/store/story.py):
 //     { "background": png, "mask": png (white where the frame shows), "frame": [x, y, w, h], "fade": s,
 //       "shots": [{ "from": s, "to": s, "caption": png, "zoom": [start, end] }], "end": { "image": png, "seconds": s } }
-//     Images are 1600 x 1200 and drawn top-left first, as in an image editor.
+//     Images are the video's size (1600 x 1200 unless PREVIEW_SIZE) and drawn top-left first, as in an image editor.
 import AVFoundation
 import CoreImage
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-let W = 1600, H = 1200, FPS: Int32 = 30
+// PREVIEW_SIZE="w,h" for another device: the iPhone 6.9" preview is 1920,886 (docs/ASO.md "App preview video: iPhone").
+let size = (ProcessInfo.processInfo.environment["PREVIEW_SIZE"] ?? "1600,1200").split(separator: ",").compactMap { Int($0) }
+let W = size[0], H = size[1], FPS: Int32 = 30
 let args = CommandLine.arguments
 let asset = AVURLAsset(url: URL(fileURLWithPath: args[2]))
 let track = asset.tracks(withMediaType: .video)[0]
@@ -49,10 +51,12 @@ final class Frames {
   var current: CMSampleBuffer?
   var next: CMSampleBuffer?
   /// `from`: start reading near this time of the take (a shot's start), so each shot needs no decoding from 0.
-  init(from: Double = 0) {
-    reader = try! AVAssetReader(asset: asset)
-    if from > 0 { reader.timeRange = CMTimeRange(start: CMTime(seconds: from, preferredTimescale: 600), end: asset.duration) }
-    out = AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+  /// `take`: another recording to read instead of the command line's (story plans can mix takes).
+  init(from: Double = 0, take: String? = nil) {
+    let a = take.map { AVURLAsset(url: URL(fileURLWithPath: $0)) } ?? asset
+    reader = try! AVAssetReader(asset: a)
+    if from > 0 { reader.timeRange = CMTimeRange(start: CMTime(seconds: from, preferredTimescale: 600), end: a.duration) }
+    out = AVAssetReaderTrackOutput(track: a.tracks(withMediaType: .video)[0], outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
     reader.add(out)
     reader.startReading()
     current = out.copyNextSampleBuffer()
@@ -84,7 +88,8 @@ func writePNG(_ img: CIImage, _ path: String) {
 }
 
 struct Plan: Decodable {
-  struct Shot: Decodable { let from: Double; let to: Double; let caption: String; let zoom: [Double]? }
+  /// `take`: this shot comes from another recording than the one on the command line (same device and size).
+  struct Shot: Decodable { let from: Double; let to: Double; let caption: String; let zoom: [Double]?; let take: String? }
   struct End: Decodable { let image: String; let seconds: Double }
   let background: String, mask: String, frame: [Double], fade: Double, shots: [Shot], end: End
 }
@@ -269,7 +274,7 @@ case "story":
   let endStart = t
   let total = Int((endStart + plan.end.seconds) * Double(FPS))
   let readers = plan.shots.map { shot in
-    let f = Frames(from: shot.from)
+    let f = Frames(from: shot.from, take: shot.take)
     f.blend = true
     return f
   }

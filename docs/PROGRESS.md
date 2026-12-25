@@ -2172,3 +2172,11 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 - Build 1.1.0 (8).
 
 **How verified:** typecheck, lint, 1695 tests. iPad screens compared with the reference (docs/IPHONE.md step 4). Screenshot sets: see the next entry once shot.
+
+## 2026-12-25: Christmas eyes solid, iPhone preview video, store assets for 1.1
+
+**Christmas eyes (owner: "fix all hollow eyes, we don't want to color eyes"):** 12 of the 30 Christmas pages had eyes opened into colourable rings: the converter keeps only one pair of eyes black, and only eyes with a white shine, so faces with plain black eyes (Gingerbread Chef, Penguin) and second faces (Snow Friends, Gingerbread Pair, Elf Twins, Santa and Reindeer, the train's three faces, Candles, Cookies) lost theirs. `tools/christmas/generate.ts` now lists every eye with `eyeAt` on christmas-06, 10, 14, 15, 16, 17, 18, 20, 23, 26, 28, 29; re-imported as version 2 (nine with `--allow-removed`: the old eye rings are gone and some `small-` parts renumbered, so a coloring of these pages saved before this may show a few small parts blank or in another colour). Verified on a zoomed render of every face: all eyes solid black (with their shine where drawn), cheeks and mouths still colourable; the other 18 pages already had solid or closed eyes. 793/793 pages valid, 1695 tests.
+
+**iPhone preview video:** `store/ios/app-preview/iphone-features-1920x886.mp4`, 29.4 s (docs/ASO.md "App preview video: iPhone"). New: `tools/store/take-phone.sh`, `story.py phone` (and `@<file>` cuts from a second take), `preview.swift` `PREVIEW_SIZE` and per-shot `take`, and `EXPO_PUBLIC_STORE_CAPTURE=1` for a local Release build without the season (src/ui/SeasonArt.tsx; never set for a shipped build).
+
+**Screenshots:** all nine iPhone 6.9" sets and all nine iPad 13" sets shot with the 1.1 captions and order. `shots.sh` takes `LANGS` to re-shoot some sets. Two lessons from the shoot, kept in docs/ASO.md: a tap test can land on another simulator's window (it painted the iPad unicorn red mid-shoot, so eight iPad sets were re-shot), and editing files in the project while shooting makes the dev server reload the app on camera (four sets re-shot).

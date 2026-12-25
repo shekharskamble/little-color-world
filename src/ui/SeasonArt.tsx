@@ -6,10 +6,13 @@ import { allSeasons, subscribeSeasons } from '@/content/seasons';
 import { activeSeason, localDay, msUntilMidnight, type Season, type SeasonArt, type SeasonDrawing } from '@/content/schema/season';
 
 /**
- * Development builds only: store screenshots are taken on the plain meadow, whatever the date (tools/store/shots.sh
- * launches with `-LCWScreenshots 1`), so the content files never need editing for a shoot.
+ * Store screenshots and preview videos are made on the plain meadow, whatever the date, so the content files never need
+ * editing for a shoot: development builds launched with `-LCWScreenshots 1` (tools/store/shots.sh), and local Release
+ * builds made with `EXPO_PUBLIC_STORE_CAPTURE=1` for recording the preview video (docs/ASO.md). Never set for a build
+ * that ships, where the variable is absent.
  */
-const SCREENSHOTS = __DEV__ && Platform.OS === 'ios' && Boolean(Settings.get('LCWScreenshots'));
+const SCREENSHOTS =
+  (__DEV__ && Platform.OS === 'ios' && Boolean(Settings.get('LCWScreenshots'))) || process.env.EXPO_PUBLIC_STORE_CAPTURE === '1';
 
 /** The season showing today, or null for the plain meadow. Re-checks at local midnight and when the app comes back. */
 export function useActiveSeason(): Season | null {

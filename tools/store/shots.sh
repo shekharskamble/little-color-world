@@ -53,6 +53,8 @@ db.commit(); print(n,'rows seeded')
 PY
 for pair in "en-US|en-US" "en-GB|en-GB" "es-MX|es-MX" "de-DE|de-DE" "fr-FR|fr-FR" "pt-BR|pt-BR" "ja|ja-JP" "ko|ko-KR" "zh-Hant|zh-Hant-TW"; do
   code=${pair%%|*}; apple=${pair#*|}
+  # LANGS="en-GB de-DE ..." re-shoots only those sets.
+  if [ -n "${LANGS:-}" ] && [[ " $LANGS " != *" $code "* ]]; then continue; fi
   RAW=$SP/raw-$code; mkdir -p $RAW
   for shot in "home|" "color|color/dino-03" "themes|themes" "number|numbers/number-flower-birdie" "reveal|reveal/reveal-ocean-turtle" "dots|dots/dots-christmas-tree?demo=8" "trace|trace/trace-picture-dino-15" "puzzle|puzzle/puzzle-animal-01?demo=3" "pairs|pairs?demo=2" "unicorn|color/unicorn-14"; do
     name=${shot%%|*}; url=${shot#*|}
