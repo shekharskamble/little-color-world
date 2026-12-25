@@ -29,10 +29,10 @@ How it compares with what parents usually find in this category (general pattern
 |---|---|---|
 | Name | `Little Color World: Kids Paint` (live since 1.0; the owner's choice, replacing the planned "Coloring") | 30/30 |
 | Subtitle | `Coloring Games for Toddlers` (live) | 27/30 |
-| Keywords | Live: `book,pages,kids,baby,girls,preschool,learning,number,memory,matching,jigsaw,dot,unicorn,dinosaur`. **Next version (proposed 2026-12-24):** `book,pages,baby,girls,preschool,number,puzzle,memory,matching,dot,unicorn,dinosaur,art,2,3,year,old` | 99/100 |
+| Keywords | **For 1.1 (decided 2026-12-25, paste with the 1.1 version):** `book,pages,baby,girls,preschool,number,puzzle,memory,matching,dot,unicorn,dinosaur,art,2,3,year,old`. Live until then (1.0.1): `book,pages,kids,baby,girls,preschool,learning,number,memory,matching,jigsaw,dot,unicorn,dinosaur` | 99/100 |
 | Promotional text | `600+ pictures to color in 18 themes, all included, with new ones added free. 8 activities, no ads, no subscriptions, nothing to unlock.` | 135/170 |
 
-**Keywords for the next version (2026-12-24):** the live name and subtitle already hold kids, paint, coloring, games and toddlers, so "kids" is dropped from the keywords (a repeat earns nothing). "puzzle" comes back (the old subtitle had it; "toddler puzzle games" is a big search) in place of "jigsaw"; "2, 3, year, old" catch "games for 2 year olds" and "3 year old"; "art" for "kids art"; "learning" goes for room. "coloring" with "book"/"pages" still forms "coloring book" and "coloring pages". Keywords only change with a new version.
+**Keywords for 1.1 (proposed 2026-12-24, confirmed by the owner 2026-12-25):** the live name and subtitle already hold kids, paint, coloring, games and toddlers, so "kids" is dropped from the keywords (a repeat earns nothing). "puzzle" comes back (the old subtitle had it; "toddler puzzle games" is a big search) in place of "jigsaw"; "2, 3, year, old" catch "games for 2 year olds" and "3 year old"; "art" for "kids art"; "learning" goes for room. "coloring" with "book"/"pages" still forms "coloring book" and "coloring pages". Keywords only change with a new version.
 
 Keyword field rules followed: commas without spaces; no word repeated from the name or subtitle; singular forms; no competitor or brand names (2.3.7); no "app" or "free". Apple combines words across the name, subtitle and keywords, so each keyword is picked for the searches it completes (revised 2026-11-29 after a second look; "art" added 2026-12-02):
 - **book, pages:** with "Coloring" in the name, "coloring book" and "coloring pages", the biggest searches in the category.
@@ -117,19 +117,18 @@ Designed for iPad.
 ```
 (3,095 characters of the 4,000 allowed. Refreshed 2026-12-02: 18 themes, a section on the new themes, and a short "helps them grow" section that names skills without making learning claims. The description does not affect search ranking; it is written for parents deciding to buy, so it opens with the value: eight activities, nothing else to buy.)
 
-### What's New (1.1, drafted 2026-12-25)
+### What's New (1.1, revised 2026-12-25)
 ```
-Little Color World is now on iPhone! One purchase works on your iPhone and iPad.
+Little Color World is now on iPhone! Get it once and play on both your iPhone and iPad.
 
-• Made for phones: big pictures, and every button in one easy column.
+• Made for phones: big pictures, with every button in one easy column.
 • Puzzle pieces are real jigsaw shapes now, on iPad too.
-• 600+ pictures to color in 18 themes, with new ones added free.
-• A snowy Christmas meadow, with Chinese New Year and Halloween in their seasons.
-• Soft music while playing; turn it off with the music button or in Settings.
-• The app now also speaks Spanish, German, French, Portuguese, Japanese, Korean and Chinese.
+• Tidier Christmas pictures: every eye stays black, so little ones color the fun parts.
+• 600+ pictures in 18 themes, and new ones keep arriving free.
 
 Still no ads, no subscriptions and no in-app purchases.
 ```
+(Revised from the first draft: it repeated what 1.0.1 already brought (the Christmas meadow, music, languages), and said "One purchase" while the app was briefly free. "Get it once" holds whether the price is free or paid: iPhone and iPad share one App Store listing.)
 
 ### What's New (1.0.1, revised 2026-12-14 for the English-only page: Christmas first)
 ```
