@@ -695,7 +695,7 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
             </video>
             <figcaption>{e(t['captions'][1])}</figcaption>
           </figure>
-          <figure class="wide">
+          <figure>
             <video controls playsinline preload="none" poster="{up}media/4-iphone.jpg" width="960" height="443">
               <source src="{up}media/4-iphone.mp4" type="video/mp4" />
             </video>
@@ -722,7 +722,7 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
         <img src="{media}02-for-parents.jpg" alt="{e(t['parents_alt'])}" width="1100" height="825" loading="lazy" />
       </section>
 
-      <section class="block narrow" id="help">
+      <section class="block" id="help">
         <h2>{e(t['help_h'])}</h2>
         <p>{e(t['help_p'])}</p>
         <a class="button" href="mailto:{e(email)}?subject=Little%20Color%20World%20support">{e(email)}</a>
