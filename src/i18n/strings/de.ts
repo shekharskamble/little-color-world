@@ -77,6 +77,13 @@ export const de: Strings = {
     tools: { bucket: 'Farbeimer', brush: 'Pinsel', pencil: 'Buntstift', eraser: 'Radiergummi' },
     finishes: { plain: 'Farben', glitter: 'Glitzerfarben', pattern: 'Muster', rainbow: 'Regenbögen' },
     paintStyles: 'Malarten und Pinselgrößen',
+    makeColor: 'Eigene Farbe mischen',
+    myColor: 'Meine Farbe',
+    colorField: 'Regenbogen. Tippe, um eine Farbe zu wählen',
+    useColor: 'Mit dieser Farbe malen',
+    closeColors: 'Farben schließen',
+    moreAbove: 'Mehr oben zeigen',
+    moreBelow: 'Mehr unten zeigen',
   },
   badgeNew: 'NEU',
   photos: {

@@ -78,6 +78,13 @@ export const fr: Strings = {
     tools: { bucket: 'Pot de peinture', brush: 'Pinceau', pencil: 'Crayon', eraser: 'Gomme' },
     finishes: { plain: 'Couleurs', glitter: 'Couleurs pailletées', pattern: 'Motifs', rainbow: 'Arcs-en-ciel' },
     paintStyles: 'Styles de peinture et tailles de pinceau',
+    makeColor: 'Créer ma couleur',
+    myColor: 'Ma couleur',
+    colorField: 'Arc-en-ciel. Touche-le pour choisir une couleur',
+    useColor: 'Peindre avec cette couleur',
+    closeColors: 'Fermer les couleurs',
+    moreAbove: 'Voir plus haut',
+    moreBelow: 'Voir plus bas',
   },
   badgeNew: 'NOUVEAU',
   photos: {

@@ -81,6 +81,13 @@ export const en = {
     tools: { bucket: 'Paint bucket', brush: 'Brush', pencil: 'Pencil', eraser: 'Eraser' },
     finishes: { plain: 'Colors', glitter: 'Glitter colors', pattern: 'Patterns', rainbow: 'Rainbows' },
     paintStyles: 'Paint styles and brush sizes',
+    makeColor: 'Make my own color',
+    myColor: 'My color',
+    colorField: 'Rainbow. Touch it to choose a color',
+    useColor: 'Paint with this color',
+    closeColors: 'Close the colors',
+    moreAbove: 'Show more above',
+    moreBelow: 'Show more below',
   },
   /** The NEW badge on just-downloaded themes and pictures. Keep it to one short word. */
   badgeNew: 'NEW',

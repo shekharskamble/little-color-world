@@ -74,6 +74,13 @@ export const ko: Strings = {
     tools: { bucket: '페인트 통', brush: '붓', pencil: '색연필', eraser: '지우개' },
     finishes: { plain: '색깔', glitter: '반짝이 색깔', pattern: '무늬', rainbow: '무지개' },
     paintStyles: '칠하기 종류와 붓 굵기',
+    makeColor: '나만의 색깔 만들기',
+    myColor: '내 색깔',
+    colorField: '무지개. 눌러서 색깔을 골라요',
+    useColor: '이 색깔로 칠하기',
+    closeColors: '색깔 닫기',
+    moreAbove: '위에 더 보기',
+    moreBelow: '아래에 더 보기',
   },
   badgeNew: 'NEW',
   photos: {

@@ -16,6 +16,11 @@ export const enGB: Strings = {
     coloringPage: (title: string) => `${title} colouring page`,
     backToColoring: 'Back to colouring',
     finishes: { ...en.say.finishes, plain: 'Colours', glitter: 'Glitter colours' },
+    makeColor: 'Make my own colour',
+    myColor: 'My colour',
+    colorField: 'Rainbow. Touch it to choose a colour',
+    useColor: 'Paint with this colour',
+    closeColors: 'Close the colours',
   },
   settings: { ...en.settings, reviewTitle: 'Enjoying Little Color World?' },
 };

@@ -77,6 +77,13 @@ export const ja: Strings = {
     tools: { bucket: 'ペンキ', brush: 'ふで', pencil: 'いろえんぴつ', eraser: 'けしゴム' },
     finishes: { plain: 'いろ', glitter: 'キラキラの いろ', pattern: 'もよう', rainbow: 'にじ' },
     paintStyles: 'ぬりかたとふでのふとさ',
+    makeColor: 'じぶんの いろを つくる',
+    myColor: 'じぶんの いろ',
+    colorField: 'にじ。さわって いろを えらぼう',
+    useColor: 'この いろで ぬる',
+    closeColors: 'いろを とじる',
+    moreAbove: 'うえを もっと みる',
+    moreBelow: 'したを もっと みる',
   },
   badgeNew: 'NEW',
   photos: {

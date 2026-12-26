@@ -10,6 +10,11 @@ import { Icon } from '@/ui/Icon';
 import type { IconName } from '@/ui/icons';
 import { colors, size } from '@/ui/tokens';
 
+import { SwirlDot } from '@/render/SwirlDot';
+
+import { BoardScrollView } from './BoardScrollView';
+import { ColorPickerSheet } from './ColorPickerSheet';
+import { CUSTOM_COLOR, FIELD_HUES, FIELD_START, customSwatch, fieldColor, type FieldPoint } from './customColor';
 import { RAIL_BASE, RAIL_FIXED, railScale } from './railFit';
 import {
   PATTERNS,
@@ -88,13 +93,23 @@ export function Palette({ tool, onChange }: Props) {
   const sizeD = Math.floor(SIZE_D * k);
   const round = (d: number) => ({ width: d, height: d, borderRadius: d / 2 });
   const onRailLayout = (e: LayoutChangeEvent) => setRailH(e.nativeEvent.layout.height);
+  // "Make my own colour": the sheet, and where on its rainbow the last colour was made, so it reopens there.
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [madeAt, setMadeAt] = useState<FieldPoint>(FIELD_START);
+  const custom = tool.color.name === CUSTOM_COLOR;
 
   return (
     <View style={styles.panel}>
       <View style={styles.body}>
         {/* The board is a frame around the scrolling balls, so the gap above the first ball and below the last is the same. */}
         <View style={styles.board}>
-          <ScrollView key={finish} style={styles.boardScroll} contentContainerStyle={styles.stripContent} showsVerticalScrollIndicator={false}>
+          <BoardScrollView key={finish} contentContainerStyle={styles.stripContent} arrowHeight={40} iconSize={34} hitSlop={12} tint={BOARD} edge={BOARD_BORDER}>
+            {/* Plain and glitter boards start with "make my own colour" (owner's pick 2026-12-26). */}
+            {(finish === 'plain' || finish === 'glitter') && (
+              <RingButton label={custom ? S.say.myColor : S.say.makeColor} selected={custom} size={BALL} gapColor="#FFFFFF" onPress={() => setPickerOpen(true)}>
+                <SwirlDot size={BALL} colors={FIELD_HUES} center={custom ? color : undefined} />
+              </RingButton>
+            )}
             {finish === 'pattern'
               ? PATTERNS.map((p) => (
                   <Ball key={p} label={`${tool.color.name} ${p}`} fill={patternFill(p, color)} selected={tool.pattern === p} onPress={() => pickPaint({ pattern: p })} />
@@ -112,8 +127,19 @@ export function Palette({ tool, onChange }: Props) {
                       onPress={() => pickPaint({ color: s })}
                     />
                   ))}
-          </ScrollView>
+          </BoardScrollView>
         </View>
+        {pickerOpen && (
+          <ColorPickerSheet
+            start={madeAt}
+            onCancel={() => setPickerOpen(false)}
+            onPick={(p) => {
+              setPickerOpen(false);
+              setMadeAt(p);
+              pickPaint({ color: customSwatch(fieldColor(p)) });
+            }}
+          />
+        )}
 
         {/* Still a ScrollView, but only as a safety net: the buttons are sized so it never needs to scroll. */}
         <ScrollView style={styles.rail} contentContainerStyle={styles.railContent} showsVerticalScrollIndicator={false} onLayout={onRailLayout}>

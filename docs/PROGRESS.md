@@ -2190,3 +2190,17 @@ The old `site/media/01–10` JPEGs at the media root were removed with the owner
 ## 2026-12-26: 1.1 (build 8) live on the App Store, iPhone and iPad
 
 Approved and released: the first version for iPhone. The website for 1.1 was published by the owner the same day (support@littlecolorworld.app as the contact everywhere). Build 8 does **not** have the Christmas eye fix (12 pages, committed after it): that ships in the next build. Free until 2027-01-15, then $0.99.
+
+## 2026-12-26: Board scroll arrows and "make my own colour"
+
+**Why:** launch feedback asked for more pattern colours. Two tries at choosing a pattern's colour on the pattern board were built and dropped the same day (a colour column beside the patterns shrank the picture; a colour ball at the top of the patterns didn't feel right to the owner). The owner then asked for the original layout plus arrows that show there are more colours, and a rainbow button that opens a colour picker.
+
+**What changed (iPad and iPhone):**
+- `BoardScrollView.tsx`: every paint board (colours, glitter, patterns, rainbows) has an up and a down arrow tab that show only while there is more that way; a tap smoothly scrolls 70% of the board (`boardScroll.ts`), even with Reduce Motion on (owner; iOS itself still animates scrolling then).
+- "Make my own colour": a rainbow-swirl ball (`src/render/SwirlDot.tsx`) first on the plain and glitter boards opens `ColorPickerSheet.tsx`, a big rainbow field (pale top, dark bottom); ✓ paints with the colour (a `custom` swatch; patterns use it too), ✕ cancels. The field is drawn from the same numbers as `fieldColor` (`customColor.ts`), so the paint matches the spot touched. The swirl ball is ringed and shows the made colour while it is in use.
+- New VoiceOver labels in all eight languages (`makeColor`, `myColor`, `colorField`, `useColor`, `closeColors`, `moreAbove`, `moreBelow`). docs/UX.md updated.
+- No change for the reset comment: reset already asks first and is undoable.
+
+**How verified:** typecheck, lint, full test suite (new: `customColor.test.ts` for the field colours, edges, saved-data schema and VoiceOver steps; `boardScroll.test.ts` for when arrows show and where a tap scrolls). Screenshots on the iPad Pro 13" and iPhone 16 Pro Max simulators: the swirl ball above red and the down arrow at the bottom of the board on both; the sheet (opened at launch for the shot, reverted) shows the field, marker, colour ball, ✓ and ✕ without clipping. Tapping through (arrows, picking a colour, painting with it) is for the owner on the simulators and a device.
+
+**Next:** owner tries it on the simulators; ships in the next build with the Christmas eye fix.

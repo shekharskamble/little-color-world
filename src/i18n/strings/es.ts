@@ -77,6 +77,13 @@ export const es: Strings = {
     tools: { bucket: 'Bote de pintura', brush: 'Pincel', pencil: 'Lápiz', eraser: 'Borrador' },
     finishes: { plain: 'Colores', glitter: 'Colores con brillantina', pattern: 'Estampados', rainbow: 'Arcoíris' },
     paintStyles: 'Estilos de pintura y tamaños de pincel',
+    makeColor: 'Crear mi propio color',
+    myColor: 'Mi color',
+    colorField: 'Arcoíris. Tócalo para elegir un color',
+    useColor: 'Pintar con este color',
+    closeColors: 'Cerrar los colores',
+    moreAbove: 'Ver más arriba',
+    moreBelow: 'Ver más abajo',
   },
   badgeNew: 'NUEVO',
   photos: {

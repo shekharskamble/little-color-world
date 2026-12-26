@@ -77,6 +77,13 @@ export const zhHant: Strings = {
     tools: { bucket: '油漆桶', brush: '畫筆', pencil: '色鉛筆', eraser: '橡皮擦' },
     finishes: { plain: '顏色', glitter: '亮晶晶的顏色', pattern: '花紋', rainbow: '彩虹' },
     paintStyles: '塗色樣式和筆刷大小',
+    makeColor: '調出自己的顏色',
+    myColor: '我的顏色',
+    colorField: '彩虹。點一下選顏色',
+    useColor: '用這個顏色塗',
+    closeColors: '關閉顏色',
+    moreAbove: '看上面更多',
+    moreBelow: '看下面更多',
   },
   badgeNew: '新',
   photos: {

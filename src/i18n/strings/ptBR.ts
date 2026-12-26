@@ -74,6 +74,13 @@ export const ptBR: Strings = {
     tools: { bucket: 'Balde de tinta', brush: 'Pincel', pencil: 'Lápis', eraser: 'Borracha' },
     finishes: { plain: 'Cores', glitter: 'Cores com glitter', pattern: 'Estampas', rainbow: 'Arco-íris' },
     paintStyles: 'Estilos de tinta e tamanhos de pincel',
+    makeColor: 'Criar minha cor',
+    myColor: 'Minha cor',
+    colorField: 'Arco-íris. Toque para escolher uma cor',
+    useColor: 'Pintar com esta cor',
+    closeColors: 'Fechar as cores',
+    moreAbove: 'Ver mais acima',
+    moreBelow: 'Ver mais abaixo',
   },
   badgeNew: 'NOVO',
   photos: {

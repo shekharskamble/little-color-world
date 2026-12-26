@@ -1,6 +1,6 @@
 import { Canvas, Circle } from '@shopify/react-native-skia';
 import { useState } from 'react';
-import { Image, ScrollView, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { Image, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import { S } from '@/i18n';
 import { fillBaseColor, type FillStyle } from '@/content/schema/fill';
@@ -10,6 +10,11 @@ import { Icon } from '@/ui/Icon';
 import { Tappable } from '@/ui/Tappable';
 import { colors } from '@/ui/tokens';
 
+import { SwirlDot } from '@/render/SwirlDot';
+
+import { BoardScrollView } from './BoardScrollView';
+import { ColorPickerSheet } from './ColorPickerSheet';
+import { CUSTOM_COLOR, FIELD_HUES, FIELD_START, customSwatch, fieldColor, type FieldPoint } from './customColor';
 import { PATTERNS, RAINBOWS, TODDLER_PALETTE, TOOLS, TOOL_FINISHES, bucketFill, finishFor, type BrushSize, type Tool, type ToolId } from './swatches';
 
 /**
@@ -46,6 +51,10 @@ export function PaletteCompact({ tool, onChange }: { tool: Tool; onChange: (tool
   const color = tool.color.fill.color;
   const paintColor = fillBaseColor(bucketFill(finish, tool));
   const hasStyles = finishes.length > 1 || tool.tool === 'brush';
+  // "Make my own colour": the sheet, and where on its rainbow the last colour was made, so it reopens there.
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [madeAt, setMadeAt] = useState<FieldPoint>(FIELD_START);
+  const custom = tool.color.name === CUSTOM_COLOR;
   // Any pick closes the style box, so it never hides the picture for long.
   const pickPaint = (patch: Partial<Tool>) => {
     setStylesOpen(false);
@@ -59,7 +68,22 @@ export function PaletteCompact({ tool, onChange }: { tool: Tool; onChange: (tool
   return (
     <View style={styles.panel}>
       <View style={styles.board}>
-        <ScrollView key={finish} contentContainerStyle={styles.boardContent} showsVerticalScrollIndicator={false}>
+        <BoardScrollView key={finish} contentContainerStyle={styles.boardContent} arrowHeight={24} iconSize={22} hitSlop={10} tint={BOARD} edge={BOARD_BORDER}>
+          {/* Plain and glitter boards start with "make my own colour", as on iPad (Palette.tsx). */}
+          {(finish === 'plain' || finish === 'glitter') && (
+            <Ring
+              label={custom ? S.say.myColor : S.say.makeColor}
+              selected={custom}
+              size={BALL}
+              gapColor="#FFFFFF"
+              onPress={() => {
+                setStylesOpen(false);
+                setPickerOpen(true);
+              }}
+            >
+              <SwirlDot size={BALL} colors={FIELD_HUES} center={custom ? color : undefined} />
+            </Ring>
+          )}
           {finish === 'pattern'
             ? PATTERNS.map((p) => (
                 <Ball key={p} label={`${tool.color.name} ${p}`} fill={patternFill(p, color)} selected={tool.pattern === p} onPress={() => pickPaint({ pattern: p })} />
@@ -75,8 +99,19 @@ export function PaletteCompact({ tool, onChange }: { tool: Tool; onChange: (tool
                     onPress={() => pickPaint({ color: s })}
                   />
                 ))}
-        </ScrollView>
+        </BoardScrollView>
       </View>
+      {pickerOpen && (
+        <ColorPickerSheet
+          start={madeAt}
+          onCancel={() => setPickerOpen(false)}
+          onPick={(p) => {
+            setPickerOpen(false);
+            setMadeAt(p);
+            pickPaint({ color: customSwatch(fieldColor(p)) });
+          }}
+        />
+      )}
 
       <View style={styles.rail}>
         {TOOLS.map((id) => (
