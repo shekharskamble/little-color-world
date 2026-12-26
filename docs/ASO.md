@@ -263,6 +263,11 @@ One video (owner 2026-12-25: "make one iphone video … emphasize features, lots
 5. Record (`xcrun simctl io <id> recordVideo --codec=h264 take.mp4`) while `TAP=<tap> zsh tools/store/take-phone.sh` plays it (`PART=2` starts at Magic Reveal from Home).
 6. `python3 tools/store/story.py phone "<cuts>" <dir>` (a cut ending `@<file>` comes from a second take), `python3 tools/store/bouncy.py <dir>/music.wav <seconds>`, `PREVIEW_SIZE=1920,886 <preview> story take.mp4 out.mp4 <dir>/plan.json <dir>/music.wav`. 2026-12-25 cuts: `0.8-3.6,8.2-12.2,21.0-25.6,31.6-35.8,55.2-59.8` from the first take, `7.0-11.6,23.2-27.8` from the second.
 
+## Social clips: TikTok, Reels, Shorts (1080 × 1920)
+Four vertical clips (owner 2026-12-26) in `store/social/`, cut from the iPhone video's takes: `clip-color` (12.2 s, the Sail Dino coloured, confetti), `clip-pictures` (10.4 s, the themes scrolling, then the dino filled in), `clip-magic` (12.0 s, Magic Reveal and Dot to Dot), `clip-number` (9.2 s, the Rocket by number). Each shows a 4:3 crop of the picture under a big caption, with the icon, the rainbow name and "No ads · No in-app purchases" on every frame, an end card, and the bouncy tune. No price or date in them, so they stay true after 15 January.
+
+To remake: `python3 tools/store/story.py clip-<name> "<from-to[@take2]#x/y/w/h>,…" <dir>` (the crop is shares of the landscape take), `python3 tools/store/bouncy.py <dir>/music.wav <seconds>`, `PREVIEW_SIZE=1080,1920 <preview> story take.mp4 out.mp4 <dir>/plan.json <dir>/music.wav`. 2026-12-26 cuts (Y = `0.0227/0.5858/0.9545`): color `20.6-26.0#0.1621/Y,31.4-36.6#0.1621/Y`; pictures `8.0-12.8#0.2071/Y,32.0-36.0#0.1621/Y`; magic `6.8-11.8@take2#0.2371/Y,23.0-28.4@take2#0.2371/Y`; number `53.0-60.2#0.1325/Y`.
+
 ## More ways to be seen
 - **Product Page Optimization** (App Store Connect): A/B test up to three other screenshot orders or icons. First test: screenshot 1 as the hero dino against the colourful catalog.
 - **Custom product pages:** for example a "Dinosaurs" page that leads with the dinosaur screenshots, for any links or Apple Search Ads.

@@ -89,7 +89,9 @@ func writePNG(_ img: CIImage, _ path: String) {
 
 struct Plan: Decodable {
   /// `take`: this shot comes from another recording than the one on the command line (same device and size).
-  struct Shot: Decodable { let from: Double; let to: Double; let caption: String; let zoom: [Double]?; let take: String? }
+  /// `crop`: [x, y, w, h] as shares of the landscape take (top left origin), shown instead of the whole screen; its
+  /// pixel shape must match the frame's (the vertical social clips show just the picture, big).
+  struct Shot: Decodable { let from: Double; let to: Double; let caption: String; let zoom: [Double]?; let take: String?; let crop: [Double]? }
   struct End: Decodable { let image: String; let seconds: Double }
   let background: String, mask: String, frame: [Double], fade: Double, shots: [Shot], end: End
 }
@@ -283,7 +285,16 @@ case "story":
   /// Shot k's picture at its own time u: the take, zoomed about its centre, placed in the frame.
   func footage(_ k: Int, _ u: Double) -> CIImage {
     let s = plan.shots[k]
-    var img = fitted(readers[k].at(s.from + u))
+    var img: CIImage
+    if let c = s.crop {
+      let l = landscape(readers[k].at(s.from + u))
+      let lw = Double(l.extent.width), lh = Double(l.extent.height)
+      let r = CGRect(x: c[0] * lw, y: lh - (c[1] + c[3]) * lh, width: c[2] * lw, height: c[3] * lh)
+      img = l.cropped(to: r).transformed(by: CGAffineTransform(translationX: -r.minX, y: -r.minY)
+        .concatenating(CGAffineTransform(scaleX: CGFloat(W) / r.width, y: CGFloat(H) / r.height)))
+    } else {
+      img = fitted(readers[k].at(s.from + u))
+    }
     if let z = s.zoom {
       let scale = z[0] + (z[1] - z[0]) * ease(min(1, max(0, u / (s.to - s.from))))
       img = img.transformed(by: CGAffineTransform(translationX: -CGFloat(W) / 2, y: -CGFloat(H) / 2)

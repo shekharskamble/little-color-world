@@ -30,6 +30,12 @@ LAYOUTS = {
               'head': (66, 14), 'sub': (34, 98), 'solo': (74, 40),
               'icon': (250, 120), 'title': (92, 400), 'tagline': (40, 530), 'badge': (38, 640, 76),
               'line': '600+ pictures and 8 activities for ages 2 to 5'},
+    # Vertical social clips (TikTok, Reels, Shorts), 1080 x 1920: a 4:3 crop of the picture under a big caption, the
+    # app's name below it, and nothing important in the bottom fifth or the right edge (the apps' buttons sit there).
+    'vertical': {'W': 1080, 'H': 1920, 'frame': (40, 470, 1000, 750), 'radius': 48,
+                 'head': (96, 170), 'sub': (48, 300), 'solo': (104, 220),
+                 'icon': (300, 380), 'title': (104, 760), 'tagline': (46, 900), 'badge': (44, 1010, 92),
+                 'line': '600+ pictures · 8 activities · ages 2 to 5', 'badges_down': True, 'brand_y': 1300},
 }
 L = LAYOUTS['ipad']
 FADE = 0.45
@@ -76,8 +82,26 @@ STORIES = {
         ([('Magic ', PURPLE), ('reveal', INK)], 'Rub to uncover a hidden picture', None),
         ([('Dot', ORANGE), (' to ', INK), ('dot', ORANGE)], 'Plus puzzles, tracing, memory and matching games', None),
     ],
+    # Vertical clips for TikTok and Reels (owner 2026-12-26), 10-15 s each, cut from the iPhone takes.
+    'clip-color': [
+        ([('Tap to ', INK), ('color!', GREEN)], 'No mess, no frustration', None),
+        ([('Every picture is a ', INK), ('win!', PURPLE)], None, None),
+    ],
+    'clip-pictures': [
+        ([('600+', ORANGE), (' pictures', INK)], '18 themes, new ones added free', None),
+        ([('One tap ', GREEN), ('fills it in', INK)], 'Made for ages 2 to 5', None),
+    ],
+    'clip-magic': [
+        ([('Rub to ', INK), ('reveal', PURPLE)], 'A hidden picture appears', None),
+        ([('Join the ', INK), ('dots', ORANGE)], '1, 2, 3… and it comes to life', None),
+    ],
+    'clip-number': [
+        ([('Color ', INK), ('by number', BLUE)], 'Matching paints glow, no reading needed', None),
+    ],
 }
 BADGES = ['No ads', 'No in-app purchases', 'Works offline']
+# How long the end card shows: store previews 3.2 s, social clips 2.5 s (they loop, so shorter keeps it moving).
+END_SECONDS = {False: 3.2, True: 2.5}
 
 
 def font(size: int, weight: str) -> ImageFont.FreeTypeFont:
@@ -112,6 +136,17 @@ def background() -> Image.Image:
     ImageDraw.Draw(shadow).rounded_rectangle([x0, y0 + 14, x1, y1 + 14], r + 6, fill=(120, 80, 0, 70))
     bg = Image.alpha_composite(bg, shadow.filter(ImageFilter.GaussianBlur(22)))
     ImageDraw.Draw(bg).rounded_rectangle([x0 - 8, y0 - 8, x1 + 8, y1 + 8], r + 8, fill='#FFFFFF')
+    if 'brand_y' in L:
+        # The app's icon and rainbow name under the picture, on every frame of a vertical clip.
+        y = L['brand_y']
+        icon = Image.open(ICON).convert('RGBA').resize((150, 150), Image.LANCZOS)
+        m = Image.new('L', icon.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, 149, 149], 34, fill=255)
+        bg.paste(icon, ((L['W'] - 150) // 2, y), m)
+        d = ImageDraw.Draw(bg)
+        rainbow = [RED, ORANGE, '#E0A800', GREEN, BLUE, PURPLE, PINK]
+        centered(d, [(ch, rainbow[k % len(rainbow)]) for k, ch in enumerate('Little Color World')], font(76, 'Heavy'), y + 175)
+        centered(d, [('No ads · No in-app purchases', SOFT)], font(40, 'Semibold'), y + 280)
     return bg.convert('RGB')
 
 
@@ -158,6 +193,15 @@ def end_card() -> Image.Image:
     bf = font(L['badge'][0], 'Heavy')
     pad, h, gap = 40, L['badge'][2], 24
     widths = [d.textlength(b, font=bf) + 2 * pad + 52 for b in BADGES]
+    if L.get('badges_down'):
+        # One badge per row, centred (a vertical clip is too narrow for a row of three).
+        for i, (b, w) in enumerate(zip(BADGES, widths)):
+            x, y = (L['W'] - w) / 2, L['badge'][1] + i * (h + gap)
+            d.rounded_rectangle([x, y, x + w, y + h], h / 2, fill='#FFFFFF', outline='#E5CF9C', width=3)
+            cx, cy = x + pad + 14, y + h / 2
+            d.line([(cx - 14, cy), (cx - 4, cy + 11), (cx + 16, cy - 13)], fill=GREEN, width=9, joint='curve')
+            d.text((x + pad + 52, y + h / 2), b, font=bf, fill=INK, anchor='lm')
+        return card.convert('RGB')
     x = (L['W'] - sum(widths) - gap * (len(BADGES) - 1)) / 2
     y = L['badge'][1]
     for b, w in zip(BADGES, widths):
@@ -171,10 +215,13 @@ def end_card() -> Image.Image:
 
 def main(video: str, cuts: str, out: str) -> None:
     global L
-    L = LAYOUTS['phone' if video == 'phone' else 'ipad']
+    L = LAYOUTS['phone' if video == 'phone' else 'vertical' if video.startswith('clip') else 'ipad']
     story = STORIES[video]
-    takes = [c.split('@', 1)[1] if '@' in c else None for c in cuts.split(',')]
-    spans = [tuple(float(v) for v in c.split('@')[0].split('-')) for c in cuts.split(',')]
+    # "from-to[@take][#x/y/w/h]": a second take, and a crop of the screen (shares of the landscape take).
+    parts = [c.split('#', 1) for c in cuts.split(',')]
+    crops = [[float(v) for v in p[1].split('/')] if len(p) > 1 else None for p in parts]
+    takes = [p[0].split('@', 1)[1] if '@' in p[0] else None for p in parts]
+    spans = [tuple(float(v) for v in p[0].split('@')[0].split('-')) for p in parts]
     if len(spans) != len(story):
         sys.exit(f'video {video} has {len(story)} shots, got {len(spans)} cuts')
     o = Path(out)
@@ -184,7 +231,7 @@ def main(video: str, cuts: str, out: str) -> None:
     end_card().save(o / 'end.png')
     shots = []
     path = ''
-    for k, (entry, (a, b), take) in enumerate(zip(story, spans, takes)):
+    for k, (entry, (a, b), take, crop) in enumerate(zip(story, spans, takes, crops)):
         zoom = None
         if entry is not SAME:
             segs, sub, zoom = entry
@@ -193,15 +240,17 @@ def main(video: str, cuts: str, out: str) -> None:
         shot = {'from': a, 'to': b, 'caption': path}
         if take:
             shot['take'] = str(Path(take).resolve())
+        if crop:
+            shot['crop'] = crop
         if zoom:
             shot['zoom'] = list(zoom)
         shots.append(shot)
     plan = {
         'background': str(o / 'background.png'), 'mask': str(o / 'mask.png'), 'frame': list(L['frame']), 'fade': FADE,
-        'shots': shots, 'end': {'image': str(o / 'end.png'), 'seconds': 3.2},
+        'shots': shots, 'end': {'image': str(o / 'end.png'), 'seconds': END_SECONDS[L is LAYOUTS['vertical']]},
     }
     (o / 'plan.json').write_text(json.dumps(plan, indent=1))
-    length = sum(b - a - FADE for a, b in spans) + 3.2
+    length = sum(b - a - FADE for a, b in spans) + END_SECONDS[L is LAYOUTS['vertical']]
     print(f'wrote {o}/plan.json: {length:.2f} s')
 
 
