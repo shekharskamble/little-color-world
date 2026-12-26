@@ -117,6 +117,12 @@ Designed for iPad.
 ```
 (3,095 characters of the 4,000 allowed. Refreshed 2026-12-02: 18 themes, a section on the new themes, and a short "helps them grow" section that names skills without making learning claims. The description does not affect search ranking; it is written for parents deciding to buy, so it opens with the value: eight activities, nothing else to buy.)
 
+### What's New (1.1.1, 2026-12-26)
+```
+Tidier Christmas pictures: every eye stays black now, so little ones color the fun parts.
+```
+(1.1 went out on build 8, before the Christmas eye fix; 1.1.1 build 9 carries it.)
+
 ### What's New (1.1, revised 2026-12-25)
 ```
 Little Color World is now on iPhone! Get it once and play on both your iPhone and iPad.
