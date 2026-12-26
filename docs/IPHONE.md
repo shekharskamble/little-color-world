@@ -115,3 +115,5 @@ yet tried by tap (the simulator can't be tapped from here). iPad: all 14 screens
 Color by Number, Dot to Dot, Magic Reveal, Trace and the lists pixel-identical; Home differs by the new tile order (two
 rows of four); Puzzle by the jigsaw pieces; Memory Pairs and Shadow Match by shuffle; Settings by the earlier "Silent
 mode" wording.
+
+**Released (2026-12-26):** 1.1 (build 8) is live on the App Store for iPhone and iPad.
