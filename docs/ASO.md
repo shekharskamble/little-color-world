@@ -121,7 +121,7 @@ Designed for iPad.
 ```
 Tidier Christmas pictures: every eye stays black now, so little ones color the fun parts.
 ```
-(1.1 went out on build 8, before the Christmas eye fix; 1.1.1 build 9 carries it.)
+(1.1 went out on build 8, before the Christmas eye fix. Build 9 was already on App Store Connect, so 1.1.1 was uploaded as **build 10** (2026-12-26), carrying the eye fix and the colour board changes: basic colours first, scroll arrows, "make my own colour". The What's New above covers only the eye fix: update it before submitting.)
 
 ### What's New (1.1, revised 2026-12-25)
 ```
