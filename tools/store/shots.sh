@@ -61,12 +61,14 @@ for pair in "en-US|en-US" "en-GB|en-GB" "es-MX|es-MX" "de-DE|de-DE" "fr-FR|fr-FR
     # A fresh launch straight onto the screen (-LCWRoute, development builds, src/app/_layout.tsx), not a link: iPhone
     # simulators ask "Open in Little Color World?" for every link, and the question would be in the screenshot.
     xcrun simctl terminate $D $APP 2>/dev/null
-    xcrun simctl launch $D $APP -AppleLanguages "($apple)" -LCWScreenshots 1 -LCWRoute "$url" >/dev/null; sleep ${WAIT:-16}
+    xcrun simctl launch $D $APP -AppleLanguages "($apple)" -LCWScreenshots 1 ${SEASON:+-LCWSeason} ${SEASON:+$SEASON} -LCWRoute "$url" >/dev/null; sleep ${WAIT:-16}
     xcrun simctl io $D screenshot $RAW/s.png >/dev/null 2>&1
     sips -r ${ROT:-90} $RAW/s.png --out $RAW/$name.png >/dev/null
   done
   rm -f $RAW/s.png
   if [ "${PHONE:-}" = 1 ]; then BASE=$R/store/ios/iphone-69; FLAG=--phone; else BASE=$R/store/ios/ipad-13; FLAG=; fi
+  # SEASON=<id> shows that season (development builds) and writes to store/ios/season-<id>-<device>[-code]/ instead.
+  if [ -n "${SEASON:-}" ]; then BASE=$R/store/ios/season-$SEASON-$([ "${PHONE:-}" = 1 ] && echo iphone || echo ipad); fi
   if [ $code = en-US ]; then OUT=$BASE; else OUT=$BASE-$code; fi
   rm -f $OUT/*.png(N)  # the set is remade whole, so a renamed shot leaves no old file behind
   $PY tools/store/compose.py $RAW $OUT $code $FLAG >/dev/null && echo "$code done"

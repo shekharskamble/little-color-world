@@ -268,6 +268,30 @@ Four vertical clips (owner 2026-12-26) in `store/social/`, cut from the iPhone v
 
 To remake: `python3 tools/store/story.py clip-<name> "<from-to[@take2]#x/y/w/h>,…" <dir>` (the crop is shares of the landscape take), `python3 tools/store/bouncy.py <dir>/music.wav <seconds>`, `PREVIEW_SIZE=1080,1920 <preview> story take.mp4 out.mp4 <dir>/plan.json <dir>/music.wav`. 2026-12-26 cuts (Y = `0.0227/0.5858/0.9545`): color `20.6-26.0#0.1621/Y,31.4-36.6#0.1621/Y`; pictures `8.0-12.8#0.2071/Y,32.0-36.0#0.1621/Y`; magic `6.8-11.8@take2#0.2371/Y,23.0-28.4@take2#0.2371/Y`; number `53.0-60.2#0.1325/Y`.
 
+## Featuring nominations (drafted 2026-12-26)
+In App Store Connect → the app → **Featuring → Nominations → Create Nomination**. Apple wants them early (ideally 2–3 months, at least a few weeks). Only claim what is really in the app on the date.
+
+### 1. iPhone launch (send now; late, as 1.1 is already live)
+- **Name:** Little Color World: now on iPhone · **Type:** App Enhancements · **Date:** 26 December 2026 · **Countries:** all
+- **Supporting link:** https://littlecolorworld.app
+```
+Little Color World is a calm, ad-free coloring and early-learning app for children aged 2 to 5, made by an independent developer for his own son. It's now on iPhone as well as iPad, with a layout redesigned for small hands on a small screen: big pictures, one column of large buttons, and no reading needed anywhere.
+
+It has 600+ hand-checked pictures in 18 themes and eight gentle activities: tap to color, color by number (matching paints glow, so non-readers can play), dot to dot, tracing, magic reveal, jigsaw-shaped picture puzzles, memory pairs and shadow match. There are no timers, scores or ways to fail; every finished picture ends in confetti.
+
+It's built around trust. There are no ads, accounts or in-app purchases, and App Privacy is "Data Not Collected". It works fully offline, and new pictures and seasonal looks arrive as signed data, with no tracking. It respects Reduce Motion, speaks eight languages and works on both iPhone and iPad from one download.
+```
+
+### 2. Lunar New Year (send by early January)
+- **Name:** Little Color World: Lunar New Year · **Type:** New Content · **Date:** 3 February 2027 (Lantern Sky starts, `content/seasons/lunar-new-year.json`; the holiday is 6 February) · **Countries:** all, especially China, Taiwan, Hong Kong, Singapore, Malaysia, Korea
+- **Supporting material:** the Lantern Sky screenshots in `store/ios/season-lunar-new-year-ipad/` and `-iphone/`, plus the website
+```
+For Lunar New Year, Little Color World, an ad-free coloring app for ages 2 to 5, changes its whole look to "Lantern Sky": red lanterns, festive decorations and a warm night sky across every screen, arriving automatically with no update needed.
+
+It's a gentle way for young children to join in the celebration, with no ads, accounts or in-app purchases, and "Data Not Collected". The app speaks Traditional Chinese, Korean and six other languages, works offline, and runs on iPhone and iPad from one download.
+```
+Made 2026-12-26 with `SEASON=lunar-new-year LANGS=en-US` (and `PHONE=1`) in tools/store/shots.sh, which launches development builds with `-LCWSeason <id>` (src/ui/SeasonArt.tsx) and writes to `store/ios/season-<id>-<device>/`. After a simulator restart, check its rotation first: it may come up turned the other way, so the shots need `ROT=270` (this set was flipped by 180° after shooting). If Lunar New Year pictures go out on the CDN before the date, add a line for them (stronger as "new content" than the look alone).
+
 ## More ways to be seen
 - **Product Page Optimization** (App Store Connect): A/B test up to three other screenshot orders or icons. First test: screenshot 1 as the hero dino against the colourful catalog.
 - **Custom product pages:** for example a "Dinosaurs" page that leads with the dinosaur screenshots, for any links or Apple Search Ads.

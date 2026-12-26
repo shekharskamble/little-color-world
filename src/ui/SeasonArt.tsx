@@ -13,6 +13,9 @@ import { activeSeason, localDay, msUntilMidnight, type Season, type SeasonArt, t
  */
 const SCREENSHOTS =
   (__DEV__ && Platform.OS === 'ios' && Boolean(Settings.get('LCWScreenshots'))) || process.env.EXPO_PUBLIC_STORE_CAPTURE === '1';
+/** Development builds only: `-LCWSeason <id>` shows that season whatever the date (for photographing a season early). */
+const FORCED_SEASON: string | undefined =
+  __DEV__ && Platform.OS === 'ios' && typeof Settings.get('LCWSeason') === 'string' ? (Settings.get('LCWSeason') as string) : undefined;
 
 /** The season showing today, or null for the plain meadow. Re-checks at local midnight and when the app comes back. */
 export function useActiveSeason(): Season | null {
@@ -35,7 +38,10 @@ export function useActiveSeason(): Season | null {
       sub.remove();
     };
   }, []);
-  return useMemo(() => (SCREENSHOTS ? null : activeSeason(seasons, day)), [seasons, day]);
+  return useMemo(() => {
+    if (FORCED_SEASON) return seasons.find((x) => x.id === FORCED_SEASON) ?? null;
+    return SCREENSHOTS ? null : activeSeason(seasons, day);
+  }, [seasons, day]);
 }
 
 type Prepared = { path: SkPath; fill?: string; stroke?: string; width: number; opacity: number }[];
