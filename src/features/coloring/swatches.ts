@@ -7,19 +7,31 @@ export type Swatch = { name: string; fill: SolidFill };
 const solid = (name: string, color: string): Swatch => ({ name, fill: { type: 'solid', color } });
 
 /**
- * Solid colours (docs/UX.md), in rainbow order so the colour strip reads as one long rainbow: reds, oranges, yellows,
- * greens, teals, blues, purples, pinks, then browns and skin tones, then greys, white and black. Names are stable: they
- * are the selection key and the accessibility label.
+ * Solid colours (docs/UX.md). The first ten are one of each basic colour, so the board's first screen (with the
+ * "make my own colour" swirl above them) has every colour a young child looks for without scrolling (owner 2026-12-26:
+ * blue, green and purple used to be 30 to 40 balls down). Then the other shades, each colour's together, in rainbow
+ * order. Names are stable: they are the selection key and the accessibility label.
  */
 export const TODDLER_PALETTE: readonly Swatch[] = [
+  // The basics: the first screen.
   solid('red', '#E8453C'),
+  solid('orange', '#FF8A1F'),
+  solid('yellow', '#FFC93C'),
+  solid('green', '#3DBE6B'),
+  solid('blue', '#3A7BEB'),
+  solid('purple', '#8A5CE6'),
+  solid('pink', '#FF6FB1'),
+  solid('brown', '#8B5A2B'),
+  solid('black', '#2A2733'),
+  solid('white', '#FFFFFF'),
+
+  // More shades, colour by colour.
   solid('dark red', '#9E2A2B'),
   solid('cherry', '#C81D3A'),
   solid('coral', '#FF7A6B'),
   solid('salmon', '#FF9E8A'),
 
   solid('burnt orange', '#D9541E'),
-  solid('orange', '#FF8A1F'),
   solid('tangerine', '#FFA23F'),
   solid('apricot', '#FFB46B'),
   solid('peach', '#F2C29B'),
@@ -27,7 +39,6 @@ export const TODDLER_PALETTE: readonly Swatch[] = [
 
   solid('gold', '#D9A400'),
   solid('mustard', '#E8B923'),
-  solid('yellow', '#FFC93C'),
   solid('sunshine', '#FFE14D'),
   solid('light yellow', '#FFF08A'),
   solid('cream', '#FFF6D8'),
@@ -35,7 +46,6 @@ export const TODDLER_PALETTE: readonly Swatch[] = [
   solid('lime', '#B5E550'),
   solid('light green', '#D2F2A6'),
   solid('grass', '#6CCB3F'),
-  solid('green', '#3DBE6B'),
   solid('olive', '#8DA33B'),
   solid('emerald', '#10A37F'),
   solid('dark green', '#1F7A3E'),
@@ -52,14 +62,12 @@ export const TODDLER_PALETTE: readonly Swatch[] = [
   solid('light blue', '#A8DCF5'),
   solid('baby blue', '#D3ECFF'),
   solid('cornflower', '#6E9BF5'),
-  solid('blue', '#3A7BEB'),
   solid('royal blue', '#2B4BC9'),
   solid('navy', '#23408E'),
   solid('midnight', '#1A2659'),
 
   solid('indigo', '#4B3BA8'),
   solid('deep purple', '#5A2DA8'),
-  solid('purple', '#8A5CE6'),
   solid('violet', '#A64CD9'),
   solid('plum', '#6E2C7A'),
   solid('lavender', '#C8A2FF'),
@@ -68,7 +76,6 @@ export const TODDLER_PALETTE: readonly Swatch[] = [
   solid('fuchsia', '#E040FB'),
   solid('magenta', '#D6338A'),
   solid('hot pink', '#FF3D8B'),
-  solid('pink', '#FF6FB1'),
   solid('bubblegum', '#FF94D1'),
   solid('rose', '#F28CA8'),
   solid('light pink', '#FFB3D1'),
@@ -80,16 +87,13 @@ export const TODDLER_PALETTE: readonly Swatch[] = [
   solid('almond', '#C68642'),
   solid('caramel', '#B87333'),
   solid('cocoa', '#A0673F'),
-  solid('brown', '#8B5A2B'),
   solid('chocolate', '#5C3A1E'),
   solid('espresso', '#3D2314'),
 
-  solid('white', '#FFFFFF'),
   solid('silver', '#CDD2D9'),
   solid('gray', '#9AA0A6'),
   solid('slate', '#5F6B7A'),
   solid('charcoal', '#3E434A'),
-  solid('black', '#2A2733'),
 ];
 
 const evenStops = (colors: readonly string[]): GradientStop[] =>

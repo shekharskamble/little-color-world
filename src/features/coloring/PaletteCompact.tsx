@@ -68,7 +68,7 @@ export function PaletteCompact({ tool, onChange }: { tool: Tool; onChange: (tool
   return (
     <View style={styles.panel}>
       <View style={styles.board}>
-        <BoardScrollView key={finish} contentContainerStyle={styles.boardContent} arrowHeight={24} iconSize={22} hitSlop={10} tint={BOARD} edge={BOARD_BORDER}>
+        <BoardScrollView key={finish} contentContainerStyle={styles.boardContent} slot={BALL + RING_GROW} arrowHeight={24} iconSize={22} hitSlop={10} edge={BOARD_BORDER}>
           {/* Plain and glitter boards start with "make my own colour", as on iPad (Palette.tsx). */}
           {(finish === 'plain' || finish === 'glitter') && (
             <Ring
@@ -235,7 +235,8 @@ function Ring({
 const styles = StyleSheet.create({
   panel: { flexDirection: 'row', gap: 6, backgroundColor: colors.bgCard, borderRadius: 22, padding: 6 },
   board: { width: BALL + RING_GROW + 8, backgroundColor: BOARD, borderWidth: 3, borderColor: BOARD_BORDER, borderRadius: 16, overflow: 'hidden' },
-  boardContent: { paddingVertical: 4, alignItems: 'center' },
+  // No vertical padding: ball slots line up with the board window and its snap points (BoardScrollView).
+  boardContent: { alignItems: 'center' },
   ball: { width: BALL, height: BALL, borderRadius: BALL / 2, overflow: 'hidden' },
   ballRim: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: BALL / 2, borderWidth: 1.5 },
   ballShine: {

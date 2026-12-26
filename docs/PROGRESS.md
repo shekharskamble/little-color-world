@@ -2204,3 +2204,9 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 **How verified:** typecheck, lint, full test suite (new: `customColor.test.ts` for the field colours, edges, saved-data schema and VoiceOver steps; `boardScroll.test.ts` for when arrows show and where a tap scrolls). Screenshots on the iPad Pro 13" and iPhone 16 Pro Max simulators: the swirl ball above red and the down arrow at the bottom of the board on both; the sheet (opened at launch for the shot, reverted) shows the field, marker, colour ball, ✓ and ✕ without clipping. Tapping through (arrows, picking a colour, painting with it) is for the owner on the simulators and a device.
 
 **Next:** owner tries it on the simulators; ships in the next build with the Christmas eye fix.
+
+## 2026-12-26: Colour board polish (owner feedback on the simulators)
+
+**What changed:** lifting the finger on the rainbow field picks the colour and closes the sheet (no ✓; VoiceOver double-taps the field). The board starts with the ten basic colours (red, orange, yellow, green, blue, purple, pink, brown, black, white), then each colour's shades; all 69 stay, so the listing's "69 colours" holds. The arrows have their own rows, always show and grey out when there is no more that way; the window between them is a whole number of balls tall and scrolls and snaps by whole balls, so no ball is cut off at rest. Arrow scrolls are always smooth (iOS animates scrolls under Reduce Motion too); the arrows are bolder.
+
+**How verified:** typecheck, lint, 1707 tests (new: basics first; whole-ball window and arrow steps). Simulator screenshots on iPad Pro 13" and iPhone 16 Pro Max: whole balls between the arrows, the up arrow greyed at the top. The lift-to-pick gesture is for the owner to try by touch.

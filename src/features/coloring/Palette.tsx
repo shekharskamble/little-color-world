@@ -103,7 +103,7 @@ export function Palette({ tool, onChange }: Props) {
       <View style={styles.body}>
         {/* The board is a frame around the scrolling balls, so the gap above the first ball and below the last is the same. */}
         <View style={styles.board}>
-          <BoardScrollView key={finish} contentContainerStyle={styles.stripContent} arrowHeight={40} iconSize={34} hitSlop={12} tint={BOARD} edge={BOARD_BORDER}>
+          <BoardScrollView key={finish} contentContainerStyle={styles.stripContent} slot={BALL + RING_GROW + 2} arrowHeight={40} iconSize={34} hitSlop={12} edge={BOARD_BORDER}>
             {/* Plain and glitter boards start with "make my own colour" (owner's pick 2026-12-26). */}
             {(finish === 'plain' || finish === 'glitter') && (
               <RingButton label={custom ? S.say.myColor : S.say.makeColor} selected={custom} size={BALL} gapColor="#FFFFFF" onPress={() => setPickerOpen(true)}>
@@ -296,7 +296,8 @@ const styles = StyleSheet.create({
   boardScroll: { flex: 1 },
   // Room between balls so each reads as its own colour and the chosen one can grow without touching its neighbours.
   // Each ball's ring slot already adds RING_GROW, so a small gap leaves about 16 pt between balls.
-  stripContent: { paddingVertical: BOARD_PAD, alignItems: 'center', gap: 2 },
+  // No vertical padding: ball slots (ring slot + 2 pt gap) line up with the board window and its snap points (BoardScrollView).
+  stripContent: { alignItems: 'center', gap: 2 },
   // Selection is shown by size and a ring, never by colour alone (docs/UX.md).
   ball: { width: BALL, height: BALL, borderRadius: BALL / 2, overflow: 'hidden' },
   ballRim: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: BALL / 2, borderWidth: 2 },

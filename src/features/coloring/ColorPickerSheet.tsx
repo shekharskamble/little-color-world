@@ -18,8 +18,9 @@ const WASH = [`rgba(255,255,255,${FIELD_LIGHT})`, 'rgba(255,255,255,0)', 'rgba(0
 const WASH_STOPS = [0, 0.5, 0.5, 1];
 
 /**
- * "Make my own colour" (owner's pick 2026-12-26): a big rainbow field, pale at the top and dark at the bottom. A tap or
- * drag anywhere moves the marker and the big ball shows the colour; the green ✓ paints with it, ✕ keeps the old paint.
+ * "Make my own colour" (owner's pick 2026-12-26): a big rainbow field, pale at the top and dark at the bottom. While a
+ * finger is down the marker follows it and the big ball shows the colour; lifting the finger paints with that colour and
+ * closes the sheet. ✕ keeps the old paint.
  * Mounted only while open, so each opening starts at `start` (the last colour made, or FIELD_START).
  */
 export function ColorPickerSheet({ start, onPick, onCancel }: Props) {
@@ -33,7 +34,10 @@ export function ColorPickerSheet({ start, onPick, onCancel }: Props) {
   const corner = compact ? 16 : 24;
   const marker = compact ? 15 : 22;
 
-  const touch = (e: GestureResponderEvent) => setP({ x: clamp01(e.nativeEvent.locationX / w), y: clamp01(e.nativeEvent.locationY / h) });
+  const at = (e: GestureResponderEvent): FieldPoint => ({ x: clamp01(e.nativeEvent.locationX / w), y: clamp01(e.nativeEvent.locationY / h) });
+  const touch = (e: GestureResponderEvent) => setP(at(e));
+  // Lifting the finger picks the colour under it and closes the sheet: no ✓ to find (owner 2026-12-26).
+  const lift = (e: GestureResponderEvent) => onPick(at(e));
 
   return (
     <Modal visible transparent animationType="fade" supportedOrientations={['landscape']} onRequestClose={onCancel}>
@@ -44,12 +48,19 @@ export function ColorPickerSheet({ start, onPick, onCancel }: Props) {
             accessible
             accessibilityRole="adjustable"
             accessibilityLabel={S.say.colorField}
-            accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-            onAccessibilityAction={(e) => setP((q) => stepHue(q, e.nativeEvent.actionName === 'increment' ? 1 : -1))}
+            accessibilityHint={S.say.useColor}
+            accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }, { name: 'activate' }]}
+            onAccessibilityAction={(e) => {
+              // VoiceOver: swipe up or down steps the hue, double-tap paints with it (there is no ✓ to tap).
+              const name = e.nativeEvent.actionName;
+              if (name === 'activate') onPick(p);
+              else setP((q) => stepHue(q, name === 'increment' ? 1 : -1));
+            }}
             onStartShouldSetResponder={() => true}
             onMoveShouldSetResponder={() => true}
             onResponderGrant={touch}
             onResponderMove={touch}
+            onResponderRelease={lift}
           >
             <Canvas style={{ width: w, height: h }} pointerEvents="none">
               <RoundedRect x={0} y={0} width={w} height={h} r={corner}>
@@ -69,7 +80,6 @@ export function ColorPickerSheet({ start, onPick, onCancel }: Props) {
               style={{ width: ball, height: ball, borderRadius: ball / 2, backgroundColor: color, borderWidth: 3, borderColor: mixHex(color, '#000000', 0.22) }}
               accessible={false}
             />
-            <IconButton icon="check" tone="green" accessibilityLabel={S.say.useColor} onPress={() => onPick(p)} diameter={120} compactDiameter={RAIL_BUTTON} />
             <IconButton icon="close" accessibilityLabel={S.say.closeColors} onPress={onCancel} diameter={96} compactDiameter={RAIL_BUTTON} />
           </View>
         </View>

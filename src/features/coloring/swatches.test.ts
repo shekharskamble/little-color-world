@@ -11,6 +11,10 @@ describe('palette', () => {
     expect(new Set(TODDLER_PALETTE.map((s) => s.fill.color.toUpperCase())).size).toBe(69);
   });
 
+  it('starts with one of each basic colour, so the first screen needs no scrolling', () => {
+    expect(TODDLER_PALETTE.slice(0, 10).map((s) => s.name)).toEqual(['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown', 'black', 'white']);
+  });
+
   it('keeps every colour name from the 48-colour palette', () => {
     const before = ['red', 'orange', 'yellow', 'green', 'teal', 'sky blue', 'blue', 'purple', 'pink', 'peach', 'brown', 'black',
       'dark red', 'coral', 'magenta', 'rose', 'light pink', 'blush', 'apricot', 'gold', 'light yellow', 'cream', 'lime', 'grass',
