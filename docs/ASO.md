@@ -268,6 +268,13 @@ Four vertical clips (owner 2026-12-26) in `store/social/`, cut from the iPhone v
 
 To remake: `python3 tools/store/story.py clip-<name> "<from-to[@take2]#x/y/w/h>,…" <dir>` (the crop is shares of the landscape take), `python3 tools/store/bouncy.py <dir>/music.wav <seconds>`, `PREVIEW_SIZE=1080,1920 <preview> story take.mp4 out.mp4 <dir>/plan.json <dir>/music.wav`. 2026-12-26 cuts (Y = `0.0227/0.5858/0.9545`): color `20.6-26.0#0.1621/Y,31.4-36.6#0.1621/Y`; pictures `8.0-12.8#0.2071/Y,32.0-36.0#0.1621/Y`; magic `6.8-11.8@take2#0.2371/Y,23.0-28.4@take2#0.2371/Y`; number `53.0-60.2#0.1325/Y`.
 
+## Launch marketing plan (2026-12-26, the app free until 2027-01-15)
+- **Done:** r/AppHookup link post (2026-12-26, waiting for mod approval).
+- **During the free period:** r/iosapps; then r/SideProject, r/reactnative, r/daddit (story, no link unless asked); parent subs only by replying to "ad-free app" threads or with the mods' OK. TikTok (personal account: "search Little Color World" in bio and pinned comment), Instagram and Facebook with the clips in `store/social/`, the date in the caption only.
+- **On 15 January:** the price goes to $0.99 (scheduled in App Store Connect); switch the website's "Free, with everything included" back to pay-once wording (tools/site/build.py, all eight languages) and republish.
+- **After 15 January:** r/AppGiveaway giveaway with download codes (check App Store Connect for promo or offer codes for a paid app), title like `[iOS] [Giveaway] Little Color World: 50 codes`, entry by commenting; ask winners for an honest review.
+- **Featuring:** nomination 1 (iPhone launch) now; nomination 2 (Lunar New Year) by 3 January.
+
 ## Featuring nominations (drafted 2026-12-26)
 In App Store Connect → the app → **Featuring → Nominations → Create Nomination**. Apple wants them early (ideally 2–3 months, at least a few weeks). Only claim what is really in the app on the date.
 
