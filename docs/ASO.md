@@ -224,7 +224,7 @@ Only use pictures whose licence covers marketing (art/PROVENANCE.md). **Never sh
 | 9 | 09-memory.png | Memory & matching | Memory pairs and shadow match games | Memory Pairs, two pairs found |
 | 10 | 10-trace.png | Trace, then color | Follow the dotted line around each picture | Spotty Long Neck, outline mostly traced |
 
-**2026-12-25 (version 1.1):** captions say 600+ pictures with new ones added free; the unicorn ("Made for ages 2 to 5") moved to second and Trace to last (owner), matching Trace's new last place on Home. The same ten shots are made for the iPhone 6.9" display in `store/ios/iphone-69[-code]/` (2868 × 1320, `PHONE=1` in tools/store/shots.sh).
+**2026-12-25 (version 1.1):** captions say 600+ pictures with new ones added free; the unicorn ("Made for ages 2 to 5") moved to second and Trace to last (owner), matching Trace's new last place on Home. The same ten shots are made for the iPhone 6.9" display in `store/ios/iphone-69[-code]/` (2868 × 1320, `PHONE=1` in tools/store/shots.sh). **Uploaded for 1.1 (owner, 2026-12-26): the 6.3" copies** in `store/ios/iphone-63[-code]/` (2622 × 1206, the 6.9" set resized with Lanczos; App Store Connect showed the owner the 6.1"/6.3" box). Remake them after a re-shoot by resizing `iphone-69*` to 2622 × 1206. The 6.9" set can be added too, for sharper shots on Pro Max phones.
 
 **2026-11-29:** the whole set was remade for the eight-activity app; the 2026-11-23 set is kept in `store/ios/retired/2026-11-23/`.
 
