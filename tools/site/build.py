@@ -27,6 +27,9 @@ SITE = os.path.join(ROOT, 'site')
 BASE = 'https://littlecolorworld.app/'
 # Live since 2026-12-14 (Apple ID 6830079007). The App Store picks the visitor's own country and language.
 APP_STORE_URL = 'https://apps.apple.com/app/id6830079007'
+# The download button carries an App Store Connect campaign (ct=website) so Apple counts the site's downloads.
+# Counted by Apple, nothing on the page tracks anyone (docs/MARKETING.md "Campaign links").
+STORE_BUTTON_URL = 'https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=website&mt=8'
 
 # Social profiles for the "Follow along" section and the footer (owner 2026-12-27). Fill in each handle without the @;
 # a profile with no handle is left out, and the section only shows once at least one is set. Logos: Simple Icons (CC0,
@@ -707,7 +710,7 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
         <img class="app-icon" src="{up}icon.png" alt="{e(t['icon_alt'])}" width="112" height="112" />
         <h1 aria-label="Little Color World">{h1}</h1>
         <p class="lead">{t['lead']}</p>
-        <a class="store-button" href="{APP_STORE_URL}">{e(t['store'])}</a>
+        <a class="store-button" href="{e(STORE_BUTTON_URL)}">{e(t['store'])}</a>
         <ul class="promises">
 {promises}
         </ul>

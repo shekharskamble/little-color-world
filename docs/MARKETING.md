@@ -172,9 +172,42 @@ Pitch (personalise the first line for each):
 Puzzle, Memory Pairs, Shadow Match, the theme library scroll, and the new colour picker and arrows once build 10 is
 live. Same style as `store/social/` (tools/store/story.py).
 
+## Campaign links
+
+Apple counts product page views and downloads per `ct` value (App Store Connect › Analytics › Acquisition ›
+Campaigns), without touching the app. Provider token `pt=117507802` (from Generate a Campaign Link). A campaign shows
+only once at least 5 Apple Accounts installed through it. Use these in bios and post text instead of the bare link:
+
+| Where | Link |
+|---|---|
+| TikTok | https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=tiktok&mt=8 |
+| Instagram | https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=instagram&mt=8 |
+| YouTube | https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=youtube&mt=8 |
+| X | https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=x&mt=8 |
+| Website | https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=website&mt=8 |
+| Product Hunt | https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=producthunt&mt=8 |
+| Reddit (owner) | https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=reddit&mt=8 |
+| Pinterest (owner) | https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=pinterest&mt=8 |
+
+A new campaign is just a new `ct` value (letters, up to 30 characters); nothing needs registering.
+
+In place since 2026-12-27: X profile website (ct=x), YouTube channel links (first link "Get it on the App Store",
+ct=youtube, then the website), website download button (ct=website, `tools/site/build.py` `STORE_BUTTON_URL`),
+Product Hunt launch 1383731 additional link (ct=producthunt). Instagram links can only be edited in the phone app
+(owner to do), and TikTok has no bio link until the account qualifies.
+
 ## Log
 
 What was posted and how it did, newest first. The owner shares numbers; Claude records them and adjusts.
+
+- 2026-12-26 App Store Connect (one day, the Reddit day): 219 impressions, 114 product page views, 30 first-time
+  downloads, 3 redownloads, 4 updates, conversion 25.2%. The $1 proceeds is the owner's own test purchase, so real
+  revenue is $0 (the app is free until 15 Jan). Read: views/impressions ≈ 52% means most visitors came with intent
+  from outside the App Store (links), not from search; page → download ≈ 26% is normal for a free app. Baseline to
+  beat. Sources (product page views, unique devices): App Referrer ≈ 10 on 24 Dec and ≈ 12 on 26 Dec (links tapped
+  inside other apps: Reddit, TikTok, YouTube, Instagram, chat apps), App Store Browse ≈ 4 then ≈ 8 (rising: the
+  download spike likely lifted it in category lists), App Store Search ≈ 1, Web Referrer ≈ 0. So social links in
+  apps are the channel; search is still nothing (an ASO job for later); the website sends almost no one.
 
 - 2026-12-27, later (Claude in Chrome, plan approved by the owner): **week 1 fully scheduled on the four platforms Claude
   controls (TikTok, YouTube, Instagram, X; owner rule: only these four)**, every post 08:30 Singapore = 7:30 pm US
