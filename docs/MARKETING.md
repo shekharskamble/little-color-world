@@ -193,8 +193,8 @@ A new campaign is just a new `ct` value (letters, up to 30 characters); nothing 
 
 In place since 2026-12-27: X profile website (ct=x), YouTube channel links (first link "Get it on the App Store",
 ct=youtube, then the website), website download button (ct=website, `tools/site/build.py` `STORE_BUTTON_URL`),
-Product Hunt launch 1383731 additional link (ct=producthunt). Instagram links can only be edited in the phone app
-(owner to do), and TikTok has no bio link until the account qualifies.
+Product Hunt launch 1383731 additional link (ct=producthunt), Instagram bio link (ct=instagram, set by the owner in
+the phone app; the website can't edit links). TikTok has no bio link until the account qualifies.
 
 ## Log
 
