@@ -28,6 +28,27 @@ BASE = 'https://littlecolorworld.app/'
 # Live since 2026-12-14 (Apple ID 6830079007). The App Store picks the visitor's own country and language.
 APP_STORE_URL = 'https://apps.apple.com/app/id6830079007'
 
+# Social profiles for the "Follow along" section and the footer (owner 2026-12-27). Fill in each handle without the @;
+# a profile with no handle is left out, and the section only shows once at least one is set. Logos: Simple Icons (CC0,
+# simpleicons.org), inlined so the site still loads nothing from other sites. (key, name, brand colour, URL format, path)
+HANDLES = {'tiktok': 'littlecolorworld.app', 'instagram': 'littlecolorworldapp', 'youtube': 'LittleColorWorldApp', 'pinterest': 'littlecolorworldapp', 'x': 'littlecolorwld'}
+SOCIAL = [
+    ('tiktok', 'TikTok', '#000000', 'https://www.tiktok.com/@{h}', 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'),
+    ('instagram', 'Instagram', '#E4405F', 'https://www.instagram.com/{h}/', 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077'),
+    ('youtube', 'YouTube', '#FF0000', 'https://www.youtube.com/@{h}', 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'),
+    ('pinterest', 'Pinterest', '#BD081C', 'https://www.pinterest.com/{h}/', 'M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z'),
+    ('x', 'X', '#000000', 'https://x.com/{h}', 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'),
+]
+
+
+def socials() -> list:
+    """The profiles that have a handle: (name, colour, url, handle, svg path)."""
+    return [(name, colour, url.format(h=HANDLES[key]), HANDLES[key], path) for key, name, colour, url, path in SOCIAL if HANDLES[key]]
+
+
+def logo(colour: str, path: str, size: int) -> str:
+    return f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" aria-hidden="true" focusable="false"><path fill="{colour}" d="{path}"/></svg>'
+
 # (code, hreflang, folder on the site, store screenshot folder, name in its own language)
 LANGS = [
     ('en', 'en', '', 'ipad-13', 'English'),
@@ -95,6 +116,8 @@ T['en'] = {
         ('Saves their work.', 'Unfinished pictures are kept, and favorites can be saved to Photos.'),
     ],
     'parents_alt': 'Made for parents: no ads, no in-app purchases, no data collected',
+    'follow_h': 'Follow along',
+    'follow_sub': 'New pictures, tips and short clips from the app',
     'help_h': 'Need help?',
     'help_p': 'Questions, ideas or something not working? Send an email and you will get a reply, usually within two working days.',
     'faq_h': 'Questions parents ask',
@@ -161,6 +184,8 @@ T['es'] = {
         ('Guarda sus obras.', 'Los dibujos sin terminar se conservan y los favoritos se pueden guardar en Fotos.'),
     ],
     'parents_alt': 'Pensada para los padres: sin anuncios, sin compras en la app, sin recopilar datos',
+    'follow_h': 'Síguenos',
+    'follow_sub': 'Dibujos nuevos, ideas y videos cortos de la app',
     'help_h': '¿Necesitas ayuda?',
     'help_p': '¿Preguntas, ideas o algo que no funciona? Escribe un correo y recibirás respuesta, normalmente en dos días hábiles (en inglés o en español con ayuda de un traductor).',
     'faq_h': 'Preguntas de los padres',
@@ -227,6 +252,8 @@ T['de'] = {
         ('Bilder bleiben erhalten.', 'Angefangene Bilder werden gespeichert, Lieblingsbilder lassen sich in Fotos sichern.'),
     ],
     'parents_alt': 'Für Eltern gemacht: keine Werbung, keine In-App-Käufe, keine Datenerfassung',
+    'follow_h': 'Folge uns',
+    'follow_sub': 'Neue Bilder, Tipps und kurze Clips aus der App',
     'help_h': 'Brauchst du Hilfe?',
     'help_p': 'Fragen, Ideen oder klappt etwas nicht? Schreib eine E-Mail; die Antwort kommt meist innerhalb von zwei Werktagen (auf Englisch oder mit Übersetzungshilfe auf Deutsch).',
     'faq_h': 'Häufige Fragen von Eltern',
@@ -292,6 +319,8 @@ T['fr'] = {
         ('Leurs dessins sont gardés.', 'Les dessins en cours sont conservés et les plus beaux peuvent être enregistrés dans Photos.'),
     ],
     'parents_alt': 'Pensé pour les parents : sans pub, sans achat intégré, aucune donnée collectée',
+    'follow_h': 'Suivez-nous',
+    'follow_sub': 'Nouveaux dessins, astuces et petites vidéos de l’app',
     'help_h': 'Besoin d’aide ?',
     'help_p': 'Une question, une idée ou quelque chose qui ne marche pas ? Envoyez un e-mail : vous aurez une réponse, en général sous deux jours ouvrés (en anglais, ou en français avec l’aide d’un traducteur).',
     'faq_h': 'Les questions des parents',
@@ -357,6 +386,8 @@ T['pt'] = {
         ('Guarda os desenhos.', 'Os desenhos não terminados ficam salvos, e os favoritos podem ir para Fotos.'),
     ],
     'parents_alt': 'Feito para os pais: sem anúncios, sem compras no app, nenhum dado coletado',
+    'follow_h': 'Acompanhe',
+    'follow_sub': 'Desenhos novos, dicas e vídeos curtos do app',
     'help_h': 'Precisa de ajuda?',
     'help_p': 'Dúvidas, ideias ou algo que não funciona? Mande um e-mail e você terá resposta, geralmente em até dois dias úteis (em inglês, ou em português com ajuda de um tradutor).',
     'faq_h': 'Perguntas dos pais',
@@ -422,6 +453,8 @@ T['ja'] = {
         ('作品を保存。', 'とちゅうの絵は保存され、お気に入りは写真に保存できます。'),
     ],
     'parents_alt': '保護者のために：広告なし、アプリ内課金なし、データ収集なし',
+    'follow_h': 'フォローしてね',
+    'follow_sub': '新しいぬりえ、ヒント、アプリの短い動画',
     'help_h': 'お困りですか？',
     'help_p': 'ご質問、ご意見、うまく動かないことがあればメールでお知らせください。通常2営業日以内にお返事します（英語、または翻訳ツールを使った日本語でのお返事になります）。',
     'faq_h': '保護者の方からのよくある質問',
@@ -486,6 +519,8 @@ T['ko'] = {
         ('작품을 저장해요.', '그리던 그림은 남아 있고, 마음에 드는 그림은 사진에 저장할 수 있어요.'),
     ],
     'parents_alt': '부모님을 위해: 광고 없음, 앱 내 구매 없음, 데이터 수집 없음',
+    'follow_h': '팔로우하기',
+    'follow_sub': '새 그림, 팁, 앱의 짧은 영상',
     'help_h': '도움이 필요하신가요?',
     'help_p': '질문이나 아이디어가 있거나 잘 안 되는 것이 있다면 이메일을 보내 주세요. 보통 영업일 기준 2일 안에 답장을 드려요 (영어, 또는 번역기를 이용한 한국어로 답장해요).',
     'faq_h': '부모님들이 자주 묻는 질문',
@@ -550,6 +585,8 @@ T['zh'] = {
         ('保存作品。', '沒畫完的圖會保留，喜歡的作品可以存到照片。'),
     ],
     'parents_alt': '為家長設計：沒有廣告、沒有 App 內購買、不收集資料',
+    'follow_h': '追蹤我們',
+    'follow_sub': '新圖案、小提示和 App 短片',
     'help_h': '需要幫忙嗎？',
     'help_p': '有問題、想法，或有東西不正常嗎？請寄電子郵件給我們，通常會在兩個工作天內回覆（以英文，或藉助翻譯工具以中文回覆）。',
     'faq_h': '家長常見問題',
@@ -625,6 +662,20 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
     langs = ' · '.join(
         f'<a href="{up}{f}" hreflang="{h}" lang="{h}">{e(name)}</a>' if c != code else f'<b lang="{h}">{e(name)}</b>'
         for c, h, f, _, name in LANGS)
+    # "Follow along": a tile per profile (logo, name, handle) above Help, and the logos again in the footer.
+    profiles = socials()
+    follow = footer_social = ''
+    if profiles:
+        tiles = '\n'.join(
+            f'          <li><a href="{e(url)}" rel="me noopener" target="_blank">{logo(colour, path, 40)}'
+            f'<span><b>{e(name)}</b>@{e(handle)}</span></a></li>'
+            for name, colour, url, handle, path in profiles)
+        follow = (f'      <section class="block follow">\n        <h2>{e(t["follow_h"])}</h2>\n'
+                  f'        <p class="sub">{e(t["follow_sub"])}</p>\n        <ul class="socials">\n{tiles}\n        </ul>\n      </section>\n')
+        icons = ' '.join(
+            f'<a href="{e(url)}" rel="me noopener" target="_blank" aria-label="{e(name)} @{e(handle)}">{logo(colour, path, 26)}</a>'
+            for name, colour, url, handle, path in profiles)
+        footer_social = f'        <p class="social-icons">{icons}</p>'
     return f'''<!doctype html>
 <!-- Generated by tools/site/build.py: edit the script, not this file. -->
 <html lang="{hl}">
@@ -642,6 +693,7 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
     <meta property="og:url" content="{BASE}{folder}" />
     <meta property="og:locale" content="{hl.replace('-', '_')}" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="p:domain_verify" content="b64c3b7931f4e6340e3fc756d1004677" />
     <link rel="icon" href="{up}icon.png" />
     <link rel="apple-touch-icon" href="{up}icon.png" />
     <link rel="stylesheet" href="{up}style.css" />
@@ -722,6 +774,7 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
         <img src="{media}02-for-parents.jpg" alt="{e(t['parents_alt'])}" width="1100" height="825" loading="lazy" />
       </section>
 
+{follow}
       <section class="block" id="help">
         <h2>{e(t['help_h'])}</h2>
         <p>{e(t['help_p'])}</p>
@@ -733,6 +786,7 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
 
       <footer>
         <p>{e(t['made_by'])} · <a href="#help">{e(t['help'])}</a> · <a href="{up}privacy.html">{e(t['privacy'])}</a>{e(t['privacy_note'])}</p>
+{footer_social}
         <p class="langs" aria-label="{e(t['languages'])}">{langs}</p>
       </footer>
     </main>

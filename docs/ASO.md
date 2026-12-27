@@ -268,6 +268,21 @@ Four vertical clips (owner 2026-12-26) in `store/social/`, cut from the iPhone v
 
 To remake: `python3 tools/store/story.py clip-<name> "<from-to[@take2]#x/y/w/h>,…" <dir>` (the crop is shares of the landscape take), `python3 tools/store/bouncy.py <dir>/music.wav <seconds>`, `PREVIEW_SIZE=1080,1920 <preview> story take.mp4 out.mp4 <dir>/plan.json <dir>/music.wav`. 2026-12-26 cuts (Y = `0.0227/0.5858/0.9545`): color `20.6-26.0#0.1621/Y,31.4-36.6#0.1621/Y`; pictures `8.0-12.8#0.2071/Y,32.0-36.0#0.1621/Y`; magic `6.8-11.8@take2#0.2371/Y,23.0-28.4@take2#0.2371/Y`; number `53.0-60.2#0.1325/Y`.
 
+## X (Twitter) header (2026-12-27)
+`store/social/x-header-1500x500.png`: the rainbow name, "A calm coloring app for ages 2 to 5", the No ads / No in-app purchases / No tracking pills and the site, with the coloured Sail Dino and unicorn cut from screenshots 3 and 2 as stickers. Text starts 300 px in, clear of the profile picture (bottom left) and of the strips phones crop. Remake: `python3 tools/store/xheader.py . store/social/x-header-1500x500.png` (after a screenshot re-shoot, check the crop boxes).
+
+## Pinterest pins (2026-12-27)
+Eight 1000 × 1500 pins in `store/social/pinterest/`: no ads (unicorn), 8 activities (Home screen), rainy day idea (Sail Dino), 600+ pictures (theme library); then, added the same day, quiet time (Color by Number), car trip offline (Magic Reveal), screen time without ads (Picture Puzzle), dot to dot for preschoolers. Plus the profile cover, `pinterest-cover-1920x1080.png` ("Toddler activities & coloring ideas"). Each: the rainbow name, a headline, the picture, No ads / No in-app purchases / Works offline, "Search Little Color World on the App Store" and the site. No price or date. Link each pin to https://littlecolorworld.app. Remake: `python3 tools/store/pins.py . store/social/pinterest` (headlines and crops in `PINS`).
+
+## YouTube (2026-12-27)
+Banner `store/social/youtube-banner-2560x1440.png`: the name, "A calm coloring app for ages 2 to 5" and four promises inside the 1546 × 423 centre (what phones show), the Sail Dino and unicorn beside it in the 2560 × 423 strip (computers); TVs show the plain meadow around it. Remake: `python3 tools/store/ytbanner.py . store/social/youtube-banner-2560x1440.png` (`--guides` draws both boxes for checking). Profile picture: `assets/icon.png`. Audience setting: **No, it's not made for kids** (the videos are for parents); Shorts are the four clips in `store/social/`.
+
+## Instagram (2026-12-27)
+`store/social/instagram/`: the "Why I built Little Color World" carousel, five 1080 × 1350 slides (the story, 8 activities, 600+ pictures, no wrong answers, the promise list with "Search Little Color World"; dots and "Swipe →" on each), and three highlight covers, 1080 × 1920 with the art in the centre circle: Activities (pink), Pictures (blue), For parents (green). No price or date. Remake: `python3 tools/store/instagram.py . store/social/instagram`. Account: professional, Business, category App Page; first posts the dino Reel, the carousel and a second Reel, the first two pinned.
+
+## Website: Follow along (2026-12-27)
+A "Follow along" section above Help on every language page (a tile per profile: brand logo, name, @handle) and the logos again in the footer. Handles live in `HANDLES` in tools/site/build.py (without the @); a profile with no handle is left out and the section only appears once one is set. Logos are Simple Icons (CC0), inlined, so the site still loads nothing from other sites. Styles at the end of `site/style.css`.
+
 ## Launch marketing plan (2026-12-26, the app free until 2027-01-15)
 - **Done:** r/AppHookup link post (2026-12-26, waiting for mod approval).
 - **Product Hunt:** launch 1383731 booked for **Wed 2027-01-06**, live 00:01 Pacific (booked 2026-12-26; edit at https://www.producthunt.com/posts/little-color-world/edit). Owner hunts it and is the maker. Pricing "payment required"; the description ends "Free until Jan 15." (the promo fields need a code, so none is set). Topics Kids, Kids & Parenting, Education; category Apps for kids; gallery = the 8 iPad screenshots led by `03-tap-to-color`, then the older 1100×825 image; first comment pinned (two kids, no ages). No shoutouts or video yet. After 15 January the description's "Free until Jan 15." is out of date: remove it.

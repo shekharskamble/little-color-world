@@ -112,3 +112,18 @@ details p { margin: 8px 0 0; }
 footer .langs { margin-top: 6px; line-height: 2; }
 footer .langs a { text-decoration: none; white-space: nowrap; }
 footer .langs b { color: var(--ink); white-space: nowrap; }
+
+/* Follow along (2026-12-27): a tile per social profile, like the activity tiles, and the logos again in the footer. */
+.socials { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.socials li { flex: 0 1 290px; min-width: min(290px, 100%); }
+.socials a { display: flex; align-items: center; gap: 14px; background: var(--sky-bottom); border: 2px solid var(--edge); border-radius: 20px; padding: 14px 16px; color: var(--soft); text-decoration: none; font-weight: 700; font-size: 15px; transition: transform .15s; }
+.socials a:hover { transform: translateY(-2px); border-color: var(--soft); }
+.socials a:focus-visible { outline: 3px solid var(--soft); outline-offset: 3px; }
+.socials svg { flex: none; }
+.socials span { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.socials li a { height: 100%; box-sizing: border-box; }
+.socials b { color: var(--ink); font-size: 18px; }
+.social-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 10px 0; }
+.social-icons a { display: inline-flex; padding: 9px; border-radius: 50%; background: var(--card); border: 2px solid var(--edge); }
+.social-icons a:focus-visible { outline: 3px solid var(--soft); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .socials a { transition: none; } .socials a:hover { transform: none; } }
