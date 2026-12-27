@@ -1,0 +1,208 @@
+# Marketing: zero-budget plan and content calendar
+
+Claude acts as the app's digital marketer (owner request 2026-12-27): strategy, the calendar, every caption, the images
+and videos. Claude cannot log in or post, so the owner schedules each week's posts in one sitting (about 30–45 minutes)
+and replies to comments daily (about 10 minutes). Store-listing work stays in docs/ASO.md; this file is for getting the
+word out. Update the calendar every week and log what worked at the bottom.
+
+## The message
+
+What Reddit confirmed (2026-12-27): **no ads, no subscriptions, works offline** is the attractive part. Lead with it
+everywhere.
+
+- **One line:** A calm coloring app for ages 2–5 with no ads, no subscriptions and nothing to unlock. Works offline.
+- **The story:** "I have two kids. Every coloring app I tried for them was full of ads or paywalls, so I built one."
+  (Marketing voice: two kids, never their ages.)
+- **Proof points:** 600+ pictures, 18 themes, 8 activities, no timers or scores, no reading needed, Data Not Collected,
+  new pictures arrive free without updating.
+- **Offer:** free until 15 January 2027, then a one-time $0.99. Put the date in captions only, never in images, bios or
+  highlights.
+- **Call to action:** "Search Little Color World on the App Store" (TikTok, where links don't work yet), "link in bio"
+  (Instagram), the link itself (YouTube descriptions, X, Pinterest, Reddit).
+
+## Zero-budget strategies, by expected return
+
+1. **Short videos every day, made once, posted three times.** One vertical clip goes to TikTok, Instagram Reels (also
+   shows on Facebook) and YouTube Shorts. Short video is the only free channel where a stranger can see the app working
+   in ten seconds. Hooks that work for parent apps: the payoff first (confetti), "POV" lines, the problem ("every kids'
+   app has ads").
+2. **The maker's story.** People follow a person more readily than a brand. A 15–20 second "why I built it" video of the owner
+   talking, and build-in-public posts on X and Threads (decisions, mistakes, numbers). The maker audience shares, and
+   some of them are parents.
+3. **Pinterest, slowly.** Parents search Pinterest for "toddler activities", "rainy day ideas", "screen time". Pins keep
+   bringing visitors for months. One pin a day from the stock in `store/social/pinterest/`.
+4. **Reddit and communities, value first.** Never drop links into parenting subs. Story posts where self-promotion is
+   allowed (r/SideProject, r/iosapps, r/AppHookup during the free period, r/ipad weekly threads), and helpful replies
+   when someone asks for ad-free apps. Honest reviews only; no review swaps (Apple's rules on manipulating ratings).
+5. **Product Hunt, Wednesday 6 January.** Booked (docs/ASO.md). Tell followers the day before and on the day; never ask
+   for upvotes (Product Hunt's rules); ask for feedback instead.
+6. **Free App Store features.** In-App Events (an event card in search and on the product page, for example "Lunar New
+   Year coloring" when the Lantern Sky look arrives in February), the featuring nominations (docs/ASO.md), promotional
+   text updates for each new theme, Product Page Optimization tests.
+7. **Press and review sites, by email.** Kids'-app reviewers and "best ad-free apps for toddlers" lists. A short,
+   personal pitch with the story, the three promises, a link and screenshots. After 15 January, offer codes let
+   reviewers download it free.
+8. **Small parent and teacher creators.** Accounts with 2,000–20,000 followers that post toddler activities. Offer the
+   app free (offer codes after the 15th), nothing in return but an honest look. No payment, so no ad disclosure
+   problems, but they decide whether to post.
+9. **Seasonal moments.** New picture packs (CDN, docs/CONTENT_DELIVERY.md) are news: "new Lunar New Year pictures just
+   dropped". Plan content around Lunar New Year (6 Feb), Valentine's Day, Easter, summer travel.
+10. **Word of mouth.** Ask happy parents (Reddit commenters, friends) to share it with one other parent and, if they
+    want, leave an honest review. A What's New line ("Know a parent who'd like it? Share it!") costs nothing.
+
+## Weekly routine
+
+- **Sunday (owner, 30–45 min):** Claude has written the week's pack in this file. Schedule it:
+  - Instagram + Facebook: Meta Business Suite (business.facebook.com), free, schedules Reels, posts and Stories.
+  - TikTok: tiktok.com on a computer → Upload → Schedule (up to 10 days ahead).
+  - YouTube Shorts: YouTube Studio → upload → Schedule.
+  - Pinterest: when creating a pin → Publish later.
+  - X and Threads: post by hand from the phone, or Buffer's free plan (3 channels).
+- **Daily (owner, 10 min):** reply to every comment, especially in the first hour after a post. Note good questions:
+  they become next week's posts.
+- **Weekly (owner → Claude):** share the numbers (App Store Connect downloads and impressions, follower counts, the best
+  and worst post). Claude adjusts the next pack.
+- **Best times:** US evenings, 7–9 pm Eastern (8–10 am Singapore), when parents scroll after bedtime.
+
+## Week 1 · Mon 28 Dec – Sun 3 Jan
+
+Video files are in `store/social/`, pins in `store/social/pinterest/`, carousel slides in `store/social/instagram/`. If
+clip-color is already out, shift every video one day earlier.
+
+| Day | Video (TikTok · Reels · Shorts) | X + Threads | Pinterest | Extra |
+|---|---|---|---|---|
+| Mon 28 | clip-color | Origin story | pin-1-no-ads | |
+| Tue 29 | clip-magic | The Reddit feedback | pin-3-rainy-day | |
+| Wed 30 | clip-number | Three tries at one feature | pin-2-activities | r/SideProject story post |
+| Thu 31 | clip-pictures | Holiday travel, works offline | pin-6-car-trip | |
+| Fri 1 | Carousel as a photo post (TikTok photo mode, Instagram carousel) | New year, no ads | pin-4-pictures | Email 5 review sites |
+| Sat 2 | Owner talking-head (script below) | How new pictures arrive | pin-5-quiet-time | |
+| Sun 3 | clip-color again, new hook | Week 1 numbers | pin-7-screen-time | |
+
+### Video captions
+
+Use the same caption on all three platforms. Only the last line changes: TikTok "Search Little Color World on the App
+Store", Instagram "Link in bio", YouTube the link. Add 3–5 tags: `#toddleractivities #kidsapps #coloringforkids
+#preschoolactivities #toddlermom` (YouTube also `#Shorts`).
+
+- **Mon 28 · clip-color:** I have two kids and couldn't find a coloring app without ads or paywalls… so I made one 🎨
+  Tap and it fills: no mess, no wrong answers, just confetti at the end 🦕 Free until Jan 15, then $0.99 once. No ads,
+  no in-app purchases, ever.
+- **Tue 29 · clip-magic:** Rub the page and a picture appears 🪄 Then join the dots 1, 2, 3 ✨ Two of the 8 calm
+  activities in Little Color World. No ads. Works offline. Free until Jan 15.
+- **Wed 30 · clip-number:** Color by number for kids who can't read yet 🚀 Pick a paint and its parts glow, so they
+  match by color. No ads, no timers, no scores. Free until Jan 15.
+- **Thu 31 · clip-pictures:** 600+ pictures to color 🦕🦄🚀 and every single one is included. No locked packs, no
+  subscription, no ads. New pictures arrive free. Free until Jan 15!
+- **Fri 1 · carousel photo post:** Why I built Little Color World 👉 swipe. New year, same promise: no ads, no
+  subscriptions, nothing to unlock, ever 💛 Free until Jan 15.
+- **Sat 2 · talking head:** The 20-second version of why this app exists 👇 Free until Jan 15.
+- **Sun 3 · clip-color, new hook:** POV: you finally found a kids' app with no ads, no subscriptions and no "unlock
+  more" buttons 😮‍💨🎨 Free until Jan 15.
+
+**Talking-head script (Sat 2).** Phone at eye level, window light, 15–20 seconds, one take is fine; add captions with
+TikTok's or Instagram's auto-captions:
+
+> "I'm a developer and I have two kids. Every coloring app I tried for them had ads, subscriptions, or a lock on the good
+> pictures. So I built one with none of that. It's called Little Color World: 600 pictures, eight little games, works
+> offline, and that's it. No ads, ever."
+
+End on two seconds of screen recording (the dino filling with colour) if you like.
+
+### X + Threads posts
+
+- **Mon 28 · origin:** I have two kids. Every coloring app I tried for them was free to download and then: ads,
+  subscriptions, "unlock 200 more pictures!" So I built the one I wanted them to have. Little Color World: 600+
+  pictures, 8 activities, ages 2–5, no ads, no IAP, no tracking. Free until Jan 15 🎨 https://littlecolorworld.app
+  (attach clip-color)
+- **Tue 29 · Reddit:** Posted my kids' app on Reddit yesterday. The feedback, almost word for word, again and again:
+  "No ads, no subscriptions, works offline. That's the whole pitch." Turns out the feature parents want most is the
+  absence of features. 😅
+- **Wed 30 · three tries:** Built "choose a pattern's colour" three times in one day. v1: a colour column beside the
+  patterns: picture shrank, felt jumpy. v2: a colour ball above the patterns: didn't feel right. v3: back to the original
+  plus a rainbow "make your own colour" picker. Lift your finger, done. Kids don't want options, they want one obvious
+  thing.
+- **Thu 31 · offline:** Flying over the holidays with a toddler? Little Color World works with no Wi-Fi at all. No ads
+  to pop up mid-flight, no login. Free until Jan 15 ✈️🎨 https://littlecolorworld.app
+- **Fri 1 · new year:** New year resolution for my app: still no ads. Still no subscriptions. Still no data collected.
+  The most boring roadmap in the App Store, and I'm proud of it. 🎆
+- **Sat 2 · how pictures arrive:** How new pictures get into my app without an update: the app checks once per launch
+  for a signed pack (plain files, no identifiers sent), verifies the signature and every file's SHA-256, validates each
+  picture, then installs. Data only, never code. Parents never have to update.
+- **Sun 3 · numbers:** Week 1 of marketing a kids' app as a developer who hates marketing: [downloads] downloads,
+  [followers] followers, best post: [which]. Next week: Product Hunt on Wednesday. (Fill in the numbers.)
+
+### Reddit (Wed 30) · r/SideProject
+
+> **Title:** I built an ad-free coloring app for my kids because every option was ads or subscriptions
+>
+> I'm a developer with two kids. Every coloring app I tried for them was free to download and then ads, subscriptions or
+> locked pictures. So I built Little Color World: 600+ pictures, 8 calm activities (color, color by number, dot to dot,
+> tracing, puzzles…), ages 2–5. No ads, no in-app purchases, no tracking, works offline. iPhone and iPad, React Native +
+> Skia.
+>
+> Things I learned: [one or two honest lessons, e.g. the App Store rejected it once under guideline 4.3; kids want one
+> obvious button, not options]. It's free until Jan 15, then $0.99 once. Happy to answer anything about building it.
+> https://littlecolorworld.app
+
+Check r/SideProject's rules first. Reply to every comment.
+
+### Outreach (Fri 1) · five review sites
+
+Search for kids'-app review sites and "best ad-free apps for toddlers" articles, and pick five that list contact emails.
+Pitch (personalise the first line for each):
+
+> **Subject:** An ad-free coloring app for ages 2–5, made by a parent
+>
+> Hi [name], I enjoyed your [article/review of …]. I'm a developer with two kids, and I built Little Color World
+> because every coloring app I tried for them had ads or paywalls. It has 600+ pictures, 8 calm activities, no ads, no
+> in-app purchases, no tracking, and it works offline (App Store privacy label: Data Not Collected). It's free until 15
+> January, and I'd be glad to send a code after that. Screenshots and videos: https://littlecolorworld.app.
+> Thank you for considering it. Shekhar
+
+## Next weeks (outline)
+
+- **Week 2 (4–10 Jan):** Product Hunt teaser (Tue 5), launch day (Wed 6) on every channel, the new-clip set (see
+  below), five more review-site emails, find ten small parent creators.
+- **Week 3 (11–17 Jan):** "Last days free" (11–14), price change on the 15th (update captions, the website wording,
+  docs/ASO.md), r/AppGiveaway giveaway with offer codes, creator outreach with codes.
+- **Week 4+ (18 Jan →):** Lunar New Year build-up (Lantern Sky from 3 Feb, In-App Event, nomination), then Valentine's.
+
+**Videos to make next (Claude):** the four clips run out on Thu 31. New vertical clips from the app: Trace, Picture
+Puzzle, Memory Pairs, Shadow Match, the theme library scroll, and the new colour picker and arrows once build 10 is
+live. Same style as `store/social/` (tools/store/story.py).
+
+## Log
+
+What was posted and how it did, newest first. The owner shares numbers; Claude records them and adjusts.
+
+- 2026-12-27, later (Claude in Chrome, plan approved by the owner): **week 1 fully scheduled on the four platforms Claude
+  controls (TikTok, YouTube, Instagram, X; owner rule: only these four)**, every post 08:30 Singapore = 7:30 pm US
+  Eastern the evening before. Verified in each platform's scheduled list:
+  - TikTok: 29 Dec clip-magic, 30 Dec clip-number, 31 Dec clip-pictures, 1 Jan carousel photo post, 2 Jan clip-color
+    with the POV hook.
+  - Instagram: Reels 29/30/31 Dec and 2 Jan (POV clip-color, confetti cover), carousel 1 Jan.
+  - YouTube: Shorts 29 Dec (magic), 30 Dec (number), 31 Dec (pictures), all in the playlist "Little Color World clips".
+  - X: 29 Dec Reddit feedback, 30 Dec three tries (shortened to 279 chars), 31 Dec offline travel, 1 Jan new year,
+    2 Jan how pictures arrive.
+  - Not scheduled: Sun 3 Jan talking-head video (owner to record) and the week-1 numbers post (needs real numbers).
+  - Replaced the talking head (owner: no face or voice) with **clip-story** (`store/social/clip-story-1080x1920.mp4`,
+    text over the app, docs/ASO.md "Social clips"), scheduled for 3 Jan 08:30 on all four: TikTok, YouTube Short
+    ("I have two kids, so I built an ad-free coloring app 🎨", playlist), Instagram Reel, X (video attached). Going
+    forward, no talking-head content: faceless formats only (text stories, screen recordings, carousels).
+  Notes for next time: TikTok runs a ~10-minute content check after each video upload; wait for "No issues found"
+  before Schedule (its "Post now" prompt is ambiguous). Meta's composer spinner can hang after scheduling; check the
+  Scheduled list instead.
+
+- 2026-12-27 (Claude, through Claude in Chrome, each post approved by the owner): clip-color was already out on TikTok
+  (52 views, 2 likes, 1 comment) and YouTube (351 views in ~3 h, 134% average viewed). Fixed that Short's title (the
+  file name had been appended). Created the YouTube playlist "Little Color World clips". Scheduled for 29 Dec 08:30
+  Singapore (28 Dec 7:30 pm US Eastern): clip-magic on TikTok and as YouTube Short 2, and the Reddit-feedback post on
+  X, and the clip-magic Reel on Instagram (Meta Business Suite; cover = the revealed hamster; Instagram only, no
+  Facebook Page connected). So the video calendar runs one day earlier than the table above. Pinterest already has
+  several pins and video pins up (posted by the owner). Workflow note: Meta Business Suite has no upload field Claude
+  can fill, so the owner picks each Reel's video file (Add video) and Claude does the rest; never press Boost (paid).
+
+- 2026-12-27: Reddit post got strong feedback: no ads, no subs and offline are the draw. Profiles live on TikTok
+  (@littlecolorworld.app), Instagram (@littlecolorworldapp), YouTube (@LittleColorWorldApp), Pinterest
+  (littlecolorworldapp) and X (@littlecolorwld), all linked from the website.

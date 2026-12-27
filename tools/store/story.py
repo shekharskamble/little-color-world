@@ -98,6 +98,15 @@ STORIES = {
     'clip-number': [
         ([('Color ', INK), ('by number', BLUE)], 'Matching paints glow, no reading needed', None),
     ],
+    # The maker's story without a face or voice (owner 2026-12-27: "I don't want to expose myself"), in place of the
+    # week-1 talking-head video: text over the app, the same takes as the clips above.
+    'clip-story': [
+        ([('I have ', INK), ('two kids', PINK)], 'Every coloring app had ads or paywalls', None),
+        ([('So I built ', INK), ('one', GREEN)], 'No ads, no subscriptions, no paywalls', None),
+        ([('Every picture is a ', INK), ('win!', PURPLE)], 'No wrong answers, just confetti', None),
+        ([('8 calm ', INK), ('activities', BLUE)], 'Color by number, dot to dot and more', None),
+        ([('Rub to ', INK), ('reveal', PURPLE)], 'Works offline, made for ages 2 to 5', None),
+    ],
 }
 BADGES = ['No ads', 'No in-app purchases', 'Works offline']
 # How long the end card shows: store previews 3.2 s, social clips 2.5 s (they loop, so shorter keeps it moving).
