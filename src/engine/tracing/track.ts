@@ -52,9 +52,11 @@ export type Projection = { at: number; offset: number };
  * search is what stops a finger near the far end of a stroke (or where a stroke crosses itself, like a circle's start
  * and end) from counting as progress.
  */
-export function projectWithin(track: Track, p: Point, from: number, to: number): Projection | null {
+export function projectWithin(track: Track, p: Point, from: number, to: number, slack = 0): Projection | null {
   const { points, cumulative } = track;
   let best: Projection | null = null;
+  /** Every segment's nearest point, for the `slack` pass below. */
+  const near: Projection[] = [];
   for (let i = 1; i < points.length; i++) {
     const s0 = cumulative[i - 1]!;
     const s1 = cumulative[i]!;
@@ -70,7 +72,19 @@ export function projectWithin(track: Track, p: Point, from: number, to: number):
     }
     const q = { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) };
     const offset = dist(p, q);
-    if (!best || offset < best.offset) best = { at: s0 + t * span, offset };
+    const hit = { at: s0 + t * span, offset };
+    near.push(hit);
+    if (!best || offset < best.offset) best = hit;
+  }
+  // With `slack`, the earliest other part of the window that is nearly as near: where a stroke runs down a stalk and back up
+  // the same line (the firefly's tail light), both ways are equally near, and the nearest could be the way back, ahead
+  // of the finger (owner 2026-12-28, iPad log: the ink jumped to the way up while the finger was still going down, and
+  // was stuck).
+  // Only another stretch of the path counts, well back along it: the segment just before the nearest one always ends
+  // nearly as near (its end is where the nearest begins), and preferring it would pin the ink to the corners.
+  if (best) {
+    const nearest = best;
+    for (const h of near) if (slack > 0 && h.offset <= nearest.offset + slack && nearest.at - h.at > 3 * slack && h.at < best.at) best = h;
   }
   return best;
 }

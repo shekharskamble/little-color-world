@@ -1,5 +1,5 @@
 import { Canvas } from '@shopify/react-native-skia';
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { GestureDetector, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 
@@ -8,7 +8,7 @@ import type { ColoringPage } from '@/content/schema/page';
 import type { FillMap, PenId, Stroke } from '@/engine/coloring/history';
 import { hitTest, prepareRegions } from '@/engine/coloring/hitTest';
 import { fitCover, screenToPage } from '@/engine/geometry/viewTransform';
-import { PageArtwork } from '@/render/PageArtwork';
+import { LiveStrokeLayer, PageArtwork } from '@/render/PageArtwork';
 import { useSkiaPage } from '@/render/useSkiaPage';
 
 /** Extra forgiveness, in screen points, beyond half the outline width. */
@@ -59,16 +59,32 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
   /** The stroke being drawn right now, shown live and saved when the finger lifts. */
   const [live, setLive] = useState<Stroke | null>(null);
   const drawing = useRef<Stroke | null>(null);
+  /**
+   * A finished stroke kept on the live layer until the page canvas has drawn it, so lifting the finger never shows a
+   * frame with neither (owner 2026-12-28: the shape flickered on lift). Pages with an outline do not use it.
+   */
+  const [held, setHeld] = useState<Stroke | null>(null);
   /** The part an eraser touch landed on, cleared when the finger lifts. */
   const erasing = useRef<string | null>(null);
   /** Last finger position in canvas points, for the effect shown when a stroke ends. */
   const fingerAt = useRef({ x: 0, y: 0 });
 
   // Gesture callbacks read the latest values through a ref.
-  const latest = useRef({ transform, enabled, brush, onRegionTap, onStroke, shapeStroke });
+  // A page with no outline (Free Drawing's paper) draws the stroke under the finger on a canvas of its own above the
+  // page, so a touch redraws one stroke, not all of them (LiveStrokeLayer). A page with an outline keeps it in the page,
+  // under the outline.
+  const liveLayer = page.outline.length === 0;
+  const latest = useRef({ transform, enabled, brush, onRegionTap, onStroke, shapeStroke, liveLayer });
   useLayoutEffect(() => {
-    latest.current = { transform, enabled, brush, onRegionTap, onStroke, shapeStroke };
+    latest.current = { transform, enabled, brush, onRegionTap, onStroke, shapeStroke, liveLayer };
   });
+  // The held stroke goes a frame after the page's strokes change (it has been saved and drawn there), or after a moment
+  // if the stroke was not kept.
+  useEffect(() => {
+    if (!held) return;
+    const frame = requestAnimationFrame(() => setHeld(null));
+    return () => cancelAnimationFrame(frame);
+  }, [strokes, held]);
 
   const regionAt = (x: number, y: number) => {
     const t = latest.current.transform;
@@ -120,7 +136,9 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
       setLive(null);
       if (!d || e.canceled) return;
       const shape = latest.current.shapeStroke;
-      latest.current.onStroke(shape ? shape(d, true) : d, fingerAt.current);
+      const done = shape ? shape(d, true) : d;
+      if (latest.current.liveLayer) setHeld(done);
+      latest.current.onStroke(done, fingerAt.current);
     },
   });
 
@@ -147,13 +165,27 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
   });
 
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
-  const shown = useMemo(() => (live ? [...strokes, shapeStroke ? shapeStroke(live, false) : live] : strokes), [strokes, live, shapeStroke]);
+  const liveShape = live && shapeStroke ? shapeStroke(live, false) : live;
+  const onTop = liveShape ?? held;
+  const shown = useMemo(() => (liveShape && !liveLayer ? [...strokes, liveShape] : strokes), [strokes, liveShape, liveLayer]);
+  // The page canvas is kept as one element, so the live stroke changing does not redraw it.
+  const base = useMemo(
+    () =>
+      box.w > 0 ? (
+        <Canvas style={{ width: box.w, height: box.h }}>
+          <PageArtwork page={page} skia={skia} fills={fills} strokes={shown} transform={transform} overlay={overlay} />
+        </Canvas>
+      ) : null,
+    [box, page, skia, fills, shown, transform, overlay],
+  );
 
   const canvas = (
     <View style={styles.fill} onLayout={onLayout} accessibilityLabel={S.say.coloringPage(pageTitle(page))}>
-      {box.w > 0 && (
-        <Canvas style={{ width: box.w, height: box.h }}>
-          <PageArtwork page={page} skia={skia} fills={fills} strokes={shown} transform={transform} overlay={overlay} />
+      {base}
+      {/* Always there on such a page, so a touch never waits for a new canvas to be made. */}
+      {liveLayer && box.w > 0 && (
+        <Canvas style={[StyleSheet.absoluteFill, { width: box.w, height: box.h }]} pointerEvents="none">
+          {onTop && <LiveStrokeLayer page={page} skia={skia} stroke={onTop} transform={transform} />}
         </Canvas>
       )}
     </View>

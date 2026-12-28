@@ -2,7 +2,7 @@ import { Canvas, Circle, DashPathEffect, Group, Path, Skia } from '@shopify/reac
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
-import { useDerivedValue, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useDerivedValue, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
 import { S, traceTitle } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
@@ -67,6 +67,8 @@ export function TraceCanvas({ item, page, tracks, state, onMove, done = false, f
     latest.current = { transform, onMove };
   });
   const last = useRef<Point | null>(null);
+  // While a finger is down the lead dot holds still (it follows the finger); it pulses only while it waits.
+  const [touching, setTouching] = useState(false);
   const pan = usePanGesture({
     minDistance: 0,
     maxPointers: 1,
@@ -74,6 +76,7 @@ export function TraceCanvas({ item, page, tracks, state, onMove, done = false, f
     onBegin: (e) => {
       if (e.numberOfPointers !== 1) return;
       last.current = screenToPage(latest.current.transform, { x: e.x, y: e.y });
+      setTouching(true);
       latest.current.onMove(null, last.current, { x: e.x, y: e.y });
     },
     onUpdate: (e) => {
@@ -82,8 +85,9 @@ export function TraceCanvas({ item, page, tracks, state, onMove, done = false, f
       latest.current.onMove(last.current, p, { x: e.x, y: e.y });
       last.current = p;
     },
-    onFinalize: () => {
+    onFinalize: (e) => {
       last.current = null;
+      setTouching(false);
     },
   });
 
@@ -94,32 +98,71 @@ export function TraceCanvas({ item, page, tracks, state, onMove, done = false, f
   useEffect(() => {
     picture.set(withTiming(isPicture && !done ? PICTURE_GHOST : 1, { duration: still ? 0 : FADE_MS }));
   }, [done, isPicture, picture, still]);
+  const pictureStyle = useAnimatedStyle(() => ({ opacity: picture.get() }));
 
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   const current = tracks[state.stroke];
 
+  // Three canvases, one above the other (owner 2026-12-28, iPad profile: Skia redrew the whole picture on the CPU on
+  // every touch, and the lead dot's pulse redrew it 60 times a second, so touches arrived late and in bursts): the
+  // picture, which redraws only when its colours or fade change; the ink and dotted path, on each move; the lead dot,
+  // which pulses on its own.
+  const pictureLayer = useMemo(
+    () =>
+      box.w > 0 ? (
+        // The fade is the view's opacity, not a Skia value: a Canvas holding an animated value redraws every frame, and
+        // this one is the whole picture.
+        <Animated.View style={[{ width: box.w, height: box.h }, pictureStyle]}>
+          <Canvas style={{ width: box.w, height: box.h }}>
+            <PageArtwork
+              page={page}
+              skia={skia}
+              fills={fills}
+              transform={transform}
+              // Worksheet lines run behind the letter, as on paper.
+              underlay={guides.map((g, i) => (
+                <Path key={i} path={g.path} style="stroke" strokeWidth={GUIDE_WIDTH} strokeCap="round" color={GUIDE_COLOR}>
+                  {g.dashed && <DashPathEffect intervals={[24, 18]} />}
+                </Path>
+              ))}
+            />
+          </Canvas>
+        </Animated.View>
+      ) : null,
+    [box, page, skia, fills, transform, guides, pictureStyle],
+  );
+  const pageSpace = useMemo(() => [{ translateX: transform.tx }, { translateY: transform.ty }, { scale: transform.scale }], [transform]);
+  const layer = useMemo(() => [StyleSheet.absoluteFill, { width: box.w, height: box.h }], [box]);
+  // The traced strokes' ink and the beads still to come change only when a stroke is finished.
+  const strokeIndex = state.stroke;
+  const settledInk = useMemo(
+    () =>
+      box.w > 0 ? (
+        <Canvas style={layer} pointerEvents="none">
+          <Group transform={pageSpace}>
+            <TraceInk item={item} state={{ stroke: strokeIndex, progress: 0 }} dots part="settled" />
+          </Group>
+        </Canvas>
+      ) : null,
+    [box, layer, pageSpace, item, strokeIndex],
+  );
+
   return (
     <GestureDetector gesture={pan}>
       <View style={styles.fill} onLayout={onLayout} accessibilityLabel={S.say.trace(traceTitle(item))}>
+        {pictureLayer}
+        {settledInk}
         {box.w > 0 && (
-          <Canvas style={{ width: box.w, height: box.h }}>
-            <Group opacity={picture}>
-              <PageArtwork
-                page={page}
-                skia={skia}
-                fills={fills}
-                transform={transform}
-                // Worksheet lines run behind the letter, as on paper.
-                underlay={guides.map((g, i) => (
-                  <Path key={i} path={g.path} style="stroke" strokeWidth={GUIDE_WIDTH} strokeCap="round" color={GUIDE_COLOR}>
-                    {g.dashed && <DashPathEffect intervals={[24, 18]} />}
-                  </Path>
-                ))}
-              />
+          <Canvas style={layer} pointerEvents="none">
+            <Group transform={pageSpace}>
+              <TraceInk item={item} state={state} dots part="current" />
             </Group>
-            <Group transform={[{ translateX: transform.tx }, { translateY: transform.ty }, { scale: transform.scale }]}>
-              <TraceInk item={item} state={state} dots />
-              {current && <LeadDot track={current} progress={state.progress} size={item.set === 'pictures' ? START_DOT_PICTURE : START_DOT} />}
+          </Canvas>
+        )}
+        {box.w > 0 && current && (
+          <Canvas style={layer} pointerEvents="none">
+            <Group transform={pageSpace}>
+              <LeadDot track={current} progress={state.progress} size={item.set === 'pictures' ? START_DOT_PICTURE : START_DOT} pulsing={!touching} />
             </Group>
           </Canvas>
         )}
@@ -132,7 +175,7 @@ export function TraceCanvas({ item, page, tracks, state, onMove, done = false, f
  * A gently pulsing green dot with a white arrow pointing the way: at the start of the stroke to trace next, then at the
  * end of the ink, leading the finger along.
  */
-function LeadDot({ track, progress, size }: { track: Track; progress: number; size: number }) {
+function LeadDot({ track, progress, size, pulsing }: { track: Track; progress: number; size: number; pulsing: boolean }) {
   const k = size / START_DOT;
   const at = pointAt(track, progress);
   const dir = directionAt(track, progress);
@@ -146,19 +189,26 @@ function LeadDot({ track, progress, size }: { track: Track; progress: number; si
       `M${tail.x} ${tail.y} L${tip.x} ${tip.y} M${head.x + side.x} ${head.y + side.y} L${tip.x} ${tip.y} L${head.x - side.x} ${head.y - side.y}`,
     )!;
   }, [at.x, at.y, dir.x, dir.y, k]);
+  return (
+    <Group>
+      {/* The halo has no animated value at all while a finger is down: a Skia canvas holding one keeps redrawing,
+          and on the owner's iPad touches then arrived about once a second, in bursts (owner 2026-12-28). */}
+      {pulsing ? <PulsingHalo x={at.x} y={at.y} size={size} k={k} /> : <Circle cx={at.x} cy={at.y} r={size + 16 * k} color={START_COLOR} opacity={0.3} />}
+      <Circle cx={at.x} cy={at.y} r={size} color={START_COLOR} />
+      <Path path={arrow} style="stroke" strokeWidth={8 * k} strokeCap="round" strokeJoin="round" color="#FFFFFF" />
+    </Group>
+  );
+}
+
+/** The lead dot's breathing halo, while it waits for a finger (still, with Reduce Motion). */
+function PulsingHalo({ x, y, size, k }: { x: number; y: number; size: number; k: number }) {
   const still = useReducedMotion();
   const pulse = useSharedValue(0);
   useEffect(() => {
     if (!still) pulse.set(withRepeat(withTiming(1, { duration: 700 }), -1, true));
   }, [pulse, still]);
   const halo = useDerivedValue(() => size + (10 + pulse.get() * 12) * k);
-  return (
-    <Group>
-      <Circle cx={at.x} cy={at.y} r={halo} color={START_COLOR} opacity={0.3} />
-      <Circle cx={at.x} cy={at.y} r={size} color={START_COLOR} />
-      <Path path={arrow} style="stroke" strokeWidth={8 * k} strokeCap="round" strokeJoin="round" color="#FFFFFF" />
-    </Group>
-  );
+  return <Circle cx={x} cy={y} r={halo} color={START_COLOR} opacity={0.3} />;
 }
 
 const styles = StyleSheet.create({ fill: { flex: 1 } });

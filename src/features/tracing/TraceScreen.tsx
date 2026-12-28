@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, StyleSheet, Text, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
@@ -11,7 +11,7 @@ import type { TraceItem } from '@/content/schema/trace';
 import { createAutosaver } from '@/engine/autosave';
 import type { Point } from '@/engine/geometry/path';
 import { isTraceDone, restoreTrace, START, traceMove, type TraceState } from '@/engine/tracing/trace';
-import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
+import type { Celebration } from '@/features/coloring/Celebration';
 import { pictureFills } from '@/features/coloring/pictureFills';
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
@@ -24,6 +24,7 @@ import { Screen } from '@/ui/Screen';
 import { ToyButton } from '@/ui/ToyButton';
 import { colors, radius, roundedFont, size, tones } from '@/ui/tokens';
 
+import { StrokeStars } from './StrokeStars';
 import { TraceCanvas } from './TraceCanvas';
 import { inkColor, traceGeometry } from './TraceInk';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
@@ -59,6 +60,26 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
   const db = useSQLiteContext();
   const { tracks } = traceGeometry(item);
   const [state, setState] = useState(START);
+  // The latest state, ahead of the render: touches that queue up while the JS thread is busy are each measured from
+  // the one before (owner 2026-12-28, iPad log: after a 0.7 s freeze every queued touch was measured from the last
+  // render's state, only the first counted, and the ink was left behind the finger).
+  const latest = useRef(START);
+  // The screen redraws at most once a frame (touches come up to 120 times a second on an iPad, and each redraw of the
+  // ink is work for Skia); the tracing itself always uses the latest state.
+  const frame = useRef<number | null>(null);
+  const show = useCallback((next: TraceState) => {
+    latest.current = next;
+    frame.current ??= requestAnimationFrame(() => {
+      frame.current = null;
+      setState(latest.current);
+    });
+  }, []);
+  useEffect(
+    () => () => {
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+    },
+    [],
+  );
   // Touches wait for the restore, so it can never overwrite fresh tracing.
   const [ready, setReady] = useState(false);
   const done = isTraceDone(state, tracks);
@@ -67,13 +88,13 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
   useEffect(() => {
     let cancelled = false;
     loadTrace(db, item.id)
-      .then((saved) => !cancelled && saved && setState(restoreTrace(tracks, saved.state, saved.completed)))
+      .then((saved) => !cancelled && saved && show(restoreTrace(tracks, saved.state, saved.completed)))
       .catch((e: unknown) => console.warn('Could not restore tracing', e))
       .finally(() => !cancelled && setReady(true));
     return () => {
       cancelled = true;
     };
-  }, [db, item.id, tracks]);
+  }, [db, item.id, tracks, show]);
 
   const saver = useMemo(
     () =>
@@ -86,7 +107,7 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
   );
   // Saved on every change the child makes (not on restore, which only re-reads what is already saved).
   const update = (next: TraceState) => {
-    setState(next);
+    show(next);
     saver.schedule(next);
   };
   useEffect(() => {
@@ -140,12 +161,13 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
   };
 
   // Development builds only (simulator checks): `?demo=part` traces half the first stroke, `?demo=finish` plays the
-  // finish as if the last stroke had just closed.
+  // finish as if the last stroke had just closed, `?demo=stars` plays a slow stroke-finish burst.
   const { demo } = useLocalSearchParams<{ demo?: string }>();
   useEffect(() => {
     if (!__DEV__ || !ready || !demo) return;
     const t = setTimeout(() => {
       if (demo === 'part') update({ stroke: 0, progress: (tracks[0]?.length ?? 0) / 2 });
+      if (demo === 'stars') setPops((p) => [...p, { key: nextKey++, stars: popStars(400, 300, false, inkFill), duration: 4000 }]);
       if (demo === 'finish') {
         update({ stroke: tracks.length, progress: 0 });
         celebrateFinish();
@@ -158,10 +180,11 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
 
   const onMove = (from: Point | null, to: Point, at: Point) => {
     if (!ready) return;
-    const next = traceMove(tracks, state, from, to);
-    if (next === state) return;
+    const now = latest.current;
+    const next = traceMove(tracks, now, from, to);
+    if (next === now) return;
     update(next);
-    if (next.stroke === state.stroke) return;
+    if (next.stroke === now.stroke) return;
     // Each finished stroke pops stars where the finger is; the last one also gets the shower.
     setPops((p) => [...p, { key: nextKey++, stars: popStars(at.x, at.y, still, inkFill), duration: POP_MS }]);
     if (isTraceDone(next, tracks)) celebrateFinish();
@@ -241,7 +264,7 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
       )}
       <View style={[styles.card, compact && styles.cardCompact]}>
         <TraceCanvas item={item} page={page} tracks={tracks} state={state} onMove={onMove} done={done} fills={fills} />
-        <CelebrationLayer items={pops} onDone={donePop} />
+        <StrokeStars items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
             <IconButton

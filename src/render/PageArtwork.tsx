@@ -80,6 +80,24 @@ const RegionFill = memo(function RegionFill({ region, fill }: { region: SkiaPage
   );
 });
 
+/**
+ * Just one stroke, placed and clipped as PageArtwork places it, for a canvas of its own laid over the page's: the
+ * stroke under the finger, so each touch redraws only that stroke and not every finished one beneath it (owner
+ * 2026-12-28, iPad profile: Skia redrew every stroke on the CPU on every touch, so with more shapes the main thread fell
+ * behind, touches arrived in bursts and the shape jumped). Only for pages without an outline (Free Drawing's paper),
+ * where nothing must stay drawn above the stroke.
+ */
+export function LiveStrokeLayer({ page, skia, stroke, transform }: { page: ColoringPage; skia: SkiaPage; stroke: Stroke; transform: ViewTransform }) {
+  const [, , w, h] = page.viewBox;
+  return (
+    <Group transform={[{ translateX: transform.tx }, { translateY: transform.ty }, { scale: transform.scale }]}>
+      <Group clip={rect(0, 0, w, h)}>
+        <BrushStroke stroke={stroke} skia={skia} />
+      </Group>
+    </Group>
+  );
+}
+
 // Strokes are immutable, so a finished stroke never re-renders while a new one is drawn.
 const BrushStroke = memo(function BrushStroke({ stroke, skia }: { stroke: Stroke; skia: SkiaPage }) {
   const clip = skia.visibleArea(stroke.regionId);

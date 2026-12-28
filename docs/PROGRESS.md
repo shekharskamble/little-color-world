@@ -2394,7 +2394,7 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Report (owner, child on TestFlight/device):** a word is found and its picture colours, but sometimes the letters get no colour until the next touch.
 - **Likely cause (not reproduced on the simulator):** each painted letter drew its dot in its own small Skia canvas (up to 36 in a 6 × 6, plus the clue tiles); a found word mounts several at once, and a newly mounted canvas can stay blank until something redraws it.
 - **Fix:** the dots are plain round views now (`src/features/words/PaintDot.tsx`), in the grid and the clue tiles; the paints are solid colours, so they look the same.
-- **Verified:** typecheck, lint, tests; iPad simulator, a finished 6 × 6 shows every found letter's dot and the clue tiles.
+- **Verified:** typecheck, lint, tests. The simulator screenshot taken then turned out to be running the old bundle (the simulator app had lost Metro at 19:13 during the first Release archive), so it proved nothing; the owner confirmed the fix on TestFlight build 13.
 - **Next:** owner's child to try it on a device build.
 
 ## 2026-12-28: TestFlight 1.1.1 (12)
@@ -2414,3 +2414,30 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 
 ## 2026-12-28: TestFlight 1.1.1 (13)
 - **What:** main with the shape size and trace catch-up fixes, archived as 1.1.1 build 13 and uploaded as before.
+
+## 2026-12-28: Shapes and Trace still misbehave on the iPad (build 13), not yet explained
+- **Report (owner):** Word Search is fixed on build 13; Free Drawing shapes still jump in size and Trace still breaks.
+- **Checked and ruled out on the simulator:** the shape size under a real injected mouse drag (a small CGEvent tool posting to the Simulator window) grows smoothly, 40 → 249 in even steps, so `fingerToShape` is right. A model of a slow device (the screen re-rendering only every 1–10 touch samples) still finishes all 34 Trace pictures, so stale render state is not the cause.
+- **Gotcha:** after a Release `xcodebuild archive`, the simulator app can lose Metro; relaunch it (`simctl terminate` + `launch`) before trusting a simulator check. The Metro log file also stopped updating twice.
+- **Next:** see it on the owner's iPad Pro 11" (3rd gen, 120 Hz): connect it by cable and run a build that logs touches, or a screen recording from the owner.
+
+## 2026-12-28: Free Drawing and Trace smooth on the iPad (branch `fix/smooth-touch`)
+- **Report (owner, TestFlight build 13):** shapes still jumped while sized, and tracing still broke.
+- **Found on the owner's iPad** (a temporary touch-logging Release build, Developer Mode on, the iPad registered to the team; then Time Profiler and System Trace through xctrace): touches reached the app late and in bursts, up to 1.7 s, and the main thread spent about 90% of its time in Skia's CPU path renderer. Cause: the Home screen's Christmas snow (SeasonEffect) redrew a full-screen path every frame, even under another screen and with its clock stopped. On the simulator, the idle main thread went from about 2,400 samples in 6 s to 37 without it.
+- **Fixes:**
+  - SeasonEffect is mounted only while its screen is focused, and not at all with Reduce Motion (the still art stays).
+  - Free Drawing (pages without an outline): finished strokes in one canvas that redraws only when a stroke is added; the stroke under the finger in its own always-mounted canvas, which holds the finished stroke until the page has drawn it (no flicker on lift).
+  - Trace:
+    - the picture's fade is a view opacity;
+    - finished ink and upcoming beads are in a canvas that redraws only when a stroke completes, and the current stroke is in another;
+    - beads are circles;
+    - the screen redraws at most once a frame, while each touch is measured from the latest state (`latest` ref; touches queued during a stall had all been measured from the last render);
+    - the lead dot pulses only while it waits;
+    - the stroke-finish stars are views (`StrokeStars`).
+  - Trace engine: where another stretch of the stroke, at least 30 back along it, is about as near the finger (a stalk down and back up), the earlier is taken (`earlier: 10`). Before, on the firefly's tail light the ink jumped to the way back up and stuck. The first version also preferred the previous segment's end and pinned the ink to corners; the full-picture test (traces.test.ts) caught it, and only other stretches count now.
+- **Verified:**
+  - typecheck, lint, all tests; new test: a short stalk, which fails without the fix (96 instead of 30).
+  - On the owner's iPad, touch logs: build 1, 14 stalls in 8 traces; build 7, 4 stalls, all just after a stroke's stars; build 8, none in 5 traces (15 strokes, 2,731 touches). The owner: "shapes smooth now", "trace is smooth now".
+  - Build 8 had the first, broader version of the stalk rule; the final one only narrows it, checked by tests.
+- **Owner's iPad:** a development build is installed over the TestFlight app (reinstall from TestFlight); Developer Mode is on; the iPad is registered to the developer account.
+- **Next:** the Home snow, while showing, still costs the main thread (about half its time on the simulator); draw it cheaper later.
