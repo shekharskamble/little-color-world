@@ -1,7 +1,7 @@
 import type { SqlDatabase } from './sql';
 
 /** Small settings kept on the device, in the `preferences` table (key → text). */
-export type PreferenceKey = 'music' | 'sounds';
+export type PreferenceKey = 'music' | 'sounds' | 'myPages';
 
 export async function getPreference(db: SqlDatabase, key: PreferenceKey): Promise<string | null> {
   const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM preferences WHERE key = ?', key);
@@ -28,4 +28,16 @@ export async function loadSoundsOn(db: SqlDatabase): Promise<boolean> {
 
 export function saveSoundsOn(db: SqlDatabase, on: boolean): Promise<void> {
   return setPreference(db, 'sounds', on ? 'on' : 'off');
+}
+
+/**
+ * My Pages (docs/UX.md "My Pages") is off until a grown-up turns it on in Settings (owner 2026-12-28): a family that does
+ * not want photos turned into pages never sees the theme or a camera prompt.
+ */
+export async function loadMyPagesOn(db: SqlDatabase): Promise<boolean> {
+  return (await getPreference(db, 'myPages')) === 'on';
+}
+
+export function saveMyPagesOn(db: SqlDatabase, on: boolean): Promise<void> {
+  return setPreference(db, 'myPages', on ? 'on' : 'off');
 }

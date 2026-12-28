@@ -23,4 +23,14 @@ export const enGB: Strings = {
     closeColors: 'Close the colours',
   },
   settings: { ...en.settings, reviewTitle: 'Enjoying Little Color World?' },
+  myPages: {
+    ...en.myPages,
+    settingDetail: "Turn photos of your child's drawings into pages to colour. Off until you turn it on. Photos stay on this device.",
+    deleteAllBody: "Every page made from a photo, and your child's colouring of them, will be deleted. This can't be undone.",
+    intro: 'Take a photo of a drawing or a blank colouring sheet. It becomes a page your child can colour. The photo stays on this device.',
+    parts: (n: number) => (n === 1 ? '1 part to colour' : `${n} parts to colour`),
+    partsHint: 'Each colour is one part your child can paint.',
+    coloured: 'This sheet looks coloured in already. A blank sheet works best.',
+    deleteBody: "The page and your child's colouring of it will be deleted. This can't be undone.",
+  },
 };

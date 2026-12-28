@@ -2210,3 +2210,109 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 **What changed:** lifting the finger on the rainbow field picks the colour and closes the sheet (no ✓; VoiceOver double-taps the field). The board starts with the ten basic colours (red, orange, yellow, green, blue, purple, pink, brown, black, white), then each colour's shades; all 69 stay, so the listing's "69 colours" holds. The arrows have their own rows, always show and grey out when there is no more that way; the window between them is a whole number of balls tall and scrolls and snaps by whole balls, so no ball is cut off at rest. Arrow scrolls are always smooth (iOS animates scrolls under Reduce Motion too); the arrows are bolder.
 
 **How verified:** typecheck, lint, 1707 tests (new: basics first; whole-ball window and arrow steps). Simulator screenshots on iPad Pro 13" and iPhone 16 Pro Max: whole balls between the arrows, the up arrow greyed at the top. The lift-to-pick gesture is for the owner to try by touch.
+
+## 2026-12-28: Trial: a photo of a drawing → a colouring page (D18)
+
+**Why:** owner idea, after a user asked for a Print button: let parents add their own pages, such as a photo of their child's drawing or a colouring sheet.
+
+**What changed:**
+- **Converter:** a new pure-TS module, `src/engine/photoPage/`, not used by the app yet. It shrinks the photo to 1200 px and evens out the light by dividing by the paper's brightness. Lines are pixels that are dark and colourless, or very dark, so crayon colouring stays paper. Specks are dropped. Gaps up to about 1% of the long side are closed, so paint can't leak. Solid dark masses (black crayon, the table, a shadow) are hollowed to their outline. Lines are thickened to a minimum width.
+- **Output:** each enclosed area becomes a region, grown 1.5 px under the lines, with tiny areas merged into the lines. The lines become one locked "artwork" region on top, the same layout as converted clipart.
+- **Trial tool:** `tools/photo-pages/trial.ts` turns photos (HEIC, JPEG or PNG, through `sips`) into page JSON plus blank and debug previews. It never ships.
+
+**How verified:**
+- typecheck, lint, and the full suite (1712 before this entry's later tuning).
+- `convert.test.ts`: one region per enclosed box, a small gap closed while a wide opening stays open, a soft shadow evened out, ring and diagonal-touch tracing.
+- A synthetic photo with a shadow, a table edge, noise and a 10 px wall gap: 5 parts, with the gap closed.
+- The owner's 10 photos: each takes 0.2–0.4 s on the Mac, and every page passes `validatePage`.
+- **Good:** marker drawings with crayon in them (joker, toucan, sword) and a clear pencil drawing.
+- **Poor:**
+  - sheets already heavily coloured in, where crayon over thin printed lines lets the paint leak;
+  - shapes the child left open (pen dinosaur, legs open at the bottom);
+  - faint pencil on creased paper.
+
+**Next:** the owner decides whether to build it (ROADMAP D18). If yes:
+- an import screen behind the parental gate, using the iOS photo picker (no library permission);
+- a grown-up preview with "line strength" and "close gaps" sliders;
+- a "My Pages" theme in SQLite;
+- the converter tuned on the device and checked for speed there.
+
+## 2026-12-28: My Pages: a photo of a drawing becomes a page, and its pages print (D17, D18)
+
+**Why:** the owner decided to build it after the trial above, and to offer Print for these pages only. Owner choices: photos and camera, My Pages first in the Color catalog, Print for the blank page.
+
+**What changed:**
+- **New native modules:** `expo-image-picker` (camera and the iOS photo picker) and `expo-print` (AirPrint dialog), installed with `npx expo install`, then `pod install` with no prebuild. `npm run doctor` still reports the two warnings from before this change: the `expo-asset` peer of `expo-audio`, and 14 patch updates.
+- **Permissions:**
+  - `NSCameraUsageDescription` in all 8 languages (app.json plugin, `assets/locales`, and the iOS `InfoPlist.strings`).
+  - The Photos-add wording no longer says "never looks at your photos". It now says it sees a photo only when a grown-up picks one.
+  - No photo library permission: the picker returns just the chosen photo.
+- **Storage:** migration 5 adds the `own_page` table (`src/persistence/ownPageRepository.ts`). Deleting a page also deletes its artwork.
+- **Registry:** `MY_PAGES_THEME` is always first, even when empty. `setOwnPages`, `getPage` and `listPages` serve the pages, and `existingContent` marks their ids as taken.
+- **Photo decoding:** `src/features/my-pages/readPhoto.ts` decodes with Skia and shrinks to 1200 px. Skia applies EXIF orientation itself (checked with CanvasKit), and the picker's camera path already returns upright pixels, so there is no manual rotation. Skia can't decode HEIC, so the picker asks for JPEG (`Compatible` mode, quality 0.9).
+- **Screens:**
+  - The theme screen has a grown-ups gear and an empty state. Both open the parental gate and lead to `/my-pages`.
+  - `/my-pages` (`MyPagesScreen.tsx`) has Take a photo, Choose from Photos and the page list with Print and Delete (delete asks first).
+  - The preview tints every part, has the Line strength and Close gaps adjusters (`steps.ts`), and warns when the sheet is already coloured (over 12%) or no parts were found.
+- **Print:** `pageSvg.ts` builds the blank page as SVG; `printPage.ts` opens the dialog, landscape for wide pages.
+- **Look:** icons `print`, `trash` and `plus`. The catalog card shows the crayon until a page exists.
+- **Words:** all text in 8 languages plus the en-GB spellings (`S.myPages`, `themes['my-pages']`).
+- **Converter:** `stats.coloured`; sharp corners stay sharp; an `edgeAreas` option, off by default.
+- **Docs:** UX "My Pages", ARCHITECTURE §12 (permissions), PRODUCT item 10, ROADMAP D17 and D18 decided.
+
+**How verified:** typecheck, lint and the full suite: 1721 tests in 60 suites. New tests:
+- `ownPageRepository.test.ts`: newest first, delete removes the artwork too, a corrupt row is skipped.
+- `registry.test.ts`: first theme even when empty, own pages served and marked as taken.
+- `pageSvg.test.ts`: print SVG order, colours and orientation; step mapping; ids.
+- The migration test's table list now includes `own_page`.
+
+**Speed, for Hermes (no JIT):**
+- **Changes:**
+  - integer chamfer distances, compared without converting;
+  - written-out neighbour loops in the labelling;
+  - precomputed indices for the paper level;
+  - a direct path when the photo already has the working size;
+  - hollowing skipped when there is no mass, and done from one distance pass;
+  - thickening replaced by one pixel ring;
+  - per-part growth by one ring;
+  - per-step timings in `stats.timings`.
+- **Results:** the toucan in Node without the JIT went from 5.8 s to 2.1 s; in the iPad simulator's debug build, from 10.9 s to 3.8 s. Before and after look the same on four of the owner's photos.
+
+**On the simulator (iPad Pro 13", dev build, Christmas look):**
+- **Catalog:** My Pages is first, with the crayon card.
+- **Empty theme:** the line for the child, "Add a drawing", and the teal gear.
+- **Preview:** through the dev-only `?demo=<file uri>` link on `/my-pages`, the toucan photo read upright in about 0.1 s: Skia applied the EXIF orientation. It shows 31 parts, tinted, with the two adjusters and Save and Cancel.
+- **Saved pages:** with two pages put straight into `own_page`, they appear in the theme, on the catalog cover and in the grown-up list (Print and Delete), and a page opens in the colouring screen titled "My drawing".
+- **Database:** `user_version` is 5 on the device.
+
+**Not checked yet (owner):**
+- the parental gate tap-through;
+- Take a photo, and the camera prompt, on a real device (the simulator has no camera);
+- Choose from Photos;
+- Save, Print (the AirPrint dialog) and Delete by touch;
+- the speed in a release build on an iPad;
+- the iPhone layout.
+
+**Build note:** the first simulator builds failed because the prebuilt React Native core and Hermes were the Release copies. The fix is in docs/ARCHITECTURE.md §13. The iPhone 16 Pro Max simulator still has an older build without the two new modules and needs `npx expo run:ios` before use.
+
+**Next:** the owner tries My Pages on a device. It ships in the next build (1.1.2 or 1.2), with What's New text and a screenshot.
+
+## 2026-12-28: My Pages safeguards: off by default, Delete all, release checklist (branch `feature/my-pages`)
+
+**Why:** the owner had second thoughts: this is content families make, in a kids' app, so it needs every safeguard. The analysis: Apple's user-generated content rule (1.2) is about content others can see, and here nothing is shared, uploaded or kept apart from the line drawing, and only grown-ups add pages. The remaining risks were a parent's photo showing up for the child, App Review questions about the camera, privacy wording, and no quick way to remove everything. The owner chose to build the safeguards and keep the feature on its own branch, so main stays clean.
+
+**What changed:**
+- **The switch:** a Settings card "My Pages" with a switch, off by default (`preferences.myPages`; `loadMyPagesOn`/`saveMyPagesOn`; registry `setOwnPagesEnabled`, `ownPagesEnabled`, `ownPageCount`).
+- **While off:**
+  - `listThemes` leaves the theme out, and `listPages`/`getPage` return nothing for its pages;
+  - `/themes/my-pages` redirects to the catalog;
+  - `/my-pages` shows "My Pages is turned off…";
+  - nothing can ask for the camera.
+- **Delete all My Pages:** shown when pages exist; it asks first, then deletes the pages and their artwork (`deleteAllOwnPages`).
+- **Text:** in 8 languages plus the en-GB spellings.
+- **Docs:** UX, ARCHITECTURE §12 and ROADMAP D18; docs/ASO.md "My Pages release checklist" (App Review note, privacy policy and website FAQ wording, What's New, never in marketing); docs/MARKETING.md "Content rules".
+
+**How verified:** typecheck, lint and the full suite. New tests: off by default (no theme, pages or links, ids still taken), first theme once on, Delete all removes only My Pages artwork, the preference defaults to off.
+
+**Next (owner):** try it on a device: Settings switch, then the gate, a photo, Save, Print and Delete. Merge `feature/my-pages` into main only when it is ready to ship, and do the release checklist that same day.
+

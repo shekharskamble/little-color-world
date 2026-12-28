@@ -84,6 +84,16 @@ export const ICONS = {
     { d: 'M15 26.5 A9 9 0 1 0 33 26.5 A9 9 0 1 0 15 26.5 Z' },
     { d: 'M35 18.5 A2.2 2.2 0 1 0 39.4 18.5 A2.2 2.2 0 1 0 35 18.5 Z', fill: true },
   ],
+  /** Printer with a sheet coming out (My Pages). */
+  print: [
+    { d: 'M14 18 V6 H34 V18' },
+    { d: 'M10 34 H6 V18 H42 V34 H38' },
+    { d: 'M14 28 H34 V43 H14 Z' },
+    { d: 'M19 34 H29 M19 38.5 H26' },
+  ],
+  /** Bin with a lid (My Pages: delete). */
+  trash: [{ d: 'M7 12 H41' }, { d: 'M19 12 V7 H29 V12' }, { d: 'M11 12 L13.5 42 H34.5 L37 12' }, { d: 'M20 19 V35 M28 19 V35' }],
+  plus: [{ d: 'M24 9 V39 M9 24 H39' }],
   // Multi-colour sticker icons for the coloring tools: flat fills first, then the ink outline on top. 'accent' parts
   // show the paint the child has picked.
   /** Lavender pail tipping over, pouring a drop of the chosen colour. */

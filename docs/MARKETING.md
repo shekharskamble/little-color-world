@@ -172,6 +172,10 @@ Pitch (personalise the first line for each):
 Puzzle, Memory Pairs, Shadow Match, the theme library scroll, and the new colour picker and arrows once build 10 is
 live. Same style as `store/social/` (tools/store/story.py).
 
+## Content rules
+
+- **My Pages** (on branch `feature/my-pages`, off by default) never appears in any post, clip, carousel or screenshot: it shows a family's own drawings. Talk about it in words only, if at all, once it ships.
+
 ## Campaign links
 
 Apple counts product page views and downloads per `ct` value (App Store Connect › Analytics › Acquisition ›

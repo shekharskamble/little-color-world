@@ -1,3 +1,4 @@
 {
-  "NSPhotoLibraryAddUsageDescription": "아이가 큰 체크 표시를 누르면 Little Color World가 완성한 그림을 사진에 저장해요. 사진은 절대 보지 않아요."
+  "NSPhotoLibraryAddUsageDescription": "아이가 큰 체크 표시를 누르면 Little Color World가 완성한 그림을 사진에 저장해요. 어른이 색칠 페이지로 만들 사진을 고를 때만 그 사진을 봐요.",
+  "NSCameraUsageDescription": "어른이 아이의 그림을 찍어 색칠 페이지로 만들 수 있어요. 사진은 이 기기에만 저장돼요."
 }

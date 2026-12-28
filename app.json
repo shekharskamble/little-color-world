@@ -16,7 +16,16 @@
       "requireFullScreen": true,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleLocalizations": ["en",  "es",  "de",  "fr",  "pt-BR",  "ja",  "ko",  "zh-Hant"],
+        "CFBundleLocalizations": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "pt-BR",
+          "ja",
+          "ko",
+          "zh-Hant"
+        ],
         "UISupportedInterfaceOrientations": [
           "UIInterfaceOrientationLandscapeLeft",
           "UIInterfaceOrientationLandscapeRight"
@@ -49,7 +58,7 @@
         "expo-media-library",
         {
           "photosPermission": false,
-          "savePhotosPermission": "Little Color World saves your child's finished pictures to Photos when they tap the big tick. It never looks at your photos.",
+          "savePhotosPermission": "Little Color World saves your child's finished pictures to Photos when they tap the big tick. It only sees a photo when a grown-up picks one to turn into a page.",
           "isAccessMediaLocationEnabled": false
         }
       ],
@@ -60,6 +69,14 @@
           "recordAudioAndroid": false,
           "enableBackgroundPlayback": false,
           "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": false,
+          "cameraPermission": "A grown-up can take a photo of your child's drawing to color in. The photo stays on this device.",
+          "microphonePermission": false
         }
       ]
     ],

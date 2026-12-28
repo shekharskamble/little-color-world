@@ -140,7 +140,25 @@ Three games use the Color by Number pictures in their colours (`src/features/gam
 - **Memory Pairs** (`/pairs`). 8, 12 or 16 cards face down, aqua with a white star (round number buttons at the top choose, as in Picture Puzzle, owner 2026-12-05; 8 to start; changing deals again). The cards are laid out in whichever full grid makes them biggest (`memoryGrid` in `src/engine/games/games.ts`): 4×2 for 8, 6×2 for 12, 4×4 for 16 on an 11" iPad. Tap two: a matching pair stays face up with stars; a wrong pair stays up for about a second so both can be seen, then turns back. No moves are counted. All found: confetti and an arrow to play again. Nothing is saved.
 - **Picture Puzzle** (`/puzzle`, then a picture). Its own 24 pictures (content/puzzle.json, owner 2026-11-29: not Color by Number's), with a colour picked for every part. The picture cut into 4, 6 or 9 rectangular pieces (round buttons at the top choose, `src/ui/SizePicker.tsx`, shared with Shadow Match and Memory Pairs; changing starts again). The board shows a faint ghost of the picture with the cells marked; the pieces wait, jumbled, to its right. A piece dropped near its place (within 45% of a cell) snaps in with stars and stays; anywhere else it stays where it was put. All in place: confetti and a check back to the list. A finished picture is saved and gets a check in the list.
 
-## Parental gate
+## My Pages (owner 2026-12-28, ROADMAP D18)
+- **Off by default (owner 2026-12-28, safeguard):** grown-up Settings (behind the gate) has a **My Pages** card.
+  - **The switch:** "Turn photos of your child's drawings into pages to color. Off until you turn it on. Photos stay on this device."
+  - **While off:** the theme isn't in the catalog, its pages and links don't open (a stale link goes back to the catalog), and the camera is never asked for. Turning it off keeps the pages; turning it back on shows them again.
+  - **Delete all My Pages:** in the same card, shown only when pages exist. It asks first and also deletes the child's colouring of them.
+- **Where (once on):** the first theme in the Color catalog, "My Pages" (crayon card until a page exists, then the newest page as its cover). Its pages are coloured like any other. The theme screen has a teal gear in the top-right corner; while it is empty, it also shows "Ask a grown-up to turn your drawing into a page!" and an "Add a drawing" button. Both open the parental gate ("To add or print pages, please answer:").
+- **Grown-ups' screen** (`src/features/my-pages/MyPagesScreen.tsx`):
+  - **Adding:** a card with a short explanation, the tip "Works best with dark, closed lines. Go over pencil with a marker first.", and two buttons, **Take a photo** (camera, asked the first time) and **Choose from Photos** (iOS picker, no permission).
+  - **Your pages:** listed below, each with **Print** (iOS print dialog, the blank page) and **Delete**. Delete asks first and also removes the child's colouring of that page.
+- **Preview** after a photo (about a second on the device; "Making the page…"):
+  - **Left:** the page, with each part tinted a different soft colour, so a leak shows as one colour across a line.
+  - **Right:** "N parts to color" and two five-step adjusters, **Line strength** (fainter lines picked up) and **Close gaps** (lines that nearly meet joined).
+  - **Warnings:** "This sheet looks colored in already…" when over 12% of the photo is coloured; "No closed shapes found…" when nothing came out, and Save is then disabled.
+  - **Buttons:** **Save page** and **Cancel**.
+- **What works:** marker, pen and clear pencil drawings (crayon in them is fine), and blank colouring sheets.
+- **What doesn't:** sheets already heavily coloured, shapes left open, and faint pencil on creased paper (trial on the owner's photos, docs/PROGRESS.md 2026-12-28).
+- **Rules:** the photo never leaves the device and is not kept. Only grown-ups add, print or delete. Children see only the pages.
+
+
 - Shown before the Parents Area and any outbound link. **New Pictures is not gated** (decision D7).
 - **Settings** (owner 2026-12-05): the gear on Home opens the gate, then `/parents` (`src/features/settings/SettingsScreen.tsx`). Two cards of equal size on the meadow: **Sound** (Music and Button sounds switches) and **Enjoying Little Color World?** with a yellow "Write a review" button that opens the App Store's review page (`apps.apple.com/app/id<APP_STORE_ID>?action=write-review`, no extra dependency). The footer says "No ads, no tracking, nothing to buy" and the version. The menu music keeps playing in Settings, so turning it on is heard. `APP_STORE_ID` (`src/features/settings/storeLinks.ts`) is 6830079007 (owner 2026-12-05); the link works once the app is live.
 - **Look (owner 2026-12-05):** the Sunny Meadow style, not plain grey: a cream card with a sand lip, a purple lock badge, "Grown-ups only" in the rounded font, the sum with answer boxes on the left and a 3-column keypad of white toy keys on the right (landscape), a round ✕ to cancel. A wrong answer shakes the card (not with Reduce Motion), says "Not quite. Here is a new one." and asks a new sum.

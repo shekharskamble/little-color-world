@@ -1,10 +1,10 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useMemo, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import { themeTitle } from '@/i18n';
-import { themeCover } from '@/content/registry';
+import { MY_PAGES_THEME, themeCover } from '@/content/registry';
 import type { Theme } from '@/content/schema/page';
 import type { Artwork } from '@/engine/coloring/history';
 import { findInProgressColoring } from '@/persistence/artworkRepository';
@@ -55,7 +55,14 @@ function ThemeCard({ theme, isNew }: { theme: Theme; isNew: boolean }) {
       onPress={() => router.push({ pathname: '/themes/[themeId]', params: { themeId: theme.id } })}
       style={styles.card}
     >
-      {cover ? <PageThumbnail page={cover} fills={progress?.fills} strokes={progress?.strokes} fit="content" style={styles.thumb} /> : undefined}
+      {cover ? (
+        <PageThumbnail page={cover} fills={progress?.fills} strokes={progress?.strokes} fit="content" style={styles.thumb} />
+      ) : theme.id === MY_PAGES_THEME.id ? (
+        // My Pages before any page is made: its crayon, so the card is not blank.
+        <Text style={styles.glyph} accessible={false}>
+          {theme.emoji}
+        </Text>
+      ) : undefined}
     </CatalogCard>
   );
 }
@@ -63,4 +70,5 @@ function ThemeCard({ theme, isNew }: { theme: Theme; isNew: boolean }) {
 const styles = StyleSheet.create({
   card: { width: '100%', height: '100%' },
   thumb: { flex: 1, alignSelf: 'stretch' },
+  glyph: { fontSize: 88, textAlign: 'center' },
 });

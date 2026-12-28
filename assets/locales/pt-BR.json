@@ -1,3 +1,4 @@
 {
-  "NSPhotoLibraryAddUsageDescription": "O Little Color World salva os desenhos prontos da criança em Fotos quando ela toca no visto grande. O app nunca olha as suas fotos."
+  "NSPhotoLibraryAddUsageDescription": "O Little Color World salva os desenhos prontos da criança em Fotos quando ela toca no visto grande. O app só vê uma foto quando um adulto a escolhe para virar uma página de colorir.",
+  "NSCameraUsageDescription": "Um adulto pode tirar uma foto do desenho da criança para ela colorir. A foto fica neste aparelho."
 }

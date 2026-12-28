@@ -1,3 +1,4 @@
 {
-  "NSPhotoLibraryAddUsageDescription": "Little Color World enregistre les dessins terminés de votre enfant dans Photos quand il touche la grande coche. L’app ne regarde jamais vos photos."
+  "NSPhotoLibraryAddUsageDescription": "Little Color World enregistre les dessins terminés de votre enfant dans Photos quand il touche la grande coche. L’app ne voit une photo que si un adulte la choisit pour en faire un coloriage.",
+  "NSCameraUsageDescription": "Un adulte peut prendre en photo le dessin de votre enfant pour le colorier. La photo reste sur cet appareil."
 }

@@ -29,6 +29,7 @@ A calm, premium, offline-first coloring and creative activity app for children a
 7. **Magic Reveal** (built 2026-11-28, owner request): a blank colouring page; rubbing a finger over it paints the picture's colours in. Its own pictures, kept a surprise. No precision needed, so it suits the youngest (see docs/UX.md "Magic Reveal").
 8. **Dot to Dot** (built 2026-11-28, owner request): numbered dots round a picture's outline, joined in order by dragging or tapping; closing the shape shows the picture in colour, then it can be coloured (see docs/UX.md "Dot to Dot").
 9. **Shadow Match, Memory Pairs and Picture Puzzle** (built 2026-11-29, owner request): picture games with the Color by Number pictures: drag pictures onto their shadows, find matching card pairs, put a picture back together from 4–9 pieces (see docs/UX.md "Picture games").
+10. **My Pages** (built 2026-12-28, owner request, ROADMAP D18): a grown-up takes or picks a photo of the child's drawing or a blank colouring sheet, and the app turns it into a colourable page on the device. My Pages pages can be printed (blank); built-in pictures cannot (licences, ROADMAP D17). See docs/UX.md "My Pages".
 
 ## Non-goals (explicit)
 - Leaderboards, daily streaks, timers, forced progression, loot-box-style rewards.

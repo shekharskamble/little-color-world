@@ -1,3 +1,4 @@
 {
-  "NSPhotoLibraryAddUsageDescription": "お子さまが大きなチェックをタップすると、Little Color World は完成した絵を写真に保存します。写真を見ることはありません。"
+  "NSPhotoLibraryAddUsageDescription": "お子さまが大きなチェックをタップすると、Little Color World は完成した絵を写真に保存します。写真を見るのは、大人がぬりえにする写真を選んだときだけです。",
+  "NSCameraUsageDescription": "大人がお子さまの絵を撮影して、ぬりえにできます。写真はこのデバイスの中だけに保存されます。"
 }

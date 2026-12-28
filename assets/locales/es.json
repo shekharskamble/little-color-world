@@ -1,3 +1,4 @@
 {
-  "NSPhotoLibraryAddUsageDescription": "Little Color World guarda en Fotos los dibujos terminados de tu hijo cuando toca la palomita grande. Nunca mira tus fotos."
+  "NSPhotoLibraryAddUsageDescription": "Little Color World guarda en Fotos los dibujos terminados de tu hijo cuando toca la palomita grande. Solo ve una foto cuando un adulto la elige para convertirla en una página para colorear.",
+  "NSCameraUsageDescription": "Un adulto puede tomarle una foto al dibujo de tu hijo para colorearlo. La foto se queda en este dispositivo."
 }

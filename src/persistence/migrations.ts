@@ -74,6 +74,19 @@ export const MIGRATIONS: readonly Migration[] = [
         );
       `),
   },
+  {
+    // My Pages (docs/UX.md "My Pages"): colouring pages a grown-up made from a photo of a drawing, kept whole as page
+    // JSON. The photo itself is never stored.
+    version: 5,
+    up: (db) =>
+      db.execAsync(`
+        CREATE TABLE own_page (
+          page_id TEXT PRIMARY KEY NOT NULL,
+          page_json TEXT NOT NULL,
+          created_at INTEGER NOT NULL
+        );
+      `),
+  },
 ];
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1]!.version;

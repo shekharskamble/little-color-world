@@ -235,13 +235,22 @@ Navigation depth is at most 3 taps from Home to a canvas.
 ## 12. Security and privacy boundaries
 - The only network code lives in `src/features/content-updates`. It runs one check per launch, started from `src/app/_layout.tsx` once the database is ready (decision D7, revised 2026-11-13; docs/CONTENT_DELIVERY.md).
 - Host allowlist and HTTPS are enforced in code. There is no `NSAllowsArbitraryLoads`.
-- The one permission is **Photos add-only** (`NSPhotoLibraryAddUsageDescription`, `expo-media-library` plugin with `photosPermission: false`). It is used only when the child taps ✓ in the camera preview, which saves the picture (owner decision D10: no parent gate). The app cannot read the photo library. iOS shows the prompt only once; after a refusal the preview offers `Linking.openSettings()` (the app's own Settings page). There is no camera, microphone or location access: the "camera" button snapshots the child's own artwork.
+- **Photos add-only** (`NSPhotoLibraryAddUsageDescription`, `expo-media-library` plugin with `photosPermission: false`). It is used only when the child taps ✓ in the camera preview, which saves the picture (owner decision D10: no parent gate). iOS shows the prompt only once; after a refusal the preview offers `Linking.openSettings()` (the app's own Settings page). The colouring screen's "camera" button snapshots the child's own artwork; it is not the camera.
+- **My Pages (2026-12-28, docs/UX.md "My Pages")**, **off by default**: a grown-up turns it on in Settings (`preferences.myPages`, `setOwnPagesEnabled`). While it is off, the registry hides the theme and its pages and nothing asks for the camera. Everything below is behind the parental gate:
+  - **Camera** (`NSCameraUsageDescription`, `expo-image-picker` plugin with `photosPermission: false`, `microphonePermission: false`): asked the first time a grown-up taps "Take a photo".
+  - **Photo picker:** iOS's picker hands the app only the one photo the grown-up chooses. The app has no library permission and cannot browse Photos.
+  - **On the device only:** the photo is decoded with Skia (`src/features/my-pages/readPhoto.ts`), converted by `src/engine/photoPage`, and thrown away; only the page JSON is kept (`own_page` table). Nothing is uploaded, so the App Store label stays "Data Not Collected".
+  - **Print** (`expo-print`): opens iOS's print dialog for a My Pages page only. The built-in pictures' licences do not allow printing (ROADMAP D17).
+- There is no microphone or location access.
 - A release-build network audit (Proxyman/Charles plus `nettop`) is a Phase 7 gate.
 
 ## 13. Verified API notes (SDK 58, checked against installed types 2026-10-17)
 - **TypeScript 6.0** no longer auto-includes `@types/*`, so `tsconfig.json` lists `"types": ["jest", "node"]`.
 - **Gesture Handler 3.3:** hook API: `useTapGesture({ maxDistance, runOnJS: true, onActivate: (e) => e.x/e.y/e.numberOfPointers })` plus `<GestureDetector gesture={…}>`. Callbacks are worklets unless `runOnJS: true`.
 - **Skia 2.14:** `SkPath` is immutable (no `setFillType`, `moveTo` or `lineTo`); build paths with `Skia.PathBuilder.Make()` and finish with `.detach()`. Pass `fillType="evenOdd"` on `<Path>`. `Skia.Path.MakeFromSVGString` returns `null` on bad input.
+- **Prebuilt React Native core and Hermes (found 2026-12-28):** Debug and Release builds need the matching flavour. Each pod's build phase swaps it from `~/Library/Caches/ReactNative`, and skips when its marker file already names the wanted configuration. After a `pod install` the pods can hold the Release copy while the marker says Debug (`ios/Pods/React-Core-prebuilt/.last_build_configuration`), or there is no marker at all (`ios/Pods/hermes-engine/.last_build_configuration`; that script assumes a fresh install is Debug).
+  - **What it looks like:** a simulator build fails to link with `facebook::react::Sealable::Sealable()` missing, or the app aborts at launch with `CDPDebugAPI::addConsoleMessage` missing.
+  - **Fix:** write `Release` into the marker, then run the swap with `-c Debug -r <version> -p ios/Pods`: `node node_modules/react-native/scripts/replace-rncore-version.js` for the core, `node node_modules/react-native/sdks/hermes-engine/utils/replace_hermes_version.js` for Hermes.
 - **Reanimated 4.7 / Worklets 0.13:** use `sv.set()`/`sv.get()` (React Compiler lint), and `scheduleOnRN` from `react-native-worklets` to call JS from a worklet. `babel-preset-expo` configures the plugin automatically, so there is no babel.config.js.
 - **expo-sqlite 58:** `<SQLiteProvider onInit useSuspense>` + `useSQLiteContext()`. `onInit` must return `Promise<void>`.
 - **ESLint (eslint-config-expo 58)** includes React Compiler rules: no ref reads or writes during render.

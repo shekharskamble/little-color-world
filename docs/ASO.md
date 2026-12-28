@@ -405,3 +405,17 @@ Scripts are in `tools/store/`:
 5. `python3 tools/store/compose.py <raw dir> <out dir> [language]` adds the headlines and the iPad frame (English captions are in the script, the other languages' in `tools/store/listings.py`; Japanese, Korean and Chinese use the system's Hiragino and Apple SD Gothic fonts). Long headlines shrink to fit.
    **All of it in one go (2026-12-06):** `npx tsx tools/store/colorize.ts $WORK/seed tools/store/colors.json`, then `SIM_UDID=<device> DEV_URL=<dev-client link> PY=<python with Pillow> WORK=$WORK tools/store/shots.sh` backs up the simulator app's database, seeds it, launches the app in each language (`-AppleLanguages`), captures and composes all nine sets, and restores the database. About 25 minutes.
 6. The videos: see "App preview videos" above (tap points per part from `npx tsx tools/store/points.ts <pageId>`). No ffmpeg is needed; `preview make` still joins plain stretches of a take without captions.
+
+## My Pages release checklist (branch `feature/my-pages`, owner 2026-12-28)
+
+My Pages turns a parent's photo of a drawing into a page, on the device (docs/UX.md "My Pages"). It is content made by the family, so it ships only with these safeguards, all needed before merging to main:
+- **Off by default.** Built: a Settings switch behind the gate, and Delete all.
+- **Never in marketing.** No App Store screenshot, preview video, social clip or post shows My Pages or a family's drawing, so no family's content is ever shown. The screenshot script starts from a fresh install, where it is off.
+- **App Review note.** Add to App Review Information → Notes:
+  > My Pages (new, off by default): a grown-up can turn it on in Settings (behind the parental gate) and then take or choose a photo of their child's drawing, which the app turns into a coloring page on the device. The photo is processed on the device and is not kept or uploaded; there is no sharing, account, or network use, and nothing is collected. Only grown-ups (parental gate) can add, print or delete pages. The camera permission is requested only after a grown-up turns My Pages on and taps "Take a photo". Printing is offered for these pages only.
+- **Privacy policy and website, the same day it is live:**
+  - Website FAQ (tools/site/build.py, every language): replace "it can never see the photos already on your device" with "it only sees a photo a grown-up picks for My Pages, and that photo stays on the device".
+  - Privacy policy, add: "If a grown-up turns on My Pages, the app uses the camera or a photo they choose to make a coloring page on the device. The photo is not kept, uploaded or shared."
+  - The App Store privacy label stays "Data Not Collected": nothing leaves the device.
+- **What's New:** one line: "My Pages (for grown-ups, off by default): turn a photo of your child's drawing into a page to color, and print it."
+

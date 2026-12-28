@@ -43,10 +43,23 @@ export type InstalledPack = { id: string; version: number; theme?: Theme; pages:
 
 const NO_ITEMS: PackModes = { numbers: [], dots: [], reveal: [], puzzle: [], trace: [] };
 
+/**
+ * My Pages (docs/UX.md "My Pages"): pages a grown-up made on this device from a photo of a drawing. Always the first
+ * theme in the Color catalog, even while empty, so it can be found. Its pages live in the database
+ * (src/persistence/ownPageRepository.ts) and are handed in with setOwnPages.
+ */
+export const MY_PAGES_THEME: Theme = { id: 'my-pages', title: 'My Pages', color: '#FF6FA8', emoji: '🖍️', order: -1000, hidden: false };
+/** Page ids made on the device start with this. A pack page with a taken id is refused (existingContent). */
+export const OWN_PAGE_PREFIX = 'my-';
+
+let ownPages = new Map<string, ColoringPage>();
+/** Off until a grown-up turns My Pages on in Settings. While off, the theme and its pages are not shown or opened. */
+let ownPagesOn = false;
+
 let installed: readonly InstalledPack[] = [];
 let installedModeItems: PackModes = NO_ITEMS;
 let installedPages = new Map<string, ColoringPage>();
-let themes: Theme[] = sortThemes(bundledThemes);
+let themes: Theme[] = sortThemes([MY_PAGES_THEME, ...bundledThemes]);
 let revision = 0;
 const listeners = new Set<() => void>();
 const pageCache = new Map<string, ColoringPage | null>();
@@ -66,10 +79,34 @@ export function setInstalledPacks(packs: readonly InstalledPack[]): void {
     puzzle: packs.flatMap((p) => p.modes?.puzzle ?? []),
     trace: packs.flatMap((p) => p.modes?.trace ?? []),
   };
-  themes = sortThemes([...bundledThemes, ...packs.flatMap((p) => (p.theme ? [p.theme] : []))]);
+  themes = sortThemes([MY_PAGES_THEME, ...bundledThemes, ...packs.flatMap((p) => (p.theme ? [p.theme] : []))]);
   for (const id of [...pageCache.keys()]) if (!(id in BUNDLED_PAGES)) pageCache.delete(id);
   revision++;
   for (const l of listeners) l();
+}
+
+/** Replaces My Pages (at launch, and after a page is added or deleted), newest first, and tells subscribed screens. */
+export function setOwnPages(pages: readonly ColoringPage[]): void {
+  ownPages = new Map(pages.map((p) => [p.id, p] as const));
+  revision++;
+  for (const l of listeners) l();
+}
+
+/** Turns My Pages on or off (Settings), and tells subscribed screens. Its pages are kept either way. */
+export function setOwnPagesEnabled(on: boolean): void {
+  if (on === ownPagesOn) return;
+  ownPagesOn = on;
+  revision++;
+  for (const l of listeners) l();
+}
+
+export function ownPagesEnabled(): boolean {
+  return ownPagesOn;
+}
+
+/** How many My Pages pages exist, on or off (Settings shows "Delete all" only when there are some). */
+export function ownPageCount(): number {
+  return ownPages.size;
 }
 
 export function installedPacks(): readonly InstalledPack[] {
@@ -115,15 +152,15 @@ export function existingContent(exceptPack?: string): {
     PACK_MODES.map((m) => [m, new Set([...bundledItemIds[m], ...others.flatMap((p) => (p.modes?.[m] ?? []).map((i) => i.id))])]),
   ) as Record<PackMode, Set<string>>;
   return {
-    themeIds: new Set([...bundledThemes.map((t) => t.id), ...others.flatMap((p) => (p.theme ? [p.theme.id] : []))]),
-    pageIds: new Set([...Object.keys(BUNDLED_PAGES), ...others.flatMap((p) => p.pages.map((page) => page.id))]),
+    themeIds: new Set([MY_PAGES_THEME.id, ...bundledThemes.map((t) => t.id), ...others.flatMap((p) => (p.theme ? [p.theme.id] : []))]),
+    pageIds: new Set([...Object.keys(BUNDLED_PAGES), ...ownPages.keys(), ...others.flatMap((p) => p.pages.map((page) => page.id))]),
     items,
   };
 }
 
 /** Themes shown in the catalog; hidden ones are left out. */
 export function listThemes(): Theme[] {
-  return themes.filter((t) => !t.hidden);
+  return themes.filter((t) => !t.hidden && (ownPagesOn || t.id !== MY_PAGES_THEME.id));
 }
 
 /** The page shown on a theme's catalog card: its `cover`, else its first page. */
@@ -136,6 +173,8 @@ export function getTheme(id: string): Theme | undefined {
 }
 
 export function getPage(id: string): ColoringPage | null {
+  const own = ownPages.get(id);
+  if (own) return ownPagesOn ? own : null;
   const downloaded = installedPages.get(id);
   if (downloaded) return downloaded;
   if (pageCache.has(id)) return pageCache.get(id) ?? null;
@@ -150,8 +189,9 @@ export function getPage(id: string): ColoringPage | null {
   return page;
 }
 
-/** A theme's pages: bundled first, then downloaded ones in pack order. */
+/** A theme's pages: bundled first, then downloaded ones in pack order. My Pages: newest first. */
 export function listPages(themeId: string): ColoringPage[] {
+  if (themeId === MY_PAGES_THEME.id) return ownPagesOn ? [...ownPages.values()] : [];
   return [...Object.keys(BUNDLED_PAGES), ...installedPages.keys()]
     .map(getPage)
     .filter((p): p is ColoringPage => p !== null && p.themeId === themeId);

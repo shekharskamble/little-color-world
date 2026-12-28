@@ -1,3 +1,4 @@
 {
-  "NSPhotoLibraryAddUsageDescription": "Little Color World sichert die fertigen Bilder deines Kindes in Fotos, wenn es auf den großen Haken tippt. Die App sieht sich deine Fotos nie an."
+  "NSPhotoLibraryAddUsageDescription": "Little Color World sichert die fertigen Bilder deines Kindes in Fotos, wenn es auf den großen Haken tippt. Die App sieht ein Foto nur, wenn ein Erwachsener es auswählt, um daraus eine Malvorlage zu machen.",
+  "NSCameraUsageDescription": "Ein Erwachsener kann die Zeichnung deines Kindes fotografieren, damit es sie ausmalen kann. Das Foto bleibt auf diesem Gerät."
 }

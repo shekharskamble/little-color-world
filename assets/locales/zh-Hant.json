@@ -1,3 +1,4 @@
 {
-  "NSPhotoLibraryAddUsageDescription": "孩子點一下大勾勾時，Little Color World 會把完成的畫儲存到照片。App 不會查看你的照片。"
+  "NSPhotoLibraryAddUsageDescription": "孩子點一下大勾勾時，Little Color World 會把完成的畫儲存到照片。只有大人選擇照片來製作著色頁時，App 才會看到那張照片。",
+  "NSCameraUsageDescription": "大人可以拍下孩子的畫，讓孩子來著色。照片只會留在這部裝置上。"
 }

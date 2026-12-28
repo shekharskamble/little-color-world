@@ -2,9 +2,11 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
-import { Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { S } from '@/i18n';
+import { contentRevision, ownPageCount, ownPagesEnabled, subscribeContent } from '@/content/registry';
+import { removeAllOwnPages, setMyPagesOn } from '@/features/my-pages/ownPages';
 import { useMenuMusic } from '@/features/music/useMenuMusic';
 import { saveMusicOn, saveSoundsOn } from '@/persistence/preferencesRepository';
 import { areSoundsOn, setSoundsOn, tapFeedback } from '@/ui/feedback';
@@ -32,6 +34,23 @@ export function SettingsScreen() {
   const db = useSQLiteContext();
   const music = useSyncExternalStore(subscribeMusic, isMusicOn) ?? true;
   const [sounds, setSounds] = useState(areSoundsOn);
+  // My Pages: off until turned on here (owner 2026-12-28). Re-read when the registry changes.
+  useSyncExternalStore(subscribeContent, contentRevision);
+  const myPages = ownPagesEnabled();
+  const myPageCount = ownPageCount();
+  const toggleMyPages = (on: boolean) => {
+    setMyPagesOn(db, on).catch((e: unknown) => console.warn('Could not save the My Pages setting', e));
+  };
+  const deleteAllMyPages = () => {
+    Alert.alert(S.myPages.deleteAllTitle, S.myPages.deleteAllBody, [
+      { text: S.myPages.cancel, style: 'cancel' },
+      {
+        text: S.myPages.delete,
+        style: 'destructive',
+        onPress: () => removeAllOwnPages(db).catch((e: unknown) => console.warn('Could not delete My Pages', e)),
+      },
+    ]);
+  };
 
   const toggleMusic = (on: boolean) => {
     setMusicOn(on);
@@ -89,6 +108,29 @@ export function SettingsScreen() {
             <Text style={[styles.note, compact && styles.noteCompact]}>{S.settings.silent}</Text>
           </Card>
 
+          <Card title={S.myPages.settingTitle}>
+            <SwitchRow
+              icon="camera"
+              tone="pink"
+              title={S.myPages.settingTitle}
+              detail={S.myPages.settingDetail}
+              value={myPages}
+              onChange={toggleMyPages}
+            />
+            {myPageCount > 0 && (
+              <ToyButton
+                accessibilityLabel={S.myPages.deleteAll}
+                onPress={deleteAllMyPages}
+                tone="white"
+                style={compact ? styles.reviewButtonCompact : styles.reviewButton}
+                contentStyle={compact ? styles.reviewFaceCompact : styles.reviewFace}
+              >
+                <Icon name="trash" size={compact ? 22 : 28} color={tones.white.icon} strokeWidth={4.5} />
+                <Text style={[styles.deleteText, compact && styles.reviewTextCompact]}>{S.myPages.deleteAll}</Text>
+              </ToyButton>
+            )}
+          </Card>
+
           {(APP_STORE_ID || __DEV__) && (
             <Card title={S.settings.reviewTitle}>
               <Text style={[styles.detail, compact && styles.detailCompact]}>{S.settings.reviewBody}</Text>
@@ -142,7 +184,7 @@ function SwitchRow({
   onChange,
 }: {
   icon: IconName;
-  tone: 'purple' | 'orange';
+  tone: 'purple' | 'orange' | 'pink';
   title: string;
   detail: string;
   value: boolean;
@@ -194,6 +236,7 @@ const styles = StyleSheet.create({
   note: { fontSize: 14, color: colors.inkSoft, marginTop: 4 },
   reviewButton: { height: 72, alignSelf: 'flex-start', marginTop: 4 },
   reviewFace: { flexDirection: 'row', gap: 10, paddingHorizontal: 28 },
+  deleteText: { fontFamily: roundedFont, fontSize: 20, fontWeight: '800', color: tones.white.icon },
   reviewText: { fontFamily: roundedFont, fontSize: 22, fontWeight: '800', color: tones.yellow.icon },
   devNote: { fontSize: 13, color: '#C4572E' },
   footer: { textAlign: 'center', fontSize: 15, color: colors.inkSoft },
