@@ -2292,3 +2292,16 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Shape size follows the finger:** dragging back now shrinks a shape. The size follows the finger's current distance, not the farthest it went; this is tested.
 - **The rail is one column of equal buttons:** free form (the `draw` wave icon), the five shapes, a divider, the three widths (always shown), a divider, then the eraser. The widths apply to pen lines, shape outlines and the eraser (`ERASER_WIDTH` 32, 64 and 100). The rail scales to the panel (`PANEL_NEED`); it was checked on the 13" iPad simulator.
 
+## 2026-12-28: Free Drawing merged to main
+
+**What:** `feature/free-drawing` was merged into main (merge commit, owner: "pretty confident on this feature"). Main now has the Draw tile (Home in three rows of three), `/draw` and `/draw/new`, shapes, the `drawing` table (migration 5), and `src/engine/photoPage` (pure TS, shared with My Pages).
+
+**Still on its own branch:** `feature/my-pages`. Before it merges: renumber its `own_page` migration from 5 to 6 (and the table list in the migration test), and merge `src/engine/photoPage` with main's version, which now has `linesToPage`.
+
+**Verified:** typecheck, lint and the full suite on main after the merge.
+
+**Next:**
+- Ships in the next build (What's New: drawing and shapes).
+- Check on a phone and the iPad mini by touch.
+- Watch the speed of the ✓ in a release build on an iPad.
+
