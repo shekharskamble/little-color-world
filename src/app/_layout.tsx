@@ -7,6 +7,7 @@ import { LogBox, Platform, Settings, useWindowDimensions, View } from 'react-nat
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { loadInstalledContent, startContentUpdateCheck } from '@/features/content-updates/contentUpdates';
+import { loadDrawings } from '@/features/drawing/drawings';
 import { loadSettings } from '@/features/settings/loadSettings';
 import { migrate } from '@/persistence/migrations';
 import { preloadPageList, preloadPages } from '@/render/preloadPages';
@@ -39,6 +40,8 @@ export default function RootLayout() {
           databaseName="little-color-world.db"
           onInit={async (db) => {
             await migrate(db);
+            // The child's finished drawings (Free Drawing, docs/UX.md).
+            await loadDrawings(db).catch((e: unknown) => console.warn('Could not load drawings', e));
             // Pictures downloaded on earlier launches. A failure here must not stop the app: bundled content still shows.
             await loadInstalledContent(db).catch((e: unknown) => console.warn('Could not load downloaded pictures', e));
           }}

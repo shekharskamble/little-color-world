@@ -7,6 +7,7 @@
  */
 export const en = {
   home: {
+    draw: 'Draw',
     color: 'Color',
     trace: 'Trace',
     numbers: 'Color by Number',
@@ -21,6 +22,7 @@ export const en = {
   },
   /** The heading on each picture picker. */
   pick: {
+    draw: 'Draw something, then color it',
     color: 'Pick something fun to color',
     trace: 'Pick a picture to trace',
     numbers: 'Pick a picture to color by number',
@@ -119,8 +121,18 @@ export const en = {
     promise: 'No ads, no tracking, nothing to buy.',
     version: (v: string) => `Version ${v}`,
   },
+  /** Free Drawing (docs/UX.md "Free Drawing"): the child draws, taps the tick, then colours their drawing. */
+  draw: {
+    newDrawing: 'New drawing',
+    thin: 'Thin pen',
+    medium: 'Medium pen',
+    thick: 'Thick pen',
+    working: 'Getting your picture ready…',
+    drawingSay: (n: number) => `My drawing ${n}`,
+  },
   /** Theme names by theme id. A theme missing here (a new download) shows its English name. */
   themes: {
+    drawings: 'My Drawings',
     halloween: 'Halloween',
     animals: 'Animals',
     dinosaurs: 'Dinosaurs',

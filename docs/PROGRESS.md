@@ -2210,3 +2210,45 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 **What changed:** lifting the finger on the rainbow field picks the colour and closes the sheet (no ✓; VoiceOver double-taps the field). The board starts with the ten basic colours (red, orange, yellow, green, blue, purple, pink, brown, black, white), then each colour's shades; all 69 stay, so the listing's "69 colours" holds. The arrows have their own rows, always show and grey out when there is no more that way; the window between them is a whole number of balls tall and scrolls and snaps by whole balls, so no ball is cut off at rest. Arrow scrolls are always smooth (iOS animates scrolls under Reduce Motion too); the arrows are bolder.
 
 **How verified:** typecheck, lint, 1707 tests (new: basics first; whole-ball window and arrow steps). Simulator screenshots on iPad Pro 13" and iPhone 16 Pro Max: whole balls between the arrows, the up arrow greyed at the top. The lift-to-pick gesture is for the owner to try by touch.
+
+## 2026-12-28: Free Drawing: draw, tap ✓, then colour it (branch `feature/free-drawing`)
+
+**Why:** the owner's child asked for "free drawing and then color". Owner choices: draw, tick, then fill; Home in three rows of three; autosave and Photos.
+
+**What changed:**
+- **Engine:**
+  - `src/engine/photoPage` is copied from `feature/my-pages`: plain code, no native modules. Its converter is split into `photoToPage` and `linesToPage`, which takes a clean line mask. `linesToPage` has `gap`, `edgeAreas` and `hollow` options.
+  - `src/engine/drawing/rasterize.ts` turns strokes into a mask: round pen tips stamped row by row, and eraser strokes clear.
+  - `drawingPage.ts` has the canvas (`DRAW_CANVAS`, one paper part), pen widths, `DRAFT_ID`, `hasInk`, and `drawingToPage` (gaps up to 0.025, so about 25 units; the paper is a part; no hollowing, so solid scribbles stay solid and pen overlaps at corners don't turn into blobs).
+- **Storage:** migration 5 adds the `drawing` table (`drawingRepository.ts`: page JSON plus the strokes, and `clearDraft`). The drawing in progress autosaves as artwork `draw:draft`.
+- **Registry:** the `DRAWINGS_THEME` is hidden from the catalog; `setDrawings`, `getPage` and `listPages('drawings')` serve the drawings, and their ids are taken.
+- **Screens:**
+  - `/draw` (`DrawingsScreen`): New drawing, then the drawings with their progress.
+  - `/draw/new` (`DrawScreen`): the colouring canvas on the blank page; pens 12/22/36 units; eraser 64; undo, redo and start over; the green ✓ opens `/color/<id>`.
+  - The colouring screen's back button goes to `/draw` for drawings.
+- **Home:** `HomeTiles` lays out a tile list three per row: Color, Draw, Color by Number / Magic Reveal, Dot to Dot, Trace / Shadow Match, Puzzle, Memory Pairs. There's a new `sand` pastel and `DrawPeek`; `compactTileWidth` fits three rows.
+- **Small additions:** the `plus` icon; strings in 8 languages plus en-GB (`home.draw`, `pick.draw`, `S.draw`, `themes.drawings`); a dev-only `?demo=1` / `?demo=finish` on `/draw/new` draws a house and sun.
+- **Docs:** UX "Free Drawing" and Home, PRODUCT item 3, ROADMAP D19.
+
+**How verified:**
+- **Checks:** typecheck, lint and the full suite. New tests:
+  - `rasterize.test.ts`: pen width, eraser, dot, square to 2 parts, a toddler's gap closed, a circle to a valid page, a 20-unit gap closed, `hasInk`;
+  - `drawingRepository.test.ts`: newest first, strokes kept, only the draft cleared;
+  - registry: drawings served but kept out of the catalog;
+  - the migration table list.
+- **iPad Pro 13" simulator (dev build, no native change, so no rebuild needed):**
+  - **Home:** the 3×3 grid fits.
+  - **Draw screen:** the demo drawing, pens, eraser and ✓.
+  - **After the ✓:** 5 parts (roof, wall, door, sun, sky) in 1.7 s on the debug build, opening in the colouring screen.
+  - **/draw:** lists the drawings.
+  - **Real touch:** the owner drew a shape by hand on the simulator, tapped ✓ and filled it blue. The database shows 2 real strokes and the saved fill.
+
+**Not checked yet:**
+- the iPhone layout (three rows of tiles on a phone, the Draw screen's compact rails);
+- speed in a release build on an iPad;
+- Save to Photos from a drawing.
+
+**Note:** the iPad simulator's database is now at version 5 (`drawing`), so main's build stops on it until the app is reinstalled there.
+
+**Next:** the owner and child try it. Merge `feature/free-drawing` into main when it's ready to ship.
+

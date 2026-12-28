@@ -43,10 +43,20 @@ export type InstalledPack = { id: string; version: number; theme?: Theme; pages:
 
 const NO_ITEMS: PackModes = { numbers: [], dots: [], reveal: [], puzzle: [], trace: [] };
 
+/**
+ * Free Drawing (docs/UX.md "Free Drawing"): the child's finished drawings, each a page to colour. Their theme is hidden
+ * from the Color catalog (they are reached from the Draw tile) but gives them a title and a way back.
+ */
+export const DRAWINGS_THEME: Theme = { id: 'drawings', title: 'My Drawings', color: '#E0A04A', emoji: '✏️', order: -999, hidden: true };
+/** Drawing page ids start with this. */
+export const DRAWING_PREFIX = 'drawing-';
+
+let drawings = new Map<string, ColoringPage>();
+
 let installed: readonly InstalledPack[] = [];
 let installedModeItems: PackModes = NO_ITEMS;
 let installedPages = new Map<string, ColoringPage>();
-let themes: Theme[] = sortThemes(bundledThemes);
+let themes: Theme[] = sortThemes([DRAWINGS_THEME, ...bundledThemes]);
 let revision = 0;
 const listeners = new Set<() => void>();
 const pageCache = new Map<string, ColoringPage | null>();
@@ -66,8 +76,15 @@ export function setInstalledPacks(packs: readonly InstalledPack[]): void {
     puzzle: packs.flatMap((p) => p.modes?.puzzle ?? []),
     trace: packs.flatMap((p) => p.modes?.trace ?? []),
   };
-  themes = sortThemes([...bundledThemes, ...packs.flatMap((p) => (p.theme ? [p.theme] : []))]);
+  themes = sortThemes([DRAWINGS_THEME, ...bundledThemes, ...packs.flatMap((p) => (p.theme ? [p.theme] : []))]);
   for (const id of [...pageCache.keys()]) if (!(id in BUNDLED_PAGES)) pageCache.delete(id);
+  revision++;
+  for (const l of listeners) l();
+}
+
+/** Replaces the finished drawings (at launch, and after each new one), newest first, and tells subscribed screens. */
+export function setDrawings(pages: readonly ColoringPage[]): void {
+  drawings = new Map(pages.map((p) => [p.id, p] as const));
   revision++;
   for (const l of listeners) l();
 }
@@ -115,8 +132,8 @@ export function existingContent(exceptPack?: string): {
     PACK_MODES.map((m) => [m, new Set([...bundledItemIds[m], ...others.flatMap((p) => (p.modes?.[m] ?? []).map((i) => i.id))])]),
   ) as Record<PackMode, Set<string>>;
   return {
-    themeIds: new Set([...bundledThemes.map((t) => t.id), ...others.flatMap((p) => (p.theme ? [p.theme.id] : []))]),
-    pageIds: new Set([...Object.keys(BUNDLED_PAGES), ...others.flatMap((p) => p.pages.map((page) => page.id))]),
+    themeIds: new Set([DRAWINGS_THEME.id, ...bundledThemes.map((t) => t.id), ...others.flatMap((p) => (p.theme ? [p.theme.id] : []))]),
+    pageIds: new Set([...Object.keys(BUNDLED_PAGES), ...drawings.keys(), ...others.flatMap((p) => p.pages.map((page) => page.id))]),
     items,
   };
 }
@@ -136,6 +153,8 @@ export function getTheme(id: string): Theme | undefined {
 }
 
 export function getPage(id: string): ColoringPage | null {
+  const drawn = drawings.get(id);
+  if (drawn) return drawn;
   const downloaded = installedPages.get(id);
   if (downloaded) return downloaded;
   if (pageCache.has(id)) return pageCache.get(id) ?? null;
@@ -150,8 +169,9 @@ export function getPage(id: string): ColoringPage | null {
   return page;
 }
 
-/** A theme's pages: bundled first, then downloaded ones in pack order. */
+/** A theme's pages: bundled first, then downloaded ones in pack order. Drawings: newest first. */
 export function listPages(themeId: string): ColoringPage[] {
+  if (themeId === DRAWINGS_THEME.id) return [...drawings.values()];
   return [...Object.keys(BUNDLED_PAGES), ...installedPages.keys()]
     .map(getPage)
     .filter((p): p is ColoringPage => p !== null && p.themeId === themeId);

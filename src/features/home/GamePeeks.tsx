@@ -1,5 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 
+import type { ColoringPage } from '@/content/schema/page';
+import type { FillMap, Stroke } from '@/engine/coloring/history';
+import { PageThumbnail } from '@/render/PageThumbnail';
+
 import { colouredPicture, puzzlePicture } from '@/features/games/pictures';
 import { PictureView, ShadowView } from '@/features/games/PictureViews';
 import { Icon } from '@/ui/Icon';
@@ -74,6 +78,52 @@ export function PairsPeek() {
       ))}
     </View>
   );
+}
+
+/**
+ * Free Drawing's peek: a child's wobbly house and sun, the roof and sun coloured in and the wall being scribbled pink,
+ * so the tile says "draw it, then colour it". Drawn here as a tiny page (no artwork file).
+ */
+const DRAW_PEEK: ColoringPage = {
+  schemaVersion: 1,
+  id: 'draw-peek',
+  version: 1,
+  themeId: 'drawings',
+  title: 'Draw',
+  ageBand: 'all',
+  viewBox: [0, 0, 400, 300],
+  background: '#FFFFFF',
+  outlineColor: '#1E1B2E',
+  regions: [
+    { id: 'roof', d: 'M88 152 Q128 112 170 80 Q212 114 252 150 Q170 154 88 152 Z', fillRule: 'nonzero', locked: false },
+    { id: 'wall', d: 'M106 150 Q104 200 107 250 Q170 253 234 249 Q236 200 233 151 Z', fillRule: 'nonzero', locked: false },
+    { id: 'door', d: 'M150 250 Q149 220 151 192 Q170 189 189 193 Q191 220 190 250 Z', fillRule: 'nonzero', locked: false },
+    { id: 'sun', d: 'M300 40 Q342 41 340 82 Q338 121 300 120 Q259 119 261 80 Q262 40 300 40 Z', fillRule: 'nonzero', locked: false },
+  ],
+  outline: [
+    { d: 'M88 152 Q128 112 170 80 Q212 114 252 150 Q170 154 88 152 Z', strokeWidth: 9, lineCap: 'round', lineJoin: 'round' },
+    { d: 'M106 150 Q104 200 107 250 Q170 253 234 249 Q236 200 233 151', strokeWidth: 9, lineCap: 'round', lineJoin: 'round' },
+    { d: 'M150 250 Q149 220 151 192 Q170 189 189 193 Q191 220 190 250', strokeWidth: 9, lineCap: 'round', lineJoin: 'round' },
+    { d: 'M300 40 Q342 41 340 82 Q338 121 300 120 Q259 119 261 80 Q262 40 300 40 Z', strokeWidth: 9, lineCap: 'round', lineJoin: 'round' },
+    {
+      d: 'M300 14 V28 M300 132 V146 M234 80 H248 M352 80 H366 M254 34 L264 44 M336 116 L346 126 M346 34 L336 44 M254 126 L264 116',
+      strokeWidth: 9,
+      lineCap: 'round',
+      lineJoin: 'round',
+    },
+  ],
+};
+const DRAW_PEEK_FILLS: FillMap = {
+  roof: { type: 'solid', color: '#E8453C' },
+  sun: { type: 'solid', color: '#FFC93C' },
+  door: { type: 'solid', color: '#3A7BEB' },
+};
+const DRAW_PEEK_STROKES: readonly Stroke[] = [
+  { regionId: 'wall', color: '#FF6FB1', width: 16, pen: 'crayon', points: [112, 165, 145, 160, 116, 185, 146, 180, 114, 205, 145, 200, 118, 228, 146, 224] },
+];
+
+export function DrawPeek() {
+  return <PageThumbnail page={DRAW_PEEK} fills={DRAW_PEEK_FILLS} strokes={DRAW_PEEK_STROKES} fit="content" style={styles.fill} />;
 }
 
 const styles = StyleSheet.create({

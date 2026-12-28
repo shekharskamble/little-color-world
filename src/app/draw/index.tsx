@@ -1,5 +1,6 @@
-import { ComingSoon } from '@/ui/ComingSoon';
+import { DrawingsScreen } from '@/features/drawing/DrawingsScreen';
 
+/** Free Drawing: a new drawing, or one of the child's earlier drawings to colour (docs/UX.md "Free Drawing"). */
 export default function FreeDrawing() {
-  return <ComingSoon glyph="🖍️" title="Free Drawing" phase={4} />;
+  return <DrawingsScreen />;
 }

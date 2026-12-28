@@ -74,6 +74,21 @@ export const MIGRATIONS: readonly Migration[] = [
         );
       `),
   },
+  {
+    // Free Drawing (docs/UX.md "Free Drawing"): each finished drawing, kept as the page it became plus the strokes it was
+    // drawn with. The child's colouring of it is ordinary artwork. (Branch feature/my-pages also used version 5 for its
+    // own_page table: whichever ships second renumbers.)
+    version: 5,
+    up: (db) =>
+      db.execAsync(`
+        CREATE TABLE drawing (
+          page_id TEXT PRIMARY KEY NOT NULL,
+          page_json TEXT NOT NULL,
+          strokes_json TEXT NOT NULL,
+          created_at INTEGER NOT NULL
+        );
+      `),
+  },
 ];
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1]!.version;

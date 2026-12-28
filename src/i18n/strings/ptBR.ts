@@ -3,6 +3,7 @@ import type { Strings } from './en';
 /** Brazilian Portuguese ("você"); also used in Portugal. Draft by Claude 2026-12-06: needs a native speaker's check. */
 export const ptBR: Strings = {
   home: {
+    draw: 'Desenhar',
     color: 'Colorir',
     trace: 'Cobrir o traço',
     numbers: 'Colorir por números',
@@ -16,6 +17,7 @@ export const ptBR: Strings = {
     musicOn: 'Ligar a música',
   },
   pick: {
+    draw: 'Desenhe algo e depois pinte',
     color: 'Escolha um desenho para colorir',
     trace: 'Escolha um desenho para cobrir',
     numbers: 'Escolha um desenho para colorir por números',
@@ -111,7 +113,16 @@ export const ptBR: Strings = {
     promise: 'Sem anúncios, sem rastreamento, nada para comprar.',
     version: (v: string) => `Versão ${v}`,
   },
+  draw: {
+    newDrawing: 'Novo desenho',
+    thin: 'Caneta fina',
+    medium: 'Caneta média',
+    thick: 'Caneta grossa',
+    working: 'Preparando seu desenho…',
+    drawingSay: (n: number) => `Meu desenho ${n}`,
+  },
   themes: {
+    drawings: 'Meus desenhos',
     halloween: 'Halloween',
     animals: 'Animais',
     dinosaurs: 'Dinossauros',

@@ -6,6 +6,7 @@ import type { Strings } from './en';
  */
 export const zhHant: Strings = {
   home: {
+    draw: '畫畫',
     color: '著色',
     trace: '描描看',
     numbers: '數字著色',
@@ -19,6 +20,7 @@ export const zhHant: Strings = {
     musicOn: '開啟音樂',
   },
   pick: {
+    draw: '畫一張畫，再來著色',
     color: '選一張好玩的圖來著色',
     trace: '選一張圖來描描看',
     numbers: '選一張數字著色圖',
@@ -114,7 +116,16 @@ export const zhHant: Strings = {
     promise: '沒有廣告、沒有追蹤、不用另外購買。',
     version: (v: string) => `版本 ${v}`,
   },
+  draw: {
+    newDrawing: '新的畫',
+    thin: '細筆',
+    medium: '中筆',
+    thick: '粗筆',
+    working: '正在準備你的畫…',
+    drawingSay: (n: number) => `我的畫 ${n}`,
+  },
   themes: {
+    drawings: '我的畫',
     halloween: '萬聖節',
     animals: '動物',
     dinosaurs: '恐龍',

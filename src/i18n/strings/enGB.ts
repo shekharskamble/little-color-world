@@ -8,6 +8,7 @@ export const enGB: Strings = {
     ...en.pick,
     color: 'Pick something fun to colour',
     numbers: 'Pick a picture to colour by number',
+    draw: 'Draw something, then colour it',
   },
   play: { ...en.play, numbers: 'Colour by number', reveal: 'Rub to see the colours', colorIt: 'Colour it!' },
   say: {
