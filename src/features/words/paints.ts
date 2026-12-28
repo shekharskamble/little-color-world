@@ -1,10 +1,8 @@
-import { getNumberItem } from '@/content/numbers';
-import { getPage } from '@/content/registry';
 import type { FillStyle } from '@/content/schema/fill';
 import type { WordItem } from '@/content/wordSearch';
-import { referenceFills } from '@/engine/colorByNumber/colorByNumber';
 import type { FillMap } from '@/engine/coloring/history';
 import { random } from '@/engine/wordSearch/puzzle';
+import { pictureFills } from '@/features/coloring/pictureFills';
 
 /**
  * Word Search's paints (owner 2026-12-28: no palette, ready-made paints; solid colours only, patterns looked off): each
@@ -26,24 +24,7 @@ export function roundPaints(seed: number, count: number): FillStyle[] {
   return Array.from({ length: count }, (_, i) => order[i % order.length]!);
 }
 
-/** Cheerful colours for a found picture that has none of its own. */
-const CHEERFUL = ['#FF8FB8', '#FFC93C', '#7FD48A', '#6FB7F5', '#B79BF0', '#FFAA5C', '#5FD3C4', '#F48FB1'];
-
-/**
- * A found picture's colours: a Color by Number picture's own (the background left white), otherwise each part a
- * cheerful colour in turn, the same every time.
- */
+/** A found picture's colours (src/features/coloring/pictureFills.ts). */
 export function foundFills(item: WordItem): FillMap {
-  const number = item.colors ? getNumberItem(item.colors) : undefined;
-  if (number) {
-    const { background: _, ...parts } = referenceFills(number);
-    return parts;
-  }
-  const page = getPage(item.page);
-  if (!page) return {};
-  const out: Record<string, FillStyle> = {};
-  page.regions
-    .filter((r) => !r.locked && r.id !== 'background')
-    .forEach((r, i) => (out[r.id] = { type: 'solid', color: CHEERFUL[i % CHEERFUL.length]! }));
-  return out;
+  return pictureFills(item.page, item.colors);
 }

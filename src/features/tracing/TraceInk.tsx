@@ -6,10 +6,14 @@ import type { TraceState } from '@/engine/tracing/trace';
 import { trackFromSubpath, type Track } from '@/engine/tracing/track';
 import { STAR_COLORS } from '@/features/coloring/celebrationStars';
 
-/** Look of the guide, in page units: chunky for letters, finer round a picture's outline (owner 2026-11-29: too thick). */
+/**
+ * Look of the guide, in page units: chunky for letters, finer round a picture's outline (owner 2026-11-29: too thick).
+ * A picture's dots are beads: a ring in the crayon's colour with a white middle (`core`), so the path reads as a road
+ * to follow, apart from the drawing (owner 2026-12-28: the grey dots got lost in it).
+ */
 const LOOK = {
-  letters: { dot: 16, gap: 34, ink: 44 },
-  pictures: { dot: 9, gap: 22, ink: 16 },
+  letters: { dot: 16, gap: 34, ink: 44, core: 0 },
+  pictures: { dot: 17, gap: 30, ink: 16, core: 8 },
 } as const;
 const DOT_COLOR = '#8A7F94';
 
@@ -53,7 +57,12 @@ export function TraceInk({ item, state, dots = false }: { item: TraceItem; state
         return (
           <Group key={i}>
             {dots && done < 1 && (
-              <Path path={path} start={done} end={1} style="stroke" strokeWidth={look.dot} strokeCap="round" color={DOT_COLOR}>
+              <Path path={path} start={done} end={1} style="stroke" strokeWidth={look.dot} strokeCap="round" color={look.core ? ink : DOT_COLOR}>
+                <DashPathEffect intervals={[0.01, look.gap]} />
+              </Path>
+            )}
+            {dots && done < 1 && look.core > 0 && (
+              <Path path={path} start={done} end={1} style="stroke" strokeWidth={look.core} strokeCap="round" color="#FFFFFF">
                 <DashPathEffect intervals={[0.01, look.gap]} />
               </Path>
             )}

@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AppState, StyleSheet, Text, View } from 'react-native';
@@ -12,6 +12,7 @@ import { createAutosaver } from '@/engine/autosave';
 import type { Point } from '@/engine/geometry/path';
 import { isTraceDone, restoreTrace, START, traceMove, type TraceState } from '@/engine/tracing/trace';
 import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
+import { pictureFills } from '@/features/coloring/pictureFills';
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { loadTrace, saveTrace } from '@/persistence/tracingRepository';
@@ -30,6 +31,10 @@ import { RAIL_BUTTON, useCompact } from '@/ui/compact';
 import { SideRail } from '@/ui/SideRail';
 
 const POP_MS = 1000;
+/** The colour reveal at the finish: about this long in all, each part at least REVEAL_MIN_STEP_MS after the last. */
+const REVEAL_MS = 1300;
+const REVEAL_MIN_STEP_MS = 45;
+const REVEAL_MAX_STEP_MS = 130;
 /** Tracing changes many times a second; it is saved this long after the finger stops, and on leaving. */
 const AUTOSAVE_DELAY_MS = 600;
 
@@ -43,7 +48,8 @@ const haptic = {
 let nextKey = 1;
 
 /**
- * Trace each stroke in order; when the last one is done, stars, then "Color it!" opens the item's coloring page.
+ * Trace each stroke in order; when the last one is done, the picture colours itself in, part by part, with confetti;
+ * "Color it!" then opens the blank page to colour it again by hand.
  * Progress is saved as the child traces and restored on reopening (a finished item reopens finished).
  */
 export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPage }) {
@@ -105,7 +111,50 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
   const [pops, setPops] = useState<Celebration[]>([]);
   const [confetti, setConfetti] = useState<number | null>(null);
   const donePop = useCallback((key: number) => setPops((p) => p.filter((c) => c.key !== key)), []);
+
+  // The finish colours the picture (owner 2026-12-28): its parts fill in one after another, in the page's own order;
+  // a picture that reopens finished shows its colours straight away.
+  const colours = useMemo(() => (item.set === 'pictures' ? pictureFills(item.colorPageId) : {}), [item]);
+  const order = useMemo(() => page.regions.map((r) => r.id).filter((id) => colours[id]), [page, colours]);
+  // Parts shown while the reveal plays (null when it is not playing: none before the finish, all after).
+  const [revealing, setRevealing] = useState<number | null>(null);
+  const shown = !done ? 0 : (revealing ?? order.length);
+  const playing = revealing !== null;
+  useEffect(() => {
+    if (!playing) return;
+    const step = Math.max(REVEAL_MIN_STEP_MS, Math.min(REVEAL_MAX_STEP_MS, REVEAL_MS / Math.max(1, order.length)));
+    const timer = setInterval(() => setRevealing((n) => (n === null || n + 1 >= order.length ? null : n + 1)), step);
+    return () => clearInterval(timer);
+  }, [playing, order.length]);
+  const fills = useMemo(() => Object.fromEntries(order.slice(0, shown).map((id) => [id, colours[id]!])), [order, shown, colours]);
   const doneConfetti = useCallback(() => setConfetti(null), []);
+
+  const celebrateFinish = () => {
+    // The colours fill in one by one (all at once with Reduce Motion).
+    if (!still && order.length > 0) setRevealing(0);
+    // The same finish as the other activities: confetti over the screen (owner 2026-11-29: the old star shower).
+    if (!still) setConfetti(nextKey++);
+    haptic.success();
+    // Saved straight away, so the picker's check is there even if they leave at once.
+    void saver.flush();
+  };
+
+  // Development builds only (simulator checks): `?demo=part` traces half the first stroke, `?demo=finish` plays the
+  // finish as if the last stroke had just closed.
+  const { demo } = useLocalSearchParams<{ demo?: string }>();
+  useEffect(() => {
+    if (!__DEV__ || !ready || !demo) return;
+    const t = setTimeout(() => {
+      if (demo === 'part') update({ stroke: 0, progress: (tracks[0]?.length ?? 0) / 2 });
+      if (demo === 'finish') {
+        update({ stroke: tracks.length, progress: 0 });
+        celebrateFinish();
+      }
+    }, 800);
+    return () => clearTimeout(t);
+    // Once, when the saved tracing has loaded.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, demo]);
 
   const onMove = (from: Point | null, to: Point, at: Point) => {
     if (!ready) return;
@@ -115,15 +164,8 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
     if (next.stroke === state.stroke) return;
     // Each finished stroke pops stars where the finger is; the last one also gets the shower.
     setPops((p) => [...p, { key: nextKey++, stars: popStars(at.x, at.y, still, inkFill), duration: POP_MS }]);
-    if (isTraceDone(next, tracks)) {
-      // The same finish as the other activities: confetti over the screen (owner 2026-11-29: the old star shower).
-      if (!still) setConfetti(nextKey++);
-      haptic.success();
-      // Saved straight away, so the picker's check is there even if they leave at once.
-      void saver.flush();
-    } else {
-      haptic.light();
-    }
+    if (isTraceDone(next, tracks)) celebrateFinish();
+    else haptic.light();
   };
 
   return (
@@ -198,7 +240,7 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
       </View>
       )}
       <View style={[styles.card, compact && styles.cardCompact]}>
-        <TraceCanvas item={item} page={page} tracks={tracks} state={state} onMove={onMove} done={done} />
+        <TraceCanvas item={item} page={page} tracks={tracks} state={state} onMove={onMove} done={done} fills={fills} />
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
