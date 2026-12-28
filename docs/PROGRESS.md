@@ -2411,3 +2411,6 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Cause:** the ink only followed a finger within 56 units of the line and at most 72 ahead of the ink. A toddler drifts off, carries on beside the line, and comes back further on: by then the finger was past the 72, so nothing counted until they went back to the lead dot.
 - **Fix (`traceStep`, src/engine/tracing/trace.ts):** a catch-up: once a stroke is started, a step with both ends on the line, up to 200 units ahead of the ink and moving forward, moves the ink there. A tap far ahead, tracing backwards, or starting a stroke away from its dot still count for nothing.
 - **Verified:** typecheck, lint, tests. New tests: a drift-and-return on a straight line; catch-up limits (too far, backwards, new stroke). New src/content/traceDrift.test.ts runs a wobbly finger (30-unit zigzag, and a 75-unit drift for 110 units every 300) round all 34 Trace pictures: all finish now, and with the catch-up off all 34 broke. Not tried by finger: the simulator cannot drag; owner to check on TestFlight.
+
+## 2026-12-28: TestFlight 1.1.1 (13)
+- **What:** main with the shape size and trace catch-up fixes, archived as 1.1.1 build 13 and uploaded as before.
