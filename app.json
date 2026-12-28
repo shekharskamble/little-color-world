@@ -10,7 +10,7 @@
     "backgroundColor": "#FFF7EC",
     "ios": {
       "bundleIdentifier": "app.littlecolorworld.ios",
-      "buildNumber": "13",
+      "buildNumber": "14",
       "supportsTablet": true,
       "isTabletOnly": false,
       "requireFullScreen": true,

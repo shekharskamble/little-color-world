@@ -2441,3 +2441,6 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
   - Build 8 had the first, broader version of the stalk rule; the final one only narrows it, checked by tests.
 - **Owner's iPad:** a development build is installed over the TestFlight app (reinstall from TestFlight); Developer Mode is on; the iPad is registered to the developer account.
 - **Next:** the Home snow, while showing, still costs the main thread (about half its time on the simulator); draw it cheaper later.
+
+## 2026-12-28: TestFlight 1.1.1 (14)
+- **What:** main with the smooth-touch fixes, archived as 1.1.1 build 14 and uploaded as before (no touch logging: EXPO_PUBLIC_TOUCH_LOG unset, src/debug removed).
