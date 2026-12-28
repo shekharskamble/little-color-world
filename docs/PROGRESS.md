@@ -2396,3 +2396,6 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Fix:** the dots are plain round views now (`src/features/words/PaintDot.tsx`), in the grid and the clue tiles; the paints are solid colours, so they look the same.
 - **Verified:** typecheck, lint, tests; iPad simulator, a finished 6 × 6 shows every found letter's dot and the clue tiles.
 - **Next:** owner's child to try it on a device build.
+
+## 2026-12-28: TestFlight 1.1.1 (12)
+- **What:** main with the Word Search paint fix, archived as 1.1.1 build 12 and uploaded the same way as build 11.
