@@ -7,6 +7,7 @@ import { useDerivedValue, useReducedMotion, useSharedValue, withRepeat, withTimi
 import { S, traceTitle } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
 import type { TraceItem } from '@/content/schema/trace';
+import type { FillMap } from '@/engine/coloring/history';
 import type { Point } from '@/engine/geometry/path';
 import { fitContain, screenToPage } from '@/engine/geometry/viewTransform';
 import type { TraceState } from '@/engine/tracing/trace';
@@ -25,6 +26,8 @@ const GUIDE_COLOR = '#D9CFE6';
 const GUIDE_WIDTH = 4;
 const START_COLOR = '#3DBE6B';
 
+const NO_FILLS: FillMap = {};
+
 type Props = {
   item: TraceItem;
   page: ColoringPage;
@@ -34,17 +37,22 @@ type Props = {
   onMove: (from: Point | null, to: Point, at: Point) => void;
   /** Finished: a picture's drawing shows in full instead of faintly. */
   done?: boolean;
+  /** The picture's colours shown so far (they fill in part by part once the outline is traced). */
+  fills?: FillMap;
 };
 
-/** How strongly a picture shows while its outline is being traced: enough to see what it is. */
-const PICTURE_GHOST = 0.3;
+/**
+ * How strongly a picture shows while its outline is being traced: enough to see what it is, faint enough that the dotted
+ * path round it stands out (owner 2026-12-28: the guide got lost in the drawing at 0.3).
+ */
+const PICTURE_GHOST = 0.2;
 
 /**
  * The letter as a pale chunky shape (or a picture, faint until its outline is traced), a dotted line along each stroke
  * still to trace, crayon ink along what is traced, and a pulsing dot with an arrow leading the way along the stroke
  * being traced.
  */
-export function TraceCanvas({ item, page, tracks, state, onMove, done = false }: Props) {
+export function TraceCanvas({ item, page, tracks, state, onMove, done = false, fills = NO_FILLS }: Props) {
   const skia = useSkiaPage(page);
   const guides = useMemo(
     () => item.guides.map((g) => ({ dashed: g.dashed, path: Skia.Path.MakeFromSVGString(`M40 ${g.y} H${page.viewBox[2] - 40}`)! })),
@@ -99,7 +107,7 @@ export function TraceCanvas({ item, page, tracks, state, onMove, done = false }:
               <PageArtwork
                 page={page}
                 skia={skia}
-                fills={{}}
+                fills={fills}
                 transform={transform}
                 // Worksheet lines run behind the letter, as on paper.
                 underlay={guides.map((g, i) => (

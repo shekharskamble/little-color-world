@@ -2370,3 +2370,11 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Phone Home tile:** Word Search's peek is a 3×3 with one three-letter word (COW in English), because the 4×4's letters were too small. The iPad keeps the 4×4. Checked on the iPhone simulator; the simulator settings were removed again.
 - **"Color it!" no longer shifts the cards:** the label above the clues is always there with a fixed height: "Find the words" with a magnifier while playing, then a pink-ringed "Color it!" pill. Checked side by side on the iPad simulator: the cards are in the same place.
 
+
+## 2026-12-28: Word Search merged to main; Trace colours itself (branch `feature/trace-polish`)
+- **Word Search** committed on its branch (`0598475`), merged into main (`4b4dd38`) and pushed. Full suite before the merge: 1,760 tests passed (the run took 10.6 minutes; one suite is slow, not yet looked into).
+- **Trace finish colours the picture** (owner: Trace "doesnt look great"; can it colour itself?): after the last stroke the parts fill one by one over about 1.3 s with confetti; reopened finished pictures and their `/trace` cards show the colours. Colours for all 37 Trace pictures hand-picked from labelled previews into the new content/colors.json; `src/content/pictureColors.ts` reads them; `src/features/coloring/pictureFills.ts` (hand-picked, else Color by Number, else cheerful in turn) now also serves Word Search.
+- **Bolder guide:** the faint picture at 20% (was 30%), and the dots are beads: a ring in the crayon's colour with a white middle, bigger and further apart.
+- **Verified:** typecheck, lint, tests (new `pictureColors.test.ts`: 37 pages' parts exist, plain hex, every Trace picture covered). Contact sheets of all 37 pictures in their colours checked by eye. iPad simulator: the firefly partway (beads read clearly), the koi and vampire finished; a screen recording of the reindeer with Reduce Motion off showed the parts filling one after another under confetti, and with Reduce Motion on, all at once without confetti. The simulator's Reduce Motion was put back on afterwards.
+- **Not checked:** a real finger trace to the finish (the demo switch uses the same finish code); the iPhone layout (unchanged apart from the canvas).
+- **Next:** owner review on device; maybe fill each stroke's parts as it closes.

@@ -8,6 +8,7 @@ import { getPage } from '@/content/registry';
 import { listTraces } from '@/content/traces';
 import type { Artwork } from '@/engine/coloring/history';
 import { restoreTrace } from '@/engine/tracing/trace';
+import { pictureFills } from '@/features/coloring/pictureFills';
 import { useNewItems } from '@/features/content-updates/newBadges';
 import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
 import { findInProgressColoring } from '@/persistence/artworkRepository';
@@ -83,7 +84,9 @@ export default function TracePictures() {
               {page ? (
                 <PageThumbnail
                   page={page}
-                  fills={progress[page.id]?.fills}
+                  // The child's own colouring if they have started one; otherwise a finished tracing shows the picture in
+                  // the colours its finish revealed.
+                  fills={hasFills(progress[page.id]?.fills) ? progress[page.id]?.fills : saved?.completed ? pictureFills(page.id) : undefined}
                   strokes={progress[page.id]?.strokes}
                   fit="content"
                   overlay={traced ? <TraceInk item={item} state={traced} /> : undefined}
@@ -97,6 +100,8 @@ export default function TracePictures() {
     </Screen>
   );
 }
+
+const hasFills = (f: Artwork['fills'] | undefined) => f !== undefined && Object.keys(f).length > 0;
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
