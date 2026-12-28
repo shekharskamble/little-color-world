@@ -200,6 +200,15 @@ the phone app; the website can't edit links). TikTok has no bio link until the a
 
 What was posted and how it did, newest first. The owner shares numbers; Claude records them and adjusts.
 
+- 2026-12-29, 00:15 Singapore (Claude in Chrome, owner approved): **extra build-in-public post on X**, outside the
+  calendar: "Spent the day chasing a bug in my kids' coloring app: drawing felt jumpy on a real iPad, perfect on the
+  simulator. The culprit? The Christmas snow on the home screen, redrawing every frame even when hidden. Festive, but not
+  free. Fixed, smooth again ❄️" (live on @littlecolorwld). Checked the week-1 queues: X, TikTok, YouTube and Instagram
+  all have 29 Dec – 3 Jan scheduled at 08:30 as planned. Numbers so far: YouTube clip-color 530 views; TikTok clip-color
+  66 views, 3 likes. The only comments are our own "Search Little Color World" notes, so nothing waits for a reply.
+  Hold back clips of Free Drawing, Word Search and the Trace colour reveal until 1.1.1 is live in the App Store
+  (TestFlight only for now).
+
 - 2026-12-28 (Claude in Chrome, owner asked): **Instagram highlights live.** The earlier "Add to your story" dialog
   only meant the account had no Stories yet. Posted 5 Stories through Meta Business Suite › Create Story (owner picked
   the files): `store/social/instagram/story-1…5-1080x1920.png`, the carousel slides redrawn at 9:16 without dots or
