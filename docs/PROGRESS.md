@@ -2389,3 +2389,10 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **What:** `littlecolorworld.app` added to Web Analytics in the owner's Cloudflare account (manual JS snippet). The snippet is on the 8 language pages (tools/site/build.py) and the privacy page. The app is unchanged and still has no analytics.
 - **Wording:** the privacy policy has a new "This website" section and date; the "no analytics" line on every language page now says it is about the app (translations are drafts by Claude).
 - **Published the same day** (public repo `44816ca`): all 9 live pages carry the counter.
+
+## 2026-12-28: Word Search: found letters sometimes stayed white (branch `fix/word-search-paint`)
+- **Report (owner, child on TestFlight/device):** a word is found and its picture colours, but sometimes the letters get no colour until the next touch.
+- **Likely cause (not reproduced on the simulator):** each painted letter drew its dot in its own small Skia canvas (up to 36 in a 6 × 6, plus the clue tiles); a found word mounts several at once, and a newly mounted canvas can stay blank until something redraws it.
+- **Fix:** the dots are plain round views now (`src/features/words/PaintDot.tsx`), in the grid and the clue tiles; the paints are solid colours, so they look the same.
+- **Verified:** typecheck, lint, tests; iPad simulator, a finished 6 × 6 shows every found letter's dot and the clue tiles.
+- **Next:** owner's child to try it on a device build.

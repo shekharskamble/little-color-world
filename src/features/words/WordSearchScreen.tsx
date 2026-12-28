@@ -11,7 +11,6 @@ import { DEFAULT_GRID, GRID_SIZES, randomRound, type GridSize, type WordItem, ty
 import { cellsOf, wordAt, type Cell } from '@/engine/wordSearch/puzzle';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
-import { FillDot } from '@/render/FillDot';
 import { PageThumbnail } from '@/render/PageThumbnail';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
 import { finishFeedback } from '@/ui/feedback';
@@ -27,6 +26,7 @@ import { SizePicker } from '@/ui/SizePicker';
 
 import { foundFills, roundPaints } from './paints';
 import { WordGrid } from './WordGrid';
+import { PaintDot } from './PaintDot';
 
 /** The clue column's width (iPad, phone). */
 const LEFT_W = { full: 210, compact: 112 } as const;
@@ -238,7 +238,7 @@ function Clue({ item, paint, compact, onColor }: { item: WordItem; paint: FillSt
           <View key={i} style={[styles.clueLetter, { width: tile, height: tile, borderRadius: tile * 0.25 }]}>
             {paint && (
               <View style={styles.dot}>
-                <FillDot fill={paint} size={tile * 0.92} />
+                <PaintDot fill={paint} size={tile * 0.92} />
               </View>
             )}
             <Text style={[styles.clueLetterText, { fontSize: tile * 0.62 }]} allowFontScaling={false}>
