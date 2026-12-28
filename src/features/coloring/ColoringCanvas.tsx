@@ -70,10 +70,11 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
   const fingerAt = useRef({ x: 0, y: 0 });
 
   // Gesture callbacks read the latest values through a ref.
-  // A page with no outline (Free Drawing's paper) draws the stroke under the finger on a canvas of its own above the
-  // page, so a touch redraws one stroke, not all of them (LiveStrokeLayer). A page with an outline keeps it in the page,
-  // under the outline.
-  const liveLayer = page.outline.length === 0;
+  // Free Drawing's paper draws the stroke under the finger on a canvas of its own above the page, so a touch redraws one
+  // stroke, not all of them (LiveStrokeLayer). Every other page keeps it in the page, under the outline.
+  // Only Free Drawing's paper: no outline and no locked parts. A finished drawing being coloured has its lines as a locked
+  // part that must stay above the paint, so it keeps the stroke in the page like any picture.
+  const liveLayer = page.outline.length === 0 && !page.regions.some((r) => r.locked);
   const latest = useRef({ transform, enabled, brush, onRegionTap, onStroke, shapeStroke, liveLayer });
   useLayoutEffect(() => {
     latest.current = { transform, enabled, brush, onRegionTap, onStroke, shapeStroke, liveLayer };

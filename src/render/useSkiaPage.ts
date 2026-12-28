@@ -66,6 +66,8 @@ function buildSkiaPage(page: ColoringPage): SkiaPage {
   });
   const outline = page.outline.map((spec) => ({ path: makePath(spec.d), spec }));
   const visible = new Map<string, SkPath | null>();
+  const inkOnTop = page.outline.length === 0;
+  const locked = new Set(page.regions.filter((r) => r.locked).map((r) => r.id));
   const visibleArea = (regionId: string): SkPath | null => {
     const cached = visible.get(regionId);
     if (cached !== undefined) return cached;
@@ -73,6 +75,10 @@ function buildSkiaPage(page: ColoringPage): SkiaPage {
     let area: SkPath | null = i < 0 ? null : regions[i]!.path;
     for (const above of regions.slice(i + 1)) {
       if (!area) break;
+      // A page without an outline (a Free Drawing, a photo page) has its lines as a locked "ink" part, drawn again above
+      // the paint (PageArtwork), so paint need not be cut around it. Cutting it out failed on the iPad (Skia returned no
+      // path for a traced ink shape), which left no clip, and the brush and pencil drew nothing (owner 2026-12-29).
+      if (inkOnTop && locked.has(above.id)) continue;
       area = Skia.Path.MakeFromOp(area, above.path, PathOp.Difference);
     }
     visible.set(regionId, area);

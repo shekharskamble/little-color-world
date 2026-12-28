@@ -35,7 +35,7 @@ LAYOUTS = {
     'vertical': {'W': 1080, 'H': 1920, 'frame': (40, 470, 1000, 750), 'radius': 48,
                  'head': (96, 170), 'sub': (48, 300), 'solo': (104, 220),
                  'icon': (300, 380), 'title': (104, 760), 'tagline': (46, 900), 'badge': (44, 1010, 92),
-                 'line': '600+ pictures · 8 activities · ages 2 to 5', 'badges_down': True, 'brand_y': 1300},
+                 'line': '600+ pictures · 10 activities · ages 2 to 5', 'badges_down': True, 'brand_y': 1300},
 }
 L = LAYOUTS['ipad']
 FADE = 0.45
@@ -97,6 +97,19 @@ STORIES = {
     ],
     'clip-number': [
         ([('Color ', INK), ('by number', BLUE)], 'Matching paints glow, no reading needed', None),
+    ],
+    # The update's new activities (owner 2026-12-29: clips for after the release), cut from the iPad 13" take.
+    'clip-draw': [
+        ([('Draw ', INK), ('anything', ORANGE)], 'Lines and shapes, then tap the tick', None),
+        ([('Then ', INK), ('color it!', GREEN)], 'Every closed shape becomes a part to fill', None),
+    ],
+    'clip-words': [
+        ([('Find the ', INK), ('words', PINK)], 'Drag across the letters', None),
+        ([('Pictures come ', INK), ('alive', GREEN)], 'Each word found colors its picture', None),
+    ],
+    'clip-trace': [
+        ([('Trace the ', INK), ('outline', BLUE)], 'Follow the dots with one finger', None),
+        ([('It colors ', INK), ('itself!', PINK)], 'A little surprise for every picture', None),
     ],
     # The maker's story without a face or voice (owner 2026-12-27: "I don't want to expose myself"), in place of the
     # week-1 talking-head video: text over the app, the same takes as the clips above.

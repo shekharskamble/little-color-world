@@ -2444,3 +2444,10 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 
 ## 2026-12-28: TestFlight 1.1.1 (14)
 - **What:** main with the smooth-touch fixes, archived as 1.1.1 build 14 and uploaded as before (no touch logging: EXPO_PUBLIC_TOUCH_LOG unset, src/debug removed).
+
+## 2026-12-29: Brush and pencil drew nothing on a finished drawing (uncommitted, on main's working tree)
+- **Report (owner, TestFlight build 14):** in Free Drawing, after the tick, the brush and pencil do not work (phone; checked on iPad too).
+- **Cause (older than the 28 Dec changes):** a stroke is clipped to its part minus every part above it (`visibleArea`, src/render/useSkiaPage.ts). A finished drawing (and a photo page) has its lines as a locked "artwork" part on top, a big traced even-odd shape; on device and simulator Skia returned no path for "part minus artwork", so there was no clip and the stroke was not drawn (undo still lit up). Normal pictures were fine.
+- **Fix:** on pages without an outline, locked parts are not cut out of the clip; PageArtwork draws them again above the paint, as an outline is. The live-stroke canvas is now only for Free Drawing's paper (no outline and no locked parts), so paint never shows over a drawing's lines while dragging.
+- **Verified:** typecheck, lint, 1,837 tests. iPad simulator: an old drawing and a new one made of a circle, square, star and heart: brush and pencil strokes show, stay inside their part, the lines on top; brush on a normal picture unchanged. iPhone simulator: the same drawing's strokes show (that simulator's database skipped the drawing table, because the My Pages branch had used migration 5; created by hand for the check, then restored).
+- **Next:** needs a new TestFlight build (15) before 1.1.1 is submitted.
