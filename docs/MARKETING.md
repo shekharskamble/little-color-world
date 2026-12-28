@@ -200,6 +200,14 @@ the phone app; the website can't edit links). TikTok has no bio link until the a
 
 What was posted and how it did, newest first. The owner shares numbers; Claude records them and adjusts.
 
+- 2026-12-28 (Claude in Chrome, owner asked): **Instagram highlights live.** The earlier "Add to your story" dialog
+  only meant the account had no Stories yet. Posted 5 Stories through Meta Business Suite › Create Story (owner picked
+  the files): `store/social/instagram/story-1…5-1080x1920.png`, the carousel slides redrawn at 9:16 without dots or
+  "Swipe" (`tools/store/instagram.py`, story mode). Then on instagram.com › New: **Activities** (story 2),
+  **Pictures** (story 3), **For parents** (stories 1, 4, 5); newest goes leftmost. Covers are frames from those
+  Stories, because the website can't upload a cover; the made covers (`highlight-*-1080x1920.png`) can be set in the
+  phone app: hold the highlight › Edit highlight › Edit cover.
+
 - 2026-12-26 App Store Connect (one day, the Reddit day): 219 impressions, 114 product page views, 30 first-time
   downloads, 3 redownloads, 4 updates, conversion 25.2%. The $1 proceeds is the owner's own test purchase, so real
   revenue is $0 (the app is free until 15 Jan). Read: views/impressions ≈ 52% means most visitors came with intent

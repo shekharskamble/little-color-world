@@ -76,9 +76,11 @@ def screen(name, max_w, max_h):
 class Slide:
     W, H = 1080, 1350
 
-    def __init__(self, n):
-        self.n = n
-        self.bg = background(self.W, self.H)
+    def __init__(self, n, story=False):
+        # story: the same slide for an Instagram Story (1080 x 1920): drawn on a clear layer, without the carousel
+        # dots and swipe hint, then centred on a full-height background in save().
+        self.n, self.story = n, story
+        self.bg = Image.new('RGBA', (self.W, self.H), (0, 0, 0, 0)) if story else background(self.W, self.H)
         self.d = ImageDraw.Draw(self.bg)
 
     def centred(self, segs, f, y):
@@ -112,6 +114,8 @@ class Slide:
 
     def footer(self, last=False):
         # Slide dots, so it reads as a carousel, and a swipe hint on all but the last.
+        if self.story:
+            return
         y = self.H - 70
         r, gap = 9, 30
         x0 = self.W / 2 - gap * 2
@@ -125,12 +129,19 @@ class Slide:
 
     def save(self, name):
         OUT.mkdir(parents=True, exist_ok=True)
-        p = OUT / f'{name}-1080x1350.png'
-        self.bg.convert('RGB').save(p, optimize=True)
+        if self.story:
+            full = background(self.W, 1920)
+            full.alpha_composite(self.bg, (0, (1920 - self.H) // 2))
+            p = OUT / f"{name.replace('carousel-', 'story-')}-1080x1920.png"
+            full.convert('RGB').save(p, optimize=True)
+        else:
+            p = OUT / f'{name}-1080x1350.png'
+            self.bg.convert('RGB').save(p, optimize=True)
         print(p)
 
 
-def slides():
+def slides(story=False, _cls=Slide):
+    Slide = lambda n: _cls(n, story)  # noqa: E731
     s = Slide(1)
     s.rainbow_name(80, 60)
     y = s.headline([[("I couldn't find a", INK)], [('coloring app for my', INK)], [('kids ', INK), ('without ads', GREEN), ('.', INK)]], 190, 84)
@@ -225,6 +236,7 @@ def parents_art(max_w, max_h):
 
 
 slides()
+slides(story=True)
 highlight('activities', 'Activities', (255, 214, 232), (255, 240, 246), lambda w, h: screen('01-eight-activities.png', w, h))
 highlight('pictures', 'Pictures', (214, 236, 255), (240, 248, 255), lambda w, h: sticker(UNICORN, w, h))
 highlight('parents', 'For parents', (214, 245, 228), (240, 252, 245), parents_art)
