@@ -7,6 +7,7 @@ import type { Strings } from './en';
  */
 export const fr: Strings = {
   home: {
+    words: 'Mots cachés',
     draw: 'Dessiner',
     color: 'Coloriage',
     trace: 'Tracer',
@@ -21,6 +22,7 @@ export const fr: Strings = {
     musicOn: 'Mettre la musique',
   },
   pick: {
+    words: 'Trouve les mots',
     draw: 'Dessine quelque chose, puis colorie-le',
     color: 'Choisis un dessin à colorier',
     trace: 'Choisis un dessin à tracer',
@@ -127,6 +129,13 @@ export const fr: Strings = {
     shapes: 'Formes',
     shapeNames: { circle: 'Cercle', square: 'Carré', triangle: 'Triangle', star: 'Étoile', heart: 'Cœur' },
     drawingSay: (n: number) => `Mon dessin ${n}`,
+  },
+  words: {
+    findWord: (w: string) => `Trouve le mot ${w}`,
+    foundWord: (w: string) => `${w}, trouvé !`,
+    grid: 'Lettres. Glisse sur un mot pour le trouver',
+    more: 'Plus de mots',
+    size: (n: number) => `${n} sur ${n} lettres`,
   },
   themes: {
     drawings: 'Mes dessins',

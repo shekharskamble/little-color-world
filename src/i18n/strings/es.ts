@@ -6,6 +6,7 @@ import type { Strings } from './en';
  */
 export const es: Strings = {
   home: {
+    words: 'Sopa de letras',
     draw: 'Dibujar',
     color: 'Colorear',
     trace: 'Repasar',
@@ -20,6 +21,7 @@ export const es: Strings = {
     musicOn: 'Encender la música',
   },
   pick: {
+    words: 'Encuentra las palabras',
     draw: 'Dibuja algo y luego coloréalo',
     color: 'Elige algo divertido para colorear',
     trace: 'Elige un dibujo para repasar',
@@ -126,6 +128,13 @@ export const es: Strings = {
     shapes: 'Figuras',
     shapeNames: { circle: 'Círculo', square: 'Cuadrado', triangle: 'Triángulo', star: 'Estrella', heart: 'Corazón' },
     drawingSay: (n: number) => `Mi dibujo ${n}`,
+  },
+  words: {
+    findWord: (w: string) => `Encuentra la palabra ${w}`,
+    foundWord: (w: string) => `¡${w}, encontrada!`,
+    grid: 'Letras. Desliza sobre una palabra para encontrarla',
+    more: 'Más palabras',
+    size: (n: number) => `${n} por ${n} letras`,
   },
   themes: {
     drawings: 'Mis dibujos',

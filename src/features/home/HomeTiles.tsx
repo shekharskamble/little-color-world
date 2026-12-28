@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 
-import { S } from '@/i18n';
+import { S, lang } from '@/i18n';
 import { getDotsItem } from '@/content/dots';
 import { getNumberItem } from '@/content/numbers';
 import { getPuzzleItem } from '@/content/puzzle';
@@ -13,7 +13,8 @@ import { referenceFills, savedLabels } from '@/engine/colorByNumber/colorByNumbe
 import type { FillMap } from '@/engine/coloring/history';
 import { revealFills } from '@/engine/reveal/reveal';
 import { DotsThumbnail } from '@/features/dots/DotsThumbnail';
-import { DrawPeek, PairsPeek, PuzzlePeek, ShadowPeek } from '@/features/home/GamePeeks';
+import { DrawPeek, PairsPeek, PuzzlePeek, ShadowPeek, WordPeek } from '@/features/home/GamePeeks';
+import { wordLang } from '@/content/wordSearch';
 import { NumberLabels } from '@/features/numbers/NumberLabels';
 import { RevealCover } from '@/features/reveal/RevealCover';
 import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
@@ -49,6 +50,7 @@ const PASTELS = {
   lemon: { face: '#FFF1C4', edge: '#F0D27A', text: '#9A6A00' },
   lime: { face: '#E4F4CC', edge: '#BCDD8C', text: '#4A7A12' },
   sand: { face: '#FBE9CF', edge: '#EBC48A', text: '#9A5B12' },
+  rose: { face: '#FBDDF0', edge: '#EDB3D8', text: '#A8307F' },
 } as const;
 
 /** The original tile (owner 2026-11-28: "keep the original button size"): 320 wide, its picture 236 tall. */
@@ -57,11 +59,11 @@ const PICTURE = 236 / 320;
 const GAP = 28;
 const ROW_GAP = 24;
 /**
- * Nine activities in three rows of three (owner 2026-12-28, with Free Drawing; before: eight in two rows of four,
- * owner 2026-11-29: fit all modes, smaller tiles are fine).
+ * Ten activities in two rows of five (owner 2026-12-28, with Word Search; before: nine in three rows of three with Free
+ * Drawing, and eight in two rows of four).
  */
-const PER_ROW = 3;
-const ROWS = 3;
+const PER_ROW = 5;
+const ROWS = 2;
 /** A tile's height beyond its picture: frame padding, border and the word. */
 const CHROME = 74;
 /** Screen height taken by the title, the gap under it and the screen's padding. */
@@ -90,7 +92,7 @@ export function compactTileWidth(w: number, h: number): number {
 }
 
 /**
- * Home's nine activities as tiles in three rows of three (docs/UX.md "Home"), each a sneak peek of what's inside: a
+ * Home's ten activities as tiles in two rows of five (docs/UX.md "Home"; nine without Word Search in Korean and Chinese), each a sneak peek of what's inside: a
  * coloured-in picture, a picture's outline half traced, a picture half coloured with its numbers showing, a picture half rubbed
  * out of its cover; dots half joined, a shadow beside its picture, a puzzle piece sliding out, a matched pair of
  * cards. Owner 2026-11-28: no icons, no button lip, lighter colours. Tiles are as big as the screen allows, at most the
@@ -154,6 +156,13 @@ export function HomeTiles() {
         <PageThumbnail page={trace.page} fit="content" overlay={<TraceInk item={trace.item} state={trace.state} dots />} style={styles.peek} />
       )}
     </Tile>,
+    ...(wordLang(lang)
+      ? [
+          <Tile key="words" label={S.home.words} pastel="rose" width={tile} onPress={() => router.push('/words')}>
+            <WordPeek />
+          </Tile>,
+        ]
+      : []),
     <Tile key="shadow" label={S.home.shadow} pastel="aqua" width={tile} onPress={() => router.push('/shadow')}>
       <ShadowPeek />
     </Tile>,
