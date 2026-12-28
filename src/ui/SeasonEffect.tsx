@@ -9,8 +9,14 @@ import type { SeasonEffect as Effect } from '@/content/schema/season';
 /**
  * A season's moving effect, in its own Canvas just above the backdrop (docs/UX.md "Seasons"). Not inside the
  * backdrop's Canvas: Skia's renderer does not pass React context through, and this needs the screen's focus. Each effect is one or two paths
- * rebuilt every frame on the UI thread, so it costs a handful of draw calls whatever the particle count. It runs only
- * while its screen is showing, and stands still (one calm frame) with Reduce Motion on.
+ * rebuilt every frame on the UI thread, so it costs a handful of draw calls whatever the particle count. It is there
+ * only while its screen is showing, and not at all with Reduce Motion on (the season's still art stays).
+ *
+ * Unmounted, not paused (owner 2026-12-28, iPad and simulator profiles): a Canvas with a path value redraws every frame
+ * even while its clock stands still, and Skia draws these full-screen paths on the CPU. The Home screen stays mounted
+ * under every activity, so its snow kept the main thread about 90% busy everywhere: Free Drawing's shapes jumped and
+ * Trace lost the finger, because touches waited behind it. Switching it off took the idle main thread from about 2,400
+ * samples to 37 in six seconds.
  */
 export function SeasonEffect({ effect, w, h, u }: { effect: Effect; w: number; h: number; u: number }) {
   const focused = useIsFocused();
@@ -25,6 +31,7 @@ export function SeasonEffect({ effect, w, h, u }: { effect: Effect; w: number; h
   }, [frame, focused, reduceMotion]);
 
   const Particles = { snow: Snow, lanterns: Lanterns, sparkles: Sparkles, bats: Bats }[effect];
+  if (!focused || reduceMotion) return null;
   return (
     <Canvas style={StyleSheet.absoluteFill} pointerEvents="none">
       <Particles t={t} w={w} h={h} u={u} />

@@ -19,10 +19,12 @@ export type TraceSettings = Readonly<{
    * again").
    */
   catchUp: number;
+  /** How much further from the finger a part of the path may be and still be preferred for coming earlier (hairpins). */
+  earlier: number;
 }>;
 
 /** Generous for ages 2–5 on a 1024-unit page. */
-export const DEFAULT_TRACE_SETTINGS: TraceSettings = { tolerance: 56, reach: 72, completeAt: 0.94, catchUp: 200 };
+export const DEFAULT_TRACE_SETTINGS: TraceSettings = { tolerance: 56, reach: 72, completeAt: 0.94, catchUp: 200, earlier: 10 };
 
 export type TraceState = Readonly<{
   /** Index of the stroke being traced; equals the stroke count when everything is done. */
@@ -46,14 +48,14 @@ export function traceStep(strokes: readonly Track[], state: TraceState, from: Po
   if (!track) return state;
   // A stroke starts at its start dot; further along only counts once the traced part reaches it.
   const end = state.progress + (state.progress === 0 ? settings.tolerance / 2 : settings.reach);
-  let hit = projectWithin(track, to, state.progress, end);
-  let before = projectWithin(track, from, state.progress, end);
+  let hit = projectWithin(track, to, state.progress, end, settings.earlier);
+  let before = projectWithin(track, from, state.progress, end, settings.earlier);
   if (!hit || !before || hit.offset > settings.tolerance || hit.at <= state.progress || hit.at <= before.at) {
     // Catching up, once the stroke is started (a new stroke still begins at its dot): both ends of the step on the
     // path, a little further ahead, and moving forward along it.
     if (state.progress === 0) return state;
-    hit = projectWithin(track, to, state.progress, state.progress + settings.catchUp);
-    before = projectWithin(track, from, state.progress, state.progress + settings.catchUp);
+    hit = projectWithin(track, to, state.progress, state.progress + settings.catchUp, settings.earlier);
+    before = projectWithin(track, from, state.progress, state.progress + settings.catchUp, settings.earlier);
     if (!hit || !before || hit.offset > settings.tolerance || before.offset > settings.tolerance) return state;
     if (hit.at <= state.progress || hit.at <= before.at) return state;
   }

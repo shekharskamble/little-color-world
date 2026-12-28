@@ -112,6 +112,26 @@ describe('tracing', () => {
     expect(drag(START, [{ x: 100, y: 250 }, { x: 100, y: 280 }])).toEqual(START);
   });
 
+  it('follows a short stalk down and back up without jumping to the way back', () => {
+    // Down x = 100 from 100 to 160, then back up 6 to the side to 60, like the firefly's tail light: a finger going
+    // down a little right of the line is nearer the way up, which is within reach ahead.
+    const hairpin = [line('M100 100 V160 H106 V60')];
+    let s = START;
+    let prev: { x: number; y: number } | null = null;
+    const down = Array.from({ length: 13 }, (_, i) => ({ x: 104, y: 100 + i * 5 }));
+    const up = Array.from({ length: 21 }, (_, i) => ({ x: 105, y: 160 - i * 5 }));
+    let halfway = -1;
+    for (const p of [...down, ...up]) {
+      s = traceMove(hairpin, s, prev, p);
+      prev = p;
+      if (p.y === 130 && halfway < 0) halfway = s.progress;
+    }
+    // Halfway down, the ink is halfway down (30 along), not on the way back up (about 100 along).
+    expect(halfway).toBeGreaterThan(20);
+    expect(halfway).toBeLessThan(40);
+    expect(isTraceDone(s, hairpin)).toBe(true);
+  });
+
   it('needs the whole way round a closed shape, not just its start', () => {
     const circle = [line('M0 -200 A200 200 0 1 1 0 200 A200 200 0 1 1 0 -200')];
     // Coming into the start dot backwards (from the end of the loop) counts for nothing.
