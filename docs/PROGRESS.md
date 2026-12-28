@@ -2384,3 +2384,8 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Note:** Apple warns that from April 2027 uploads need the iOS 27 SDK (Xcode 27); this build used iOS 26.2.
 - **Note:** the Release archive swaps the prebuilt React Native core and Hermes to Release; a later simulator Debug build may need the swap back (docs/ARCHITECTURE.md §13).
 - **Next (owner):** try it on TestFlight; the What's New for 1.1.1 in docs/ASO.md still covers only the eye fix.
+
+## 2026-12-28: Website visitor numbers (Cloudflare Web Analytics)
+- **What:** `littlecolorworld.app` added to Web Analytics in the owner's Cloudflare account (manual JS snippet). The snippet is on the 8 language pages (tools/site/build.py) and the privacy page. The app is unchanged and still has no analytics.
+- **Wording:** the privacy policy has a new "This website" section and date; the "no analytics" line on every language page now says it is about the app (translations are drafts by Claude).
+- **Published the same day** (public repo `44816ca`): all 9 live pages carry the counter.

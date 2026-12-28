@@ -176,7 +176,7 @@ Third-party ASO guides consistently report that the U.S. App Store also indexes 
 The app itself is in English, so end the Spanish description with "La app está en inglés y no necesita leer." (the app needs no reading). Screenshots can stay the English ones. **Owner:** have a Spanish speaker check the wording before publishing.
 
 ## Support and privacy URLs
-Both pages are in `site/` (`index.html` is the one-page showcase with help and FAQ at `#help`, plus `privacy.html`; Sunny Meadow style, no scripts or trackers). `site/media/` holds web copies of the screenshots and preview videos: rebuild the videos with `swift tools/store/webvideo.swift store/ios/app-preview/<name>-1600x1200.mp4 site/media/<name>.mp4 960 1600` after a re-shoot. Since 2026-12-14 the hero button links to the App Store (`APP_STORE_URL` in tools/site/build.py; Apple's official badge from tools.applemarketingtools.com could replace the text button later). This repo is private, and GitHub Pages on a private repo needs a paid plan, so they are published from a separate **public** repo that holds only these files:
+Both pages are in `site/` (`index.html` is the one-page showcase with help and FAQ at `#help`, plus `privacy.html`; Sunny Meadow style, no cookies; the only script is Cloudflare's visit counter, see "Website visitor numbers"). `site/media/` holds web copies of the screenshots and preview videos: rebuild the videos with `swift tools/store/webvideo.swift store/ios/app-preview/<name>-1600x1200.mp4 site/media/<name>.mp4 960 1600` after a re-shoot. Since 2026-12-14 the hero button links to the App Store (`APP_STORE_URL` in tools/site/build.py; Apple's official badge from tools.applemarketingtools.com could replace the text button later). This repo is private, and GitHub Pages on a private repo needs a paid plan, so they are published from a separate **public** repo that holds only these files:
 
 | App Store Connect field | URL (live since 2026-11-03) |
 |---|---|
@@ -194,6 +194,8 @@ To publish: on github.com create a public, empty repo named `littlecolorworld`; 
 **When to publish:** with the app version that speaks these languages (the pages and FAQ describe its Settings, music switch and languages). Then copy `site/` to the public repo as before.
 
 **Google Search Console (owner, once):** add the domain property `littlecolorworld.app` at search.google.com/search-console, add the TXT record it gives in Cloudflare DNS, then Sitemaps → submit `https://littlecolorworld.app/sitemap.xml`, and use URL Inspection → Request indexing for `/` and each language folder. Free; no code in the app.
+
+**Website visitor numbers (2026-12-28):** Cloudflare Web Analytics (free, no cookies, owner's decision), in the owner's Cloudflare account under Analytics → Web analytics → `littlecolorworld.app`. It uses the manual JS snippet, because automatic setup needs Cloudflare's proxy and the DNS is "DNS only". The snippet is `ANALYTICS` in tools/site/build.py and is repeated in `site/privacy.html`. The **app** still has no analytics; the privacy policy's "This website" section keeps the two apart, so update it if the counter ever changes.
 
 **Theme landing pages (next step):** one page per theme ("Dinosaur coloring app for toddlers"), using App Store screenshots only, and only for themes whose licence covers marketing (art/PROVENANCE.md). Never a playable demo or printable pages: the clipart licences forbid putting the drawings themselves on the web.
 

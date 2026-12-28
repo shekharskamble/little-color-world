@@ -28,12 +28,16 @@ BASE = 'https://littlecolorworld.app/'
 # Live since 2026-12-14 (Apple ID 6830079007). The App Store picks the visitor's own country and language.
 APP_STORE_URL = 'https://apps.apple.com/app/id6830079007'
 # The download button carries an App Store Connect campaign (ct=website) so Apple counts the site's downloads.
-# Counted by Apple, nothing on the page tracks anyone (docs/MARKETING.md "Campaign links").
+# Counted by Apple (docs/MARKETING.md "Campaign links").
 STORE_BUTTON_URL = 'https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&ct=website&mt=8'
+
+# Cloudflare Web Analytics: counts visits without cookies (owner 2026-12-28, docs/ASO.md "Website visitor numbers").
+# The token is public by design. The same line is in site/privacy.html, which this script does not write.
+ANALYTICS = '''<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "43269438d0ef4a1380095ecf205d5138"}'></script>'''
 
 # Social profiles for the "Follow along" section and the footer (owner 2026-12-27). Fill in each handle without the @;
 # a profile with no handle is left out, and the section only shows once at least one is set. Logos: Simple Icons (CC0,
-# simpleicons.org), inlined so the site still loads nothing from other sites. (key, name, brand colour, URL format, path)
+# simpleicons.org), inlined so they load nothing from other sites. (key, name, brand colour, URL format, path)
 HANDLES = {'tiktok': 'littlecolorworld.app', 'instagram': 'littlecolorworldapp', 'youtube': 'LittleColorWorldApp', 'pinterest': 'littlecolorworldapp', 'x': 'littlecolorwld'}
 SOCIAL = [
     ('tiktok', 'TikTok', '#000000', 'https://www.tiktok.com/@{h}', 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'),
@@ -112,7 +116,7 @@ T['en'] = {
     'checks': [
         ('No ads, ever.', 'Nothing pops up and nothing tries to sell.'),
         ('Everything included.', 'Free: no subscriptions, no in-app purchases, nothing locked.'),
-        ('No data collected.', 'No accounts, no tracking, no analytics.'),
+        ('No data collected.', 'The app has no accounts, no tracking, no analytics.'),
         ('Works fully offline.', 'Perfect for car trips and flights.'),
         ('No wrong answers.', 'No timers, no scores, no failing. Every finished picture ends with confetti.'),
         ('Grown-up gate.', 'Settings and links out of the app sit behind a sum only grown-ups can answer.'),
@@ -180,7 +184,7 @@ T['es'] = {
     'checks': [
         ('Sin anuncios, nunca.', 'No aparece nada y nada intenta venderte.'),
         ('Todo incluido.', 'Gratis: sin suscripciones, sin compras dentro de la app, nada bloqueado.'),
-        ('Sin recopilar datos.', 'Sin cuentas, sin rastreo, sin analíticas.'),
+        ('Sin recopilar datos.', 'La app no tiene cuentas, ni rastreo, ni analíticas.'),
         ('Funciona sin conexión.', 'Perfecta para viajes en coche y en avión.'),
         ('Sin respuestas equivocadas.', 'Sin cronómetros, sin puntos, sin perder. Cada dibujo terminado acaba con confeti.'),
         ('Control para adultos.', 'Los ajustes y los enlaces fuera de la app están detrás de una suma que solo un adulto puede resolver.'),
@@ -248,7 +252,7 @@ T['de'] = {
     'checks': [
         ('Keine Werbung, niemals.', 'Nichts springt auf, nichts will etwas verkaufen.'),
         ('Alles dabei.', 'Kostenlos: kein Abo, keine In-App-Käufe, nichts gesperrt.'),
-        ('Keine Datenerfassung.', 'Kein Konto, kein Tracking, keine Analyse.'),
+        ('Keine Datenerfassung.', 'In der App: kein Konto, kein Tracking, keine Analyse.'),
         ('Komplett offline.', 'Ideal für Autofahrten und Flüge.'),
         ('Kein Richtig oder Falsch.', 'Keine Zeitlimits, keine Punkte, kein Verlieren. Jedes fertige Bild endet mit Konfetti.'),
         ('Elternsperre.', 'Einstellungen und Links aus der App heraus sind durch eine Rechenaufgabe für Erwachsene geschützt.'),
@@ -315,7 +319,7 @@ T['fr'] = {
     'checks': [
         ('Aucune pub, jamais.', 'Rien ne s’affiche par surprise, rien n’essaie de vendre.'),
         ('Tout est inclus.', 'Gratuit : ni abonnement ni achat intégré, rien de verrouillé.'),
-        ('Aucune donnée collectée.', 'Pas de compte, pas de pistage, pas de statistiques.'),
+        ('Aucune donnée collectée.', 'Dans l’app : pas de compte, pas de pistage, pas de statistiques.'),
         ('Entièrement hors ligne.', 'Idéal en voiture et en avion.'),
         ('Pas de mauvaise réponse.', 'Pas de chrono, pas de score, pas d’échec. Chaque dessin terminé se finit en confettis.'),
         ('Contrôle parental.', 'Les réglages et les liens vers l’extérieur sont protégés par un calcul que seuls les adultes peuvent faire.'),
@@ -382,7 +386,7 @@ T['pt'] = {
     'checks': [
         ('Sem anúncios, nunca.', 'Nada aparece de surpresa e nada tenta vender.'),
         ('Tudo incluído.', 'Grátis: sem assinatura, sem compras no app, nada bloqueado.'),
-        ('Nenhum dado coletado.', 'Sem conta, sem rastreamento, sem estatísticas.'),
+        ('Nenhum dado coletado.', 'No app: sem conta, sem rastreamento, sem estatísticas.'),
         ('Funciona totalmente offline.', 'Perfeito para viagens de carro e de avião.'),
         ('Sem resposta errada.', 'Sem cronômetro, sem pontos, sem perder. Todo desenho pronto termina com confete.'),
         ('Controle para adultos.', 'Os ajustes e os links para fora do app ficam atrás de uma conta que só adultos sabem resolver.'),
@@ -449,7 +453,7 @@ T['ja'] = {
     'checks': [
         ('広告は一切なし。', '何も飛び出さず、何も売りこみません。'),
         ('すべて入っています。', '無料。サブスクなし、アプリ内課金なし、ロックされたものもありません。'),
-        ('データ収集なし。', 'アカウントなし、トラッキングなし、分析ツールなし。'),
+        ('データ収集なし。', 'アプリにはアカウントも、トラッキングも、分析ツールもありません。'),
         ('完全オフライン。', '車や飛行機での移動中にもぴったり。'),
         ('まちがいはありません。', '時間制限も点数も失敗もなし。絵ができると紙ふぶきでお祝いします。'),
         ('保護者用ロック。', '設定と外部へのリンクは、おとなにしか解けない計算問題で守られています。'),
@@ -515,7 +519,7 @@ T['ko'] = {
     'checks': [
         ('광고는 절대 없어요.', '갑자기 뜨는 것도, 무언가를 팔려는 것도 없어요.'),
         ('모두 포함.', '무료예요. 구독도, 앱 내 구매도, 잠긴 것도 없어요.'),
-        ('데이터 수집 없음.', '계정도, 추적도, 분석 도구도 없어요.'),
+        ('데이터 수집 없음.', '앱에는 계정도, 추적도, 분석 도구도 없어요.'),
         ('완전한 오프라인.', '자동차나 비행기 여행에 딱이에요.'),
         ('틀린 답은 없어요.', '시간 제한도, 점수도, 실패도 없어요. 그림을 완성하면 색종이가 쏟아져요.'),
         ('보호자 잠금.', '설정과 외부 링크는 어른만 풀 수 있는 계산 문제로 보호돼요.'),
@@ -581,7 +585,7 @@ T['zh'] = {
     'checks': [
         ('永遠沒有廣告。', '不會跳出任何東西，也不會推銷。'),
         ('全部都包含。', '免費：沒有訂閱、沒有 App 內購買、沒有鎖住的內容。'),
-        ('不收集任何資料。', '沒有帳號、沒有追蹤、沒有分析工具。'),
+        ('不收集任何資料。', 'App 裡沒有帳號、沒有追蹤、沒有分析工具。'),
         ('完全離線。', '開車或搭飛機時都很適合。'),
         ('沒有錯誤答案。', '沒有計時、沒有分數、不會失敗。每完成一張圖都有彩帶慶祝。'),
         ('家長鎖。', '設定和外部連結都由只有大人會算的算術題保護。'),
@@ -793,6 +797,7 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
         <p class="langs" aria-label="{e(t['languages'])}">{langs}</p>
       </footer>
     </main>
+    {ANALYTICS}
   </body>
 </html>
 '''
