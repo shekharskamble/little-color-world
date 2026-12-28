@@ -40,6 +40,7 @@ export function PageArtwork({ page, skia, fills, strokes = [], transform, underl
   const [, , w, h] = page.viewBox;
   const background = skia.regions.find((r) => r.id === 'background');
   const backgroundFill = fills.background;
+  const lockedIds = new Set(page.regions.filter((r) => r.locked).map((r) => r.id));
   return (
     <Group transform={[{ translateX: transform.tx }, { translateY: transform.ty }, { scale: transform.scale }]}>
       {backgroundFrame && backgroundFill && (
@@ -64,6 +65,13 @@ export function PageArtwork({ page, skia, fills, strokes = [], transform, underl
             ))}
           </Group>
         )}
+        {/* A page without an outline (a Free Drawing, a photo page) has its lines as locked parts: drawn again above the
+            paint, as an outline would be (useSkiaPage's visibleArea does not cut paint around them). */}
+        {strokes.length > 0 &&
+          page.outline.length === 0 &&
+          skia.regions
+            .filter((r) => lockedIds.has(r.id))
+            .map((r) => <RegionFill key={`ink-${r.id}`} region={r} fill={fills[r.id] ?? r.defaultFill} />)}
         <Outline page={page} skia={skia} />
         {overlay}
       </Group>

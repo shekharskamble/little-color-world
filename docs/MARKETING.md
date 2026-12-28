@@ -168,6 +168,8 @@ Pitch (personalise the first line for each):
   docs/ASO.md), r/AppGiveaway giveaway with offer codes, creator outreach with codes.
 - **Week 4+ (18 Jan →):** Lunar New Year build-up (Lantern Sky from 3 Feb, In-App Event, nomination), then Valentine's.
 
+**Update clips, ready (2026-12-29):** `store/social/clip-draw`, `clip-words`, `clip-trace` (1080 × 1920, docs/ASO.md "Social clips"). Post them only once 1.1.1 is live in the App Store (Free Drawing, Word Search and the Trace colour reveal are TestFlight-only until then); their brand line says 10 activities.
+
 **Videos to make next (Claude):** the four clips run out on Thu 31. New vertical clips from the app: Trace, Picture
 Puzzle, Memory Pairs, Shadow Match, the theme library scroll, and the new colour picker and arrows once build 10 is
 live. Same style as `store/social/` (tools/store/story.py).

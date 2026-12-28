@@ -272,6 +272,25 @@ Four vertical clips (owner 2026-12-26) in `store/social/`, cut from the iPhone v
 
 To remake: `python3 tools/store/story.py clip-<name> "<from-to[@take2]#x/y/w/h>,…" <dir>` (the crop is shares of the landscape take), `python3 tools/store/bouncy.py <dir>/music.wav <seconds>`, `PREVIEW_SIZE=1080,1920 <preview> story take.mp4 out.mp4 <dir>/plan.json <dir>/music.wav`. 2026-12-26 cuts (Y = `0.0227/0.5858/0.9545`): color `20.6-26.0#0.1621/Y,31.4-36.6#0.1621/Y`; pictures `8.0-12.8#0.2071/Y,32.0-36.0#0.1621/Y`; magic `6.8-11.8@take2#0.2371/Y,23.0-28.4@take2#0.2371/Y`; number `53.0-60.2#0.1325/Y`.
 
+**The update's clips** (2026-12-29, for after 1.1.1 is live; owner: "make clips of the new features for after release"): `clip-draw` (18.1 s: "Draw anything" over a house drawn with the pen, a triangle roof grown from its middle, a door and a sun, then "Then color it!" over it filled red, yellow, brown, pink and blue with confetti), `clip-words` (12.6 s: "Find the words" over ANT and TAPE dragged out, "Pictures come alive" over SHOP, the confetti and the coloured clue pictures), `clip-trace` (14.6 s: "Trace the outline" over the koi traced in one go, "It colors itself!" over the reveal and confetti). The brand line on every vertical clip now reads "600+ pictures · 10 activities · ages 2 to 5", true once Free Drawing and Word Search are in the App Store. Takes on the iPad 13" simulator from a store-capture Release build (Reduce Motion off), driven by `tools/store/tap.swift` with `SIM_SCREEN=493,137,977,733` (found by drawing a test line; close other simulator windows first, the taps go to whatever window is on top). The 13" simulator's recordings need `PREVIEW_TURN=left`. Cuts: draw `3.0-11.0,4.0-12.5@paint.mp4` (music 19 s), words `2.0-8.0,8.0-13.0` (13.5 s), trace `3.0-11.5,12.5-17.0` (15.5 s).
+
+### Release plan for 1.1.1 (build 14), to discuss with the owner on 2026-12-30
+- **Why not rush:** the update is two days old: two new activities (Free Drawing, Word Search), the Trace colour reveal, a rework of how drawing and tracing draw on screen, and a change to the tracing engine. Tested only on the owner's iPad, in tests and in the simulator; never on a real iPhone, the iPhone layout of the reworked Draw and Trace screens unchecked.
+- **Plan:** 29–31 Dec: use build 14 from TestFlight on iPad and iPhone, kids play every activity. Around 1–2 Jan, if nothing breaks: submit with "Manually release this version" (submitting early costs nothing). Then pick the release day: about 4–5 Jan if it feels solid, so Product Hunt (6 Jan) visitors get the new activities; otherwise launch Product Hunt on the current 1.1 and release a few days later, as week 2's news.
+- **Build 14 has a bug** (brush and pencil draw nothing on a finished drawing, fixed 2026-12-29): submit a build 15 with the fix, not 14.
+- **Before submitting:** the owner approves What's New and the promotional text below; update the description ("Eight playful activities", "8 ACTIVITIES IN ONE APP"), the first screenshot (Home with eight tiles) and the Product Hunt copy for ten activities.
+- **On release day:** the update clips (`clip-draw`, `clip-words`, `clip-trace`) start on the four platforms.
+
+### What's New and promotional text for the release (draft, 2026-12-29, owner to approve)
+What's New (English, U.S.; localised listings are still blocked):
+```
+New: Free Drawing! Draw anything with lines and shapes, tap the tick, then color your own picture.
+New: Word Search with pictures. Find the words and watch each picture fill with color.
+Trace now colors the picture when you finish, with an easier dotted path to follow.
+Smoother drawing and tracing on iPad, tidier Christmas pictures (every eye stays black), and an easier color board.
+```
+Promotional text: `600+ pictures to color in 18 themes, all included, with new ones added free. 10 activities, no ads, no subscriptions, nothing to unlock.` The description's "Eight playful activities" / "8 ACTIVITIES IN ONE APP" and the first screenshot (Home with eight tiles) also need updating for ten.
+
 ## X (Twitter) header (2026-12-27)
 `store/social/x-header-1500x500.png`: the rainbow name, "A calm coloring app for ages 2 to 5", the No ads / No in-app purchases / No tracking pills and the site, with the coloured Sail Dino and unicorn cut from screenshots 3 and 2 as stickers. Text starts 300 px in, clear of the profile picture (bottom left) and of the strips phones crop. Remake: `python3 tools/store/xheader.py . store/social/x-header-1500x500.png` (after a screenshot re-shoot, check the crop boxes).
 
