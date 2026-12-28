@@ -2378,3 +2378,9 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Verified:** typecheck, lint, tests (new `pictureColors.test.ts`: 37 pages' parts exist, plain hex, every Trace picture covered). Contact sheets of all 37 pictures in their colours checked by eye. iPad simulator: the firefly partway (beads read clearly), the koi and vampire finished; a screen recording of the reindeer with Reduce Motion off showed the parts filling one after another under confetti, and with Reduce Motion on, all at once without confetti. The simulator's Reduce Motion was put back on afterwards.
 - **Not checked:** a real finger trace to the finish (the demo switch uses the same finish code); the iPhone layout (unchanged apart from the canvas).
 - **Next:** owner review on device; maybe fill each stroke's parts as it closes.
+
+## 2026-12-28: TestFlight 1.1.1 (11)
+- **What:** main at `bb897f2` (Free Drawing, Word Search, Trace colours itself) archived as 1.1.1 build 11 (`app.json` `ios.buildNumber`, Xcode `CURRENT_PROJECT_VERSION`) and uploaded with `xcodebuild -exportArchive` (destination upload). App Store Connect accepted it and is processing it.
+- **Note:** Apple warns that from April 2027 uploads need the iOS 27 SDK (Xcode 27); this build used iOS 26.2.
+- **Note:** the Release archive swaps the prebuilt React Native core and Hermes to Release; a later simulator Debug build may need the swap back (docs/ARCHITECTURE.md §13).
+- **Next (owner):** try it on TestFlight; the What's New for 1.1.1 in docs/ASO.md still covers only the eye fix.
