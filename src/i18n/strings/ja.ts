@@ -6,6 +6,7 @@ import type { Strings } from './en';
  */
 export const ja: Strings = {
   home: {
+    draw: 'おえかき',
     color: 'ぬりえ',
     trace: 'なぞりがき',
     numbers: 'すうじぬりえ',
@@ -19,6 +20,7 @@ export const ja: Strings = {
     musicOn: '音楽をオンにする',
   },
   pick: {
+    draw: '絵をかいて、色をぬろう',
     color: 'ぬりたい えを えらんでね',
     trace: 'なぞる えを えらんでね',
     numbers: 'すうじぬりえを えらんでね',
@@ -114,7 +116,19 @@ export const ja: Strings = {
     promise: '広告なし、トラッキングなし、追加購入なし。',
     version: (v: string) => `バージョン ${v}`,
   },
+  draw: {
+    freeForm: 'じゆうにかく',
+    newDrawing: 'あたらしい絵',
+    thin: 'ほそいペン',
+    medium: 'ふつうのペン',
+    thick: 'ふといペン',
+    working: '絵をじゅんびしているよ…',
+    shapes: 'かたち',
+    shapeNames: { circle: 'まる', square: 'しかく', triangle: 'さんかく', star: 'ほし', heart: 'ハート' },
+    drawingSay: (n: number) => `わたしの絵 ${n}`,
+  },
   themes: {
+    drawings: 'わたしの絵',
     halloween: 'ハロウィン',
     animals: 'どうぶつ',
     dinosaurs: 'きょうりゅう',

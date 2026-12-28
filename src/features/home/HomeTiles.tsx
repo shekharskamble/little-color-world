@@ -13,7 +13,7 @@ import { referenceFills, savedLabels } from '@/engine/colorByNumber/colorByNumbe
 import type { FillMap } from '@/engine/coloring/history';
 import { revealFills } from '@/engine/reveal/reveal';
 import { DotsThumbnail } from '@/features/dots/DotsThumbnail';
-import { PairsPeek, PuzzlePeek, ShadowPeek } from '@/features/home/GamePeeks';
+import { DrawPeek, PairsPeek, PuzzlePeek, ShadowPeek } from '@/features/home/GamePeeks';
 import { NumberLabels } from '@/features/numbers/NumberLabels';
 import { RevealCover } from '@/features/reveal/RevealCover';
 import { traceGeometry, TraceInk } from '@/features/tracing/TraceInk';
@@ -48,6 +48,7 @@ const PASTELS = {
   aqua: { face: '#D3EFF3', edge: '#98D3DD', text: '#1D7A87' },
   lemon: { face: '#FFF1C4', edge: '#F0D27A', text: '#9A6A00' },
   lime: { face: '#E4F4CC', edge: '#BCDD8C', text: '#4A7A12' },
+  sand: { face: '#FBE9CF', edge: '#EBC48A', text: '#9A5B12' },
 } as const;
 
 /** The original tile (owner 2026-11-28: "keep the original button size"): 320 wide, its picture 236 tall. */
@@ -55,8 +56,12 @@ const TILE = 320;
 const PICTURE = 236 / 320;
 const GAP = 28;
 const ROW_GAP = 24;
-/** Tiles per row: eight activities in two rows of four (owner 2026-11-29: fit all modes, smaller tiles are fine). */
-const PER_ROW = 4;
+/**
+ * Nine activities in three rows of three (owner 2026-12-28, with Free Drawing; before: eight in two rows of four,
+ * owner 2026-11-29: fit all modes, smaller tiles are fine).
+ */
+const PER_ROW = 3;
+const ROWS = 3;
 /** A tile's height beyond its picture: frame padding, border and the word. */
 const CHROME = 74;
 /** Screen height taken by the title, the gap under it and the screen's padding. */
@@ -72,12 +77,12 @@ const COMPACT_GAP = 12;
 const COMPACT_TILE_SHARE = PICTURE + (32 + 29 * 1.25) / TILE;
 
 /**
- * The biggest compact tile that fits two rows of four in a w × h box (measured, since a phone has no room for the iPad's
- * fixed allowance above the tiles). Exported for tests.
+ * The biggest compact tile that fits the rows in a w × h box (measured, since a phone has no room for the iPad's fixed
+ * allowance above the tiles). Exported for tests.
  */
 export function compactTileWidth(w: number, h: number): number {
   if (w <= 0 || h <= 0) return 0;
-  const perHeight = (h - COMPACT_GAP) / 2;
+  const perHeight = (h - COMPACT_GAP * (ROWS - 1)) / ROWS;
   // A tile is COMPACT_TILE_SHARE × t + 6 tall: solve for the t that fills half the height.
   const byHeight = (perHeight - 6) / COMPACT_TILE_SHARE;
   const byWidth = (w - COMPACT_GAP * (PER_ROW - 1)) / PER_ROW;
@@ -85,7 +90,7 @@ export function compactTileWidth(w: number, h: number): number {
 }
 
 /**
- * Home's eight activities as tiles in two rows of four (docs/UX.md "Home"), each a sneak peek of what's inside: a
+ * Home's nine activities as tiles in three rows of three (docs/UX.md "Home"), each a sneak peek of what's inside: a
  * coloured-in picture, a picture's outline half traced, a picture half coloured with its numbers showing, a picture half rubbed
  * out of its cover; dots half joined, a shadow beside its picture, a puzzle piece sliding out, a matched pair of
  * cards. Owner 2026-11-28: no icons, no button lip, lighter colours. Tiles are as big as the screen allows, at most the
@@ -107,59 +112,65 @@ export function HomeTiles() {
   const { width, height } = useWindowDimensions();
   const compact = useCompact();
   const [box, setBox] = useState({ w: 0, h: 0 });
-  const fitsHeight = (height - ABOVE - ROW_GAP - CHROME * 2) / (PICTURE * 2);
+  const fitsHeight = (height - ABOVE - ROW_GAP * (ROWS - 1) - CHROME * ROWS) / (PICTURE * ROWS);
   const fitsWidth = (width - SIDE * 2 - GAP * (PER_ROW - 1)) / PER_ROW;
   // iPad: as before, from the window. Phone: from the space actually left under the title.
   const tile = compact ? compactTileWidth(box.w, box.h) : Math.floor(Math.min(TILE, fitsHeight, fitsWidth));
 
+  const tiles = [
+    <Tile key="color" label={S.home.color} pastel="pink" width={tile} isNew={freshPages} onPress={() => router.push('/themes')}>
+      {color && <PageThumbnail page={color.page} fills={color.fills} fit="content" style={styles.peek} />}
+    </Tile>,
+    <Tile key="draw" label={S.home.draw} pastel="sand" width={tile} onPress={() => router.push('/draw')}>
+      <DrawPeek />
+    </Tile>,
+    <Tile key="numbers" label={S.home.numbers} pastel="lilac" width={tile} isNew={fresh('numbers')} onPress={() => router.push('/numbers')}>
+      {number && (
+        <PageThumbnail
+          page={number.page}
+          fills={number.fills}
+          fit="content"
+          overlay={<NumberLabels item={number.item} labels={number.labels} fills={number.fills} grow={1.8} />}
+          style={styles.peek}
+        />
+      )}
+    </Tile>,
+    <Tile key="reveal" label={S.home.reveal} pastel="mint" width={tile} isNew={fresh('reveal')} onPress={() => router.push('/reveal')}>
+      {reveal && (
+        <PageThumbnail
+          page={reveal.page}
+          fills={reveal.fills}
+          fit="content"
+          overlay={<RevealCover page={reveal.page} rubs={[REVEAL_PEEK_RUB]} />}
+          style={styles.peek}
+        />
+      )}
+    </Tile>,
+    <Tile key="dots" label={S.home.dots} pastel="peach" width={tile} isNew={fresh('dots')} onPress={() => router.push('/dots')}>
+      {dots && <DotsThumbnail dots={dots.dots} page={dots.page} joined={DOTS_PEEK_JOINED} style={styles.peek} />}
+    </Tile>,
+    <Tile key="trace" label={S.home.trace} pastel="blue" width={tile} isNew={fresh('trace')} onPress={() => router.push('/trace')}>
+      {trace && (
+        <PageThumbnail page={trace.page} fit="content" overlay={<TraceInk item={trace.item} state={trace.state} dots />} style={styles.peek} />
+      )}
+    </Tile>,
+    <Tile key="shadow" label={S.home.shadow} pastel="aqua" width={tile} onPress={() => router.push('/shadow')}>
+      <ShadowPeek />
+    </Tile>,
+    <Tile key="puzzle" label={S.home.puzzle} pastel="lemon" width={tile} isNew={fresh('puzzle')} onPress={() => router.push('/puzzle')}>
+      <PuzzlePeek />
+    </Tile>,
+    <Tile key="pairs" label={S.home.pairs} pastel="lime" width={tile} onPress={() => router.push('/pairs')}>
+      <PairsPeek />
+    </Tile>,
+  ];
   const rows = (
     <View style={[styles.rows, compact && styles.rowsCompact]}>
-      <View style={[styles.row, compact && styles.rowCompact]}>
-        <Tile label={S.home.color} pastel="pink" width={tile} isNew={freshPages} onPress={() => router.push('/themes')}>
-          {color && <PageThumbnail page={color.page} fills={color.fills} fit="content" style={styles.peek} />}
-        </Tile>
-        <Tile label={S.home.numbers} pastel="lilac" width={tile} isNew={fresh('numbers')} onPress={() => router.push('/numbers')}>
-          {number && (
-            <PageThumbnail
-              page={number.page}
-              fills={number.fills}
-              fit="content"
-              overlay={<NumberLabels item={number.item} labels={number.labels} fills={number.fills} grow={1.8} />}
-              style={styles.peek}
-            />
-          )}
-        </Tile>
-        <Tile label={S.home.reveal} pastel="mint" width={tile} isNew={fresh('reveal')} onPress={() => router.push('/reveal')}>
-          {reveal && (
-            <PageThumbnail
-              page={reveal.page}
-              fills={reveal.fills}
-              fit="content"
-              overlay={<RevealCover page={reveal.page} rubs={[REVEAL_PEEK_RUB]} />}
-              style={styles.peek}
-            />
-          )}
-        </Tile>
-        <Tile label={S.home.dots} pastel="peach" width={tile} isNew={fresh('dots')} onPress={() => router.push('/dots')}>
-          {dots && <DotsThumbnail dots={dots.dots} page={dots.page} joined={DOTS_PEEK_JOINED} style={styles.peek} />}
-        </Tile>
-      </View>
-      <View style={[styles.row, compact && styles.rowCompact]}>
-        <Tile label={S.home.shadow} pastel="aqua" width={tile} onPress={() => router.push('/shadow')}>
-          <ShadowPeek />
-        </Tile>
-        <Tile label={S.home.puzzle} pastel="lemon" width={tile} isNew={fresh('puzzle')} onPress={() => router.push('/puzzle')}>
-          <PuzzlePeek />
-        </Tile>
-        <Tile label={S.home.pairs} pastel="lime" width={tile} onPress={() => router.push('/pairs')}>
-          <PairsPeek />
-        </Tile>
-        <Tile label={S.home.trace} pastel="blue" width={tile} isNew={fresh('trace')} onPress={() => router.push('/trace')}>
-          {trace && (
-            <PageThumbnail page={trace.page} fit="content" overlay={<TraceInk item={trace.item} state={trace.state} dots />} style={styles.peek} />
-          )}
-        </Tile>
-      </View>
+      {Array.from({ length: Math.ceil(tiles.length / PER_ROW) }, (_, r) => (
+        <View key={r} style={[styles.row, compact && styles.rowCompact]}>
+          {tiles.slice(r * PER_ROW, (r + 1) * PER_ROW)}
+        </View>
+      ))}
     </View>
   );
   if (!compact) return rows;

@@ -39,6 +39,7 @@ export const ICONS = {
   reset: [{ d: 'M34 12 H24 A15 15 0 1 0 39 27' }, { d: 'M26 4 L34 12 L26 20' }],
   close: [{ d: 'M14 14 L34 34 M34 14 L14 34' }],
   check: [{ d: 'M10 25 L20 35 L38 14' }],
+  plus: [{ d: 'M24 9 V39 M9 24 H39' }],
   lock: [{ d: 'M12 22 H36 V39 H12 Z' }, { d: 'M17 22 V17 A7 7 0 0 1 31 17 V22' }],
   gift: [{ d: 'M9 21 H39 V40 H9 Z' }, { d: 'M6 14 H42 V21 H6 Z' }, { d: 'M24 14 V40' }, { d: 'M24 14 C19 6 13 8 15 12 C16 14 24 14 24 14 M24 14 C29 6 35 8 33 12 C32 14 24 14 24 14' }],
   eraser: [{ d: 'M7 31 L23 13 L39 27 L27 40 H16 Z' }, { d: 'M15 22 L31 35' }],
@@ -115,6 +116,8 @@ export const ICONS = {
     { d: CRAYON_WRAP },
     { d: CRAYON_TIP },
   ],
+  /** Free Drawing's free-form tool (owner 2026-12-28): just the wavy ink line. */
+  freeFormColor: [{ d: 'M5 30 C9 18 14 18 16 27 C18 36 23 36 25 26 C27 17 32 16 35 24 C37 30 40 30 44 25' }],
   /** Pink and blue school eraser. */
   eraserColor: [
     { d: ERASER_TOP, fill: true, color: '#FF8FB8' },

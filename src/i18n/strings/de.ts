@@ -6,6 +6,7 @@ import type { Strings } from './en';
  */
 export const de: Strings = {
   home: {
+    draw: 'Malen',
     color: 'Ausmalen',
     trace: 'Nachspuren',
     numbers: 'Malen nach Zahlen',
@@ -19,6 +20,7 @@ export const de: Strings = {
     musicOn: 'Musik einschalten',
   },
   pick: {
+    draw: 'Mal etwas und mal es dann aus',
     color: 'Such dir etwas zum Ausmalen aus',
     trace: 'Such dir ein Bild zum Nachspuren aus',
     numbers: 'Such dir ein Bild zum Malen nach Zahlen aus',
@@ -114,7 +116,19 @@ export const de: Strings = {
     promise: 'Keine Werbung, kein Tracking, nichts zu kaufen.',
     version: (v: string) => `Version ${v}`,
   },
+  draw: {
+    freeForm: 'Frei malen',
+    newDrawing: 'Neues Bild',
+    thin: 'Dünner Stift',
+    medium: 'Mittlerer Stift',
+    thick: 'Dicker Stift',
+    working: 'Dein Bild wird vorbereitet …',
+    shapes: 'Formen',
+    shapeNames: { circle: 'Kreis', square: 'Quadrat', triangle: 'Dreieck', star: 'Stern', heart: 'Herz' },
+    drawingSay: (n: number) => `Mein Bild ${n}`,
+  },
   themes: {
+    drawings: 'Meine Bilder',
     halloween: 'Halloween',
     animals: 'Tiere',
     dinosaurs: 'Dinosaurier',

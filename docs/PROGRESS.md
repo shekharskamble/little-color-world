@@ -2210,3 +2210,85 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 **What changed:** lifting the finger on the rainbow field picks the colour and closes the sheet (no ✓; VoiceOver double-taps the field). The board starts with the ten basic colours (red, orange, yellow, green, blue, purple, pink, brown, black, white), then each colour's shades; all 69 stay, so the listing's "69 colours" holds. The arrows have their own rows, always show and grey out when there is no more that way; the window between them is a whole number of balls tall and scrolls and snaps by whole balls, so no ball is cut off at rest. Arrow scrolls are always smooth (iOS animates scrolls under Reduce Motion too); the arrows are bolder.
 
 **How verified:** typecheck, lint, 1707 tests (new: basics first; whole-ball window and arrow steps). Simulator screenshots on iPad Pro 13" and iPhone 16 Pro Max: whole balls between the arrows, the up arrow greyed at the top. The lift-to-pick gesture is for the owner to try by touch.
+
+## 2026-12-28: Free Drawing: draw, tap ✓, then colour it (branch `feature/free-drawing`)
+
+**Why:** the owner's child asked for "free drawing and then color". Owner choices: draw, tick, then fill; Home in three rows of three; autosave and Photos.
+
+**What changed:**
+- **Engine:**
+  - `src/engine/photoPage` is copied from `feature/my-pages`: plain code, no native modules. Its converter is split into `photoToPage` and `linesToPage`, which takes a clean line mask. `linesToPage` has `gap`, `edgeAreas` and `hollow` options.
+  - `src/engine/drawing/rasterize.ts` turns strokes into a mask: round pen tips stamped row by row, and eraser strokes clear.
+  - `drawingPage.ts` has the canvas (`DRAW_CANVAS`, one paper part), pen widths, `DRAFT_ID`, `hasInk`, and `drawingToPage` (gaps up to 0.025, so about 25 units; the paper is a part; no hollowing, so solid scribbles stay solid and pen overlaps at corners don't turn into blobs).
+- **Storage:** migration 5 adds the `drawing` table (`drawingRepository.ts`: page JSON plus the strokes, and `clearDraft`). The drawing in progress autosaves as artwork `draw:draft`.
+- **Registry:** the `DRAWINGS_THEME` is hidden from the catalog; `setDrawings`, `getPage` and `listPages('drawings')` serve the drawings, and their ids are taken.
+- **Screens:**
+  - `/draw` (`DrawingsScreen`): New drawing, then the drawings with their progress.
+  - `/draw/new` (`DrawScreen`): the colouring canvas on the blank page; pens 12/22/36 units; eraser 64; undo, redo and start over; the green ✓ opens `/color/<id>`.
+  - The colouring screen's back button goes to `/draw` for drawings.
+- **Home:** `HomeTiles` lays out a tile list three per row: Color, Draw, Color by Number / Magic Reveal, Dot to Dot, Trace / Shadow Match, Puzzle, Memory Pairs. There's a new `sand` pastel and `DrawPeek`; `compactTileWidth` fits three rows.
+- **Small additions:** the `plus` icon; strings in 8 languages plus en-GB (`home.draw`, `pick.draw`, `S.draw`, `themes.drawings`); a dev-only `?demo=1` / `?demo=finish` on `/draw/new` draws a house and sun.
+- **Docs:** UX "Free Drawing" and Home, PRODUCT item 3, ROADMAP D19.
+
+**How verified:**
+- **Checks:** typecheck, lint and the full suite. New tests:
+  - `rasterize.test.ts`: pen width, eraser, dot, square to 2 parts, a toddler's gap closed, a circle to a valid page, a 20-unit gap closed, `hasInk`;
+  - `drawingRepository.test.ts`: newest first, strokes kept, only the draft cleared;
+  - registry: drawings served but kept out of the catalog;
+  - the migration table list.
+- **iPad Pro 13" simulator (dev build, no native change, so no rebuild needed):**
+  - **Home:** the 3×3 grid fits.
+  - **Draw screen:** the demo drawing, pens, eraser and ✓.
+  - **After the ✓:** 5 parts (roof, wall, door, sun, sky) in 1.7 s on the debug build, opening in the colouring screen.
+  - **/draw:** lists the drawings.
+  - **Real touch:** the owner drew a shape by hand on the simulator, tapped ✓ and filled it blue. The database shows 2 real strokes and the saved fill.
+
+**Not checked yet:**
+- the iPhone layout (three rows of tiles on a phone, the Draw screen's compact rails);
+- speed in a release build on an iPad;
+- Save to Photos from a drawing.
+
+**Note:** the iPad simulator's database is now at version 5 (`drawing`), so main's build stops on it until the app is reinstalled there.
+
+**Next:** the owner and child try it. Merge `feature/free-drawing` into main when it's ready to ship.
+
+## 2026-12-28: Free Drawing: a zigzag keeps its corners; Draw tools match colour mode; New drawing card
+
+**Changed (owner reports, branch `feature/free-drawing`):**
+- **Gaps:** the owner drew a wave and its zigzag corners came out filled in.
+  - **Cause:** closing gaps by growing the lines about 12 units and shrinking them back (the photo method) also fills any narrow corner.
+  - **Fix:** `src/engine/drawing/bridge.ts` `gapBridges`. Only a stroke's two ends are looked at. An end within 26 units, edge to edge, of another line, or of its own stroke further along, gets a short bridge stroke. Ends already touching get none. `drawingToPage` draws the strokes and bridges with only a 1-pixel closing, so everything else stays as drawn.
+- **Draw tools:** the tool panel is now the colouring rail, exactly:
+  - `RingButton`, the tool pictures and the rail constants are exported from `Palette.tsx`; the palette itself is unchanged;
+  - brush and eraser stickers in white circles on the light-blue rail;
+  - the pen's three size dots under a divider, shown while the pen is picked.
+- **New drawing card:** a round sand toy button with a white plus. The crayon-and-plus versions were rejected by the owner.
+
+**How verified:**
+- Typecheck, lint and 1724 tests. New tests: a zigzag's V stays paper 60 units down its middle (the old method filled it there; checked both), a bridge for a 6-unit gap, none for lines that already cross.
+- The owner's 7 saved simulator drawings, converted again: the zigzag teeth that were filled are now sharp, and the other drawings are unchanged (the same part counts, except the demo house losing its extra slivers).
+- Simulator screenshots of the Draw rail next to the colouring palette.
+
+## 2026-12-28: Free Drawing: Shapes (branch `feature/free-drawing`)
+
+**Why:** the owner asked for ready-made shapes, so toddlers who can't yet close a shape still get clean parts to fill.
+
+**What changed:**
+- **Engine:** `src/engine/drawing/shapes.ts`:
+  - five outlines (circle, square, triangle, star, heart), centred, radius 1;
+  - `shapeStroke` fills each outline with points about 4 units apart, so the canvas's smooth line keeps the corners, and runs the end just past the start so it always closes;
+  - `fingerToShape` centres the shape where the finger pressed and sizes it by the farthest drag (a tap gives 110; drags are kept between 40 and 360).
+- **Canvas:** `ColoringCanvas` has an optional `shapeStroke` prop that turns the finger's path into what is drawn, live and when saved. Colour mode doesn't pass it.
+- **Draw rail:** a third tool, Shapes (a pink star), with the five shapes under the divider, as `ShapeGlyph` (Skia). The rail scales to the panel's measured height (`PANEL_NEED`) as well as the phone scale.
+- **Text:** `S.draw.shapes` and `shapeNames` in 8 languages.
+- **Demo:** dev-only `?demo=shapes` places one of each shape.
+
+**How verified:**
+- Typecheck, lint and the suite. New tests in `shapes.test.ts`: each of the five closes into exactly one part plus the paper; the square keeps its corner and its points are at most 4 units apart; a tap gives the default size, a drag sets the size, and a huge drag is capped; a circle and a triangle overlapping give 4 parts.
+- **Simulator (iPad Pro 13"):** all five shapes drawn crisply, and the rail shows the three tools and the five shapes, fitting the panel.
+- **Not checked yet:** placing and sizing a shape by touch, and the rail on a small iPad or a phone.
+
+**Later the same day (owner):**
+- **Shape size follows the finger:** dragging back now shrinks a shape. The size follows the finger's current distance, not the farthest it went; this is tested.
+- **The rail is one column of equal buttons:** free form (the `draw` wave icon), the five shapes, a divider, the three widths (always shown), a divider, then the eraser. The widths apply to pen lines, shape outlines and the eraser (`ERASER_WIDTH` 32, 64 and 100). The rail scales to the panel (`PANEL_NEED`); it was checked on the 13" iPad simulator.
+

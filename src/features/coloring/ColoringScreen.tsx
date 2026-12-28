@@ -13,6 +13,7 @@ import Animated, {
 import { S, pageTitle, pageSubtitle } from "@/i18n";
 import type { FillStyle } from "@/content/schema/fill";
 import type { ColoringPage } from "@/content/schema/page";
+import { DRAWINGS_THEME } from "@/content/registry";
 import { getTrace } from "@/content/traces";
 import { isComplete, requiredRegionIds } from "@/engine/coloring/completion";
 import {
@@ -159,7 +160,9 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
   // Back always goes up one level (this picture's theme, or its tracing set), however many pictures were opened.
   const goBack = () => {
     const traced = getTrace(page.id);
-    if (traced) router.dismissTo({ pathname: "/trace/set/[set]", params: { set: traced.set } });
+    // A child's own drawing (Free Drawing) goes back to their drawings.
+    if (page.themeId === DRAWINGS_THEME.id) router.dismissTo("/draw");
+    else if (traced) router.dismissTo({ pathname: "/trace/set/[set]", params: { set: traced.set } });
     else router.dismissTo({ pathname: "/themes/[themeId]", params: { themeId: page.themeId } });
   };
   const backButton = (

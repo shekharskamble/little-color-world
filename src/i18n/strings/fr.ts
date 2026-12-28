@@ -7,6 +7,7 @@ import type { Strings } from './en';
  */
 export const fr: Strings = {
   home: {
+    draw: 'Dessiner',
     color: 'Coloriage',
     trace: 'Tracer',
     numbers: 'Coloriage magique',
@@ -20,6 +21,7 @@ export const fr: Strings = {
     musicOn: 'Mettre la musique',
   },
   pick: {
+    draw: 'Dessine quelque chose, puis colorie-le',
     color: 'Choisis un dessin à colorier',
     trace: 'Choisis un dessin à tracer',
     numbers: 'Choisis un coloriage magique',
@@ -115,7 +117,19 @@ export const fr: Strings = {
     promise: 'Pas de pub, pas de pistage, rien à acheter.',
     version: (v: string) => `Version ${v}`,
   },
+  draw: {
+    freeForm: 'Dessin libre',
+    newDrawing: 'Nouveau dessin',
+    thin: 'Feutre fin',
+    medium: 'Feutre moyen',
+    thick: 'Gros feutre',
+    working: 'Ton dessin se prépare…',
+    shapes: 'Formes',
+    shapeNames: { circle: 'Cercle', square: 'Carré', triangle: 'Triangle', star: 'Étoile', heart: 'Cœur' },
+    drawingSay: (n: number) => `Mon dessin ${n}`,
+  },
   themes: {
+    drawings: 'Mes dessins',
     halloween: 'Halloween',
     animals: 'Animaux',
     dinosaurs: 'Dinosaures',

@@ -22,7 +22,7 @@ A calm, premium, offline-first coloring and creative activity app for children a
 ## Core activities
 1. **Tap to Color:** tap a region to fill it with the selected solid color, gradient, pattern, or texture.
 2. **Trace and Color:** follow the dotted outline round a picture, then color it (owner 2026-11-29; letters, numbers and shapes are kept but hidden).
-3. **Free Drawing:** finger drawing with brushes, crayon effects, sizes, stroke eraser, and undo/redo.
+3. **Free Drawing** (built 2026-12-28 on branch `feature/free-drawing`, a child's request): draw with a pen, tap ✓, and the drawing becomes a page to colour with every paint (see docs/UX.md "Free Drawing").
 4. **My Creations:** gallery of saved and in-progress artwork.
 5. **Stickers:** gentle, non-competitive rewards collected in a personal album.
 6. **Color by Number** (planned, owner decision 2026-11-26): a picture with a number in each part and a coloured reference picture; the child fills each part with the paint that has its number. Plain colours only, tap to fill, no grading (see docs/UX.md "Color by Number").
