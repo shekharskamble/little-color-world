@@ -6,8 +6,8 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepea
 import { S } from '@/i18n';
 import type { FillStyle } from '@/content/schema/fill';
 import { lineOfCells, type Cell, type Puzzle } from '@/engine/wordSearch/puzzle';
-import { FillDot } from '@/render/FillDot';
 import { colors, roundedFont } from '@/ui/tokens';
+import { PaintDot } from './PaintDot';
 
 type Props = {
   puzzle: Puzzle;
@@ -95,7 +95,7 @@ export function WordGrid({ puzzle, painted, paint, hint, enabled, onDrag, onTouc
                       {glowing && <HintGlow size={cell * 0.86} />}
                       {(fill || lit) && (
                         <View style={[styles.dot, { opacity: lit && !fill ? 0.55 : 1 }]}>
-                          <FillDot fill={fill ?? paint} size={cell * 0.82} />
+                          <PaintDot fill={fill ?? paint} size={cell * 0.82} />
                         </View>
                       )}
                       <Text style={[styles.letter, { fontSize: font }]} allowFontScaling={false}>
