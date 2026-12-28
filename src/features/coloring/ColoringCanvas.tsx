@@ -41,7 +41,7 @@ type Props = {
    * Turns the finger's path into what is drawn, both while dragging and when saved (Free Drawing's shapes: press where
    * the shape goes, drag to size it). Left out, the path itself is the stroke.
    */
-  shapeStroke?: (finger: Stroke) => Stroke;
+  shapeStroke?: (finger: Stroke, lifted: boolean) => Stroke;
 };
 
 const round = (v: number) => Math.round(v * 10) / 10;
@@ -120,7 +120,7 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
       setLive(null);
       if (!d || e.canceled) return;
       const shape = latest.current.shapeStroke;
-      latest.current.onStroke(shape ? shape(d) : d, fingerAt.current);
+      latest.current.onStroke(shape ? shape(d, true) : d, fingerAt.current);
     },
   });
 
@@ -147,7 +147,7 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
   });
 
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
-  const shown = useMemo(() => (live ? [...strokes, shapeStroke ? shapeStroke(live) : live] : strokes), [strokes, live, shapeStroke]);
+  const shown = useMemo(() => (live ? [...strokes, shapeStroke ? shapeStroke(live, false) : live] : strokes), [strokes, live, shapeStroke]);
 
   const canvas = (
     <View style={styles.fill} onLayout={onLayout} accessibilityLabel={S.say.coloringPage(pageTitle(page))}>

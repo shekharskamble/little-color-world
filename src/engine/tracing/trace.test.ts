@@ -87,6 +87,31 @@ describe('tracing', () => {
     expect(drag(START, [{ x: 100, y: 500 }, { x: 400, y: 500 }])).toEqual(START);
   });
 
+  it('picks the ink up again when a finger drifts off the path and comes back further on', () => {
+    // Down the line to 200, drifts 90 to the side while carrying on to 320, then back on the line and onwards.
+    const s = drag(START, [
+      { x: 100, y: 100 },
+      { x: 100, y: 200 },
+      { x: 190, y: 260 },
+      { x: 190, y: 320 },
+      { x: 100, y: 340 },
+      { x: 100, y: 360 },
+      { x: 100, y: 400 },
+    ]);
+    expect(s.stroke).toBe(0);
+    expect(s.progress).toBeCloseTo(300);
+  });
+
+  it('does not let a catch-up skip far ahead, run backwards, or start a stroke away from its dot', () => {
+    const at200 = drag(START, [{ x: 100, y: 100 }, { x: 100, y: 200 }]);
+    // A finger put down 250 ahead and dragged on: too far to catch up.
+    expect(drag(at200, [{ x: 100, y: 450 }, { x: 100, y: 470 }])).toEqual(at200);
+    // Put down 100 ahead and dragged backwards: nothing.
+    expect(drag(at200, [{ x: 100, y: 330 }, { x: 100, y: 310 }])).toEqual(at200);
+    // A brand-new stroke still has to start at its start dot, not 150 along.
+    expect(drag(START, [{ x: 100, y: 250 }, { x: 100, y: 280 }])).toEqual(START);
+  });
+
   it('needs the whole way round a closed shape, not just its start', () => {
     const circle = [line('M0 -200 A200 200 0 1 1 0 200 A200 200 0 1 1 0 -200')];
     // Coming into the start dot backwards (from the end of the loop) counts for nothing.

@@ -1,5 +1,6 @@
 // Trace-and-color progress: the child follows each stroke in order, from its start dot, in its direction.
-// There is no failure state. A finger off the path, going backwards, or jumping ahead just makes no progress.
+// There is no failure state. A finger off the path, going backwards, or jumping ahead just makes no progress, and a
+// finger that drifted off and comes back on the path a little ahead, moving forward, picks the ink up again.
 
 import { dist, type Point } from '../geometry/path';
 import { projectWithin, type Track } from './track';
@@ -11,10 +12,17 @@ export type TraceSettings = Readonly<{
   reach: number;
   /** Fraction of a stroke that completes it (the last few units are hard to hit exactly). */
   completeAt: number;
+  /**
+   * How far ahead of the ink a finger that is back on the path, moving forward along it, picks the ink up again. A
+   * toddler drifts off the line and carries on beside it; without this, once they were more than `reach` ahead nothing
+   * counted until they went back to the lead dot (owner 2026-12-28, TestFlight: "it often breaks and I had to start
+   * again").
+   */
+  catchUp: number;
 }>;
 
 /** Generous for ages 2–5 on a 1024-unit page. */
-export const DEFAULT_TRACE_SETTINGS: TraceSettings = { tolerance: 56, reach: 72, completeAt: 0.94 };
+export const DEFAULT_TRACE_SETTINGS: TraceSettings = { tolerance: 56, reach: 72, completeAt: 0.94, catchUp: 200 };
 
 export type TraceState = Readonly<{
   /** Index of the stroke being traced; equals the stroke count when everything is done. */
@@ -38,9 +46,17 @@ export function traceStep(strokes: readonly Track[], state: TraceState, from: Po
   if (!track) return state;
   // A stroke starts at its start dot; further along only counts once the traced part reaches it.
   const end = state.progress + (state.progress === 0 ? settings.tolerance / 2 : settings.reach);
-  const hit = projectWithin(track, to, state.progress, end);
-  const before = projectWithin(track, from, state.progress, end);
-  if (!hit || !before || hit.offset > settings.tolerance || hit.at <= state.progress || hit.at <= before.at) return state;
+  let hit = projectWithin(track, to, state.progress, end);
+  let before = projectWithin(track, from, state.progress, end);
+  if (!hit || !before || hit.offset > settings.tolerance || hit.at <= state.progress || hit.at <= before.at) {
+    // Catching up, once the stroke is started (a new stroke still begins at its dot): both ends of the step on the
+    // path, a little further ahead, and moving forward along it.
+    if (state.progress === 0) return state;
+    hit = projectWithin(track, to, state.progress, state.progress + settings.catchUp);
+    before = projectWithin(track, from, state.progress, state.progress + settings.catchUp);
+    if (!hit || !before || hit.offset > settings.tolerance || before.offset > settings.tolerance) return state;
+    if (hit.at <= state.progress || hit.at <= before.at) return state;
+  }
   if (hit.at >= track.length * settings.completeAt) return { stroke: state.stroke + 1, progress: 0 };
   return { stroke: state.stroke, progress: hit.at };
 }

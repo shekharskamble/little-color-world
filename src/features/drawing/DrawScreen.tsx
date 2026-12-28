@@ -62,7 +62,10 @@ export function DrawScreen() {
   const brush = tool === 'eraser' ? { color: '#FFFFFF', width: ERASER_WIDTH[pen] } : { color: INK, width: PEN_WIDTH[pen] };
   // Shapes: press where it goes, drag to size it; the canvas shows it growing under the finger.
   const shapeTool = tool !== 'pen' && tool !== 'eraser' ? tool : null;
-  const shapeFromFinger = useCallback((finger: Stroke) => (shapeTool ? fingerToShape(shapeTool, finger) : finger), [shapeTool]);
+  const shapeFromFinger = useCallback(
+    (finger: Stroke, lifted: boolean) => (shapeTool ? fingerToShape(shapeTool, finger, lifted) : finger),
+    [shapeTool],
+  );
   const onStroke = (stroke: Stroke) => {
     dispatch({ type: 'stroke', stroke: tool === 'eraser' ? { ...stroke, erase: true } : stroke });
     tap();
