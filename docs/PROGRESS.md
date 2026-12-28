@@ -2399,3 +2399,15 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 
 ## 2026-12-28: TestFlight 1.1.1 (12)
 - **What:** main with the Word Search paint fix, archived as 1.1.1 build 12 and uploaded the same way as build 11.
+
+## 2026-12-28: Free Drawing: shapes no longer jump in size (branch `fix/draw-shape-size`)
+- **Report (owner, TestFlight):** dragging a shape out, its size went big and small; it should grow smoothly.
+- **Cause:** a press showed the medium tap size (110); once the finger moved 16 units the size switched to the finger's distance, still tiny, so it snapped to the smallest (40) and then grew. On a real fingertip, small wobbles also made the size pulse. The simulator's steady mouse hid both.
+- **Fix (`fingerToShape` in src/engine/drawing/shapes.ts):** while the finger is down the size is the distance from the press, from the smallest size up, taken from the average of the last three points (3 units apart, so it barely lags); the medium size is only for a tap that lifts without moving. ColoringCanvas tells it whether the finger has lifted.
+- **Verified:** typecheck, lint, tests; new test: a finger moving out 4 units at a time with a 3-unit sideways wobble never shrinks the live shape and never grows it more than 5 units a step, and an unmoved press shows the smallest size. Not tried by hand: the simulator cannot drag with a finger's wobble; the owner to check on TestFlight.
+
+## 2026-12-28: Trace no longer breaks when a finger drifts (same branch, `fix/shape-and-trace`)
+- **Report (owner, TestFlight):** tracing is not smooth; it often breaks and they had to start again.
+- **Cause:** the ink only followed a finger within 56 units of the line and at most 72 ahead of the ink. A toddler drifts off, carries on beside the line, and comes back further on: by then the finger was past the 72, so nothing counted until they went back to the lead dot.
+- **Fix (`traceStep`, src/engine/tracing/trace.ts):** a catch-up: once a stroke is started, a step with both ends on the line, up to 200 units ahead of the ink and moving forward, moves the ink there. A tap far ahead, tracing backwards, or starting a stroke away from its dot still count for nothing.
+- **Verified:** typecheck, lint, tests. New tests: a drift-and-return on a straight line; catch-up limits (too far, backwards, new stroke). New src/content/traceDrift.test.ts runs a wobbly finger (30-unit zigzag, and a 75-unit drift for 110 units every 300) round all 34 Trace pictures: all finish now, and with the catch-up off all 34 broke. Not tried by finger: the simulator cannot drag; owner to check on TestFlight.

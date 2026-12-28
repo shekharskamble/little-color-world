@@ -74,21 +74,32 @@ export function shapeStroke(shape: ShapeId, cx: number, cy: number, r: number, b
   return { ...base, points };
 }
 
+/** The size follows the average of the finger's last few points, so a wobbling fingertip does not make it pulse. */
+const SMOOTH_POINTS = 3;
+
 /**
  * The shape a finger asked for: centred where it pressed and as big as the finger is far from there right now, so
- * dragging out grows it and dragging back shrinks it (owner 2026-12-28: it only grew). A tap, a press that never moved
- * away, gives the medium size. Kept between the smallest and largest sizes. Used live while dragging and when the
- * finger lifts.
+ * dragging out grows it and dragging back shrinks it (owner 2026-12-28: it only grew). While the finger is down the
+ * size starts at the smallest and follows it smoothly; a tap, a press that lifts without moving away, gives the medium
+ * size (owner 2026-12-28, TestFlight: the shape jumped big and small, because a press showed the medium size and the
+ * first move snapped it down to the smallest, and fingertip wobble made it pulse). Kept between the smallest and
+ * largest sizes. `lifted` is false for the live shape under the finger, true when the finger lifts.
  */
-export function fingerToShape(shape: ShapeId, finger: Stroke): Stroke {
+export function fingerToShape(shape: ShapeId, finger: Stroke, lifted = true): Stroke {
   const p = finger.points;
   const cx = p[0] ?? 0;
   const cy = p[1] ?? 0;
   let moved = false;
   for (let i = 2; i + 1 < p.length; i += 2) if (Math.hypot(p[i]! - cx, p[i + 1]! - cy) >= TAP_MOVE) moved = true;
-  const n = p.length;
-  const now = n >= 4 ? Math.hypot(p[n - 2]! - cx, p[n - 1]! - cy) : 0;
-  const r = moved ? Math.max(SHAPE_MIN_R, Math.min(SHAPE_MAX_R, now)) : SHAPE_DEFAULT_R;
   const { points: _, ...base } = finger;
+  if (lifted && !moved) return shapeStroke(shape, cx, cy, SHAPE_DEFAULT_R, base);
+  const count = Math.min(SMOOTH_POINTS, p.length / 2);
+  let sx = 0;
+  let sy = 0;
+  for (let k = 0; k < count; k++) {
+    sx += p[p.length - 2 - 2 * k]!;
+    sy += p[p.length - 1 - 2 * k]!;
+  }
+  const r = Math.max(SHAPE_MIN_R, Math.min(SHAPE_MAX_R, Math.hypot(sx / count - cx, sy / count - cy)));
   return shapeStroke(shape, cx, cy, r, base);
 }
