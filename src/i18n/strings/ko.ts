@@ -114,11 +114,14 @@ export const ko: Strings = {
     version: (v: string) => `버전 ${v}`,
   },
   draw: {
+    freeForm: '자유롭게 그리기',
     newDrawing: '새 그림',
     thin: '가는 펜',
     medium: '중간 펜',
     thick: '굵은 펜',
     working: '그림을 준비하고 있어요…',
+    shapes: '모양',
+    shapeNames: { circle: '동그라미', square: '네모', triangle: '세모', star: '별', heart: '하트' },
     drawingSay: (n: number) => `내 그림 ${n}`,
   },
   themes: {

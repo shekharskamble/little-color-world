@@ -145,13 +145,14 @@ Three games use the Color by Number pictures in their colours (`src/features/gam
 - **/draw** ("Draw something, then color it"): a "New drawing" card first, which carries on an unfinished drawing, then every finished drawing, newest first, with its colouring so far. Tapping one opens it to colour.
 - **Drawing** (`src/features/drawing/DrawScreen.tsx`):
   - **Canvas:** the colouring canvas on a blank 4:3 page.
-  - **Tools (right panel):** a dark pen in three sizes (each button shows its dot) and the eraser, which rubs pen lines out. A tap never clears the page.
+  - **Tools (right panel, owner 2026-12-28):** the colouring screen's rail style (white circles, the ink ring on the picked one), all buttons the same size. Top to bottom: **free form** (a wavy line), the five shapes (circle, square, triangle, star, heart), a divider, **thin, medium and thick** (always shown; they set the width of pen lines, shape outlines and the eraser alike), a divider, and the **eraser** last (rubs out pen lines; a tap never clears the page). The rail shrinks to fit smaller screens.
+  - **Shapes** (owner 2026-12-28): press where the shape goes and drag to size it: its size follows how far the finger is from where it pressed, so dragging back shrinks it. A tap places a medium one (110 units centre to edge, 40 to 360 when dragged). Shapes are ink outlines like pen lines, so undo, the eraser, the ✓ and colouring work the same, and each one fills as one part. No rotating, moving or filled shapes (too fiddly for toddlers).
   - **Top bar:** undo, redo, and start over (the reset sheet).
   - **The big green ✓** is enabled once something is drawn. It shows "Getting your picture ready…" for about a second.
   - **Autosave:** the drawing in progress autosaves, so leaving and coming back keeps it.
 - **After the ✓:**
   - **The page:** the drawing becomes a page (`drawingToPage`). Every closed shape is a part, and the paper round the drawing is one part too, so the sky can be painted.
-  - **Gaps:** gaps up to about 25 units are closed, so a wall that stops just short of the roof still holds paint. Solid scribbles stay solid.
+  - **Gaps:** a line end that stops within about 26 units of another line gets a short bridge to it, so a wall that stops just short of the roof still holds paint. Everything else stays exactly as drawn: zigzags keep their sharp corners (owner 2026-12-28). Solid scribbles stay solid.
   - **Colouring:** it opens in the colouring screen, titled "My drawing", with every paint and tool. Back returns to /draw. Nothing is graded.
 
 

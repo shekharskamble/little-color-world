@@ -5,6 +5,7 @@ import type { ColoringPage } from '../../content/schema/page';
 import type { Stroke } from '../coloring/history';
 import { linesToPage, type PhotoPageResult } from '../photoPage/convert';
 
+import { gapBridges } from './bridge';
 import { rasterizeStrokes } from './rasterize';
 
 /** The canvas: one paper-white part covering the whole page, so every pen stroke belongs to it. 4:3, like the iPad. */
@@ -30,7 +31,8 @@ export const INK = '#1E1B2E';
 
 /** Pen widths in page units, and the eraser's (it rubs out pen lines). */
 export const PEN_WIDTH = { thin: 12, medium: 22, thick: 36 } as const;
-export const ERASER_WIDTH = 64;
+/** The eraser follows the same three widths (owner 2026-12-28), each a good deal wider than the pen's. */
+export const ERASER_WIDTH = { thin: 32, medium: 64, thick: 100 } as const;
 export type PenSize = keyof typeof PEN_WIDTH;
 
 /** Whether there is anything drawn to colour (eraser rubs alone do not count). */
@@ -39,16 +41,20 @@ export function hasInk(strokes: readonly Stroke[]): boolean {
 }
 
 /**
- * Gaps closed in a drawing, as a fraction of the long side: about 25 page units. A toddler's lines nearly meet far more
- * often than they meet (a wall stopping short of the roof), much more than in a photo of a careful drawing.
+ * Gaps closed in a drawing, in page units edge to edge: a toddler's lines nearly meet far more often than they meet (a
+ * wall stopping short of the roof).
  */
-export const DRAWING_GAP = 0.025;
+export const DRAWING_GAP = 26;
 
 /**
  * The drawing as a page: its lines (at about 1000 pixels, plenty for finger lines) become one locked line layer, every
  * shape they close a part, and the paper round them a part too, so the sky can be painted. Solid scribbles stay solid.
+ *
+ * Gaps are closed by bridging line ends (bridge.ts), not by growing the lines and shrinking them back as for photos:
+ * that filled narrow corners, so a zigzag's V turned solid (owner report 2026-12-28). Only a 1-pixel closing is left,
+ * for rounding.
  */
 export function drawingToPage(strokes: readonly Stroke[], id: string): PhotoPageResult {
-  const lines = rasterizeStrokes(strokes, DRAW_CANVAS.viewBox, 1000);
-  return linesToPage(lines, { id, title: 'My drawing', themeId: 'drawings' }, { edgeAreas: true, gap: DRAWING_GAP, hollow: false });
+  const lines = rasterizeStrokes([...strokes, ...gapBridges(strokes, DRAWING_GAP)], DRAW_CANVAS.viewBox, 1000);
+  return linesToPage(lines, { id, title: 'My drawing', themeId: 'drawings' }, { edgeAreas: true, gap: 0, hollow: false });
 }

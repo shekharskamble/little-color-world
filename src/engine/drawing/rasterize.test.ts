@@ -2,6 +2,7 @@ import { validatePage } from '../../content/schema/validatePage';
 import type { Stroke } from '../coloring/history';
 import { linesToPage } from '../photoPage/convert';
 
+import { gapBridges } from './bridge';
 import { drawingToPage, hasInk } from './drawingPage';
 import { rasterizeStrokes } from './rasterize';
 
@@ -69,5 +70,24 @@ describe('drawingToPage gaps', () => {
     const open = pen([300, 220, 300, 200, 700, 200, 700, 600, 300, 600, 300, 222 + 18]);
     const { stats } = drawingToPage([open], 'drawing-test');
     expect(stats.regions).toBe(2);
+  });
+});
+
+describe('gap bridges', () => {
+  it('leaves a zigzag exactly as drawn: no ink fills its corners', () => {
+    const zigzag = pen([200, 600, 400, 200, 450, 560, 650, 160], 24);
+    const { lines } = drawingToPage([zigzag], 'drawing-test');
+    // 1000 px for 1024 units: the point just inside the first V's opening (x≈410, y≈300) stays paper.
+    const scale = 1000 / 1024;
+    const at = (x: number, y: number) => lines.data[Math.round(y * scale) * lines.width + Math.round(x * scale)];
+    expect(at(400, 200)).toBe(1); // the corner itself is ink
+    expect(at(390, 259)).toBe(0); // 60 units down the middle of the V, 18 from each line's centre (the old closing filled it)
+  });
+
+  it('bridges an end that stops short of another line, and only that', () => {
+    const roof = pen([200, 300, 800, 300]);
+    const wall = pen([500, 600, 500, 330]); // stops 30 units below the roof's centre line, 6 units edge to edge
+    expect(gapBridges([roof, wall], 26)).toHaveLength(1);
+    expect(gapBridges([roof, pen([500, 600, 500, 250])], 26)).toHaveLength(0); // already crosses
   });
 });

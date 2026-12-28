@@ -118,11 +118,14 @@ export const fr: Strings = {
     version: (v: string) => `Version ${v}`,
   },
   draw: {
+    freeForm: 'Dessin libre',
     newDrawing: 'Nouveau dessin',
     thin: 'Feutre fin',
     medium: 'Feutre moyen',
     thick: 'Gros feutre',
     working: 'Ton dessin se prépare…',
+    shapes: 'Formes',
+    shapeNames: { circle: 'Cercle', square: 'Carré', triangle: 'Triangle', star: 'Étoile', heart: 'Cœur' },
     drawingSay: (n: number) => `Mon dessin ${n}`,
   },
   themes: {

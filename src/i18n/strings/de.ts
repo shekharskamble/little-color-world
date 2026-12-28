@@ -117,11 +117,14 @@ export const de: Strings = {
     version: (v: string) => `Version ${v}`,
   },
   draw: {
+    freeForm: 'Frei malen',
     newDrawing: 'Neues Bild',
     thin: 'Dünner Stift',
     medium: 'Mittlerer Stift',
     thick: 'Dicker Stift',
     working: 'Dein Bild wird vorbereitet …',
+    shapes: 'Formen',
+    shapeNames: { circle: 'Kreis', square: 'Quadrat', triangle: 'Dreieck', star: 'Stern', heart: 'Herz' },
     drawingSay: (n: number) => `Mein Bild ${n}`,
   },
   themes: {

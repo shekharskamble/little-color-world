@@ -117,11 +117,14 @@ export const es: Strings = {
     version: (v: string) => `Versión ${v}`,
   },
   draw: {
+    freeForm: 'Dibujo libre',
     newDrawing: 'Nuevo dibujo',
     thin: 'Plumón delgado',
     medium: 'Plumón mediano',
     thick: 'Plumón grueso',
     working: 'Preparando tu dibujo…',
+    shapes: 'Figuras',
+    shapeNames: { circle: 'Círculo', square: 'Cuadrado', triangle: 'Triángulo', star: 'Estrella', heart: 'Corazón' },
     drawingSay: (n: number) => `Mi dibujo ${n}`,
   },
   themes: {

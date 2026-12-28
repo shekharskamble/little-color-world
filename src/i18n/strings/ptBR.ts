@@ -114,11 +114,14 @@ export const ptBR: Strings = {
     version: (v: string) => `Versão ${v}`,
   },
   draw: {
+    freeForm: 'Desenho livre',
     newDrawing: 'Novo desenho',
     thin: 'Caneta fina',
     medium: 'Caneta média',
     thick: 'Caneta grossa',
     working: 'Preparando seu desenho…',
+    shapes: 'Formas',
+    shapeNames: { circle: 'Círculo', square: 'Quadrado', triangle: 'Triângulo', star: 'Estrela', heart: 'Coração' },
     drawingSay: (n: number) => `Meu desenho ${n}`,
   },
   themes: {

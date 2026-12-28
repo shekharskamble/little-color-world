@@ -117,11 +117,14 @@ export const zhHant: Strings = {
     version: (v: string) => `版本 ${v}`,
   },
   draw: {
+    freeForm: '自由畫',
     newDrawing: '新的畫',
     thin: '細筆',
     medium: '中筆',
     thick: '粗筆',
     working: '正在準備你的畫…',
+    shapes: '形狀',
+    shapeNames: { circle: '圓形', square: '正方形', triangle: '三角形', star: '星星', heart: '愛心' },
     drawingSay: (n: number) => `我的畫 ${n}`,
   },
   themes: {

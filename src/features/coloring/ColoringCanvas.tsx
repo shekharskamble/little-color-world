@@ -37,11 +37,16 @@ type Props = {
   onStroke: (stroke: Stroke, at: { x: number; y: number }) => void;
   /** Drawn in page units above the outline (Color by Number's numbers). */
   overlay?: ReactNode;
+  /**
+   * Turns the finger's path into what is drawn, both while dragging and when saved (Free Drawing's shapes: press where
+   * the shape goes, drag to size it). Left out, the path itself is the stroke.
+   */
+  shapeStroke?: (finger: Stroke) => Stroke;
 };
 
 const round = (v: number) => Math.round(v * 10) / 10;
 
-export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, onRegionTap, onStroke, overlay }: Props) {
+export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, onRegionTap, onStroke, overlay, shapeStroke }: Props) {
   const skia = useSkiaPage(page);
   const regions = useMemo(() => prepareRegions(page), [page]);
   const maxStroke = useMemo(() => Math.max(0, ...page.outline.map((o) => o.strokeWidth)), [page]);
@@ -60,9 +65,9 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
   const fingerAt = useRef({ x: 0, y: 0 });
 
   // Gesture callbacks read the latest values through a ref.
-  const latest = useRef({ transform, enabled, brush, onRegionTap, onStroke });
+  const latest = useRef({ transform, enabled, brush, onRegionTap, onStroke, shapeStroke });
   useLayoutEffect(() => {
-    latest.current = { transform, enabled, brush, onRegionTap, onStroke };
+    latest.current = { transform, enabled, brush, onRegionTap, onStroke, shapeStroke };
   });
 
   const regionAt = (x: number, y: number) => {
@@ -114,7 +119,8 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
       drawing.current = null;
       setLive(null);
       if (!d || e.canceled) return;
-      latest.current.onStroke(d, fingerAt.current);
+      const shape = latest.current.shapeStroke;
+      latest.current.onStroke(shape ? shape(d) : d, fingerAt.current);
     },
   });
 
@@ -141,7 +147,7 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
   });
 
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
-  const shown = useMemo(() => (live ? [...strokes, live] : strokes), [strokes, live]);
+  const shown = useMemo(() => (live ? [...strokes, shapeStroke ? shapeStroke(live) : live] : strokes), [strokes, live, shapeStroke]);
 
   const canvas = (
     <View style={styles.fill} onLayout={onLayout} accessibilityLabel={S.say.coloringPage(pageTitle(page))}>

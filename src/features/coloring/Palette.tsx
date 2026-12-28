@@ -50,19 +50,19 @@ const BOARD_BORDER = '#D9A04A';
 const BOARD_SHADE = '#B08A58';
 /** Tool rail: big round buttons on a light-blue rail, right next to the strip. */
 const GAP = 6;
-const RAIL_W = 104;
+export const RAIL_W = 104;
 const TOOL_D = RAIL_BASE.tool;
 const TOOL_ICON = 74;
 /** Dot sizes that show each pen thickness, in the chosen colour. */
-const SIZE_DOT: Record<BrushSize, number> = { small: 14, medium: 24, large: 36 };
+export const SIZE_DOT: Record<BrushSize, number> = { small: 14, medium: 24, large: 36 };
 const SIZES: readonly BrushSize[] = ['small', 'medium', 'large'];
 // The same size as the paint buttons; with its ring slot (RING_GROW) the touch target is 70 pt, above size.touchMin.
 const SIZE_D = TAB;
-const RAIL = '#BFE6F7';
+export const RAIL = '#BFE6F7';
 
 const TOOL_ICONS: Record<ToolId, IconName> = { bucket: 'bucketColor', brush: 'brushColor', pencil: 'crayonColor', eraser: 'eraserColor' };
 /** The owner's sticker pictures for the tools (assets/images). The drawn icons are the fallback. */
-const TOOL_PICTURES: Partial<Record<ToolId, ImageSourcePropType>> = {
+export const TOOL_PICTURES: Partial<Record<ToolId, ImageSourcePropType>> = {
   // Metro bundles images through require.
   bucket: require('../../../assets/images/tool-bucket.png'),
   brush: require('../../../assets/images/tool-brush.png'),
@@ -70,7 +70,7 @@ const TOOL_PICTURES: Partial<Record<ToolId, ImageSourcePropType>> = {
   eraser: require('../../../assets/images/tool-eraser.png'),
 };
 /** The pictures sit fully inside the circle's border, so their sticker edge never covers the ring. */
-const TOOL_PICTURE = 64;
+export const TOOL_PICTURE = 64;
 const TOOL_LABEL: Record<ToolId, string> = S.say.tools;
 /** Unpicked tools keep their own bright paint, so the rail reads as a box of toys. */
 const TOOL_OWN_PAINT: Record<ToolId, string> = { bucket: '#FF6FB1', brush: '#3A7BEB', pencil: '#3DBE6B', eraser: '#FF8FB8' };
@@ -212,7 +212,7 @@ function Ball({ label, fill, selected, onPress }: { label: string; fill: FillSty
 }
 
 /** Border width of the rail's round buttons. */
-const BUTTON_EDGE = 3;
+export const BUTTON_EDGE = 3;
 const RING_GAP = 3;
 const RING_W = 4;
 /** How much bigger than its item a ring slot is. */
@@ -224,7 +224,7 @@ const RING_GROW = (RING_GAP + RING_W) * 2;
  * nested iOS rounded borders looked uneven on a real iPad (owner reports 2026-11-03), and it sits inside the slot, so
  * it is never clipped and picking never moves anything. The whole slot is the touch target.
  */
-function RingButton({
+export function RingButton({
   label,
   role = 'button',
   selected,

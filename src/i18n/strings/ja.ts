@@ -117,11 +117,14 @@ export const ja: Strings = {
     version: (v: string) => `バージョン ${v}`,
   },
   draw: {
+    freeForm: 'じゆうにかく',
     newDrawing: 'あたらしい絵',
     thin: 'ほそいペン',
     medium: 'ふつうのペン',
     thick: 'ふといペン',
     working: '絵をじゅんびしているよ…',
+    shapes: 'かたち',
+    shapeNames: { circle: 'まる', square: 'しかく', triangle: 'さんかく', star: 'ほし', heart: 'ハート' },
     drawingSay: (n: number) => `わたしの絵 ${n}`,
   },
   themes: {

@@ -123,11 +123,14 @@ export const en = {
   },
   /** Free Drawing (docs/UX.md "Free Drawing"): the child draws, taps the tick, then colours their drawing. */
   draw: {
+    freeForm: 'Draw freely',
     newDrawing: 'New drawing',
     thin: 'Thin pen',
     medium: 'Medium pen',
     thick: 'Thick pen',
     working: 'Getting your picture ready…',
+    shapes: 'Shapes',
+    shapeNames: { circle: 'Circle', square: 'Square', triangle: 'Triangle', star: 'Star', heart: 'Heart' },
     drawingSay: (n: number) => `My drawing ${n}`,
   },
   /** Theme names by theme id. A theme missing here (a new download) shows its English name. */

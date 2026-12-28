@@ -116,6 +116,8 @@ export const ICONS = {
     { d: CRAYON_WRAP },
     { d: CRAYON_TIP },
   ],
+  /** Free Drawing's free-form tool (owner 2026-12-28): just the wavy ink line. */
+  freeFormColor: [{ d: 'M5 30 C9 18 14 18 16 27 C18 36 23 36 25 26 C27 17 32 16 35 24 C37 30 40 30 44 25' }],
   /** Pink and blue school eraser. */
   eraserColor: [
     { d: ERASER_TOP, fill: true, color: '#FF8FB8' },
