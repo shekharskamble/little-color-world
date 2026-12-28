@@ -2305,3 +2305,68 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - Check on a phone and the iPad mini by touch.
 - Watch the speed of the ✓ in a release build on an iPad.
 
+## 2026-12-28: Word Search (branch `feature/word-search`)
+
+**Why:** the owner's idea (ROADMAP D16), designed today: a picture word search, a matching game rather than reading. Owner choices: Home in two rows of five; English, Spanish, German, French, Portuguese and Japanese; the child picks the paint, as in colour mode.
+
+**What changed:**
+- **Engine** (`src/engine/wordSearch/puzzle.ts`, pure):
+  - seeded placement across or down; `lettersOf`, so one kana is one cell;
+  - filler letters;
+  - `isSafe`: blocked words across, down and backwards are refused unless wholly inside a hidden word, and each hidden word must read exactly once;
+  - `lineOfCells`, which snaps a drag to a row or column, and `wordAt`, which finds a word either way round.
+- **Content:**
+  - `content/wordsearch.json`: 26 pictures with drafted words.
+  - `src/content/wordSearch.ts`: filler and blocked lists per language, `wordRounds` (three words, never one inside another), and `roundPuzzle` (cached, one size bigger if needed).
+  - Rounds: en 8, es 4, de 6, fr 4, pt-BR 4, ja 7.
+- **Screens:**
+  - `/words` (rounds with checks, from `activity_progress` 'words': `saveWordsDone`, `loadWordRounds`);
+  - `/words/[roundId]` (`WordSearchScreen`, `WordGrid`);
+  - a `paintOnly` option on `Palette` and `PaletteCompact`.
+- **Home:** five per row with the Word tile and `WordPeek`, and the `rose` pastel.
+- **Text:** in 8 languages.
+- **Demo:** dev-only `?demo=2` / `?demo=all` on a round.
+
+**How verified:**
+- typecheck, lint and 1760 tests;
+- `puzzle.test.ts`: placement, the same grid from the same seed, 200 seeds all safe, kana, words that can't fit, backwards blocked words, a blocked word inside a word versus spilling into filler, drag lines, either direction;
+- `wordSearch.test.ts`: each language's words have pictures and fit, every round is safe with each word once, no word contains another, and no Word Search in Korean or Chinese;
+- the progress store test;
+- **iPad Pro 13" simulator:** Home in two rows of five with the peek; the round screen; found words in pink and blue glitter with their pictures coloured; all found with Color it! and More words under the grid.
+- **Fixed during the check:** a hint left glowing on a word found since.
+
+**Not checked yet:**
+- dragging by touch;
+- the confetti on a real finish;
+- the iPhone and iPad mini layouts;
+- Japanese on screen.
+
+**Owner to do:** native-speaker checks of the word lists and the blocked lists (es, de, fr, pt-BR, ja).
+
+**Later the same day (owner changes):**
+- **No palette:** found words take ready-made paints (`src/features/words/paints.ts`: `roundPaints`, shuffled per round). The palette's `paintOnly` was removed again, so `Palette` and `PaletteCompact` are as on main.
+- **Grid sizes:** 4×4 (default, 3 words of up to 4 letters), 5×5 (3, up to 5), 6×6 (4, up to 6), as round buttons on the right.
+- **Colour it:** the child picks which picture to colour.
+- **Endless rounds:**
+  - `randomRound(lang, size, seed)` replaces the fixed rounds; the round list, the round route and the 'words' progress rows are gone, and `/words` opens a round.
+  - The word list grew from picture names to 124 pictures (6 letters at most per language).
+  - Found pictures without Color by Number colours get cheerful colours part by part (`foundFills`).
+- **Verified:**
+  - typecheck, lint and 1759 tests; `wordSearch.test.ts` checks 25 random rounds at each size in every language: safe, the right word count, no repeated picture, no word inside another;
+  - iPad simulator: a 4×4 round with BIB (orange stars) and MOON (sky) found and coloured; a finished round (BEE, BOAT, OVAL) with the three pictures to pick and More words.
+- **Docs fix:** the Free Drawing commit (`b0afa5a`, on main) dropped the `## Parental gate` heading from docs/UX.md. It is put back here, so main gets it when this branch merges. The My Pages branch's UX edit dropped it the same way; check it when that branch merges.
+- **Finish layout (owner: the grid shrank when a round was done):** the finish row under the grid is gone, so the grid keeps its size. The clue cards turn into the "Color it!" buttons (pink border, palette badge, a gentle wiggle, "Color it!" above), and More words is a big blue button at the top of the right column. Checked on the iPad simulator: a finished 4×4 round (MARS, ANT, SUN) at full grid size.
+- **Owner, the same day:**
+  - **Words carry over:** a size change keeps the words that still fit (`randomRound`'s `keep`; tested both bigger and smaller). Only More words brings new ones.
+  - **More words** is a green ✓.
+  - **Paints:** solid colours only.
+  - Checked on the iPad simulator: a finished round (ROSE, PEN, MOTH) in solid sky, pink and lilac, with the green ✓.  - **Layout matches the other games:** the size choice is `SizePicker` (4 / 5 / 6) in the top bar, with the title, and the green ✓ is top right. On a phone they go in a `SideRail`. The right column is gone, giving the grid more room. Checked on the iPad simulator: a round in progress (MARS found) and a finished one (CAKE, CRAB, SUN) with the ✓ top right.
+- **Owner: tone down the colours, check the iPhone.**
+  - **Colours:** the paints are now soft pastels.
+  - **iPhone 16 Pro Max simulator:** Home in two rows of five, all labels showing, with a readable Word Search peek. The round screen has the side rail (back, 4/5/6, and the ✓ when done), the clues and the grid. A finished 6×6 fits.
+  - **Found and fixed:** six-letter words (WREATH, CRAYON) ran off a phone's clue card. The tiles are now sized to fit the card, 15 pt for six letters.
+  - **Demo:** dev-only `?grid=5|6`.
+  - **Simulator settings:** `LCWRoute` and `LCWScreenshots` were set on the iPhone simulator for these checks and removed afterwards.
+- **Phone Home tile:** Word Search's peek is a 3×3 with one three-letter word (COW in English), because the 4×4's letters were too small. The iPad keeps the 4×4. Checked on the iPhone simulator; the simulator settings were removed again.
+- **"Color it!" no longer shifts the cards:** the label above the clues is always there with a fixed height: "Find the words" with a magnifier while playing, then a pink-ringed "Color it!" pill. Checked side by side on the iPad simulator: the cards are in the same place.
+

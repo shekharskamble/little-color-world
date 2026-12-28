@@ -6,6 +6,7 @@ import type { Strings } from './en';
  */
 export const ja: Strings = {
   home: {
+    words: 'ことばさがし',
     draw: 'おえかき',
     color: 'ぬりえ',
     trace: 'なぞりがき',
@@ -20,6 +21,7 @@ export const ja: Strings = {
     musicOn: '音楽をオンにする',
   },
   pick: {
+    words: 'ことばをさがそう',
     draw: '絵をかいて、色をぬろう',
     color: 'ぬりたい えを えらんでね',
     trace: 'なぞる えを えらんでね',
@@ -126,6 +128,13 @@ export const ja: Strings = {
     shapes: 'かたち',
     shapeNames: { circle: 'まる', square: 'しかく', triangle: 'さんかく', star: 'ほし', heart: 'ハート' },
     drawingSay: (n: number) => `わたしの絵 ${n}`,
+  },
+  words: {
+    findWord: (w: string) => `「${w}」をさがそう`,
+    foundWord: (w: string) => `「${w}」みつけた！`,
+    grid: 'もじ。ことばのうえをなぞってさがそう',
+    more: 'もっとことば',
+    size: (n: number) => `${n}×${n}のもじ`,
   },
   themes: {
     drawings: 'わたしの絵',

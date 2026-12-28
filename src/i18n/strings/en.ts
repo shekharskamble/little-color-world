@@ -7,6 +7,7 @@
  */
 export const en = {
   home: {
+    words: 'Word Search',
     draw: 'Draw',
     color: 'Color',
     trace: 'Trace',
@@ -22,6 +23,7 @@ export const en = {
   },
   /** The heading on each picture picker. */
   pick: {
+    words: 'Find the words',
     draw: 'Draw something, then color it',
     color: 'Pick something fun to color',
     trace: 'Pick a picture to trace',
@@ -132,6 +134,14 @@ export const en = {
     shapes: 'Shapes',
     shapeNames: { circle: 'Circle', square: 'Square', triangle: 'Triangle', star: 'Star', heart: 'Heart' },
     drawingSay: (n: number) => `My drawing ${n}`,
+  },
+  /** Word Search (docs/ROADMAP.md D16): find the picture words in a letter grid. */
+  words: {
+    findWord: (w: string) => `Find the word ${w}`,
+    foundWord: (w: string) => `${w}, found!`,
+    grid: 'Letters. Drag across a word to find it',
+    more: 'More words',
+    size: (n: number) => `${n} by ${n} letters`,
   },
   /** Theme names by theme id. A theme missing here (a new download) shows its English name. */
   themes: {

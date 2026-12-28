@@ -3,6 +3,7 @@ import type { Strings } from './en';
 /** Korean. Friendly 해요체 for children's lines. Draft by Claude 2026-12-06: needs a native speaker's check. */
 export const ko: Strings = {
   home: {
+    words: '낱말 찾기',
     draw: '그리기',
     color: '색칠하기',
     trace: '따라 그리기',
@@ -17,6 +18,7 @@ export const ko: Strings = {
     musicOn: '음악 켜기',
   },
   pick: {
+    words: '낱말을 찾아 봐',
     draw: '그림을 그리고 색칠해 봐',
     color: '색칠할 그림을 골라요',
     trace: '따라 그릴 그림을 골라요',
@@ -123,6 +125,13 @@ export const ko: Strings = {
     shapes: '모양',
     shapeNames: { circle: '동그라미', square: '네모', triangle: '세모', star: '별', heart: '하트' },
     drawingSay: (n: number) => `내 그림 ${n}`,
+  },
+  words: {
+    findWord: (w: string) => `${w} 낱말을 찾아 봐`,
+    foundWord: (w: string) => `${w}, 찾았다!`,
+    grid: '글자. 낱말 위를 밀어서 찾아 봐',
+    more: '낱말 더 보기',
+    size: (n: number) => `${n}×${n} 글자`,
   },
   themes: {
     drawings: '내 그림',

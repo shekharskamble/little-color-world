@@ -6,6 +6,7 @@ import type { Strings } from './en';
  */
 export const zhHant: Strings = {
   home: {
+    words: '找字遊戲',
     draw: '畫畫',
     color: '著色',
     trace: '描描看',
@@ -20,6 +21,7 @@ export const zhHant: Strings = {
     musicOn: '開啟音樂',
   },
   pick: {
+    words: '找出這些字',
     draw: '畫一張畫，再來著色',
     color: '選一張好玩的圖來著色',
     trace: '選一張圖來描描看',
@@ -126,6 +128,13 @@ export const zhHant: Strings = {
     shapes: '形狀',
     shapeNames: { circle: '圓形', square: '正方形', triangle: '三角形', star: '星星', heart: '愛心' },
     drawingSay: (n: number) => `我的畫 ${n}`,
+  },
+  words: {
+    findWord: (w: string) => `找出「${w}」`,
+    foundWord: (w: string) => `「${w}」找到了！`,
+    grid: '字母。用手指劃過一個字來找到它',
+    more: '更多字',
+    size: (n: number) => `${n}×${n} 個字`,
   },
   themes: {
     drawings: '我的畫',

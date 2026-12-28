@@ -1,8 +1,13 @@
-import { StyleSheet, View } from 'react-native';
+import { useMemo } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 import type { ColoringPage } from '@/content/schema/page';
 import type { FillMap, Stroke } from '@/engine/coloring/history';
 import { PageThumbnail } from '@/render/PageThumbnail';
+import { lang } from '@/i18n';
+import { randomRound, wordItems, wordLang, wordSearchRules } from '@/content/wordSearch';
+import { cellsOf, lettersOf, makePuzzle } from '@/engine/wordSearch/puzzle';
+import { roundedFont } from '@/ui/tokens';
 
 import { colouredPicture, puzzlePicture } from '@/features/games/pictures';
 import { PictureView, ShadowView } from '@/features/games/PictureViews';
@@ -126,7 +131,56 @@ export function DrawPeek() {
   return <PageThumbnail page={DRAW_PEEK} fills={DRAW_PEEK_FILLS} strokes={DRAW_PEEK_STROKES} fit="content" style={styles.fill} />;
 }
 
+/**
+ * Word Search's peek: a real grid in the child's language with a word already painted in rainbow dots, so the tile
+ * shows the game at a glance. 4 × 4 on the iPad; 3 × 3 with one three-letter word on a phone, where a 4 × 4's letters
+ * were too small (owner 2026-12-28).
+ */
+const WORD_PEEK_PAINT = ['#FF6FB1', '#FFC93C', '#3DBE6B', '#3A7BEB', '#8A5CE6'];
+export function WordPeek() {
+  const compact = useCompact();
+  const puzzle = useMemo(() => wordPeekPuzzle(compact), [compact]);
+  if (!puzzle) return null;
+  const painted = new Map(cellsOf(puzzle.placements[0]!).map((c, i) => [`${c.row},${c.col}`, WORD_PEEK_PAINT[i % WORD_PEEK_PAINT.length]!]));
+  const font = compact ? 22 : 20;
+  return (
+    <View style={[styles.wordGrid, compact && styles.wordGridCompact]}>
+      {puzzle.grid.map((row, r) => (
+        <View key={r} style={[styles.wordRow, compact && styles.wordRowCompact]}>
+          {row.map((letter, c) => {
+            const paint = painted.get(`${r},${c}`);
+            return (
+              <View key={c} style={[styles.wordCell, paint !== undefined && { backgroundColor: paint, borderColor: paint }]}>
+                <Text style={[styles.wordLetter, { fontSize: font }, paint !== undefined && styles.wordLetterOn]} allowFontScaling={false}>
+                  {letter}
+                </Text>
+              </View>
+            );
+          })}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** The peek's grid: the same every time (seed 1), so the tile never changes under the child's finger. */
+function wordPeekPuzzle(compact: boolean) {
+  const wl = wordLang(lang);
+  if (!wl) return null;
+  if (!compact) return randomRound(wl, 4, 1)?.puzzle ?? null;
+  const word = wordItems(wl).find((i) => lettersOf(i.word).length === 3)?.word;
+  if (!word) return randomRound(wl, 4, 1)?.puzzle ?? null;
+  return makePuzzle([word], { size: 3, seed: 1, filler: wordSearchRules.FILLER[wl], blocked: wordSearchRules.BLOCKED[wl] });
+}
+
 const styles = StyleSheet.create({
+  wordGrid: { flex: 1, padding: 8, gap: 4 },
+  wordGridCompact: { padding: 6, gap: 4 },
+  wordRow: { flex: 1, flexDirection: 'row', gap: 4 },
+  wordRowCompact: { gap: 4 },
+  wordCell: { flex: 1, borderRadius: 8, borderWidth: 2, borderColor: '#F3E4BF', backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  wordLetter: { fontFamily: roundedFont, fontWeight: '900', color: '#2A2733' },
+  wordLetterOn: { color: '#FFFFFF' },
   fill: { flex: 1 },
   row: { flex: 1, flexDirection: 'row', padding: 8, gap: 8 },
   half: { flex: 1 },

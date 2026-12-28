@@ -141,7 +141,7 @@ Three games use the Color by Number pictures in their colours (`src/features/gam
 - **Picture Puzzle** (`/puzzle`, then a picture). Its own 24 pictures (content/puzzle.json, owner 2026-11-29: not Color by Number's), with a colour picked for every part. The picture cut into 4, 6 or 9 rectangular pieces (round buttons at the top choose, `src/ui/SizePicker.tsx`, shared with Shadow Match and Memory Pairs; changing starts again). The board shows a faint ghost of the picture with the cells marked; the pieces wait, jumbled, to its right. A piece dropped near its place (within 45% of a cell) snaps in with stars and stays; anywhere else it stays where it was put. All in place: confetti and a check back to the list. A finished picture is saved and gets a check in the list.
 
 ## Free Drawing (owner 2026-12-28, child's request)
-- **Where:** the Draw tile, second on Home. Home is now nine tiles in three rows of three (owner 2026-12-28), in this order: Color, Draw, Color by Number / Magic Reveal, Dot to Dot, Trace / Shadow Match, Puzzle, Memory Pairs. The Draw tile's peek is a wobbly house and sun, half coloured (`DrawPeek`, `src/features/home/GamePeeks.tsx`).
+- **Where:** the Draw tile, second on Home. Home was nine tiles in three rows of three with it (owner 2026-12-28); two rows of five once Word Search came (see below). The Draw tile's peek is a wobbly house and sun, half coloured (`DrawPeek`, `src/features/home/GamePeeks.tsx`).
 - **/draw** ("Draw something, then color it"): a "New drawing" card first, which carries on an unfinished drawing, then every finished drawing, newest first, with its colouring so far. Tapping one opens it to colour.
 - **Drawing** (`src/features/drawing/DrawScreen.tsx`):
   - **Canvas:** the colouring canvas on a blank 4:3 page.
@@ -156,6 +156,25 @@ Three games use the Color by Number pictures in their colours (`src/features/gam
   - **Colouring:** it opens in the colouring screen, titled "My drawing", with every paint and tool. Back returns to /draw. Nothing is graded.
 
 
+## Word Search (owner 2026-12-28, ROADMAP D16; branch `feature/word-search`)
+- **Where:** the seventh Home tile (Home is now two rows of five: Color, Draw, Color by Number, Magic Reveal, Dot to Dot / Trace, Word Search, Shadow Match, Puzzle, Memory Pairs). The tile peeks at a real 4×4 grid in the child's language with its first word painted; on a phone, a 3×3 with one three-letter word, so the letters stay big (owner 2026-12-28). Left out in Korean and Chinese (no letter grid fits them yet).
+- **/words** opens straight into a round. Rounds are **endless** (owner 2026-12-28): each is a fresh random pick from all the pictures that have a short word.
+- **Screen** (`src/features/words/WordSearchScreen.tsx`):
+  - **Left:** the clue cards, each a picture (line art until found) with its word in small letter tiles, sized so even a six-letter word fits the card.
+  - **Middle:** the letter grid, words across or down only.
+  - **Top bar** (as in Memory Pairs and Picture Puzzle, owner 2026-12-28): back, the size choice **4 / 5 / 6** (`SizePicker`: 4×4 is the default, 3 words of up to 4 letters; 5×5, 3 words of up to 5; 6×6, 4 words of up to 6), the rainbow "Word Search" title, and the green ✓ top right once the round is done (an empty slot before, so the bar doesn't shift). On a phone these go down a side rail. Picking one starts a new round in that size and keeps the words that still fit (owner 2026-12-28): bigger keeps all of them (6×6 adds a fourth), and smaller swaps only the ones too long.
+- **Playing:**
+  - **Paint:** no palette, solid colours only (owner 2026-12-28: patterns looked off). Each found word gets the round's next colour from a set of soft pastels (pink, sky, yellow, green, lilac, peach, mint, rose; owner 2026-12-28: toned down), in an order shuffled per round. Dragging shows that paint on the letters under the finger.
+  - **Found:** the word keeps its paint as a dot behind each letter, and its picture fills with colour (its own colours if it is a Color by Number picture, otherwise cheerful colours part by part) and bounces.
+  - **Never wrong:** a wrong drag just fades.
+  - **Hint:** after 8 s with nothing found, the first letter of the next word breathes a yellow glow.
+- **All found:** confetti and the ta-da. The grid keeps its size (owner 2026-12-28: a finish row under it made it shrink). The clue cards, already in colour, become the **Color it!** choices: a pink border, a palette badge and a gentle wiggle (still with Reduce Motion). The label above the cards, which during play reads "Find the words" with a magnifier, turns into a pink-ringed "Color it!" pill. It has one fixed height, so the cards never move (owner 2026-12-28). tapping one opens it in colour mode. **More words** is the green ✓ in the top-right corner (the app's "done, go on" button, owner 2026-12-28); it starts a round with new words.
+- **Content** (`content/wordsearch.json`, `src/content/wordSearch.ts`):
+  - **Words:** 124 pictures with drafted words, up to 6 letters, pending native checks: en 116, es 81, de 100, fr 86, pt-BR 82, ja 122.
+  - **Rules:** no two words in a round share a picture, and no word sits inside another (にわとり / とり).
+  - **Grid safety:** a grid is rejected if a row or column spells a blocked word (except wholly inside a hidden word, as かばん holds ばか backwards) or spells a hidden word twice.
+
+## Parental gate
 - Shown before the Parents Area and any outbound link. **New Pictures is not gated** (decision D7).
 - **Settings** (owner 2026-12-05): the gear on Home opens the gate, then `/parents` (`src/features/settings/SettingsScreen.tsx`). Two cards of equal size on the meadow: **Sound** (Music and Button sounds switches) and **Enjoying Little Color World?** with a yellow "Write a review" button that opens the App Store's review page (`apps.apple.com/app/id<APP_STORE_ID>?action=write-review`, no extra dependency). The footer says "No ads, no tracking, nothing to buy" and the version. The menu music keeps playing in Settings, so turning it on is heard. `APP_STORE_ID` (`src/features/settings/storeLinks.ts`) is 6830079007 (owner 2026-12-05); the link works once the app is live.
 - **Look (owner 2026-12-05):** the Sunny Meadow style, not plain grey: a cream card with a sand lip, a purple lock badge, "Grown-ups only" in the rounded font, the sum with answer boxes on the left and a 3-column keypad of white toy keys on the right (landscape), a round ✕ to cancel. A wrong answer shakes the card (not with Reduce Motion), says "Not quite. Here is a new one." and asks a new sum.

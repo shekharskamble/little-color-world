@@ -6,6 +6,7 @@ import type { Strings } from './en';
  */
 export const de: Strings = {
   home: {
+    words: 'Wortsuche',
     draw: 'Malen',
     color: 'Ausmalen',
     trace: 'Nachspuren',
@@ -20,6 +21,7 @@ export const de: Strings = {
     musicOn: 'Musik einschalten',
   },
   pick: {
+    words: 'Finde die Wörter',
     draw: 'Mal etwas und mal es dann aus',
     color: 'Such dir etwas zum Ausmalen aus',
     trace: 'Such dir ein Bild zum Nachspuren aus',
@@ -126,6 +128,13 @@ export const de: Strings = {
     shapes: 'Formen',
     shapeNames: { circle: 'Kreis', square: 'Quadrat', triangle: 'Dreieck', star: 'Stern', heart: 'Herz' },
     drawingSay: (n: number) => `Mein Bild ${n}`,
+  },
+  words: {
+    findWord: (w: string) => `Finde das Wort ${w}`,
+    foundWord: (w: string) => `${w}, gefunden!`,
+    grid: 'Buchstaben. Zieh über ein Wort, um es zu finden',
+    more: 'Mehr Wörter',
+    size: (n: number) => `${n} mal ${n} Buchstaben`,
   },
   themes: {
     drawings: 'Meine Bilder',

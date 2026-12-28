@@ -1,0 +1,1263 @@
+{
+ "_comment": "Word Search (docs/ROADMAP.md D16): pictures with a short word per language (6 letters at most; null when the word is longer or not a fit). 'colors' names a Color by Number item whose colours the found picture takes; others get cheerful colours. Drafts by Claude 2026-12-28; native-speaker check pending. Korean and Traditional Chinese have no Word Search.",
+ "words": [
+  {
+   "theme": "animals",
+   "page": "animal-14",
+   "en": "BUNNY",
+   "es": "CONEJO",
+   "de": "HASE",
+   "fr": "LAPIN",
+   "pt-BR": "COELHO",
+   "ja": "うさぎ"
+  },
+  {
+   "theme": "animals",
+   "page": "animal-13",
+   "en": "MONKEY",
+   "es": "MONO",
+   "de": "AFFE",
+   "fr": "SINGE",
+   "pt-BR": "MACACO",
+   "ja": "さる"
+  },
+  {
+   "theme": "animals",
+   "page": "animal-06",
+   "colors": "number-little-bull",
+   "en": "BULL",
+   "es": "TORO",
+   "de": "STIER",
+   "fr": null,
+   "pt-BR": "TOURO",
+   "ja": "うし"
+  },
+  {
+   "theme": "animals",
+   "page": "animal-17",
+   "colors": "number-shaggy-cow",
+   "en": "COW",
+   "es": "VACA",
+   "de": "KUH",
+   "fr": "VACHE",
+   "pt-BR": "VACA",
+   "ja": "めうし"
+  },
+  {
+   "theme": "animals",
+   "page": "animal-20",
+   "colors": "number-party-puppy",
+   "en": "PUPPY",
+   "es": "PERRO",
+   "de": "HUND",
+   "fr": "CHIEN",
+   "pt-BR": "CÃO",
+   "ja": "いぬ"
+  },
+  {
+   "theme": "animals",
+   "page": "animal-02",
+   "en": "LAMB",
+   "es": "OVEJA",
+   "de": "LAMM",
+   "fr": "AGNEAU",
+   "pt-BR": "OVELHA",
+   "ja": "ひつじ"
+  },
+  {
+   "theme": "animals",
+   "page": "animal-19",
+   "en": "MOUSE",
+   "es": "RATÓN",
+   "de": "MAUS",
+   "fr": "SOURIS",
+   "pt-BR": "RATO",
+   "ja": "ねずみ"
+  },
+  {
+   "theme": "animals",
+   "page": "animal-16",
+   "en": "PIG",
+   "es": "CERDO",
+   "de": null,
+   "fr": "COCHON",
+   "pt-BR": "PORCO",
+   "ja": "ぶた"
+  },
+  {
+   "theme": "birds",
+   "page": "bird-duck-apron",
+   "en": "DUCK",
+   "es": "PATO",
+   "de": "ENTE",
+   "fr": "CANARD",
+   "pt-BR": "PATO",
+   "ja": "あひる"
+  },
+  {
+   "theme": "birds",
+   "page": "bird-flying-owl",
+   "en": "OWL",
+   "es": "BÚHO",
+   "de": "EULE",
+   "fr": "HIBOU",
+   "pt-BR": "CORUJA",
+   "ja": "ふくろう"
+  },
+  {
+   "theme": "birds",
+   "page": "bird-mother-hen",
+   "colors": "number-mother-hen",
+   "en": "HEN",
+   "es": null,
+   "de": "HUHN",
+   "fr": "POULE",
+   "pt-BR": null,
+   "ja": "にわとり"
+  },
+  {
+   "theme": "birds",
+   "page": "bird-ballerina-swan",
+   "en": "SWAN",
+   "es": "CISNE",
+   "de": "SCHWAN",
+   "fr": "CYGNE",
+   "pt-BR": "CISNE",
+   "ja": "はくちょう"
+  },
+  {
+   "theme": "birds",
+   "page": "bird-dancing-goose",
+   "en": "GOOSE",
+   "es": "GANSO",
+   "de": "GANS",
+   "fr": "OIE",
+   "pt-BR": "GANSO",
+   "ja": "がちょう"
+  },
+  {
+   "theme": "birds",
+   "page": "bird-parrot-hug",
+   "en": "PARROT",
+   "es": "LORO",
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "おうむ"
+  },
+  {
+   "theme": "birds",
+   "page": "bird-cozy-doves",
+   "en": "DOVE",
+   "es": "PALOMA",
+   "de": "TAUBE",
+   "fr": null,
+   "pt-BR": "POMBA",
+   "ja": "はと"
+  },
+  {
+   "theme": "birds",
+   "page": "bird-egg-nest",
+   "en": "NEST",
+   "es": "NIDO",
+   "de": "NEST",
+   "fr": "NID",
+   "pt-BR": "NINHO",
+   "ja": null
+  },
+  {
+   "theme": "flowers",
+   "page": "bloom-rose",
+   "en": "ROSE",
+   "es": "ROSA",
+   "de": "ROSE",
+   "fr": "ROSE",
+   "pt-BR": "ROSA",
+   "ja": "ばら"
+  },
+  {
+   "theme": "flowers",
+   "page": "bloom-tulip-bud",
+   "en": "TULIP",
+   "es": null,
+   "de": "TULPE",
+   "fr": "TULIPE",
+   "pt-BR": "TULIPA",
+   "ja": "チューリップ"
+  },
+  {
+   "theme": "flowers",
+   "page": "bloom-daisy",
+   "en": "DAISY",
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "ひなぎく"
+  },
+  {
+   "theme": "flowers",
+   "page": "bloom-poppy",
+   "en": "POPPY",
+   "es": null,
+   "de": "MOHN",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "けし"
+  },
+  {
+   "theme": "flowers",
+   "page": "bloom-lotus-bud",
+   "en": "LOTUS",
+   "es": "LOTO",
+   "de": "LOTUS",
+   "fr": "LOTUS",
+   "pt-BR": "LÓTUS",
+   "ja": "はす"
+  },
+  {
+   "theme": "flowers",
+   "page": "bloom-orchid",
+   "en": "ORCHID",
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "らん"
+  },
+  {
+   "theme": "insects",
+   "page": "bug-ant",
+   "en": "ANT",
+   "es": null,
+   "de": "AMEISE",
+   "fr": "FOURMI",
+   "pt-BR": null,
+   "ja": "あり"
+  },
+  {
+   "theme": "insects",
+   "page": "bug-bumblebee",
+   "en": "BEE",
+   "es": "ABEJA",
+   "de": "BIENE",
+   "fr": null,
+   "pt-BR": "ABELHA",
+   "ja": "はち"
+  },
+  {
+   "theme": "insects",
+   "page": "bug-housefly",
+   "en": "FLY",
+   "es": "MOSCA",
+   "de": "FLIEGE",
+   "fr": "MOUCHE",
+   "pt-BR": "MOSCA",
+   "ja": "はえ"
+  },
+  {
+   "theme": "insects",
+   "page": "bug-moth",
+   "en": "MOTH",
+   "es": null,
+   "de": "MOTTE",
+   "fr": "MITE",
+   "pt-BR": null,
+   "ja": null
+  },
+  {
+   "theme": "insects",
+   "page": "bug-wasp",
+   "en": "WASP",
+   "es": "AVISPA",
+   "de": "WESPE",
+   "fr": "GUÊPE",
+   "pt-BR": "VESPA",
+   "ja": "すずめばち"
+  },
+  {
+   "theme": "insects",
+   "page": "bug-firefly",
+   "en": null,
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "ほたる"
+  },
+  {
+   "theme": "buildings",
+   "page": "building-barn",
+   "en": "BARN",
+   "es": null,
+   "de": null,
+   "fr": "GRANGE",
+   "pt-BR": null,
+   "ja": "なや"
+  },
+  {
+   "theme": "buildings",
+   "page": "building-castle",
+   "en": "CASTLE",
+   "es": null,
+   "de": "BURG",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "おしろ"
+  },
+  {
+   "theme": "buildings",
+   "page": "building-house",
+   "en": "HOUSE",
+   "es": "CASA",
+   "de": "HAUS",
+   "fr": "MAISON",
+   "pt-BR": "CASA",
+   "ja": "いえ"
+  },
+  {
+   "theme": "buildings",
+   "page": "building-hotel",
+   "en": "HOTEL",
+   "es": "HOTEL",
+   "de": "HOTEL",
+   "fr": "HÔTEL",
+   "pt-BR": "HOTEL",
+   "ja": "ホテル"
+  },
+  {
+   "theme": "buildings",
+   "page": "building-school",
+   "en": "SCHOOL",
+   "es": null,
+   "de": "SCHULE",
+   "fr": "ÉCOLE",
+   "pt-BR": "ESCOLA",
+   "ja": "がっこう"
+  },
+  {
+   "theme": "buildings",
+   "page": "building-shop",
+   "en": "SHOP",
+   "es": "TIENDA",
+   "de": "LADEN",
+   "fr": null,
+   "pt-BR": "LOJA",
+   "ja": "おみせ"
+  },
+  {
+   "theme": "christmas",
+   "page": "christmas-01",
+   "en": "SANTA",
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "サンタ"
+  },
+  {
+   "theme": "christmas",
+   "page": "christmas-14",
+   "en": "GNOME",
+   "es": "GNOMO",
+   "de": "ZWERG",
+   "fr": "GNOME",
+   "pt-BR": "GNOMO",
+   "ja": "こびと"
+  },
+  {
+   "theme": "christmas",
+   "page": "christmas-19",
+   "en": "DRUM",
+   "es": "TAMBOR",
+   "de": null,
+   "fr": null,
+   "pt-BR": "TAMBOR",
+   "ja": "たいこ"
+  },
+  {
+   "theme": "christmas",
+   "page": "christmas-23",
+   "en": "CANDLE",
+   "es": "VELA",
+   "de": "KERZE",
+   "fr": "BOUGIE",
+   "pt-BR": "VELA",
+   "ja": "ろうそく"
+  },
+  {
+   "theme": "christmas",
+   "page": "christmas-27",
+   "en": "SLEIGH",
+   "es": "TRINEO",
+   "de": null,
+   "fr": null,
+   "pt-BR": "TRENÓ",
+   "ja": "そり"
+  },
+  {
+   "theme": "christmas",
+   "page": "christmas-30",
+   "en": "MITTEN",
+   "es": "MITÓN",
+   "de": null,
+   "fr": "MOUFLE",
+   "pt-BR": "LUVA",
+   "ja": "てぶくろ"
+  },
+  {
+   "theme": "christmas",
+   "page": "christmas-22",
+   "colors": "number-wreath",
+   "en": "WREATH",
+   "es": "CORONA",
+   "de": "KRANZ",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "リース"
+  },
+  {
+   "theme": "christmas",
+   "page": "christmas-10",
+   "en": null,
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "ペンギン"
+  },
+  {
+   "theme": "baby-clothes",
+   "page": "clothes-bib",
+   "en": "BIB",
+   "es": "BABERO",
+   "de": null,
+   "fr": "BAVOIR",
+   "pt-BR": null,
+   "ja": "よだれかけ"
+  },
+  {
+   "theme": "baby-clothes",
+   "page": "clothes-dress",
+   "colors": "number-clothes-dress",
+   "en": "DRESS",
+   "es": null,
+   "de": "KLEID",
+   "fr": "ROBE",
+   "pt-BR": null,
+   "ja": "ドレス"
+  },
+  {
+   "theme": "baby-clothes",
+   "page": "clothes-socks",
+   "en": "SOCKS",
+   "es": null,
+   "de": "SOCKEN",
+   "fr": null,
+   "pt-BR": "MEIAS",
+   "ja": "くつした"
+  },
+  {
+   "theme": "baby-clothes",
+   "page": "clothes-shoes",
+   "en": "SHOES",
+   "es": null,
+   "de": "SCHUHE",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "くつ"
+  },
+  {
+   "theme": "baby-clothes",
+   "page": "clothes-skirt",
+   "en": "SKIRT",
+   "es": "FALDA",
+   "de": "ROCK",
+   "fr": "JUPE",
+   "pt-BR": "SAIA",
+   "ja": "スカート"
+  },
+  {
+   "theme": "baby-clothes",
+   "page": "clothes-jacket",
+   "en": "JACKET",
+   "es": null,
+   "de": "JACKE",
+   "fr": "VESTE",
+   "pt-BR": null,
+   "ja": "ジャケット"
+  },
+  {
+   "theme": "baby-clothes",
+   "page": "clothes-tutu",
+   "en": "TUTU",
+   "es": "TUTÚ",
+   "de": "TUTU",
+   "fr": "TUTU",
+   "pt-BR": "TUTU",
+   "ja": "チュチュ"
+  },
+  {
+   "theme": "baby-clothes",
+   "page": "clothes-pants",
+   "en": "PANTS",
+   "es": null,
+   "de": "HOSE",
+   "fr": null,
+   "pt-BR": "CALÇA",
+   "ja": "ズボン"
+  },
+  {
+   "theme": "baby-clothes",
+   "page": "clothes-sun-hat",
+   "colors": "number-clothes-sun-hat",
+   "en": "HAT",
+   "es": "GORRO",
+   "de": "HUT",
+   "fr": null,
+   "pt-BR": "CHAPÉU",
+   "ja": "ぼうし"
+  },
+  {
+   "theme": "construction",
+   "page": "construction-tower-crane",
+   "en": "CRANE",
+   "es": "GRÚA",
+   "de": "KRAN",
+   "fr": "GRUE",
+   "pt-BR": null,
+   "ja": "クレーン"
+  },
+  {
+   "theme": "construction",
+   "page": "construction-dump-truck",
+   "en": "TRUCK",
+   "es": "CAMIÓN",
+   "de": "LASTER",
+   "fr": "CAMION",
+   "pt-BR": null,
+   "ja": "トラック"
+  },
+  {
+   "theme": "dinosaurs",
+   "page": "dino-01",
+   "en": "DINO",
+   "es": "DINO",
+   "de": "DINO",
+   "fr": "DINO",
+   "pt-BR": "DINO",
+   "ja": "きょうりゅう"
+  },
+  {
+   "theme": "dinosaurs",
+   "page": "dino-39",
+   "en": null,
+   "es": "VOLCÁN",
+   "de": "VULKAN",
+   "fr": "VOLCAN",
+   "pt-BR": "VULCÃO",
+   "ja": "かざん"
+  },
+  {
+   "theme": "food",
+   "page": "food-03",
+   "en": "DONUT",
+   "es": "DONA",
+   "de": "DONUT",
+   "fr": null,
+   "pt-BR": "ROSCA",
+   "ja": "ドーナツ"
+  },
+  {
+   "theme": "food",
+   "page": "food-20",
+   "en": "CARROT",
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "にんじん"
+  },
+  {
+   "theme": "food",
+   "page": "food-26",
+   "en": "BURGER",
+   "es": null,
+   "de": "BURGER",
+   "fr": "BURGER",
+   "pt-BR": null,
+   "ja": "バーガー"
+  },
+  {
+   "theme": "food",
+   "page": "food-42",
+   "en": "BAGEL",
+   "es": "BAGEL",
+   "de": "BAGEL",
+   "fr": "BAGEL",
+   "pt-BR": "BAGEL",
+   "ja": "ベーグル"
+  },
+  {
+   "theme": "food",
+   "page": "food-36",
+   "en": "CAKE",
+   "es": "PASTEL",
+   "de": "KUCHEN",
+   "fr": "GÂTEAU",
+   "pt-BR": "BOLO",
+   "ja": "ケーキ"
+  },
+  {
+   "theme": "food",
+   "page": "food-11",
+   "en": "PIE",
+   "es": "TARTA",
+   "de": "TORTE",
+   "fr": "TARTE",
+   "pt-BR": "TORTA",
+   "ja": "パイ"
+  },
+  {
+   "theme": "food",
+   "page": "food-22",
+   "en": "MUFFIN",
+   "es": null,
+   "de": "MUFFIN",
+   "fr": "MUFFIN",
+   "pt-BR": null,
+   "ja": "マフィン"
+  },
+  {
+   "theme": "food",
+   "page": "food-16",
+   "en": "MILK",
+   "es": "LECHE",
+   "de": "MILCH",
+   "fr": "LAIT",
+   "pt-BR": "LEITE",
+   "ja": "ぎゅうにゅう"
+  },
+  {
+   "theme": "food",
+   "page": "food-17",
+   "en": "MELON",
+   "es": "SANDÍA",
+   "de": "MELONE",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "すいか"
+  },
+  {
+   "theme": "food",
+   "page": "food-41",
+   "en": null,
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "クロワッサン"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-02",
+   "en": "BAT",
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "こうもり"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-07",
+   "en": "SPIDER",
+   "es": "ARAÑA",
+   "de": "SPINNE",
+   "fr": null,
+   "pt-BR": "ARANHA",
+   "ja": "くも"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-08",
+   "en": "WEB",
+   "es": null,
+   "de": "NETZ",
+   "fr": "TOILE",
+   "pt-BR": "TEIA",
+   "ja": "くものす"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-10",
+   "en": "GHOST",
+   "es": null,
+   "de": "GEIST",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "おばけ"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-12",
+   "en": "MUMMY",
+   "es": "MOMIA",
+   "de": "MUMIE",
+   "fr": "MOMIE",
+   "pt-BR": "MÚMIA",
+   "ja": "ミイラ"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-14",
+   "en": "WITCH",
+   "es": "BRUJA",
+   "de": "HEXE",
+   "fr": null,
+   "pt-BR": "BRUXA",
+   "ja": "まじょ"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-17",
+   "en": "CAT",
+   "es": "GATO",
+   "de": "KATZE",
+   "fr": "CHAT",
+   "pt-BR": "GATO",
+   "ja": "ねこ"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-30",
+   "en": "FROG",
+   "es": "RANA",
+   "de": "FROSCH",
+   "fr": null,
+   "pt-BR": "SAPO",
+   "ja": "かえる"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-35",
+   "en": "WOLF",
+   "es": "LOBO",
+   "de": "WOLF",
+   "fr": "LOUP",
+   "pt-BR": "LOBO",
+   "ja": "おおかみ"
+  },
+  {
+   "theme": "halloween",
+   "page": "halloween-04",
+   "en": "BROOM",
+   "es": "ESCOBA",
+   "de": "BESEN",
+   "fr": "BALAI",
+   "pt-BR": null,
+   "ja": "ほうき"
+  },
+  {
+   "theme": "monsters",
+   "page": "monster-30",
+   "en": "DRAGON",
+   "es": "DRAGÓN",
+   "de": "DRACHE",
+   "fr": "DRAGON",
+   "pt-BR": "DRAGÃO",
+   "ja": "ドラゴン"
+  },
+  {
+   "theme": "music",
+   "page": "music-hand-bell",
+   "colors": "number-music-hand-bell",
+   "en": "BELL",
+   "es": null,
+   "de": "GLOCKE",
+   "fr": "CLOCHE",
+   "pt-BR": "SINO",
+   "ja": "すず"
+  },
+  {
+   "theme": "music",
+   "page": "music-piano",
+   "en": "PIANO",
+   "es": "PIANO",
+   "de": null,
+   "fr": "PIANO",
+   "pt-BR": "PIANO",
+   "ja": "ピアノ"
+  },
+  {
+   "theme": "music",
+   "page": "music-radio",
+   "colors": "number-music-radio",
+   "en": "RADIO",
+   "es": "RADIO",
+   "de": "RADIO",
+   "fr": "RADIO",
+   "pt-BR": "RÁDIO",
+   "ja": "ラジオ"
+  },
+  {
+   "theme": "music",
+   "page": "music-note",
+   "colors": "number-music-note",
+   "en": "NOTE",
+   "es": "NOTA",
+   "de": "NOTE",
+   "fr": "NOTE",
+   "pt-BR": "NOTA",
+   "ja": "おんぷ"
+  },
+  {
+   "theme": "music",
+   "page": "music-trumpet",
+   "en": null,
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "ラッパ"
+  },
+  {
+   "theme": "sea-animals",
+   "page": "ocean-crab",
+   "colors": "number-crab",
+   "en": "CRAB",
+   "es": null,
+   "de": "KRABBE",
+   "fr": "CRABE",
+   "pt-BR": "SIRI",
+   "ja": "かに"
+  },
+  {
+   "theme": "sea-animals",
+   "page": "ocean-eel",
+   "en": "EEL",
+   "es": null,
+   "de": "AAL",
+   "fr": null,
+   "pt-BR": "ENGUIA",
+   "ja": "うなぎ"
+  },
+  {
+   "theme": "sea-animals",
+   "page": "ocean-squid",
+   "en": "SQUID",
+   "es": null,
+   "de": "KRAKE",
+   "fr": "CALMAR",
+   "pt-BR": "LULA",
+   "ja": "いか"
+  },
+  {
+   "theme": "sea-animals",
+   "page": "ocean-happy-fish",
+   "en": "FISH",
+   "es": "PEZ",
+   "de": "FISCH",
+   "fr": null,
+   "pt-BR": "PEIXE",
+   "ja": "さかな"
+  },
+  {
+   "theme": "sea-animals",
+   "page": "ocean-koi",
+   "en": "KOI",
+   "es": "KOI",
+   "de": "KOI",
+   "fr": "KOI",
+   "pt-BR": "KOI",
+   "ja": "こい"
+  },
+  {
+   "theme": "sea-animals",
+   "page": "ocean-turtle",
+   "en": "TURTLE",
+   "es": null,
+   "de": "KRÖTE",
+   "fr": "TORTUE",
+   "pt-BR": null,
+   "ja": "かめ"
+  },
+  {
+   "theme": "sea-animals",
+   "page": "ocean-sea-snail",
+   "en": "SNAIL",
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "かたつむり"
+  },
+  {
+   "theme": "sea-animals",
+   "page": "ocean-starfish",
+   "en": null,
+   "es": null,
+   "de": null,
+   "fr": "ÉTOILE",
+   "pt-BR": null,
+   "ja": "ひとで"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-moon",
+   "en": "MOON",
+   "es": "LUNA",
+   "de": "MOND",
+   "fr": "LUNE",
+   "pt-BR": "LUA",
+   "ja": "つき"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-sun",
+   "en": "SUN",
+   "es": "SOL",
+   "de": "SONNE",
+   "fr": "SOLEIL",
+   "pt-BR": "SOL",
+   "ja": "たいよう"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-earth",
+   "colors": "number-earth",
+   "en": "EARTH",
+   "es": "TIERRA",
+   "de": "ERDE",
+   "fr": "TERRE",
+   "pt-BR": "TERRA",
+   "ja": "ちきゅう"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-mars",
+   "en": "MARS",
+   "es": "MARTE",
+   "de": "MARS",
+   "fr": "MARS",
+   "pt-BR": "MARTE",
+   "ja": "かせい"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-comet",
+   "en": "COMET",
+   "es": "COMETA",
+   "de": "KOMET",
+   "fr": "COMÈTE",
+   "pt-BR": "COMETA",
+   "ja": "すいせい"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-rocket",
+   "colors": "number-rocket",
+   "en": "ROCKET",
+   "es": "COHETE",
+   "de": "RAKETE",
+   "fr": "FUSÉE",
+   "pt-BR": null,
+   "ja": "ロケット"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-ufo-lights",
+   "en": "UFO",
+   "es": "OVNI",
+   "de": "UFO",
+   "fr": "OVNI",
+   "pt-BR": "OVNI",
+   "ja": "ユーフォー"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-saturn",
+   "colors": "number-saturn",
+   "en": "SATURN",
+   "es": null,
+   "de": "SATURN",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "どせい"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-pluto",
+   "en": "PLUTO",
+   "es": "PLUTÓN",
+   "de": "PLUTO",
+   "fr": "PLUTON",
+   "pt-BR": "PLUTÃO",
+   "ja": "めいおうせい"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-venus",
+   "en": "VENUS",
+   "es": "VENUS",
+   "de": "VENUS",
+   "fr": "VÉNUS",
+   "pt-BR": "VÊNUS",
+   "ja": "きんせい"
+  },
+  {
+   "theme": "space",
+   "page": "orbit-little-alien",
+   "colors": "number-little-alien",
+   "en": "ALIEN",
+   "es": "ALIEN",
+   "de": "ALIEN",
+   "fr": "ALIEN",
+   "pt-BR": "ALIEN",
+   "ja": "うちゅうじん"
+  },
+  {
+   "theme": "school",
+   "page": "school-backpack",
+   "colors": "number-school-backpack",
+   "en": "BAG",
+   "es": null,
+   "de": "RANZEN",
+   "fr": "SAC",
+   "pt-BR": null,
+   "ja": "かばん"
+  },
+  {
+   "theme": "school",
+   "page": "school-clock",
+   "en": "CLOCK",
+   "es": "RELOJ",
+   "de": "UHR",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "とけい"
+  },
+  {
+   "theme": "school",
+   "page": "school-crayon",
+   "colors": "number-school-crayon",
+   "en": "CRAYON",
+   "es": "CRAYÓN",
+   "de": "KREIDE",
+   "fr": "CRAYON",
+   "pt-BR": "GIZ",
+   "ja": "クレヨン"
+  },
+  {
+   "theme": "school",
+   "page": "school-glue",
+   "colors": "number-school-glue",
+   "en": "GLUE",
+   "es": null,
+   "de": "KLEBER",
+   "fr": "COLLE",
+   "pt-BR": "COLA",
+   "ja": "のり"
+  },
+  {
+   "theme": "school",
+   "page": "school-pen",
+   "en": "PEN",
+   "es": "BOLI",
+   "de": "STIFT",
+   "fr": "STYLO",
+   "pt-BR": "CANETA",
+   "ja": "ペン"
+  },
+  {
+   "theme": "school",
+   "page": "school-pencil",
+   "en": "PENCIL",
+   "es": "LÁPIZ",
+   "de": null,
+   "fr": "CRAYON",
+   "pt-BR": "LÁPIS",
+   "ja": "えんぴつ"
+  },
+  {
+   "theme": "school",
+   "page": "school-ruler",
+   "en": "RULER",
+   "es": "REGLA",
+   "de": "LINEAL",
+   "fr": "RÈGLE",
+   "pt-BR": "RÉGUA",
+   "ja": "ものさし"
+  },
+  {
+   "theme": "school",
+   "page": "school-paper",
+   "en": "PAPER",
+   "es": "PAPEL",
+   "de": "PAPIER",
+   "fr": "PAPIER",
+   "pt-BR": "PAPEL",
+   "ja": "かみ"
+  },
+  {
+   "theme": "school",
+   "page": "school-tape",
+   "en": "TAPE",
+   "es": "CINTA",
+   "de": null,
+   "fr": "SCOTCH",
+   "pt-BR": "FITA",
+   "ja": "テープ"
+  },
+  {
+   "theme": "school",
+   "page": "school-laptop",
+   "en": "LAPTOP",
+   "es": "LAPTOP",
+   "de": "LAPTOP",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "パソコン"
+  },
+  {
+   "theme": "school",
+   "page": "school-school-bus",
+   "en": "BUS",
+   "es": null,
+   "de": "BUS",
+   "fr": "BUS",
+   "pt-BR": "ÔNIBUS",
+   "ja": "バス"
+  },
+  {
+   "theme": "shapes",
+   "page": "shapes-01-circle",
+   "en": "CIRCLE",
+   "es": null,
+   "de": "KREIS",
+   "fr": "CERCLE",
+   "pt-BR": null,
+   "ja": "まる"
+  },
+  {
+   "theme": "shapes",
+   "page": "shapes-02-square",
+   "en": "SQUARE",
+   "es": null,
+   "de": null,
+   "fr": "CARRÉ",
+   "pt-BR": null,
+   "ja": "しかく"
+  },
+  {
+   "theme": "shapes",
+   "page": "shapes-06-star",
+   "en": "STAR",
+   "es": null,
+   "de": "STERN",
+   "fr": "ÉTOILE",
+   "pt-BR": null,
+   "ja": "ほし"
+  },
+  {
+   "theme": "shapes",
+   "page": "shapes-07-heart",
+   "en": "HEART",
+   "es": null,
+   "de": "HERZ",
+   "fr": "CŒUR",
+   "pt-BR": null,
+   "ja": "ハート"
+  },
+  {
+   "theme": "shapes",
+   "page": "shapes-05-oval",
+   "en": "OVAL",
+   "es": "ÓVALO",
+   "de": "OVAL",
+   "fr": "OVALE",
+   "pt-BR": "OVAL",
+   "ja": "だえん"
+  },
+  {
+   "theme": "shapes",
+   "page": "shapes-29-robot",
+   "en": "ROBOT",
+   "es": "ROBOT",
+   "de": null,
+   "fr": "ROBOT",
+   "pt-BR": "ROBÔ",
+   "ja": "ロボット"
+  },
+  {
+   "theme": "shapes",
+   "page": "shapes-24-boat",
+   "en": "BOAT",
+   "es": "BARCO",
+   "de": "BOOT",
+   "fr": "BATEAU",
+   "pt-BR": "BARCO",
+   "ja": "ふね"
+  },
+  {
+   "theme": "vehicles",
+   "page": "vehicle-compact-car-01",
+   "en": "CAR",
+   "es": "COCHE",
+   "de": "AUTO",
+   "fr": null,
+   "pt-BR": "CARRO",
+   "ja": "くるま"
+  },
+  {
+   "theme": "vehicles",
+   "page": "vehicle-train-01",
+   "en": "TRAIN",
+   "es": "TREN",
+   "de": "ZUG",
+   "fr": "TRAIN",
+   "pt-BR": "TREM",
+   "ja": "でんしゃ"
+  },
+  {
+   "theme": "vehicles",
+   "page": "vehicle-ferry-01",
+   "en": "FERRY",
+   "es": "FERRI",
+   "de": "FÄHRE",
+   "fr": "FERRY",
+   "pt-BR": "BALSA",
+   "ja": "フェリー"
+  },
+  {
+   "theme": "vehicles",
+   "page": "vehicle-yacht-01",
+   "en": "YACHT",
+   "es": "YATE",
+   "de": "JACHT",
+   "fr": "YACHT",
+   "pt-BR": "IATE",
+   "ja": "ヨット"
+  },
+  {
+   "theme": "vehicles",
+   "page": "vehicle-helicopter-01",
+   "en": null,
+   "es": null,
+   "de": null,
+   "fr": null,
+   "pt-BR": null,
+   "ja": "ヘリ"
+  },
+  {
+   "theme": "vehicles",
+   "page": "vehicle-scooter-01",
+   "en": null,
+   "es": null,
+   "de": "ROLLER",
+   "fr": null,
+   "pt-BR": null,
+   "ja": "スクーター"
+  }
+ ]
+}
