@@ -194,6 +194,12 @@ Pitch (personalise the first line for each):
 
 **Assets (Claude):** `store/social/clip-draw`, `clip-words`, `clip-trace` (ready); the "What's new" carousel (1080 × 1350) and Story frames (1080 × 1920); the X announcement image (1600 × 900); new App Store screenshots; Product Hunt: gallery with the new screenshots first, description and first comment "10 activities" (with the owner's OK, before 6 Jan); website: "10 activities" in every language and the new screenshots, on release day.
 
+### Product Hunt changes for release day (owner approved 2026-12-29; apply once 1.1.1 is live, not before)
+Editing a scheduled launch can change the public product page, so "10 activities" goes on only when the update is in the App Store.
+- **Gallery:** new images staged (asset IDs, iPad 13" screenshots from tools/store/compose.py): `6e16fc47-9a3c-4d3c-b9a3-ff95dd02bcc8` (10 activities), `a98043f2-6e48-4983-99f5-b3caab516e72` (Free Drawing), `94dcfa23-36ab-4e1d-9d8e-7328a85b5b4b` (Word Search), `9cccbb59-8c47-48ed-97c2-56138546fd87` (Trace colors itself). Order: these four first, then the existing tap-to-color and the rest; drop the old "8 activities" and old Trace screenshots.
+- **Description:** Little Color World is a calm coloring and early-learning app for ages 2–5. 600+ pictures and 10 activities: coloring, free drawing, word search, color by number, dot to dot, tracing, puzzles and more. No ads, no in-app purchases, no tracking. Works offline. iPhone and iPad. Free until Jan 15.
+- **First comment:** the "8 activities" bullet becomes: **10 activities:** tap to color, free drawing (draw anything, then color it), word search with pictures, color by number, magic reveal, dot to dot, tracing, picture puzzles, memory pairs and shadow match. Everything else stays in the owner's words.
+
 ## Next weeks (outline)
 
 - **Week 2 (4–10 Jan):** Product Hunt teaser (Tue 5), launch day (Wed 6) on every channel, the new-clip set (see

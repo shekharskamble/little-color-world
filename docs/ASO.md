@@ -281,6 +281,9 @@ To remake: `python3 tools/store/story.py clip-<name> "<from-to[@take2]#x/y/w/h>,
 - **Before submitting:** the owner approves What's New and the promotional text below; update the description ("Eight playful activities", "8 ACTIVITIES IN ONE APP"), the first screenshot (Home with eight tiles) and the Product Hunt copy for ten activities.
 - **On release day:** the update clips (`clip-draw`, `clip-words`, `clip-trace`) start on the four platforms.
 
+### Screenshots for 1.1.1 (made 2026-12-29, English U.S.; owner approved swapping two)
+Upload these sets with the 1.1.1 submission: `store/ios/ipad-13-1.1.1/` (2752 × 2064), `store/ios/iphone-69-1.1.1/` (2868 × 1320) and `store/ios/iphone-63-1.1.1/` (2622 × 1206, the 6.9" set resized with Lanczos). Order: 01 "10 activities in one app" (new Home with ten tiles), 02 for parents, 03 tap to color, **04 "Draw it, then color it!"** (new), 05 library, 06 color by number, **07 "Word search with pictures"** (new), 08 magic reveal, 09 puzzles, **10 "Trace, then color / Follow the dots, and the picture colors itself"** (new screen: the koi coloured). Dot to dot and Memory & matching are left out (the App Store allows ten); both stay in the description. Captions in tools/store/compose.py (`01-ten-activities`, `11-draw`, `12-word-search`). Raw screens: iPad from a store-capture Release build (store/social/whatsnew/src), iPhone from the dev build with `LCWScreenshots` and `LCWRoute` (`/`, `/color/<drawing>`, `/words?demo=all`, `/trace/trace-picture-ocean-koi?demo=finish`). The other languages' sets are unchanged (their listings are still blocked).
+
 ### Description for 1.1.1 (draft, 2026-12-29, owner to approve; paste when submitting)
 ```
 Ten playful activities, 600+ pictures, and nothing else to buy. Little Color World is a calm, joyful creative world for little hands, made for ages 2 to 5.
