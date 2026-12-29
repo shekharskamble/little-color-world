@@ -17,6 +17,7 @@ Usage: LCW_CONTACT_EMAIL=<support address> python3 tools/site/build.py [--media]
 """
 from __future__ import annotations
 
+import datetime
 import html
 import json
 import os
@@ -45,6 +46,14 @@ SOCIAL = [
     ('youtube', 'YouTube', '#FF0000', 'https://www.youtube.com/@{h}', 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'),
     ('pinterest', 'Pinterest', '#BD081C', 'https://www.pinterest.com/{h}/', 'M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z'),
     ('x', 'X', '#000000', 'https://x.com/{h}', 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'),
+]
+
+# App Store reviews, word for word as the parents wrote them (owner 2026-12-29). Only add real ones, never edit or
+# translate the words: on the other languages' pages they stay in English and the line above says so.
+# (stars, title, text, name, date)
+REVIEWS = [
+    (5, 'Excellent app for kids!', 'Finally an app with no ads, purchases or subscription! This is such a fun app for kids! Wonderful variety of colouring pics and also many other activities which kept my kid engaged and entertained for a long time. The activities are creative, interactive, and enjoyable while also helping develop their creativity, imagination, and learning skills. A great app for little ones. Highly recommended!', 'shala14', '2026-12-28'),
+    (5, 'Exactly what I’ve been looking for', 'One time download, no additional or hidden fees. My kids are loving it! Thanks for developing this.', 'Timodej', '2026-12-26'),
 ]
 
 
@@ -123,6 +132,8 @@ T['en'] = {
         ('Saves their work.', 'Unfinished pictures are kept, and favorites can be saved to Photos.'),
     ],
     'parents_alt': 'Made for parents: no ads, no in-app purchases, no data collected',
+    'reviews_h': 'What parents say',
+    'reviews_sub': 'Reviews from the App Store',
     'follow_h': 'Follow along',
     'follow_sub': 'New pictures, tips and short clips from the app',
     'help_h': 'Need help?',
@@ -191,6 +202,8 @@ T['es'] = {
         ('Guarda sus obras.', 'Los dibujos sin terminar se conservan y los favoritos se pueden guardar en Fotos.'),
     ],
     'parents_alt': 'Pensada para los padres: sin anuncios, sin compras en la app, sin recopilar datos',
+    'reviews_h': 'Lo que dicen los padres',
+    'reviews_sub': 'Reseñas del App Store, en inglés',
     'follow_h': 'Síguenos',
     'follow_sub': 'Dibujos nuevos, ideas y videos cortos de la app',
     'help_h': '¿Necesitas ayuda?',
@@ -259,6 +272,8 @@ T['de'] = {
         ('Bilder bleiben erhalten.', 'Angefangene Bilder werden gespeichert, Lieblingsbilder lassen sich in Fotos sichern.'),
     ],
     'parents_alt': 'Für Eltern gemacht: keine Werbung, keine In-App-Käufe, keine Datenerfassung',
+    'reviews_h': 'Das sagen Eltern',
+    'reviews_sub': 'Rezensionen aus dem App Store, auf Englisch',
     'follow_h': 'Folge uns',
     'follow_sub': 'Neue Bilder, Tipps und kurze Clips aus der App',
     'help_h': 'Brauchst du Hilfe?',
@@ -326,6 +341,8 @@ T['fr'] = {
         ('Leurs dessins sont gardés.', 'Les dessins en cours sont conservés et les plus beaux peuvent être enregistrés dans Photos.'),
     ],
     'parents_alt': 'Pensé pour les parents : sans pub, sans achat intégré, aucune donnée collectée',
+    'reviews_h': 'Ce que disent les parents',
+    'reviews_sub': 'Avis de l’App Store, en anglais',
     'follow_h': 'Suivez-nous',
     'follow_sub': 'Nouveaux dessins, astuces et petites vidéos de l’app',
     'help_h': 'Besoin d’aide ?',
@@ -393,6 +410,8 @@ T['pt'] = {
         ('Guarda os desenhos.', 'Os desenhos não terminados ficam salvos, e os favoritos podem ir para Fotos.'),
     ],
     'parents_alt': 'Feito para os pais: sem anúncios, sem compras no app, nenhum dado coletado',
+    'reviews_h': 'O que dizem os pais',
+    'reviews_sub': 'Avaliações da App Store, em inglês',
     'follow_h': 'Acompanhe',
     'follow_sub': 'Desenhos novos, dicas e vídeos curtos do app',
     'help_h': 'Precisa de ajuda?',
@@ -460,6 +479,8 @@ T['ja'] = {
         ('作品を保存。', 'とちゅうの絵は保存され、お気に入りは写真に保存できます。'),
     ],
     'parents_alt': '保護者のために：広告なし、アプリ内課金なし、データ収集なし',
+    'reviews_h': '保護者の声',
+    'reviews_sub': 'App Storeのレビュー（英語）',
     'follow_h': 'フォローしてね',
     'follow_sub': '新しいぬりえ、ヒント、アプリの短い動画',
     'help_h': 'お困りですか？',
@@ -526,6 +547,8 @@ T['ko'] = {
         ('작품을 저장해요.', '그리던 그림은 남아 있고, 마음에 드는 그림은 사진에 저장할 수 있어요.'),
     ],
     'parents_alt': '부모님을 위해: 광고 없음, 앱 내 구매 없음, 데이터 수집 없음',
+    'reviews_h': '부모님들의 후기',
+    'reviews_sub': 'App Store 리뷰 (영어)',
     'follow_h': '팔로우하기',
     'follow_sub': '새 그림, 팁, 앱의 짧은 영상',
     'help_h': '도움이 필요하신가요?',
@@ -592,6 +615,8 @@ T['zh'] = {
         ('保存作品。', '沒畫完的圖會保留，喜歡的作品可以存到照片。'),
     ],
     'parents_alt': '為家長設計：沒有廣告、沒有 App 內購買、不收集資料',
+    'reviews_h': '家長怎麼說',
+    'reviews_sub': 'App Store 評論（英文）',
     'follow_h': '追蹤我們',
     'follow_sub': '新圖案、小提示和 App 短片',
     'help_h': '需要幫忙嗎？',
@@ -669,6 +694,11 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
     langs = ' · '.join(
         f'<a href="{up}{f}" hreflang="{h}" lang="{h}">{e(name)}</a>' if c != code else f'<b lang="{h}">{e(name)}</b>'
         for c, h, f, _, name in LANGS)
+    reviews = '\n'.join(
+        f'          <li>\n            <span class="stars" role="img" aria-label="{stars}/5">{"★" * stars}</span>\n'
+        f'            <h3>{e(title)}</h3>\n            <blockquote>{e(text)}</blockquote>\n'
+        f'            <p class="by">{e(name)} · <time datetime="{date}">{datetime.date.fromisoformat(date):%B %Y}</time></p>\n          </li>'
+        for stars, title, text, name, date in REVIEWS)
     # "Follow along": a tile per profile (logo, name, handle) above Help, and the logos again in the footer.
     profiles = socials()
     follow = footer_social = ''
@@ -722,6 +752,14 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
 {hero}
         </figure>
       </header>
+
+      <section class="block">
+        <h2>{e(t['reviews_h'])}</h2>
+        <p class="sub">{e(t['reviews_sub'])}</p>
+        <ul class="reviews" lang="en">
+{reviews}
+        </ul>
+      </section>
 
       <section class="block">
         <h2>{e(t['act_h'])}</h2>

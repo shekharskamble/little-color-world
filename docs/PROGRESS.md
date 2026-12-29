@@ -2473,3 +2473,7 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 
 ## 2026-12-29: TestFlight 1.1.1 (17)
 - **What:** main with the Picture Puzzle finish, archived as 1.1.1 build 17 and uploaded as before. This is now the build to submit.
+
+## 2026-12-29: Reviews on the website
+- **What:** a "What parents say" section under the hero on all 8 language pages, with the first two App Store reviews word for word (`REVIEWS` in tools/site/build.py, docs/ASO.md). Headings in the other languages are drafts by Claude.
+- **Verified:** English on desktop and Japanese at phone width in the browser; nothing runs off the side.
