@@ -18,13 +18,13 @@ const DOT_SCALE = 0.55;
 /** How strongly the picture's lines show behind the dots on a card: a hint of what it becomes. */
 const GHOST = 0.16;
 
-type Props = { dots: readonly Point[]; page: ColoringPage; joined?: number; style?: StyleProp<ViewStyle> };
+type Props = { dots: readonly Point[]; page: ColoringPage; joined?: number; soft?: boolean; style?: StyleProp<ViewStyle> };
 
 /**
  * A still picture of a Dot to Dot: the dots and numbers fitted to the box, with `joined` of them joined, over a faint
  * ghost of the picture's lines (so each card looks like what it becomes, and the colours stay a surprise).
  */
-export function DotsThumbnail({ dots, page, joined = 1, style }: Props) {
+export function DotsThumbnail({ dots, page, joined = 1, soft = false, style }: Props) {
   const skia = useSkiaPage(page);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
@@ -47,7 +47,7 @@ export function DotsThumbnail({ dots, page, joined = 1, style }: Props) {
             <PageArtwork page={page} skia={skia} fills={{}} transform={t} />
           </Group>
           <Group transform={[{ translateX: t.tx }, { translateY: t.ty }, { scale: t.scale }]}>
-            <DotsLayer dots={dots} joined={joined} numberSize={numberSize} dotScale={DOT_SCALE} />
+            <DotsLayer dots={dots} joined={joined} numberSize={numberSize} dotScale={DOT_SCALE} soft={soft} />
           </Group>
         </Canvas>
       )}

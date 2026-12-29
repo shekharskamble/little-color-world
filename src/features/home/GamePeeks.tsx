@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 
 import type { ColoringPage } from '@/content/schema/page';
 import type { FillMap, Stroke } from '@/engine/coloring/history';
@@ -9,7 +9,9 @@ import { randomRound, wordItems, wordLang, wordSearchRules } from '@/content/wor
 import { cellsOf, lettersOf, makePuzzle } from '@/engine/wordSearch/puzzle';
 import { roundedFont } from '@/ui/tokens';
 
-import { colouredPicture, puzzlePicture } from '@/features/games/pictures';
+import type { JigsawEdges } from '@/engine/games/jigsaw';
+import { colouredPicture, puzzlePicture, type ColouredPicture } from '@/features/games/pictures';
+import { JigsawPiece, useBoardArt } from '@/features/puzzle/JigsawPiece';
 import { PictureView, ShadowView } from '@/features/games/PictureViews';
 import { Icon } from '@/ui/Icon';
 import { useCompact } from '@/ui/compact';
@@ -32,34 +34,45 @@ export function ShadowPeek() {
   );
 }
 
-/** Picture Puzzle's peek: a picture in four pieces, the last one sliding out of place. */
+/**
+ * Picture Puzzle's peek: a picture in four jigsaw pieces (as the game's, owner 2026-12-29: the tile still showed square
+ * pieces), the last one popped out of place with a white edge and a soft shadow. The knobs are fixed, so the tile never
+ * changes.
+ */
+const PEEK_EDGES: JigsawEdges = { horizontal: [[1, -1]], vertical: [[1], [-1]] };
 export function PuzzlePeek() {
   const picture = puzzlePicture(PUZZLE_PEEK);
-  if (!picture) return null;
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const onLayout = (e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   return (
-    <View style={styles.fill}>
-      {[0, 1, 2, 3].map((i) => {
-        const col = i % 2;
-        const row = Math.floor(i / 2);
-        const loose = i === 3;
-        return (
-          <View
-            key={i}
-            style={[
-              styles.piece,
-              { left: `${col * 50}%`, top: `${row * 50}%` },
-              loose && { transform: [{ translateX: 14 }, { translateY: 10 }, { rotate: '9deg' }] },
-              loose && styles.loose,
-            ]}
-          >
-            <View style={[styles.whole, { left: `${-col * 100}%`, top: `${-row * 100}%` }]}>
-              <PictureView picture={picture} full style={styles.fill} />
-            </View>
-          </View>
-        );
-      })}
+    <View style={styles.fill} onLayout={onLayout}>
+      {picture && box.w > 0 && <PuzzlePieces picture={picture} w={box.w} h={box.h} />}
     </View>
   );
+}
+
+function PuzzlePieces({ picture, w, h }: { picture: ColouredPicture; w: number; h: number }) {
+  // Inset so the loose piece's knobs and tilt stay inside the tile.
+  const inset = Math.min(w, h) * 0.05;
+  const bw = w - inset * 2;
+  const bh = h - inset * 2;
+  const art = useBoardArt(picture, bw, bh);
+  const pw = bw / 2;
+  const ph = bh / 2;
+  return [0, 1, 2, 3].map((i) => {
+    const loose = i === 3;
+    return (
+      <View
+        key={i}
+        style={[
+          { position: 'absolute', left: inset + (i % 2) * pw, top: inset + Math.floor(i / 2) * ph, width: pw, height: ph },
+          loose && { transform: [{ translateX: pw * 0.12 }, { translateY: ph * 0.1 }, { rotate: '9deg' }] },
+        ]}
+      >
+        <JigsawPiece picture={picture} art={art} edges={PEEK_EDGES} rows={2} cols={2} index={i} width={pw} height={ph} loose={loose} />
+      </View>
+    );
+  });
 }
 
 /** Memory Pairs' peek: two matching cards face up, two face down. */
@@ -87,7 +100,8 @@ export function PairsPeek() {
 
 /**
  * Free Drawing's peek: a child's wobbly house and sun, the roof and sun coloured in and the wall being scribbled pink,
- * so the tile says "draw it, then colour it". Drawn here as a tiny page (no artwork file).
+ * so the tile says "draw it, then colour it". Drawn here as a tiny page (no artwork file). Soft charcoal lines on a pale
+ * sky, finer than a drawing's, to sit with the other tiles' art (owner 2026-12-29: the black lines looked too bright).
  */
 const DRAW_PEEK: ColoringPage = {
   schemaVersion: 1,
@@ -97,8 +111,8 @@ const DRAW_PEEK: ColoringPage = {
   title: 'Draw',
   ageBand: 'all',
   viewBox: [0, 0, 400, 300],
-  background: '#FFFFFF',
-  outlineColor: '#1E1B2E',
+  background: '#EAF6FF',
+  outlineColor: '#4A4458',
   regions: [
     { id: 'roof', d: 'M88 152 Q128 112 170 80 Q212 114 252 150 Q170 154 88 152 Z', fillRule: 'nonzero', locked: false },
     { id: 'wall', d: 'M106 150 Q104 200 107 250 Q170 253 234 249 Q236 200 233 151 Z', fillRule: 'nonzero', locked: false },
@@ -106,13 +120,13 @@ const DRAW_PEEK: ColoringPage = {
     { id: 'sun', d: 'M300 40 Q342 41 340 82 Q338 121 300 120 Q259 119 261 80 Q262 40 300 40 Z', fillRule: 'nonzero', locked: false },
   ],
   outline: [
-    { d: 'M88 152 Q128 112 170 80 Q212 114 252 150 Q170 154 88 152 Z', strokeWidth: 9, lineCap: 'round', lineJoin: 'round' },
-    { d: 'M106 150 Q104 200 107 250 Q170 253 234 249 Q236 200 233 151', strokeWidth: 9, lineCap: 'round', lineJoin: 'round' },
-    { d: 'M150 250 Q149 220 151 192 Q170 189 189 193 Q191 220 190 250', strokeWidth: 9, lineCap: 'round', lineJoin: 'round' },
-    { d: 'M300 40 Q342 41 340 82 Q338 121 300 120 Q259 119 261 80 Q262 40 300 40 Z', strokeWidth: 9, lineCap: 'round', lineJoin: 'round' },
+    { d: 'M88 152 Q128 112 170 80 Q212 114 252 150 Q170 154 88 152 Z', strokeWidth: 6, lineCap: 'round', lineJoin: 'round' },
+    { d: 'M106 150 Q104 200 107 250 Q170 253 234 249 Q236 200 233 151', strokeWidth: 6, lineCap: 'round', lineJoin: 'round' },
+    { d: 'M150 250 Q149 220 151 192 Q170 189 189 193 Q191 220 190 250', strokeWidth: 6, lineCap: 'round', lineJoin: 'round' },
+    { d: 'M300 40 Q342 41 340 82 Q338 121 300 120 Q259 119 261 80 Q262 40 300 40 Z', strokeWidth: 6, lineCap: 'round', lineJoin: 'round' },
     {
       d: 'M300 14 V28 M300 132 V146 M234 80 H248 M352 80 H366 M254 34 L264 44 M336 116 L346 126 M346 34 L336 44 M254 126 L264 116',
-      strokeWidth: 9,
+      strokeWidth: 6,
       lineCap: 'round',
       lineJoin: 'round',
     },
@@ -179,14 +193,12 @@ const styles = StyleSheet.create({
   wordRow: { flex: 1, flexDirection: 'row', gap: 4 },
   wordRowCompact: { gap: 4 },
   wordCell: { flex: 1, borderRadius: 8, borderWidth: 2, borderColor: '#F3E4BF', backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
-  wordLetter: { fontFamily: roundedFont, fontWeight: '900', color: '#2A2733' },
+  // Softer than the game's letters, as the other tiles' art is (owner 2026-12-29).
+  wordLetter: { fontFamily: roundedFont, fontWeight: '800', color: '#5E5670' },
   wordLetterOn: { color: '#FFFFFF' },
   fill: { flex: 1 },
   row: { flex: 1, flexDirection: 'row', padding: 8, gap: 8 },
   half: { flex: 1 },
-  piece: { position: 'absolute', width: '50%', height: '50%', overflow: 'hidden', borderWidth: 1.5, borderColor: '#FFFFFF' },
-  loose: { borderWidth: 3, borderRadius: 6, shadowColor: '#2A2733', shadowOpacity: 0.3, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
-  whole: { position: 'absolute', width: '200%', height: '200%' },
   cards: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', padding: 8, gap: 8 },
   card: { width: '47%', height: '46%', borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: '#F3E4BF' },
   cardsCompact: { padding: 4, gap: 4 },

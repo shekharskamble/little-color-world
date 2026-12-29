@@ -28,14 +28,24 @@ type Props = {
   lead?: boolean;
   /** Dot size against the numbers: thumbnails use smaller dots so the numbers stand out (owner 2026-11-28). */
   dotScale?: number;
+  /**
+   * The Home tile's softer look: a thinner line in a warm colour and grey-violet dots and numbers, to sit with the other
+   * tiles' art (owner 2026-12-29: the black lines looked too bright). The game and its picture list keep the full ink.
+   */
+  soft?: boolean;
 };
+
+const SOFT_LINE = '#F08A5D';
+const SOFT_INK = '#7A7088';
 
 /**
  * Dot to Dot in page units (draw it inside the page transform): the lines joined so far, a stretchy line to the finger,
  * the dots, and each dot's number just outside the shape. The first dot is green (start here); the next one to reach
  * is green too, with a pulsing halo.
  */
-export function DotsLayer({ dots, joined, finger = null, numberSize = 30, lead = false, dotScale = 1 }: Props) {
+export function DotsLayer({ dots, joined, finger = null, numberSize = 30, lead = false, dotScale = 1, soft = false }: Props) {
+  const ink = soft ? SOFT_INK : colors.ink;
+  const lineWidth = soft ? LINE * 0.6 : LINE;
   const done = joined >= dots.length;
   const lines = useMemo(() => {
     const b = Skia.PathBuilder.Make();
@@ -62,18 +72,18 @@ export function DotsLayer({ dots, joined, finger = null, numberSize = 30, lead =
           <DashPathEffect intervals={[18, 18]} />
         </Path>
       )}
-      <Path path={lines} style="stroke" strokeWidth={LINE * k} strokeCap="round" strokeJoin="round" color={colors.ink} />
+      <Path path={lines} style="stroke" strokeWidth={lineWidth * k} strokeCap="round" strokeJoin="round" color={soft ? SOFT_LINE : colors.ink} />
       {lead && next && <Halo at={next} />}
       {dots.map((p, i) => {
         const go = !done && (i === 0 ? joined === 1 : i === joined);
-        return <Circle key={i} cx={p.x} cy={p.y} r={go ? dot + 5 * k : dot} color={go ? GO : colors.ink} />;
+        return <Circle key={i} cx={p.x} cy={p.y} r={go ? dot + 5 * k : dot} color={go ? GO : ink} />;
       })}
       {spots.map((s, i) => {
         const text = String(i + 1);
         const width = font.getTextWidth(text);
         return (
           <Group key={i} transform={[{ translateX: s.x }, { translateY: s.y }, { scale }]}>
-            <Text x={-width / 2} y={FONT_SIZE * 0.36} text={text} font={font} color={i < joined && i > 0 ? DONE_NUMBER : colors.ink} />
+            <Text x={-width / 2} y={FONT_SIZE * 0.36} text={text} font={font} color={i < joined && i > 0 ? DONE_NUMBER : ink} />
           </Group>
         );
       })}
