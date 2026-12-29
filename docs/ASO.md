@@ -279,7 +279,7 @@ To remake: `python3 tools/store/story.py clip-<name> "<from-to[@take2]#x/y/w/h>,
 ### Release plan for 1.1.1 (build 14), to discuss with the owner on 2026-12-30
 - **Why not rush:** the update is two days old: two new activities (Free Drawing, Word Search), the Trace colour reveal, a rework of how drawing and tracing draw on screen, and a change to the tracing engine. Tested only on the owner's iPad, in tests and in the simulator; never on a real iPhone, the iPhone layout of the reworked Draw and Trace screens unchecked.
 - **Plan:** 29–31 Dec: use build 14 from TestFlight on iPad and iPhone, kids play every activity. Around 1–2 Jan, if nothing breaks: submit with "Manually release this version" (submitting early costs nothing). Then pick the release day: about 4–5 Jan if it feels solid, so Product Hunt (6 Jan) visitors get the new activities; otherwise launch Product Hunt on the current 1.1 and release a few days later, as week 2's news.
-- **Build 14 has a bug** (brush and pencil draw nothing on a finished drawing, fixed 2026-12-29): submit build 17 (the drawing fix, the Home tile polish and the Puzzle finish), not 14–16.
+- **Build 14 has a bug** (brush and pencil draw nothing on a finished drawing, fixed 2026-12-29): submit build 18 (the drawing fix, the Home tile polish, the Puzzle finish and Free Drawing's "Color it!" button), not 14–17.
 - **Before submitting:** the owner approves What's New and the promotional text below; update the description ("Eight playful activities", "8 ACTIVITIES IN ONE APP"), the first screenshot (Home with eight tiles) and the Product Hunt copy for ten activities.
 - **On release day:** the update clips (`clip-draw`, `clip-words`, `clip-trace`) start on the four platforms.
 

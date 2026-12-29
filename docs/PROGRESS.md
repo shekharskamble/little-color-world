@@ -2492,3 +2492,4 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Verified:** typecheck, lint, 1,837 tests. iPad simulator: a blank page has no button; after one line it appears in the top bar; tapping it opens the drawing in the colouring screen. The eraser there clears a bucket fill and brush paint (tested before the change, untouched by it).
 - **iPhone simulator:** the palette button appears on the side rail under Back once something is drawn; finishing opens the colouring screen.
 - **Next:** TestFlight 1.1.1 (18), which replaces build 17 as the one to submit.
+- **TestFlight 1.1.1 (18):** archived and uploaded 2026-12-29 ("Upload succeeded"). This is now the build to submit.
