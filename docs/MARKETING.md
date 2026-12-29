@@ -228,7 +228,7 @@ live. Same style as `store/social/` (tools/store/story.py).
 ## Review quotes (made and posted 2026-12-29)
 
 From the first two App Store reviews, in the parents' own words (also on the website, docs/ASO.md). Remake with
-`tools/store/review.py` (usage in the file). Posted at once instead of waiting for a free slot (owner). The Instagram image and Reel are the owner's to post. After 15 Jan swap "Free until Jan 15." for "$0.99 once, everything included."
+`tools/store/review.py` (usage in the file). Posted at once instead of waiting for a free slot (owner). The Instagram image (`review-no-ads-1080x1350.png`) is not used yet: keep it for a quiet day. After 15 Jan swap "Free until Jan 15." for "$0.99 once, everything included."
 
 | Where | File |
 |---|---|
@@ -272,7 +272,7 @@ the phone app; the website can't edit links). TikTok has no bio link until the a
 - 2026-12-29, about 21:00 Singapore (Claude in Chrome, owner approved): **review quote posted** outside the calendar.
   X: the image with alt text, https://x.com/littlecolorwld/status/2137894694520578326. YouTube Short: https://www.youtube.com/shorts/CD3XCWfqn0A, in the
   playlist, not Made for Kids. TikTok: clip-review, public after about two minutes
-  of "Content under review" (shown as "Only me" until that ends). **Instagram: owner** (clip-review as a Reel).
+  of "Content under review" (shown as "Only me" until that ends). Instagram: Reel posted by the owner the same evening.
 
 What was posted and how it did, newest first. The owner shares numbers; Claude records them and adjusts.
 
