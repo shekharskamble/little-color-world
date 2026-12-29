@@ -29,7 +29,7 @@ How it compares with what parents usually find in this category (general pattern
 |---|---|---|
 | Name | `Little Color World: Kids Paint` (live since 1.0; the owner's choice, replacing the planned "Coloring") | 30/30 |
 | Subtitle | `Coloring Games for Toddlers` (live) | 27/30 |
-| Keywords | **For 1.1 (decided 2026-12-25, paste with the 1.1 version):** `book,pages,baby,girls,preschool,number,puzzle,memory,matching,dot,unicorn,dinosaur,art,2,3,year,old`. Live until then (1.0.1): `book,pages,kids,baby,girls,preschool,learning,number,memory,matching,jigsaw,dot,unicorn,dinosaur` | 99/100 |
+| Keywords | **1.1.1 (pasted 2026-12-29):** `book,pages,baby,preschool,learning,colour,number,memory,matching,puzzle,dot,unicorn,dinosaur,drawing` ("kids" out, already in the name; "drawing" in for Free Drawing). Live in 1.1 before that: `book,pages,kids,baby,preschool,learning,colour,number,memory,matching,puzzle,dot,unicorn,dinosaur` (the set planned for 1.1 below was never pasted). | 100/100 |
 | Promotional text | `600+ pictures to color in 18 themes, all included, with new ones added free. 8 activities, no ads, no subscriptions, nothing to unlock.` | 135/170 |
 
 **Keywords for 1.1 (proposed 2026-12-24, confirmed by the owner 2026-12-25):** the live name and subtitle already hold kids, paint, coloring, games and toddlers, so "kids" is dropped from the keywords (a repeat earns nothing). "puzzle" comes back (the old subtitle had it; "toddler puzzle games" is a big search) in place of "jigsaw"; "2, 3, year, old" catch "games for 2 year olds" and "3 year old"; "art" for "kids art"; "learning" goes for room. "coloring" with "book"/"pages" still forms "coloring book" and "coloring pages". Keywords only change with a new version.
@@ -300,7 +300,7 @@ To remake: `python3 tools/store/story.py clip-<name> "<from-to[@take2]#x/y/w/h>,
 ### Screenshots for 1.1.1 (made 2026-12-29, English U.S.; owner approved swapping two)
 Upload these sets with the 1.1.1 submission: `store/ios/ipad-13-1.1.1/` (2752 × 2064), `store/ios/iphone-69-1.1.1/` (2868 × 1320) and `store/ios/iphone-63-1.1.1/` (2622 × 1206, the 6.9" set resized with Lanczos). Order: 01 "10 activities in one app" (new Home with ten tiles), 02 for parents, 03 tap to color, **04 "Draw it, then color it!"** (new), 05 library, 06 color by number, **07 "Word search with pictures"** (new), 08 magic reveal, 09 puzzles, **10 "Trace, then color / Follow the dots, and the picture colors itself"** (new screen: the koi coloured). Dot to dot and Memory & matching are left out (the App Store allows ten); both stay in the description. Captions in tools/store/compose.py (`01-ten-activities`, `11-draw`, `12-word-search`). Raw screens: iPad from a store-capture Release build (store/social/whatsnew/src), iPhone from the dev build with `LCWScreenshots` and `LCWRoute` (`/`, `/color/<drawing>`, `/words?demo=all`, `/trace/trace-picture-ocean-koi?demo=finish`). The other languages' sets are unchanged (their listings are still blocked).
 
-### Description for 1.1.1 (draft, 2026-12-29, owner to approve; paste when submitting)
+### Description for 1.1.1 (approved 2026-12-29; "Color it!" in place of the tick for build 18+; paste when submitting)
 ```
 Ten playful activities, 600+ pictures, and nothing else to buy. Little Color World is a calm, joyful creative world for little hands, made for ages 2 to 5.
 
@@ -312,7 +312,7 @@ COLOR
 Tap a part of the picture and it fills with color. No lines to stay inside and no way to get it wrong, so even the youngest artists feel proud of every picture.
 
 DRAW (NEW)
-Draw anything with lines and ready-made shapes: circles, squares, triangles, stars and hearts. Tap the tick and every closed shape becomes a part to color. Every drawing is kept, ready to color again.
+Draw anything with lines and ready-made shapes: circles, squares, triangles, stars and hearts. Tap Color it! and every closed shape becomes a part to color. Every drawing is kept, ready to color again.
 
 TRACE
 Follow a dotted line around a picture with a finger. A friendly green arrow leads the way, and when the outline is done the picture colors itself. Then color it your own way.
@@ -377,10 +377,10 @@ For iPad and iPhone.
 ```
 (3695 characters of the 4,000 allowed. Changes from the live text: ten activities, DRAW and WORD SEARCH sections, Trace now colors itself, "For iPad and iPhone." (the app has been on iPhone since 1.1).)
 
-### What's New and promotional text for the release (draft, 2026-12-29, owner to approve)
+### What's New and promotional text for the release (approved 2026-12-29; "Color it!" for build 18+)
 What's New (English, U.S.; localised listings are still blocked):
 ```
-New: Free Drawing! Draw anything with lines and shapes, tap the tick, then color your own picture.
+New: Free Drawing! Draw anything with lines and shapes, tap Color it!, then color your own picture.
 New: Word Search with pictures. Find the words and watch each picture fill with color.
 Trace now colors the picture when you finish, with an easier dotted path to follow.
 Smoother drawing and tracing on iPad, tidier Christmas pictures (every eye stays black), and an easier color board.
