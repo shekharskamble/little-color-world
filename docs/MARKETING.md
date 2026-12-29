@@ -269,6 +269,14 @@ the phone app; the website can't edit links). TikTok has no bio link until the a
 
 ## Log
 
+- 2026-12-29, 22:24 Singapore, YouTube, **clip-magic** again: 420 views (269 in the last hour), 164 engaged, 38.7% stayed,
+  0:09 average view, 4 likes, +1 subscriber, 97.6% from the Shorts feed. Over twice clip-color's engaged views (75) already.
+
+- 2026-12-29, 21:07 Singapore, YouTube numbers (Claude read Studio): **clip-color** 532 views, 75 engaged, 66 unique,
+  4 likes, 13.3% stayed / 86.7% swiped; flat for about 2 h, then nearly all views in about 3 h, then flat.
+  **clip-magic** 40 views (5 for its first 12 h, then 35 in the last few minutes), 13 engaged, 33.3% stayed. So the feed
+  test can start late: judge a Short after 48 h, by "stayed to watch" and engaged views, not by total views.
+
 - 2026-12-29, about 21:00 Singapore (Claude in Chrome, owner approved): **review quote posted** outside the calendar.
   X: the image with alt text, https://x.com/littlecolorwld/status/2137894694520578326. YouTube Short: https://www.youtube.com/shorts/CD3XCWfqn0A, in the
   playlist, not Made for Kids. TikTok: clip-review, public after about two minutes
