@@ -149,7 +149,7 @@ export function HomeTiles() {
       )}
     </Tile>,
     <Tile key="dots" label={S.home.dots} pastel="peach" width={tile} isNew={fresh('dots')} onPress={() => router.push('/dots')}>
-      {dots && <DotsThumbnail dots={dots.dots} page={dots.page} joined={DOTS_PEEK_JOINED} style={styles.peek} />}
+      {dots && <DotsThumbnail dots={dots.dots} page={dots.page} joined={DOTS_PEEK_JOINED} soft style={styles.peek} />}
     </Tile>,
     <Tile key="trace" label={S.home.trace} pastel="blue" width={tile} isNew={fresh('trace')} onPress={() => router.push('/trace')}>
       {trace && (
