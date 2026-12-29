@@ -281,6 +281,83 @@ To remake: `python3 tools/store/story.py clip-<name> "<from-to[@take2]#x/y/w/h>,
 - **Before submitting:** the owner approves What's New and the promotional text below; update the description ("Eight playful activities", "8 ACTIVITIES IN ONE APP"), the first screenshot (Home with eight tiles) and the Product Hunt copy for ten activities.
 - **On release day:** the update clips (`clip-draw`, `clip-words`, `clip-trace`) start on the four platforms.
 
+### Description for 1.1.1 (draft, 2026-12-29, owner to approve; paste when submitting)
+```
+Ten playful activities, 600+ pictures, and nothing else to buy. Little Color World is a calm, joyful creative world for little hands, made for ages 2 to 5.
+
+Most apps for toddlers are free to download, then show ads, push a subscription or lock the best pictures. Little Color World is one small purchase that unlocks everything, forever: every activity, every picture and every new picture we add.
+
+10 ACTIVITIES IN ONE APP
+
+COLOR
+Tap a part of the picture and it fills with color. No lines to stay inside and no way to get it wrong, so even the youngest artists feel proud of every picture.
+
+DRAW (NEW)
+Draw anything with lines and ready-made shapes: circles, squares, triangles, stars and hearts. Tap the tick and every closed shape becomes a part to color. Every drawing is kept, ready to color again.
+
+TRACE
+Follow a dotted line around a picture with a finger. A friendly green arrow leads the way, and when the outline is done the picture colors itself. Then color it your own way.
+
+COLOR BY NUMBER
+Each part shows a number; each paint has a number. Pick a paint and its parts glow softly, so children who can't read numbers yet can still match by color.
+
+MAGIC REVEAL
+A picture hides under a blank page. Rub with a finger and it appears, bright and colorful, like magic.
+
+DOT TO DOT
+Join the numbered dots: 1, 2, 3... When the shape is closed, the picture fades in, ready to color.
+
+SHADOW MATCH
+Drag each picture onto its shadow. A gentle first puzzle for shapes and matching.
+
+PICTURE PUZZLE
+Put a picture back together from 4, 6 or 9 big pieces that snap into place.
+
+MEMORY PAIRS
+Turn over two cards at a time and find the pictures that match.
+
+WORD SEARCH (NEW)
+Drag across the big letters to find short words like CAT and SUN. Every word found colors its picture. No timer and no wrong answers. In English, Spanish, German, French, Portuguese and Japanese.
+
+600+ PICTURES IN 18 THEMES, MORE ADDED FREE
+Animals, Dinosaurs, Unicorns, Insects, Sea Animals, Birds, Space, Monsters, Vehicles, Construction, Buildings, Food, Flowers, Music, School, Baby Clothes, Christmas and Halloween. Big, friendly drawings with chunky outlines that are easy to tap. New pictures arrive in free updates.
+
+NEW: MUSIC, SCHOOL AND BABY CLOTHES
+Drums, trumpets and maracas. Backpacks, crayons and a school bus. Tiny tutus, mittens and booties. Every new theme comes with pictures to color, trace, uncover, join and match.
+
+PLAY THAT HELPS THEM GROW
+Little fingers practice control by tapping, rubbing and tracing. Matching colors, shapes and shadows builds early thinking skills, and counting dots and numbers makes 1, 2, 3 part of the fun.
+
+MAGICAL PAINTS AND TOOLS
+• 69 bright colors
+• Sparkly glitter
+• 8 fun patterns: hearts, stars, stripes, dots and more
+• 12 dreamy rainbow blends
+• Paint bucket: one tap fills a whole part
+• Brush in three sizes, with paint that stays inside the lines
+• Pencil for small details
+• Eraser, plus undo and redo
+
+NO WRONG ANSWERS
+No timers, no scores, no failing. A wrong color still fills, a wrong move simply slides back, and every finished picture ends with stars and confetti.
+
+SAVE THEIR MASTERPIECES
+Tap the camera to save a picture to Photos. Unfinished pictures are saved automatically, so children can carry on later.
+
+MADE FOR LITTLE ONES, TRUSTED BY PARENTS
+• No ads, ever
+• No subscriptions and no in-app purchases
+• No accounts, no tracking, no data collected
+• Works fully offline: perfect for car trips and flights
+• New pictures arrive free, straight into the app
+• Speaks 8 languages: English, Spanish, German, French, Portuguese, Japanese, Korean and Chinese
+• No reading needed
+• Links out of the app sit behind a grown-up gate
+
+For iPad and iPhone.
+```
+(3695 characters of the 4,000 allowed. Changes from the live text: ten activities, DRAW and WORD SEARCH sections, Trace now colors itself, "For iPad and iPhone." (the app has been on iPhone since 1.1).)
+
 ### What's New and promotional text for the release (draft, 2026-12-29, owner to approve)
 What's New (English, U.S.; localised listings are still blocked):
 ```

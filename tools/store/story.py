@@ -117,7 +117,7 @@ STORIES = {
         ([('I have ', INK), ('two kids', PINK)], 'Every coloring app had ads or paywalls', None),
         ([('So I built ', INK), ('one', GREEN)], 'No ads, no subscriptions, no paywalls', None),
         ([('Every picture is a ', INK), ('win!', PURPLE)], 'No wrong answers, just confetti', None),
-        ([('8 calm ', INK), ('activities', BLUE)], 'Color by number, dot to dot and more', None),
+        ([('10 calm ', INK), ('activities', BLUE)], 'Drawing, word search, color by number and more', None),
         ([('Rub to ', INK), ('reveal', PURPLE)], 'Works offline, made for ages 2 to 5', None),
     ],
 }

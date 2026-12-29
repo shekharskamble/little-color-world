@@ -30,7 +30,8 @@ RED, ORANGE, GREEN, BLUE, PURPLE, PINK = '#E8453C', '#FF8A1F', '#3DBE6B', '#3A7B
 
 # (file, raw screenshot, headline segments, subline). A segment is (text, colour).
 SHOTS = [
-    ('01-eight-activities', 'home', [('8 activities', PURPLE), (' in one app', INK)], '600+ pictures to color, trace, puzzle and match'),
+    # 1.1.1 (2026-12-29): ten activities with Free Drawing and Word Search.
+    ('01-ten-activities', 'home', [('10 activities', PURPLE), (' in one app', INK)], '600+ pictures to color, draw, trace and play'),
     ('02-for-parents', 'unicorn', [('Made for ', INK), ('ages 2 to 5', PURPLE)], None),
     ('03-tap-to-color', 'color', [('Tap to ', INK), ('color!', GREEN)], 'Hundreds of happy pictures for little hands'),
     ('04-library', 'themes', [('600+ pictures', ORANGE), (' to color', INK)], '18 themes, all included, and new pictures added free'),
@@ -39,7 +40,9 @@ SHOTS = [
     ('07-dot-to-dot', 'dots', [('Dot', ORANGE), (' to ', INK), ('dot', ORANGE)], 'Join 1, 2, 3 to make a picture'),
     ('08-puzzles', 'puzzle', [('Picture ', INK), ('puzzles', RED)], 'Big pieces that snap into place'),
     ('09-memory', 'pairs', [('Memory', PINK), (' & matching', INK)], 'Memory pairs and shadow match games'),
-    ('10-trace', 'trace', [('Trace', BLUE), (', then color', INK)], 'Follow the dotted line around each picture'),
+    ('10-trace', 'trace', [('Trace', BLUE), (', then color', INK)], 'Follow the dots, and the picture colors itself'),
+    ('11-draw', 'draw', [('Draw it, ', INK), ('then color it!', GREEN)], 'Lines and shapes become a page to color'),
+    ('12-word-search', 'words', [('Word search', PINK), (' with pictures', INK)], 'Find the words and watch each picture fill with color'),
 ]
 BADGES = ['No ads', 'No in-app purchases', 'No tracking', 'Works offline', '8 languages']
 

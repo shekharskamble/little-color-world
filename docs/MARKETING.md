@@ -160,6 +160,40 @@ Pitch (personalise the first line for each):
 > January, and I'd be glad to send a code after that. Screenshots and videos: https://littlecolorworld.app.
 > Thank you for considering it. Shekhar
 
+## Release week · 1.1.1 live Fri 2 Jan, Product Hunt Wed 6 Jan (planned 2026-12-29)
+
+**The idea:** one story across the week: "My kids asked for new things, so I built them" → three new features, one a day → Product Hunt. Release the day *before* the first announcement, so the update is live in every storefront before anyone sees a post. Every caption keeps the core promise (no ads, nothing to unlock, works offline); the new posts lead with the feature, not the price.
+
+**Before release (owner and Claude):**
+- **By Wed 30 Dec, owner:** a last TestFlight check of build 17 on iPad and iPhone. Then submit 1.1.1 with **Manually release this version** (Apple's holiday reviews can be slower; submitting early costs nothing).
+- **Before submitting:** the description, What's New and the screenshots belong to the version, so they go in *with* it (docs/ASO.md "Release plan for 1.1.1"). Claude prepares: What's New, the description (eight → ten activities, a "New" section), and new screenshots: Home with ten tiles, Free Drawing, Word Search (iPad 13" and iPhone 6.9", English U.S.). The promotional text can change any time.
+- **Already scheduled and fine as they are:** Thu 31 Dec (clip-pictures), Fri 1 Jan (carousel and New Year post), Sat 2 Jan (the POV clip-color). They say nothing about the number of activities in their captions, and they go out before the release.
+- **To move:** clip-story on Sat 3 Jan says "8 calm activities" on screen. It moves to Thu 7 Jan, re-rendered to say ten if the original takes still exist, otherwise retired. The update announcement takes its slot.
+
+**The week:**
+
+| Day (Singapore, 08:30 = 7:30 pm US Eastern the evening before) | TikTok · Reels · Shorts | X | Instagram extras | Owner |
+|---|---|---|---|---|
+| Fri 2 Jan | (POV clip-color, already scheduled) | (How pictures arrive, already scheduled) | | **Release 1.1.1** in the morning; check the App Store page shows it; tell Claude |
+| Sat 3 Jan | **clip-draw**: Free Drawing | Announcement + image, pinned in place of the old pinned post | "What's new" Story (3 frames), added to the Activities highlight | Reply to comments |
+| Sun 4 Jan | **clip-words**: Word Search | Week 1 numbers (owner's numbers) | **"What's new" carousel** (also TikTok photo mode) | Share the week's numbers |
+| Mon 5 Jan | **clip-trace**: Trace colors itself | "Launching on Product Hunt tomorrow" | Story: "Tomorrow on Product Hunt" | |
+| Tue 6 Jan, 16:01 Singapore (00:01 Pacific) | — | "We're live on Product Hunt" with the link (Claude posts once it is live) | Story with the link sticker | Hunt day: reply to every comment on Product Hunt |
+| Thu 7 Jan | clip-story (ten), "Thank you" | Product Hunt results | | |
+
+**Captions (same on TikTok, Reels and Shorts; last line per platform as before; tags `#toddleractivities #kidsapps #coloringforkids #preschoolactivities #toddlermom`, YouTube also `#Shorts`):**
+- **Sat 3 · clip-draw:** My kids asked for one thing: "Can we draw our own?" So now they can ✏️ Draw anything with lines and shapes, tap the tick, and it turns into a page to color. New in Little Color World. Still no ads, nothing to unlock.
+- **Sun 4 · clip-words:** New: Word Search with pictures 🔎 Find the words and each picture fills with color. Big letters, no timer, no wrong answers. In 6 languages.
+- **Mon 5 · clip-trace:** Trace the dotted outline… and the picture colors itself 🐟✨ A little surprise at the end of every trace. New in Little Color World, made for ages 2 to 5.
+
+**X:**
+- **Sat 3 · announcement (pin it):** New in Little Color World 🎨 My kids asked to draw their own pictures, so I built Free Drawing: draw lines and shapes, tap ✓, then color it. Plus Word Search with pictures, and tracing that colors itself. Now 10 activities, 600+ pictures. Still no ads, no IAP, no tracking. https://littlecolorworld.app (attach the announcement image)
+- **Sun 4 · numbers:** as in week 1 (owner's numbers).
+- **Mon 5 · teaser:** Tomorrow I'm launching Little Color World on Product Hunt 🚀 An ad-free coloring app I built for my two kids: 10 activities, 600+ pictures, works offline. If you've got little ones, I'd love your honest feedback there. (No upvote asks: Product Hunt's rules.)
+- **Tue 6 · live:** We're live on Product Hunt 👋 [link]. Built for my two kids: no ads, no subscriptions, nothing to unlock. Feedback very welcome, especially from parents.
+
+**Assets (Claude):** `store/social/clip-draw`, `clip-words`, `clip-trace` (ready); the "What's new" carousel (1080 × 1350) and Story frames (1080 × 1920); the X announcement image (1600 × 900); new App Store screenshots; Product Hunt: gallery with the new screenshots first, description and first comment "10 activities" (with the owner's OK, before 6 Jan); website: "10 activities" in every language and the new screenshots, on release day.
+
 ## Next weeks (outline)
 
 - **Week 2 (4–10 Jan):** Product Hunt teaser (Tue 5), launch day (Wed 6) on every channel, the new-clip set (see
