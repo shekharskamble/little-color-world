@@ -1,0 +1,119 @@
+diff --git a/src/features/coloring/ColoringScreen.tsx b/src/features/coloring/ColoringScreen.tsx
+index 2e4a448..acdd02f 100644
+--- a/src/features/coloring/ColoringScreen.tsx
++++ b/src/features/coloring/ColoringScreen.tsx
+@@ -118,6 +118,25 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
+       },
+     ]);
+ 
++  // RECORDING PATCH (tools/store/draw-play.patch): colors the cute demo part by part, with the stars and the confetti.
++  useEffect(() => {
++    if (!__DEV__ || demo !== "cuteplay" || !ready) return;
++    const order = [5, 6, 7, 8, 2, 4, 9, 10, 11, 12, 3, 1, 0];
++    const timers = order.map((k, i) =>
++      setTimeout(() => {
++        const [x, y, name] = CUTE_PAINT[k]!;
++        const region = page.regions.find((r) => !r.locked && Skia.Path.MakeFromSVGString(r.d)?.contains(x, y));
++        const swatch = TODDLER_PALETTE.find((s) => s.name === name);
++        if (!region || !swatch) return;
++        dispatch({ type: "fill", regionId: region.id, fill: swatch.fill });
++        pop({ x: x * 1.074, y: y * 1.074 + 17 }, swatch.fill);
++        if (i === order.length - 1) setConfetti(nextKey++);
++      }, 1500 + i * 330),
++    );
++    return () => timers.forEach(clearTimeout);
++    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the session is ready
++  }, [demo, ready]);
++
+   const onRegionTap = (regionId: string, at: { x: number; y: number }) => {
+     // A tap with a pen selected never reaches here: the canvas paints a dot instead.
+     if (tool.tool === "eraser") {
+diff --git a/src/features/drawing/DrawScreen.tsx b/src/features/drawing/DrawScreen.tsx
+index dcf0527..55f249d 100644
+--- a/src/features/drawing/DrawScreen.tsx
++++ b/src/features/drawing/DrawScreen.tsx
+@@ -78,7 +78,7 @@ export function DrawScreen() {
+   // `?demo=shapes` places one of each shape. Release builds ignore it. The tick is then tapped by hand, or by `?demo=finish`.
+   const { demo } = useLocalSearchParams<{ demo?: string }>();
+   useEffect(() => {
+-    if (!__DEV__ || !demo || !ready) return;
++    if (!__DEV__ || !demo || demo === 'cuteplay' || !ready) return;
+     const timer = setTimeout(() => {
+       const base = { regionId: 'paper', color: INK, width: PEN_WIDTH.medium };
+       if (demo === 'shapes') {
+@@ -96,6 +96,45 @@ export function DrawScreen() {
+     return () => clearTimeout(timer);
+   }, [demo, ready, dispatch]);
+ 
++  // RECORDING PATCH (tools/store/draw-play.patch): `?demo=cuteplay` draws the cute demo stroke by stroke for clip-draw.
++  const [playing, setPlaying] = useState<Stroke | null>(null);
++  const [played, setPlayed] = useState(false);
++  useEffect(() => {
++    if (!__DEV__ || demo !== 'cuteplay' || !ready) return;
++    const all = cuteDemo({ regionId: 'paper', color: INK, width: PEN_WIDTH.thin });
++    const order = [14, 15, 16, 17, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12, 18, 19, 20, 21, 22, 23, 24];
++    const list = order.map((i) => all[i]!);
++    const TOTAL = 6200;
++    const cost = list.map((s) => 14 + s.points.length / 2);
++    const sum = cost.reduce((a, b) => a + b, 0);
++    let k = 0;
++    let begun = 0;
++    let startAt = 0;
++    const t0 = Date.now() + 5000;
++    const timer = setInterval(() => {
++      const units = ((Date.now() - t0) / TOTAL) * sum;
++      if (units < 0) return;
++      while (k < list.length && units >= startAt + cost[k]!) {
++        dispatch({ type: 'stroke', stroke: list[k]! });
++        startAt += cost[k]!;
++        k++;
++        begun = 0;
++      }
++      if (k >= list.length) {
++        clearInterval(timer);
++        setPlaying(null);
++        setTimeout(() => setPlayed(true), 900);
++        return;
++      }
++      const n = Math.max(2, Math.min(list[k]!.points.length / 2, Math.floor(units - startAt)));
++      if (n !== begun) {
++        begun = n;
++        setPlaying({ ...list[k]!, points: list[k]!.points.slice(0, n * 2) });
++      }
++    }, 33);
++    return () => clearInterval(timer);
++  }, [demo, ready, dispatch]);
++
+   const finish = () => {
+     if (!canFinish) return;
+     setWorking(true);
+@@ -105,7 +144,7 @@ export function DrawScreen() {
+         .then((pageId) => {
+           dispatch({ type: 'reset' });
+           // A dev demo drawing opens already colored (ColoringScreen `?demo=cute`).
+-          router.replace({ pathname: '/color/[pageId]', params: __DEV__ && demo === 'cutecolor' ? { pageId, demo: 'cute' } : { pageId } });
++          router.replace({ pathname: '/color/[pageId]', params: __DEV__ && demo === 'cuteplay' ? { pageId, demo: 'cuteplay' } : __DEV__ && demo === 'cutecolor' ? { pageId, demo: 'cute' } : { pageId } });
+         })
+         .catch((e: unknown) => {
+           console.warn('Could not finish the drawing', e);
+@@ -121,6 +160,11 @@ export function DrawScreen() {
+     // eslint-disable-next-line react-hooks/exhaustive-deps -- once the demo lines are in
+   }, [demo, canFinish]);
+ 
++  useEffect(() => {
++    if (__DEV__ && played && canFinish) finish();
++    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the drawing has played
++  }, [played]);
++
+   const back = (
+     <IconButton icon="back" tone="blue" accessibilityLabel={S.say.back} diameter={TOP_BUTTON} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/draw')} />
+   );
+@@ -156,7 +200,7 @@ export function DrawScreen() {
+       <ColoringCanvas
+         page={DRAW_CANVAS}
+         fills={state.fills}
+-        strokes={state.strokes}
++        strokes={playing ? [...state.strokes, playing] : state.strokes}
+         enabled={ready && !working}
+         brush={brush}
+         eraser={false}

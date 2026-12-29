@@ -243,6 +243,33 @@ From the first two App Store reviews, in the parents' own words (also on the web
 - **X:** "Finally an app with no ads, purchases or subscription!" I built Little Color World for my two kids because I couldn't find that app either. Reviews like this make the late nights worth it 💛 Free until Jan 15: https://littlecolorworld.app
   **Alt text:** Five stars and an App Store review by shala14: "Finally an app with no ads, purchases or subscription!" beside a colorful unicorn from Little Color World.
 
+## "What's hiding?" clip (made 2026-12-29, on YouTube 31 Dec)
+
+`store/social/clip-hiding-1080x1920.mp4`, 12.7 s, with music. Made because "Rub to reveal" held about three times the share
+of viewers "Tap to color" did. One picture (Raccoon Treat, animal-10, Magic Reveal) rubbed out tail, cupcake, then face; the
+question on screen from the first frame; "No ads" large throughout; a 1.8 s end card with no activity count (true before and
+after 1.1.1). YouTube only: Thu 31 Dec 08:30 Singapore, in place of clip-pictures (moved to Fri 8 Jan 08:30).
+
+- **Title:** What's hiding? 🤔 Guess before the face appears! #Shorts
+- **Description:** Did you guess it before the end? Tell me when you got it 👇 Rub the page and a hidden picture appears: Magic Reveal in Little Color World, the calm coloring app I built for my two kids. No ads, no subscriptions, no in-app purchases. Ages 2 to 5, iPhone and iPad. FREE until Jan 15: https://littlecolorworld.app #toddleractivities #kidsapps #coloringforkids #Shorts
+
+To remake: record the iPad 13" simulator (Reduce Motion off) on `littlecolorworld://reveal/reveal-animal-10` while one slow
+drag rubs the picture; do it twice, the first rub after opening stutters. Then `story.py clip-hiding
+"1.0-10.3#C,9.85-12.4#C" <dir>` with C = `0.0560/0.1473/0.8067/0.8067`, and `preview story` without `PREVIEW_TURN`.
+
+## Free Drawing clip, reworked (made 2026-12-30, on YouTube 3 Jan)
+
+`store/social/clip-draw-v2-1080x1920.mp4`, 16.3 s, with music. Opens on the finished picture instead of a blank page, shows
+the cute house scene (demoDrawing.ts) drawn line by line, then colored part by part, then the confetti. YouTube
+only: Sun 3 Jan 08:30 Singapore, in place of the old clip-draw. The old file stays: TikTok has it scheduled.
+
+- **Title:** My kids asked, "Can we draw our own?" ✏️ Now they can! #Shorts
+- **Description:** What would your little one draw first? 👇 Draw anything with one finger, tap "Color it!" and your drawing becomes a coloring page. New in Little Color World, the calm coloring app I built for my two kids. No ads, no subscriptions, no in-app purchases. Ages 2 to 5, iPhone and iPad. FREE until Jan 15: https://littlecolorworld.app #toddleractivities #kidsapps #coloringforkids #Shorts
+
+To remake: apply `tools/store/draw-play.patch` (it makes `/draw/new?demo=cuteplay` draw and color by itself in a dev build;
+take it out again afterwards), record the iPad 13" simulator with Reduce Motion off, then `story.py clip-draw
+"24.0-25.8#C1,6.75-13.4#C2,17.6-25.0#C1" <dir>` with C1 = `0.0185/0.1420/0.7970/0.7970`, C2 = `0.0217/0.1348/0.8260/0.8260`.
+
 ## Campaign links
 
 Apple counts product page views and downloads per `ct` value (App Store Connect › Analytics › Acquisition ›
@@ -268,6 +295,19 @@ Product Hunt launch 1383731 additional link (ct=producthunt), Instagram bio link
 the phone app; the website can't edit links). TikTok has no bio link until the account qualifies.
 
 ## Log
+
+- 2026-12-30, just after midnight Singapore (Claude in Chrome, owner approved), **YouTube:** clip-draw-v2 scheduled for
+  3 Jan 08:30 (https://youtube.com/shorts/ijD9Eoimp0U, in the playlist, not Made for Kids, checks clean); the old scheduled
+  clip-draw Short deleted (never public, 0 views). It needs 1.1.1 live on 2 Jan: if the release slips, move this Short,
+  Word Search (4 Jan), Trace (5 Jan) and the two kids story (7 Jan). TikTok still has the old clip, with "tap the tick" in its caption (the button
+  now says "Color it!").
+- 2026-12-29, about 23:55 Singapore (Claude in Chrome, owner approved), **YouTube schedule changed:** clip-hiding
+  scheduled for 31 Dec 08:30 (https://youtube.com/shorts/NOcpncARxbc, in the playlist, not Made for Kids, checks clean);
+  clip-pictures (-1VIUAZogJI) moved from 31 Dec to 8 Jan 08:30. TikTok and Instagram keep clip-pictures on 31 Dec.
+
+- 2026-12-29, 23:11 Singapore, YouTube, **clip-magic**: 585 views (200 in the last hour, was 269), 240 engaged, 41.0%
+  stayed, 0:09 average view, +1 subscriber, 0 shares, no comments but our own; likes 4 on the Short, 2 in Studio. 97.3% Shorts feed.
+  Watch time by device: phone 72%, TV 20%, tablet 7%. Retention graph, age and country not ready yet.
 
 - 2026-12-29, 22:24 Singapore, YouTube, **clip-magic** again: 420 views (269 in the last hour), 164 engaged, 38.7% stayed,
   0:09 average view, 4 likes, +1 subscriber, 97.6% from the Shorts feed. Over twice clip-color's engaged views (75) already.

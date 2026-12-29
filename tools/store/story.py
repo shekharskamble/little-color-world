@@ -38,6 +38,12 @@ LAYOUTS = {
                  'icon': (300, 380), 'title': (104, 760), 'tagline': (46, 900), 'badge': (44, 1010, 92),
                  'line': '600+ pictures · 10 activities · ages 2 to 5', 'badges_down': True, 'brand_y': 1300},
 }
+# The mystery clips, and clip-draw since its rework on 2026-12-30 (owner 2026-12-29, after "Rub to reveal" held three times more viewers than "Tap to color"): the
+# question big and a little lower (YouTube's buttons cover the top), "No ads" large and above where the apps lay the
+# video's title over the bottom fifth, and a shorter end card so the clip loops soon after the reveal.
+LAYOUTS['mystery'] = {**LAYOUTS['vertical'], 'frame': (40, 490, 1000, 750), 'head': (124, 180), 'sub': (54, 340),
+                      'brand_y': 1295, 'brand_big': True, 'end_seconds': 1.8,
+                      'line': '600+ pictures · made for ages 2 to 5'}
 L = LAYOUTS['ipad']
 FADE = 0.45
 
@@ -119,10 +125,12 @@ STORIES = {
     'clip-number': [
         ([('Color ', INK), ('by number', BLUE)], 'Matching paints glow, no reading needed', None),
     ],
-    # The update's new activities (owner 2026-12-29: clips for after the release), cut from the iPad 13" take.
+    # The update's new activities (owner 2026-12-29: clips for after the release), cut from the iPad 13" take. clip-draw
+    # opens on the finished picture (owner 2026-12-30: the blank page first gave nobody a reason to stay).
     'clip-draw': [
-        ([('Draw ', INK), ('anything', ORANGE)], 'Lines and shapes, then tap the tick', None),
-        ([('Then ', INK), ('color it!', GREEN)], 'Every closed shape becomes a part to fill', None),
+        ([('Draw ', INK), ('your own!', PINK)], 'My kids asked, “Can we draw our own?”', None),
+        ([('A blank ', INK), ('page…', ORANGE)], 'Draw anything with one finger', None),
+        ([('Then ', INK), ('color it!', GREEN)], 'Your drawing becomes a coloring page', None),
     ],
     'clip-words': [
         ([('Find the ', INK), ('words', PINK)], 'Drag across the letters', None),
@@ -131,6 +139,11 @@ STORIES = {
     'clip-trace': [
         ([('Trace the ', INK), ('outline', BLUE)], 'Follow the dots with one finger', None),
         ([('It colors ', INK), ('itself!', PINK)], 'A little surprise for every picture', None),
+    ],
+    # One hidden picture for the whole clip, its face last (the raccoon with the cupcake, Magic Reveal, animal-10).
+    'clip-hiding': [
+        ([('What’s ', INK), ('hiding?', PURPLE)], 'Guess before you see the face!', None),
+        ([('A ', INK), ('raccoon!', PINK)], 'Did you guess it?', None),
     ],
     # The maker's story without a face or voice (owner 2026-12-27: "I don't want to expose myself"), in place of the
     # week-1 talking-head video: text over the app, the same takes as the clips above.
@@ -182,6 +195,12 @@ def background() -> Image.Image:
     if 'brand_y' in L:
         # The app's icon and rainbow name under the picture, on every frame of a vertical clip.
         y = L['brand_y']
+        if L.get('brand_big'):
+            d = ImageDraw.Draw(bg)
+            rainbow = [RED, ORANGE, '#E0A800', GREEN, BLUE, PURPLE, PINK]
+            centered(d, [(ch, rainbow[k % len(rainbow)]) for k, ch in enumerate('Little Color World')], font(84, 'Heavy'), y)
+            centered(d, [('No ads', GREEN), (' · No in-app purchases', INK)], font(58, 'Heavy'), y + 115)
+            return bg.convert('RGB')
         icon = Image.open(ICON).convert('RGBA').resize((150, 150), Image.LANCZOS)
         m = Image.new('L', icon.size, 0)
         ImageDraw.Draw(m).rounded_rectangle([0, 0, 149, 149], 34, fill=255)
@@ -258,7 +277,7 @@ def end_card() -> Image.Image:
 
 def main(video: str, cuts: str, out: str) -> None:
     global L
-    L = LAYOUTS['phone' if video.startswith('phone') else 'vertical' if video.startswith('clip') else 'ipad']
+    L = LAYOUTS['phone' if video.startswith('phone') else 'mystery' if video in ('clip-hiding', 'clip-draw') else 'vertical' if video.startswith('clip') else 'ipad']
     story = STORIES[video]
     # "from-to[@take][#x/y/w/h]": a second take, and a crop of the screen (shares of the landscape take).
     parts = [c.split('#', 1) for c in cuts.split(',')]
@@ -272,6 +291,7 @@ def main(video: str, cuts: str, out: str) -> None:
     background().save(o / 'background.png')
     mask().save(o / 'mask.png')
     end_card().save(o / 'end.png')
+    end_seconds = L.get('end_seconds') or END_SECONDS[L is LAYOUTS['vertical']]
     shots = []
     path = ''
     for k, (entry, (a, b), take, crop) in enumerate(zip(story, spans, takes, crops)):
@@ -290,10 +310,10 @@ def main(video: str, cuts: str, out: str) -> None:
         shots.append(shot)
     plan = {
         'background': str(o / 'background.png'), 'mask': str(o / 'mask.png'), 'frame': list(L['frame']), 'fade': FADE,
-        'shots': shots, 'end': {'image': str(o / 'end.png'), 'seconds': END_SECONDS[L is LAYOUTS['vertical']]},
+        'shots': shots, 'end': {'image': str(o / 'end.png'), 'seconds': end_seconds},
     }
     (o / 'plan.json').write_text(json.dumps(plan, indent=1))
-    length = sum(b - a - FADE for a, b in spans) + END_SECONDS[L is LAYOUTS['vertical']]
+    length = sum(b - a - FADE for a, b in spans) + end_seconds
     print(f'wrote {o}/plan.json: {length:.2f} s')
 
 
