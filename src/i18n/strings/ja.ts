@@ -90,6 +90,13 @@ export const ja: Strings = {
     moreBelow: 'したを もっと みる',
   },
   badgeNew: 'NEW',
+  print: {
+    back: '絵にもどる',
+    button: '印刷',
+    lines: '線だけ印刷',
+    colour: 'カラーで印刷',
+    failed: '印刷できませんでした。プリンターを確認して、もう一度お試しください。',
+  },
   photos: {
     off: '写真への保存がオフになっています。おとなの方が「設定」で Little Color World の写真へのアクセスをオンにできます。',
     openSettings: '設定を開く',
@@ -98,6 +105,7 @@ export const ja: Strings = {
   gate: {
     title: 'おとなの方へ',
     toOpenSettings: '設定を開くには、次の計算に答えてください：',
+    toPrint: '印刷するには、次の計算に答えてください：',
     question: (a: number, op: '+' | '−', b: number) => `${a} ${op === '+' ? 'たす' : 'ひく'} ${b} は？`,
     wrong: 'ちがいます。新しい問題です。',
     cancel: 'キャンセル',

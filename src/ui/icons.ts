@@ -28,6 +28,9 @@ const ERASER_TOP = 'M15 22 L23 13 L39 27 L31 35 Z';
 const ERASER_SLEEVE = 'M7 31 L15 22 L31 35 L27 40 H16 Z';
 const PALETTE = 'M24 6 C34 6 42 13 42 22 C42 28 36 28 33 28 C29 28 28 32 30 35 C32 39 29 42 24 42 C14 42 6 34 6 24 C6 14 14 6 24 6 Z';
 
+/** The printer's body: a rounded box. */
+const PRINTER = 'M9 14 H39 A6 6 0 0 1 45 20 V29 A6 6 0 0 1 39 35 H9 A6 6 0 0 1 3 29 V20 A6 6 0 0 1 9 14 Z';
+
 export const ICONS = {
   back: [{ d: 'M29 11 L16 24 L29 37' }],
   next: [{ d: 'M19 11 L32 24 L19 37' }],
@@ -133,6 +136,20 @@ export const ICONS = {
     { d: circle(34, 19, 3.6), fill: true, color: '#3A7BEB' },
     { d: circle(14, 28, 3.6), fill: true, color: '#3DBE6B' },
     { d: PALETTE },
+  ],
+  /**
+   * A friendly printer (owner 2026-12-29: a kid-friendly print button that matches the app; chosen from several drawn at
+   * button size): a sheet going in at the top, a rounded sky-blue body, and a big sheet coming out with a pink heart.
+   */
+  printColor: [
+    { d: 'M14 14 V4 H34 V14 Z', fill: true, color: '#FFFFFF' },
+    { d: 'M14 14 V4 H34 V14' },
+    { d: PRINTER, fill: true, color: '#7FC8F8' },
+    { d: PRINTER },
+    // The sheet coming out, drawn over the printer so no line crosses it, big enough for its heart to read.
+    { d: 'M11 25 H37 V46 H11 Z', fill: true, color: '#FFFFFF' },
+    { d: 'M24 42 C14.5 35.5 16 28 24 31.5 C32 28 33.5 35.5 24 42 Z', fill: true, color: '#FF6FB1' },
+    { d: 'M11 25 H37 V46 H11 Z' },
   ],
 } as const satisfies Record<string, readonly IconPath[]>;
 

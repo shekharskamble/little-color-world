@@ -87,6 +87,13 @@ export const ptBR: Strings = {
     moreBelow: 'Ver mais abaixo',
   },
   badgeNew: 'NOVO',
+  print: {
+    back: 'Voltar ao desenho',
+    button: 'Imprimir',
+    lines: 'Imprimir os traços',
+    colour: 'Imprimir colorido',
+    failed: 'Não deu para imprimir. Verifique a impressora e tente de novo.',
+  },
   photos: {
     off: 'Salvar em Fotos está desativado. Um adulto pode ativar Fotos para o Little Color World em Ajustes.',
     openSettings: 'Abrir Ajustes',
@@ -95,6 +102,7 @@ export const ptBR: Strings = {
   gate: {
     title: 'Só para adultos',
     toOpenSettings: 'Para abrir os Ajustes, responda:',
+    toPrint: 'Para imprimir, responda:',
     question: (a: number, op: '+' | '−', b: number) => `Quanto é ${a} ${op === '+' ? 'mais' : 'menos'} ${b}?`,
     wrong: 'Quase. Aqui vai outra.',
     cancel: 'Cancelar',

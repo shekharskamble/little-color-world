@@ -87,6 +87,13 @@ export const ko: Strings = {
     moreBelow: '아래에 더 보기',
   },
   badgeNew: 'NEW',
+  print: {
+    back: '그림으로 돌아가기',
+    button: '인쇄',
+    lines: '선만 인쇄',
+    colour: '컬러로 인쇄',
+    failed: '인쇄하지 못했어요. 프린터를 확인하고 다시 시도해 주세요.',
+  },
   photos: {
     off: '사진에 저장하기가 꺼져 있어요. 보호자가 설정에서 Little Color World의 사진 접근을 켤 수 있어요.',
     openSettings: '설정 열기',
@@ -95,6 +102,7 @@ export const ko: Strings = {
   gate: {
     title: '보호자 전용',
     toOpenSettings: '설정을 열려면 답을 입력해 주세요:',
+    toPrint: '인쇄하려면 답을 입력해 주세요:',
     question: (a: number, op: '+' | '−', b: number) => `${a} ${op === '+' ? '더하기' : '빼기'} ${b}는?`,
     wrong: '아쉬워요. 새 문제예요.',
     cancel: '취소',

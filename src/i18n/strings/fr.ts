@@ -91,6 +91,13 @@ export const fr: Strings = {
     moreBelow: 'Voir plus bas',
   },
   badgeNew: 'NOUVEAU',
+  print: {
+    back: 'Retour au dessin',
+    button: 'Imprimer',
+    lines: 'Imprimer les traits',
+    colour: 'Imprimer en couleur',
+    failed: 'L’impression n’a pas marché. Vérifiez l’imprimante et réessayez.',
+  },
   photos: {
     off: 'L’enregistrement dans Photos est désactivé. Un adulte peut activer Photos pour Little Color World dans Réglages.',
     openSettings: 'Ouvrir Réglages',
@@ -99,6 +106,7 @@ export const fr: Strings = {
   gate: {
     title: 'Réservé aux adultes',
     toOpenSettings: 'Pour ouvrir les réglages, répondez :',
+    toPrint: 'Pour imprimer, répondez :',
     question: (a: number, op: '+' | '−', b: number) => `Combien font ${a} ${op === '+' ? 'plus' : 'moins'} ${b} ?`,
     wrong: 'Pas tout à fait. En voici une autre.',
     cancel: 'Annuler',

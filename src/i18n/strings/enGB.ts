@@ -24,4 +24,5 @@ export const enGB: Strings = {
     closeColors: 'Close the colours',
   },
   settings: { ...en.settings, reviewTitle: 'Enjoying Little Color World?' },
+  print: { ...en.print, colour: 'Print in colour' },
 };

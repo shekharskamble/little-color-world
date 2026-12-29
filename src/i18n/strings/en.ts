@@ -95,6 +95,13 @@ export const en = {
   },
   /** The NEW badge on just-downloaded themes and pictures. Keep it to one short word. */
   badgeNew: 'NEW',
+  print: {
+    back: 'Back to the picture',
+    button: 'Print',
+    lines: 'Print the lines',
+    colour: 'Print in color',
+    failed: "That didn't print. Check the printer and try again.",
+  },
   photos: {
     off: 'Saving to Photos is turned off. A grown-up can turn on Photos for Little Color World in Settings.',
     openSettings: 'Open Settings',
@@ -103,6 +110,7 @@ export const en = {
   gate: {
     title: 'Grown-ups only',
     toOpenSettings: 'To open Settings, please answer:',
+    toPrint: 'To print, please answer:',
     question: (a: number, op: '+' | '−', b: number) => `What is ${a} ${op === '+' ? 'plus' : 'minus'} ${b}?`,
     wrong: 'Not quite. Here is a new one.',
     cancel: 'Cancel',

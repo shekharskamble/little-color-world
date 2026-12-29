@@ -90,6 +90,13 @@ export const es: Strings = {
     moreBelow: 'Ver más abajo',
   },
   badgeNew: 'NUEVO',
+  print: {
+    back: 'Volver al dibujo',
+    button: 'Imprimir',
+    lines: 'Imprimir las líneas',
+    colour: 'Imprimir en color',
+    failed: 'No se pudo imprimir. Revisa la impresora y vuelve a intentarlo.',
+  },
   photos: {
     off: 'Guardar en Fotos está desactivado. Un adulto puede activar Fotos para Little Color World en Ajustes.',
     openSettings: 'Abrir Ajustes',
@@ -98,6 +105,7 @@ export const es: Strings = {
   gate: {
     title: 'Solo para adultos',
     toOpenSettings: 'Para abrir Ajustes, responde:',
+    toPrint: 'Para imprimir, responde:',
     question: (a: number, op: '+' | '−', b: number) => `¿Cuánto es ${a} ${op === '+' ? 'más' : 'menos'} ${b}?`,
     wrong: 'Casi. Aquí tienes otra.',
     cancel: 'Cancelar',

@@ -1,22 +1,24 @@
 import { Canvas, Image, drawAsImage, type SkImage } from '@shopify/react-native-skia';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { AppState, Linking, Modal, StyleSheet, Text, View } from 'react-native';
 import * as MediaLibrary from 'expo-media-library';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { S, pageTitle } from '@/i18n';
+import { DRAWINGS_THEME } from '@/content/registry';
 import type { ColoringPage } from '@/content/schema/page';
 import type { FillMap, Stroke } from '@/engine/coloring/history';
 import { PageArtwork } from '@/render/PageArtwork';
-import { useSkiaPage } from '@/render/useSkiaPage';
+import { useSkiaPage, type SkiaPage } from '@/render/useSkiaPage';
 import { Icon } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
 import { ParentalGate } from '@/ui/ParentalGate';
-import { colors, radius, shadow } from '@/ui/tokens';
+import { colors, radius, roundedFont, shadow } from '@/ui/tokens';
 
 import { finishFeedback } from '@/ui/feedback';
 
 import { ConfettiLayer } from './Confetti';
+import { printPicture, type PrintWhat } from './printPicture';
 import { savePictureToPhotos } from './savePicture';
 import { Tappable } from '@/ui/Tappable';
 import { RAIL_BUTTON } from '@/ui/compact';
@@ -43,6 +45,18 @@ export function SnapshotSheet({ page, fills, strokes, onClose }: Props) {
   // The same confetti as finishing a picture (owner 2026-12-07: not the old star shower); a key plays it.
   const [confetti, setConfetti] = useState<number | null>(null);
   const [gating, setGating] = useState(false);
+  // Printing (owner 2026-12-29): the child's own drawings only, behind the grown-up gate, then lines or colour.
+  const printable = page.themeId === DRAWINGS_THEME.id;
+  const [printGate, setPrintGate] = useState(false);
+  const [printOpen, setPrintOpen] = useState(false);
+  const [printFailed, setPrintFailed] = useState(false);
+  const print = (what: PrintWhat) => {
+    setPrintFailed(false);
+    printPicture(page, what, image).catch((e: unknown) => {
+      console.warn('Could not print', e);
+      setPrintFailed(true);
+    });
+  };
   const [, , pw, ph] = page.viewBox;
   const previewH = (PREVIEW_W * ph) / pw;
 
@@ -101,11 +115,18 @@ export function SnapshotSheet({ page, fills, strokes, onClose }: Props) {
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
           <View>
+            {printOpen ? (
+              <PrintChoice page={page} skia={skia} image={image} width={PREVIEW_W} height={previewH} onPick={print} />
+            ) : (
             <View style={[styles.photo, { width: PREVIEW_W, height: previewH }]}>
               {image && (
-                <Canvas style={{ width: PREVIEW_W, height: previewH }} accessibilityLabel={S.say.photoOf(pageTitle(page))}>
-                  <Image image={image} x={0} y={0} width={PREVIEW_W} height={previewH} fit="contain" />
-                </Canvas>
+                // Rounded to the frame's inside, so the picture's square corners never cover the frame's curve
+                // (owner 2026-12-29: the corners looked cut off).
+                <View style={[styles.photoInner, { width: PREVIEW_W, height: previewH }]}>
+                  <Canvas style={{ width: PREVIEW_W, height: previewH }} accessibilityLabel={S.say.photoOf(pageTitle(page))}>
+                    <Image image={image} x={0} y={0} width={PREVIEW_W} height={previewH} fit="contain" />
+                  </Canvas>
+                </View>
               )}
               {status === 'saved' && (
                 <View style={styles.savedBadge} accessibilityLabel={S.say.savedToPhotos}>
@@ -113,6 +134,7 @@ export function SnapshotSheet({ page, fills, strokes, onClose }: Props) {
                 </View>
               )}
             </View>
+            )}
             {/* For the grown-up: a child can't fix these, so they are small words, not a child-facing cue. */}
             {/* iOS asks only once; after "Don't Allow" only Settings can turn saving back on, so link straight there. */}
             {status === 'denied' && (
@@ -130,10 +152,17 @@ export function SnapshotSheet({ page, fills, strokes, onClose }: Props) {
               </View>
             )}
             {status === 'failed' && <Text style={styles.note}>{S.photos.failed}</Text>}
+            {printFailed && <Text style={styles.note}>{S.print.failed}</Text>}
           </View>
           <View style={styles.actions}>
-            <IconButton icon="close" accessibilityLabel={S.say.backToColoring} onPress={onClose} diameter={96} compactDiameter={RAIL_BUTTON} />
-            {status !== 'denied' && (
+            <IconButton
+              icon="close"
+              accessibilityLabel={printOpen ? S.print.back : S.say.backToColoring}
+              onPress={printOpen ? () => setPrintOpen(false) : onClose}
+              diameter={96}
+              compactDiameter={RAIL_BUTTON}
+            />
+            {status !== 'denied' && !printOpen && (
               <IconButton
                 icon="check"
                 tone="green"
@@ -143,9 +172,23 @@ export function SnapshotSheet({ page, fills, strokes, onClose }: Props) {
                 diameter={120} compactDiameter={RAIL_BUTTON}
               />
             )}
+            {/* The child's own drawings only (the built-in pictures' licences do not allow printing), behind the gate. */}
+            {printable && !printOpen && (
+              <IconButton icon="printColor" accessibilityLabel={S.print.button} onPress={() => setPrintGate(true)} diameter={96} compactDiameter={RAIL_BUTTON} />
+            )}
           </View>
         </View>
         <ConfettiLayer playKey={confetti} onDone={doneConfetti} />
+        {printGate && (
+          <ParentalGate
+            prompt={S.gate.toPrint}
+            onCancel={() => setPrintGate(false)}
+            onPass={() => {
+              setPrintGate(false);
+              setPrintOpen(true);
+            }}
+          />
+        )}
         {gating && (
           <ParentalGate
             prompt={S.gate.toOpenSettings}
@@ -161,11 +204,58 @@ export function SnapshotSheet({ page, fills, strokes, onClose }: Props) {
   );
 }
 
+/**
+ * After the gate: the two ways to print as picture cards a child can tell apart (owner 2026-12-29: kid-friendly), the
+ * drawing's lines on white and the picture as coloured, each with the printer on its corner.
+ */
+function PrintChoice({
+  page,
+  skia,
+  image,
+  width,
+  height,
+  onPick,
+}: {
+  page: ColoringPage;
+  skia: SkiaPage;
+  image: SkImage | null;
+  width: number;
+  height: number;
+  onPick: (what: PrintWhat) => void;
+}) {
+  const [, , pw] = page.viewBox;
+  const w = (width - 16) / 2;
+  const h = (height * w) / width;
+  const card = (what: PrintWhat, label: string, art: ReactNode) => (
+    <Tappable key={what} accessibilityRole="button" accessibilityLabel={label} onPress={() => onPick(what)} style={styles.choiceCard}>
+      <View>
+        <View style={[styles.choiceFrame, { width: w, height: h }]}>
+          <View style={[styles.photoInner, { width: w, height: h }]}>
+            <Canvas style={{ width: w, height: h }}>{art}</Canvas>
+          </View>
+        </View>
+        <View style={styles.choiceBadge}>
+          <Icon name="printColor" size={56} color={colors.ink} strokeWidth={4} />
+        </View>
+      </View>
+      <Text style={styles.choiceLabel}>{label}</Text>
+    </Tappable>
+  );
+  return (
+    <View style={[styles.choice, { width, minHeight: height }]}>
+      {card('lines', S.print.lines, <PageArtwork page={page} skia={skia} fills={{}} strokes={[]} transform={{ scale: w / pw, tx: 0, ty: 0 }} />)}
+      {card('colour', S.print.colour, image && <Image image={image} x={0} y={0} width={w} height={h} fit="contain" />)}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(42,39,51,0.45)', alignItems: 'center', justifyContent: 'center' },
   sheet: { backgroundColor: colors.bgCard, borderRadius: radius.card, padding: 28, flexDirection: 'row', alignItems: 'center', gap: 36, ...shadow },
   // A thick white frame with a sand lip, like a printed photo.
   photo: { borderRadius: 18, overflow: 'hidden', borderWidth: 4, borderBottomWidth: 10, borderColor: colors.sand, backgroundColor: colors.lemon, boxSizing: 'content-box' },
+  // The frame's radius less its border: 18 − 4 at the top, 18 − 10 above the thicker lip.
+  photoInner: { overflow: 'hidden', borderTopLeftRadius: 14, borderTopRightRadius: 14, borderBottomLeftRadius: 8, borderBottomRightRadius: 8 },
   savedBadge: {
     position: 'absolute',
     alignSelf: 'center',
@@ -184,4 +274,9 @@ const styles = StyleSheet.create({
   settings: { minHeight: 44, paddingHorizontal: 16, justifyContent: 'center', borderRadius: 12, borderWidth: 2, borderColor: colors.sand },
   settingsText: { fontSize: 15, fontWeight: '600', color: colors.ink },
   actions: { alignItems: 'center', gap: 32 },
+  choice: { flexDirection: 'row', gap: 16, alignItems: 'center', justifyContent: 'center' },
+  choiceCard: { alignItems: 'center', gap: 10 },
+  choiceFrame: { borderRadius: 18, overflow: 'hidden', borderWidth: 4, borderBottomWidth: 10, borderColor: colors.sand, backgroundColor: '#FFFFFF', boxSizing: 'content-box' },
+  choiceBadge: { position: 'absolute', right: -10, bottom: -10 },
+  choiceLabel: { fontFamily: roundedFont, fontSize: 20, fontWeight: '800', color: colors.ink },
 });

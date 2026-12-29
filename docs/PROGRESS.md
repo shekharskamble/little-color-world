@@ -2464,3 +2464,13 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 
 ## 2026-12-29: TestFlight 1.1.1 (16)
 - **What:** main with the Home tile polish, archived as 1.1.1 build 16 and uploaded as before. This is now the build to submit.
+
+## 2026-12-29: Print for the child's own drawings (branch `feature/print-drawings`, for the update after 1.1.1)
+- **Owner:** a print and save-to-Photos option for Draw mode. Save to Photos was already there (the camera on "My drawing"); Print is new.
+- **What:** on a drawing's camera sheet, a grown-up "Print" control behind the parental gate, then "Print the lines" or "Print in color" (docs/UX.md "Free Drawing"). New dependency `expo-print` (~58.0.9, Expo's own, for AirPrint; the same one the My Pages branch uses), installed with `npx expo install`, `pod install` run. expo-doctor: the same two checks fail as before it (peer deps, versions), nothing new.
+- **Not in 1.1.1:** a native module needs a new build and its own testing; this goes in the next update.
+- **Verified:** typecheck, lint, tests (new printPage.test.ts, 4). iPad simulator (Debug build with the new pod): on a drawing, the camera sheet shows "Print"; the gate ("To print, please answer:") then "Print the lines" / "Print in color"; both open iOS's print dialog with the right preview (lines on white; the coloured picture with its brush strokes). A built-in picture's sheet has no Print. Not checked: the iPhone layout of the sheet, a real printer.
+- **Simulator gotcha again:** after the Release archives, the Debug simulator build failed to link (`Sealable`); fixed with the ARCHITECTURE §13 swap.
+- **Camera sheet frame** (owner: the picture's corners looked cut off): the picture now sits in a view rounded to the frame's inside (14 at the top, 8 above the lip), so its square corners no longer cover the frame's curve. Every picture's camera sheet. Checked on the iPad simulator (zoomed corners).
+- **Kid-friendly print button** (owner): the plain text control became a round toy button with a new colour icon (`printColor`), under the ✓; after the gate, two picture cards (lines / colour) with the printer badge replace the photo, ✕ goes back. Checked on the iPad simulator: button, gate, cards, and the colour card opening the print dialog.
+- **Print icon redrawn** (owner: "print icon looks bad"): drew a dozen versions at real button size (faces, outline-only on pink/purple/teal, rainbow paper) next to the camera button and kept the clearest: a sheet going in on top, a sky-blue body, a big sheet coming out with a pink heart. Cancelling the print dialog no longer shows "That didn't print" (expo-print rejects a cancel with "Printing did not complete"). Checked on the iPad simulator.

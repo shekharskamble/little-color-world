@@ -90,6 +90,13 @@ export const zhHant: Strings = {
     moreBelow: '看下面更多',
   },
   badgeNew: '新',
+  print: {
+    back: '回到圖畫',
+    button: '列印',
+    lines: '只列印線條',
+    colour: '彩色列印',
+    failed: '無法列印。請檢查印表機後再試一次。',
+  },
   photos: {
     off: '儲存到照片的功能已關閉。家長可以在「設定」中為 Little Color World 開啟照片權限。',
     openSettings: '打開設定',
@@ -98,6 +105,7 @@ export const zhHant: Strings = {
   gate: {
     title: '家長專用',
     toOpenSettings: '要打開設定，請回答：',
+    toPrint: '要列印，請回答：',
     question: (a: number, op: '+' | '−', b: number) => `${a} ${op === '+' ? '加' : '減'} ${b} 等於多少？`,
     wrong: '不太對喔，換一題。',
     cancel: '取消',
