@@ -2,8 +2,8 @@
 pictures `preview story` puts together: the sunny background with the app's frame, the captions and the end card.
 
 Usage: python3 story.py <video> <cuts> <out dir>
-  video  1, 2 or 3 (STORIES below, iPad 1600 x 1200), or phone (the iPhone 6.9" video, 1920 x 886: run `preview` with
-         PREVIEW_SIZE=1920,886)
+  video  1, 2, 3 or update (STORIES below, iPad 1600 x 1200), or phone or phone-update (the iPhone 6.9" videos,
+         1920 x 886: run `preview` with PREVIEW_SIZE=1920,886)
   cuts   where each shot is in the take, seconds: "from-to,from-to,..." (one per shot, in order); "from-to@<file>"
          takes that shot from another recording (the iPhone video was played in two takes)
 Writes the pictures and <out dir>/plan.json; then `preview story <take.mp4> <out.mp4> <out dir>/plan.json <music.wav>`.
@@ -24,12 +24,13 @@ ICON = Path(__file__).resolve().parents[2] / 'assets/icon.png'
 LAYOUTS = {
     'ipad': {'W': 1600, 'H': 1200, 'frame': (176, 222, 1248, 936), 'radius': 40,
              'head': (78, 28), 'sub': (40, 128), 'solo': (88, 52),
-             'icon': (340, 170), 'title': (104, 560), 'tagline': (46, 710), 'badge': (42, 860, 86)},
+             'icon': (340, 170), 'title': (104, 560), 'tagline': (46, 710), 'badge': (42, 860, 86),
+             'line': '600+ pictures and 10 activities for ages 2 to 5'},
     # iPhone 6.9" landscape app preview. The frame has the phone screen's shape (2868 x 1320).
     'phone': {'W': 1920, 'H': 886, 'frame': (210, 162, 1499, 690), 'radius': 54,
               'head': (66, 14), 'sub': (34, 98), 'solo': (74, 40),
               'icon': (250, 120), 'title': (92, 400), 'tagline': (40, 530), 'badge': (38, 640, 76),
-              'line': '600+ pictures and 8 activities for ages 2 to 5'},
+              'line': '600+ pictures and 10 activities for ages 2 to 5'},
     # Vertical social clips (TikTok, Reels, Shorts), 1080 x 1920: a 4:3 crop of the picture under a big caption, the
     # app's name below it, and nothing important in the bottom fifth or the right edge (the apps' buttons sit there).
     'vertical': {'W': 1080, 'H': 1920, 'frame': (40, 470, 1000, 750), 'radius': 48,
@@ -41,6 +42,21 @@ L = LAYOUTS['ipad']
 FADE = 0.45
 
 SAME = None
+
+UPDATE = [
+    ([('10 activities', PURPLE), (' in one app', INK)], '600+ pictures, made for ages 2 to 5', (1.0, 1.05)),
+    ([('Tap to ', INK), ('color!', GREEN)], 'No mess and no wrong answers', None),
+    ([('Draw it, ', INK), ('then color it', GREEN)], 'New: lines and shapes become a page to color', None),
+    SAME,
+    ([('Word search', PINK), (' with pictures', INK)], 'New: each word found colors its picture', None),
+    ([('Trace', BLUE), (', and it colors itself', INK)], 'Follow the dots around the outline', None),
+    ([('Color ', INK), ('by number', BLUE)], None, None),
+    ([('Magic ', PURPLE), ('reveal', INK)], None, None),
+    ([('Dot', ORANGE), (' to ', INK), ('dot', ORANGE)], None, None),
+    ([('Picture ', INK), ('puzzles', RED)], None, None),
+    ([('Memory', PINK), (' pairs', INK)], None, None),
+    ([('Shadow', BLUE), (' match', INK)], None, None),
+]
 
 # Each video's shots: (caption segments, subline or None, zoom (start, end) or None). A segment is (text, colour).
 # SAME keeps the caption of the shot before (one action cut into two stretches).
@@ -82,6 +98,11 @@ STORIES = {
         ([('Magic ', PURPLE), ('reveal', INK)], 'Rub to uncover a hidden picture', None),
         ([('Dot', ORANGE), (' to ', INK), ('dot', ORANGE)], 'Plus puzzles, tracing, memory and matching games', None),
     ],
+    # 1.1.1 (owner 2026-12-29): one preview per device that quickly shows every activity: Home; a picture coloured;
+    # the two new activities and the Trace reveal; then a quick look at the other six. `update` is the iPad 13" one,
+    # `phone-update` the iPhone 6.9" one (same shots).
+    'update': UPDATE,
+    'phone-update': UPDATE,
     # Vertical clips for TikTok and Reels (owner 2026-12-26), 10-15 s each, cut from the iPhone takes.
     'clip-color': [
         ([('Tap to ', INK), ('color!', GREEN)], 'No mess, no frustration', None),
@@ -237,7 +258,7 @@ def end_card() -> Image.Image:
 
 def main(video: str, cuts: str, out: str) -> None:
     global L
-    L = LAYOUTS['phone' if video == 'phone' else 'vertical' if video.startswith('clip') else 'ipad']
+    L = LAYOUTS['phone' if video.startswith('phone') else 'vertical' if video.startswith('clip') else 'ipad']
     story = STORIES[video]
     # "from-to[@take][#x/y/w/h]": a second take, and a crop of the screen (shares of the landscape take).
     parts = [c.split('#', 1) for c in cuts.split(',')]

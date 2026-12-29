@@ -22,6 +22,7 @@ import { colors, radius, size } from '@/ui/tokens';
 
 import { FlipCard } from './FlipCard';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
+import { dealRand } from '@/features/games/storeCapture';
 
 /** Cards on the table (owner 2026-12-05: more choices, as in Picture Puzzle); 8 for the youngest. */
 const SIZES = [8, 12, 16] as const;
@@ -56,7 +57,7 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
   const gap = compact ? GAP_COMPACT : GAP;
   const [cards, setCards] = useState<Cards>(8);
   const [state, setState] = useState(() => {
-    const dealt = dealMemory(picturePool(), 4);
+    const dealt = dealMemory(picturePool(), 4, dealRand());
     if (!demoFound) return dealt;
     // Screenshots only (src/features/games/demo.ts): the first few pairs already found.
     const found = new Set(
@@ -106,7 +107,7 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
 
   const deal = (n: Cards = cards) => {
     setCards(n);
-    setState(dealMemory(picturePool(), n / 2));
+    setState(dealMemory(picturePool(), n / 2, dealRand()));
   };
 
   const backButton = (

@@ -27,6 +27,7 @@ import { SizePicker } from '@/ui/SizePicker';
 import { foundFills, roundPaints } from './paints';
 import { WordGrid } from './WordGrid';
 import { PaintDot } from './PaintDot';
+import { STORE_CAPTURE } from '@/features/games/storeCapture';
 
 /** The clue column's width (iPad, phone). */
 const LEFT_W = { full: 210, compact: 112 } as const;
@@ -34,7 +35,8 @@ const LEFT_W = { full: 210, compact: 112 } as const;
 /** After this long with nothing found, the first letter of a word still to find glows. */
 const HINT_MS = 8000;
 
-const newSeed = () => Math.floor(Math.random() * 2 ** 31);
+/** A new round's seed: always the same in a store-capture build (features/games/storeCapture.ts). */
+const newSeed = () => (STORE_CAPTURE ? 20261229 : Math.floor(Math.random() * 2 ** 31));
 
 /**
  * Word Search (docs/ROADMAP.md D16, owner changes 2026-12-28): endless random rounds of picture words from all the

@@ -13,6 +13,7 @@ import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebrat
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { Draggable } from '@/features/games/Draggable';
+import { dealRand } from '@/features/games/storeCapture';
 import type { ColouredPicture } from '@/features/games/pictures';
 import { PictureView } from '@/features/games/PictureViews';
 import { savePuzzleDone } from '@/persistence/activityRepository';
@@ -69,7 +70,7 @@ export function PuzzleScreen({
   const [pieces, setPieces] = useState<PuzzleSize>(4);
   const [deal, setDeal] = useState(0);
   // Which way each knob points; a new set for every new deal (src/engine/games/jigsaw.ts).
-  const [edges, setEdges] = useState(() => jigsawEdges(PUZZLE_SIZES[4].rows, PUZZLE_SIZES[4].cols, Math.random));
+  const [edges, setEdges] = useState(() => jigsawEdges(PUZZLE_SIZES[4].rows, PUZZLE_SIZES[4].cols, dealRand()));
   const [area, setArea] = useState({ w: 0, h: 0 });
   const [placed, setPlaced] = useState<ReadonlySet<number>>(() => new Set(Array.from({ length: Math.min(demoPlaced ?? 0, 3) }, (_, i) => i)));
   const [rest, setRest] = useState<ReadonlyMap<number, Point>>(new Map());
@@ -116,7 +117,7 @@ export function PuzzleScreen({
     const top = PAD + (trayH - (ph + stepY * (down - 1))) / 2;
     const spots = Array.from({ length: pieces }, (_, k) => ({ x: left + (k % across) * stepX, y: top + Math.floor(k / across) * stepY }));
     // A new `deal` (mix up) jumbles them again.
-    return deal >= 0 ? shuffle(spots) : spots;
+    return deal >= 0 ? shuffle(spots, dealRand()) : spots;
   }, [pieces, deal, area.w, area.h, board.x, board.width, pw, ph, knob]);
 
   const drop = (i: number, centre: Point): Point | null => {
@@ -145,7 +146,7 @@ export function PuzzleScreen({
 
   const restart = (next: PuzzleSize = pieces) => {
     setPieces(next);
-    setEdges(jigsawEdges(PUZZLE_SIZES[next].rows, PUZZLE_SIZES[next].cols, Math.random));
+    setEdges(jigsawEdges(PUZZLE_SIZES[next].rows, PUZZLE_SIZES[next].cols, dealRand()));
     setPlaced(new Set());
     setCovered(false);
     setRest(new Map());

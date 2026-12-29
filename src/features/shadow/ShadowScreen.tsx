@@ -22,6 +22,7 @@ import { Screen } from '@/ui/Screen';
 import { SizePicker } from '@/ui/SizePicker';
 import { colors, radius, size } from '@/ui/tokens';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
+import { dealRand } from '@/features/games/storeCapture';
 
 /** Pictures per round (owner 2026-12-05: more choices, as in Picture Puzzle); 3, few and big, for the youngest. */
 const SIZES = [3, 4, 5] as const;
@@ -50,7 +51,7 @@ export function ShadowScreen() {
   const compact = useCompact();
   const gap = compact ? GAP_COMPACT : GAP;
   const [count, setCount] = useState<Count>(3);
-  const [round, setRound] = useState(() => shadowRound(shadowPool(), 3));
+  const [round, setRound] = useState(() => shadowRound(shadowPool(), 3, dealRand()));
   // Part of each card's key, so a new round never reuses a card that sat somewhere else.
   const [deal, setDeal] = useState(0);
   const [placed, setPlaced] = useState<ReadonlySet<string>>(new Set());
@@ -90,7 +91,7 @@ export function ShadowScreen() {
 
   const newRound = (n: Count = count) => {
     setCount(n);
-    setRound(shadowRound(shadowPool(), n));
+    setRound(shadowRound(shadowPool(), n, dealRand()));
     setPlaced(new Set());
     setDeal((d) => d + 1);
   };

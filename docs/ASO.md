@@ -236,6 +236,20 @@ Only use pictures whose licence covers marketing (art/PROVENANCE.md). **Never sh
 
 Apple may read the text in screenshots for search; the headlines repeat the main search words (color, trace, letters, numbers, glitter, patterns, rainbow) for that reason too.
 
+## App preview videos for 1.1.1: one per device (owner 2026-12-29)
+Owner: one preview for iPad and one for iPhone that quickly shows every feature. Upload **only these** with the 1.1.1 version (remove the three older iPad previews and the older iPhone one, which say "8 activities"):
+- iPad 13": `store/ios/app-preview/update-1600x1200.mp4` (29.5 s).
+- iPhone 6.9": `store/ios/app-preview/update-iphone-1920x886.mp4` (29.3 s).
+
+Storyboard (`UPDATE` in tools/store/story.py, videos `update` and `phone-update`): Home with ten tiles, "10 activities in one app" → a picture coloured with confetti, "Tap to color!" → a house drawn with the thin pen, then "Color it!" and filled in, "Draw it, then color it" → Word Search (CAKE, GLUE, KOI) to its confetti → Trace: the koi traced, then colouring itself → about 1.6 s each of Color by Number, Magic Reveal, Dot to Dot, Picture Puzzle, Memory Pairs and Shadow Match → the end card "600+ pictures and 10 activities for ages 2 to 5". H.264 30 fps, the bouncy tune made to length. Poster frame: about 6 s (the coloured picture in confetti).
+
+How they were made:
+- Takes from a store-capture Release build (`EXPO_PUBLIC_STORE_CAPTURE=1`, see "To re-shoot" below). Such builds now also deal Word Search, Puzzle, Memory Pairs and Shadow Match the same way every time (src/features/games/storeCapture.ts), so the taps can be scripted; App Store builds never set it.
+- Shoot database: the usual one with the NEW badges marked seen, the Draw list emptied and the koi untraced.
+- **iPad:** a new take of Home, Draw and Word Search; the 29 Dec clip take for Trace; colouring, Color by Number, Magic Reveal, Dot to Dot, Puzzle, Memory and Shadow cropped out of the old previews from under their captions (`#0.1175/0.1925/0.765/0.765`). Cuts: in `story.py update`, `0.5-3.1`, `16.2-21.4@1-color`, `12.2-16.0`, `28.8-32.4`, `45.6-49.2`, `12.2-15.8@trace`, `6.6-8.15@2-activities`, `11.2-12.75@2-activities`, `16.5-18.05@2-activities`, `3.5-5.05@3-games`, `9.6-11.15@3-games`, `18.0-19.55@3-games`; `PREVIEW_TURN=left`.
+- **iPhone (16 Pro Max simulator):** a new take of Home, Draw, Word Search, Trace, Puzzle, Shadow Match and Memory; colouring, Color by Number, Magic Reveal and Dot to Dot from the 25 Dec takes, first made into landscape clips with `PREVIEW_SIZE=1920,886 preview make` (those takes turn the other way). Every shot is cropped 6 % on the camera-notch side so the notch never shows (`#0.06/0.03/0.94/0.94` for the new take, `#0/0.03/0.94/0.94` for the old clips). `PREVIEW_TURN=left PREVIEW_SIZE=1920,886`.
+- The iPhone simulator window showed the device turned the other way from its screenshots, so the tap script mirrored every point (2868 − x, 1320 − y); its screen was at `SIM_SCREEN=30,161,835,384` (the window's AXGroup).
+
 ## App preview videos: iPad 13" (1600 × 1200)
 Three previews, remade 2026-11-29 from storyboards the owner chose (one clear story first, then two activity tours). Upload them in this order: only the **first autoplays**, muted, in search results, so it has to make sense with no sound. Each is H.264 at a steady 30 fps with stereo AAC 256 kbps, 48 kHz, under Apple's 30 s limit. The app's real screen sits in a rounded frame on the sunny background with a caption above it (the screenshots' style), shots crossfade and each video ends on the same end card (icon, name, "No ads · No in-app purchases · Works offline").
 

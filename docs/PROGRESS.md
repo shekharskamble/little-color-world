@@ -2493,3 +2493,9 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **iPhone simulator:** the palette button appears on the side rail under Back once something is drawn; finishing opens the colouring screen.
 - **Next:** TestFlight 1.1.1 (18), which replaces build 17 as the one to submit.
 - **TestFlight 1.1.1 (18):** archived and uploaded 2026-12-29 ("Upload succeeded"). This is now the build to submit.
+
+## 2026-12-29: One app preview per device for 1.1.1
+- **Owner:** the update had no preview; one for iPad and one for iPhone, quickly showing every feature (storyboard chosen from three).
+- **What:** `store/ios/app-preview/update-1600x1200.mp4` (29.5 s) and `update-iphone-1920x886.mp4` (29.3 s); details and cuts in docs/ASO.md "App preview videos for 1.1.1". tools/store/story.py: the `UPDATE` storyboard (`update`, `phone-update`), end cards now say 10 activities.
+- **Code:** src/features/games/storeCapture.ts: store-capture builds (`EXPO_PUBLIC_STORE_CAPTURE=1`, local only) deal Word Search, Puzzle, Memory Pairs and Shadow Match the same way every time; App Store builds are unchanged (Math.random). Build 18 does not need it.
+- **Verified:** typecheck, lint, tests; both videos checked frame by frame (contact sheets every 0.5–1 s): each activity completes on screen, no notch, no caption from the old videos, under 30 s. Both simulators restored afterwards (dev apps, their databases, Reduce Motion on).
