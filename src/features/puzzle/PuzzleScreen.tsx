@@ -1,9 +1,9 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
-import { useReducedMotion } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import { S, pageTitle } from '@/i18n';
 import { pieceCell, puzzleBoardWidth, PUZZLE_SIZES, shuffle, snapsHome, type Box, type PuzzleSize } from '@/engine/games/games';
@@ -79,6 +79,13 @@ export function PuzzleScreen({
   const donePop = useCallback((key: number) => setPops((p) => p.filter((c) => c.key !== key)), []);
   const doneConfetti = useCallback(() => setConfetti(null), []);
   const done = placed.size === pieces;
+  // Once the finished picture covers the board, the board and pieces go (the picture grows past the board's edges).
+  const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const t = setTimeout(() => setCovered(true), GROW_DELAY_MS + 300);
+    return () => clearTimeout(t);
+  }, [done]);
 
   const onLayout = (e: LayoutChangeEvent) => setArea({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height });
   // At most half the space, so the pieces beside it always have room for a block at least two pieces wide (on the
@@ -140,6 +147,7 @@ export function PuzzleScreen({
     setPieces(next);
     setEdges(jigsawEdges(PUZZLE_SIZES[next].rows, PUZZLE_SIZES[next].cols, Math.random));
     setPlaced(new Set());
+    setCovered(false);
     setRest(new Map());
     setDeal((d) => d + 1);
   };
@@ -162,7 +170,7 @@ export function PuzzleScreen({
       </View>
       )}
       <View style={[styles.card, compact && styles.cardCompact]} onLayout={onLayout}>
-        {boardW > 0 && (
+        {boardW > 0 && !covered && (
           <>
             <View style={[styles.board, { left: board.x, top: board.y, width: board.width, height: board.height }]}>
               {/* A faint ghost of the picture, so the child can see where things go. */}
@@ -191,15 +199,71 @@ export function PuzzleScreen({
             })}
           </>
         )}
+        {done && boardW > 0 && <FinishedPicture picture={picture} board={board} area={area} still={still} reserve={(compact ? RAIL_BUTTON : CHECK_D) + FINISH_EDGE * 2} />}
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
-            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={120} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/puzzle')} />
+            <IconButton icon="check" tone="green" accessibilityLabel={S.say.allDone} diameter={CHECK_D} compactDiameter={RAIL_BUTTON} onPress={() => router.dismissTo('/puzzle')} />
           </View>
         )}
       </View>
       </View>
     </Screen>
+  );
+}
+
+/** A moment for the last piece to snap in and its stars to start before the picture grows. */
+const GROW_DELAY_MS = 450;
+/** The finish ✓: its size and its distance from the card's edges. */
+const CHECK_D = 120;
+const FINISH_EDGE = 32;
+const GROW_MS = 750;
+
+/**
+ * The finished puzzle as one whole picture (owner 2026-12-29: finished on one side of the card "doesn't look that
+ * good"): it starts exactly over the board, so the seams just fade, then grows to fill the card, centred. With Reduce
+ * Motion it simply fades in at full size.
+ */
+function FinishedPicture({
+  picture,
+  board,
+  area,
+  still,
+  reserve,
+}: {
+  picture: ColouredPicture;
+  board: Box;
+  area: { w: number; h: number };
+  still: boolean;
+  /** Room kept free on the right for the ✓ (owner 2026-12-29: it overlapped the picture). */
+  reserve: number;
+}) {
+  const room = area.w - reserve;
+  const fw = Math.min(room - PAD * 2, (area.h - PAD * 2) * ASPECT);
+  const fh = fw / ASPECT;
+  const fx = (room - fw) / 2;
+  const fy = (area.h - fh) / 2;
+  // From the board's place and size to the full one.
+  const s0 = board.width / fw;
+  const dx = board.x + board.width / 2 - (fx + fw / 2);
+  const dy = board.y + board.height / 2 - (fy + fh / 2);
+  const fade = useSharedValue(0);
+  const grow = useSharedValue(still ? 1 : 0);
+  useEffect(() => {
+    fade.set(withDelay(still ? 0 : GROW_DELAY_MS, withTiming(1, { duration: still ? 400 : 250 })));
+    if (!still) grow.set(withDelay(GROW_DELAY_MS + 150, withTiming(1, { duration: GROW_MS, easing: Easing.inOut(Easing.cubic) })));
+  }, [fade, grow, still]);
+  const style = useAnimatedStyle(() => {
+    const p = grow.get();
+    return {
+      opacity: fade.get(),
+      transform: [{ translateX: dx * (1 - p) }, { translateY: dy * (1 - p) }, { scale: s0 + (1 - s0) * p }],
+    };
+  });
+  return (
+    <Animated.View pointerEvents="none" style={[styles.board, styles.finished, { left: fx, top: fy, width: fw, height: fh }, style]}>
+      <PictureView picture={picture} full style={styles.fill} />
+    </Animated.View>
   );
 }
 
@@ -212,6 +276,8 @@ const styles = StyleSheet.create({
   card: { flex: 1, backgroundColor: colors.bgCard, borderRadius: radius.card, overflow: 'hidden', borderWidth: 6, borderColor: colors.sand },
   board: { position: 'absolute', borderRadius: 12, borderWidth: 3, borderColor: '#E5DCC8', overflow: 'hidden' },
   ghost: { opacity: 0.18 },
+  // Above the pieces (a dragged piece lifts itself up, src/features/games/Draggable.tsx), below the ✓.
+  finished: { backgroundColor: colors.bgCard, zIndex: 50 },
   fill: { flex: 1 },
-  finish: { position: 'absolute', right: 32, bottom: 32 },
+  finish: { position: 'absolute', right: FINISH_EDGE, bottom: FINISH_EDGE, zIndex: 60 },
 });
