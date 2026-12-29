@@ -2474,6 +2474,21 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 ## 2026-12-29: TestFlight 1.1.1 (17)
 - **What:** main with the Picture Puzzle finish, archived as 1.1.1 build 17 and uploaded as before. This is now the build to submit.
 
+## 2026-12-29: A cuter Free Drawing picture for the store and social images
+- **Owner:** the draw picture in the release images was "not very cute"; chose option A (sunny house) in the thin pen out of three scenes at two pen sizes.
+- **What:** a dev-only demo drawing in src/features/drawing/demoDrawing.ts: a smiling sun, cloud, star, house with a heart window and round door, two flowers and grass, drawn with the app's own pen and shape strokes (straight lines get points every 8 units, since the canvas smooths a stroke through its points). `/draw/new?demo=cute` draws it; `?demo=cutecolor` also taps the tick and opens the colouring screen with `?demo=cute`, which fills each part from a point inside it with real palette swatches (`CUTE_PAINT`). All three are `__DEV__` only, like the existing demos.
+- **Re-shot:** `store/social/whatsnew/src/draw.png` (iPad 13" simulator), then tools/store/whatsnew.py (carousel, Story frames, X image) and compose.py for `04-draw.png` in ipad-13-1.1.1, iphone-69-1.1.1 (iPhone simulator, borrowing the iPad's database because the iPhone one has the My Pages migration clash) and iphone-63-1.1.1 (resized). Both simulators' databases restored afterwards.
+- **Verified:** typecheck, lint, 1,837 tests; the drawing turned into a page offline first (14 parts, the sun's face lines kept clear of the 26-unit gap bridging), then checked in both simulators' screenshots.
+- **Not changed:** the clip-draw video still shows the earlier drawing being made.
+
 ## 2026-12-29: Reviews on the website
 - **What:** a "What parents say" section under the hero on all 8 language pages, with the first two App Store reviews word for word (`REVIEWS` in tools/site/build.py, docs/ASO.md). Headings in the other languages are drafts by Claude.
 - **Verified:** English on desktop and Japanese at phone width in the browser; nothing runs off the side.
+
+## 2026-12-29: Free Drawing's tick is now a "Color it!" button
+- **Owner (a child's test on iPad):** he didn't understand that the green ✓ meant "now colour it".
+- **Change:** src/features/drawing/DrawScreen.tsx: the ✓ under the tool rail is gone; the same green "Color it!" button as Trace and Dot to Dot (palette icon + `S.play.colorIt`) sits in the top bar, and on a phone a palette button on the side rail. Like theirs, it appears once there is something to colour.
+- **Also asked:** the eraser in the colouring screen does not rub out the drawn lines. Owner decided that is right: in colour mode the eraser only erases colour (a line-rubbing version was built and then reverted, not shipped).
+- **Verified:** typecheck, lint, 1,837 tests. iPad simulator: a blank page has no button; after one line it appears in the top bar; tapping it opens the drawing in the colouring screen. The eraser there clears a bucket fill and brush paint (tested before the change, untouched by it).
+- **iPhone simulator:** the palette button appears on the side rail under Back once something is drawn; finishing opens the colouring screen.
+- **Next:** TestFlight 1.1.1 (18), which replaces build 17 as the one to submit.

@@ -1,6 +1,7 @@
 import * as Haptics from "expo-haptics";
-import { router } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
+import { Skia } from "@shopify/react-native-skia";
+import { router, useLocalSearchParams } from "expo-router";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Image, StyleSheet, View } from "react-native";
 import Animated, {
   useAnimatedStyle,
@@ -38,7 +39,8 @@ import { ConfettiLayer } from "./Confetti";
 import { ColoringCanvas } from "./ColoringCanvas";
 import { Palette, type Tool } from "./Palette";
 import { PaletteCompact } from "./PaletteCompact";
-import { BRUSH_WIDTH, INITIAL_TOOL, PENCIL_WIDTH, bucketFill, finishFor, strokePen } from "./swatches";
+import { BRUSH_WIDTH, INITIAL_TOOL, PENCIL_WIDTH, TODDLER_PALETTE, bucketFill, finishFor, strokePen } from "./swatches";
+import { CUTE_PAINT } from "@/features/drawing/demoDrawing";
 import { ResetSheet } from "./ResetSheet";
 import { SnapshotSheet } from "./SnapshotSheet";
 import { useColoringSession } from "./useColoringSession";
@@ -81,6 +83,18 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
   const [tool, setTool] = useState<Tool>(INITIAL_TOOL);
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [snapping, setSnapping] = useState(false);
+
+  // Development builds only: `?demo=cute` colors Free Drawing's cute demo (drawing/demoDrawing.ts) for screenshots.
+  const { demo } = useLocalSearchParams<{ demo?: string }>();
+  useEffect(() => {
+    if (!__DEV__ || demo !== "cute" || !ready) return;
+    for (const [x, y, name] of CUTE_PAINT) {
+      const region = page.regions.find((r) => !r.locked && Skia.Path.MakeFromSVGString(r.d)?.contains(x, y));
+      const swatch = TODDLER_PALETTE.find((s) => s.name === name);
+      if (region && swatch) dispatch({ type: "fill", regionId: region.id, fill: swatch.fill });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the session is ready
+  }, [demo, ready]);
 
   const required = useMemo(() => requiredRegionIds(page), [page]);
   const reduceMotion = useReducedMotion();

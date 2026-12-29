@@ -160,7 +160,7 @@ Pitch (personalise the first line for each):
 > January, and I'd be glad to send a code after that. Screenshots and videos: https://littlecolorworld.app.
 > Thank you for considering it. Shekhar
 
-## Release week · 1.1.1 live Fri 2 Jan, Product Hunt Wed 6 Jan (planned 2026-12-29)
+## Release week · 1.1.1 live Sat 2 Jan, Product Hunt Wed 6 Jan (planned 2026-12-29)
 
 **The idea:** one story across the week: "My kids asked for new things, so I built them" → three new features, one a day → Product Hunt. Release the day *before* the first announcement, so the update is live in every storefront before anyone sees a post. Every caption keeps the core promise (no ads, nothing to unlock, works offline); the new posts lead with the feature, not the price.
 
@@ -168,35 +168,46 @@ Pitch (personalise the first line for each):
 - **By Wed 30 Dec, owner:** a last TestFlight check of build 17 on iPad and iPhone. Then submit 1.1.1 with **Manually release this version** (Apple's holiday reviews can be slower; submitting early costs nothing).
 - **Before submitting:** the description, What's New and the screenshots belong to the version, so they go in *with* it (docs/ASO.md "Release plan for 1.1.1"). Claude prepares: What's New, the description (eight → ten activities, a "New" section), and new screenshots: Home with ten tiles, Free Drawing, Word Search (iPad 13" and iPhone 6.9", English U.S.). The promotional text can change any time.
 - **Already scheduled and fine as they are:** Thu 31 Dec (clip-pictures), Fri 1 Jan (carousel and New Year post), Sat 2 Jan (the POV clip-color). They say nothing about the number of activities in their captions, and they go out before the release.
-- **To move:** clip-story on Sat 3 Jan says "8 calm activities" on screen. It moves to Thu 7 Jan, re-rendered to say ten if the original takes still exist, otherwise retired. The update announcement takes its slot.
+- **To move:** clip-story on Sun 3 Jan says "8 calm activities" on screen. It moves to Thu 7 Jan, re-rendered to say ten if the original takes still exist, otherwise retired. The update announcement takes its slot.
 
 **The week:**
 
 | Day (Singapore, 08:30 = 7:30 pm US Eastern the evening before) | TikTok · Reels · Shorts | X | Instagram extras | Owner |
 |---|---|---|---|---|
-| Fri 2 Jan | (POV clip-color, already scheduled) | (How pictures arrive, already scheduled) | | **Release 1.1.1** in the morning; check the App Store page shows it; tell Claude |
-| Sat 3 Jan | **clip-draw**: Free Drawing | Announcement + image, pinned in place of the old pinned post | "What's new" Story (3 frames), added to the Activities highlight | Reply to comments |
-| Sun 4 Jan | **clip-words**: Word Search | Week 1 numbers (owner's numbers) | **"What's new" carousel** (also TikTok photo mode) | Share the week's numbers |
-| Mon 5 Jan | **clip-trace**: Trace colors itself | "Launching on Product Hunt tomorrow" | Story: "Tomorrow on Product Hunt" | |
-| Tue 6 Jan, 16:01 Singapore (00:01 Pacific) | — | "We're live on Product Hunt" with the link (Claude posts once it is live) | Story with the link sticker | Hunt day: reply to every comment on Product Hunt |
+| Sat 2 Jan | (POV clip-color, already scheduled) | (How pictures arrive, already scheduled) | | **Release 1.1.1** in the morning; check the App Store page shows it; tell Claude |
+| Sun 3 Jan | **clip-draw**: Free Drawing | Announcement + image, pinned in place of the old pinned post | "What's new" Story (3 frames), added to the Activities highlight | Reply to comments |
+| Mon 4 Jan | **clip-words**: Word Search | Week 1 numbers (owner's numbers) | **"What's new" carousel** (also TikTok photo mode) | Share the week's numbers |
+| Tue 5 Jan | **clip-trace**: Trace colors itself | "Launching on Product Hunt tomorrow" | Story: "Tomorrow on Product Hunt" | |
+| Wed 6 Jan, 16:01 Singapore (00:01 Pacific) | — | "We're live on Product Hunt" with the link (Claude posts once it is live) | Story with the link sticker | Hunt day: reply to every comment on Product Hunt |
 | Thu 7 Jan | clip-story (ten), "Thank you" | Product Hunt results | | |
 
 **Captions (same on TikTok, Reels and Shorts; last line per platform as before; tags `#toddleractivities #kidsapps #coloringforkids #preschoolactivities #toddlermom`, YouTube also `#Shorts`):**
-- **Sat 3 · clip-draw:** My kids asked for one thing: "Can we draw our own?" So now they can ✏️ Draw anything with lines and shapes, tap the tick, and it turns into a page to color. New in Little Color World. Still no ads, nothing to unlock.
-- **Sun 4 · clip-words:** New: Word Search with pictures 🔎 Find the words and each picture fills with color. Big letters, no timer, no wrong answers. In 6 languages.
-- **Mon 5 · clip-trace:** Trace the dotted outline… and the picture colors itself 🐟✨ A little surprise at the end of every trace. New in Little Color World, made for ages 2 to 5.
+- **Sun 3 · clip-draw:** My kids asked for one thing: "Can we draw our own?" So now they can ✏️ Draw anything with lines and shapes, tap the tick, and it turns into a page to color. New in Little Color World. Still no ads, nothing to unlock.
+- **Mon 4 · clip-words:** New: Word Search with pictures 🔎 Find the words and each picture fills with color. Big letters, no timer, no wrong answers. In 6 languages.
+- **Tue 5 · clip-trace:** Trace the dotted outline… and the picture colors itself 🐟✨ A little surprise at the end of every trace. New in Little Color World, made for ages 2 to 5.
 
 **X:**
-- **Sat 3 · announcement (pin it):** New in Little Color World 🎨 My kids asked to draw their own pictures, so I built Free Drawing: draw lines and shapes, tap ✓, then color it. Plus Word Search with pictures, and tracing that colors itself. Now 10 activities, 600+ pictures. Still no ads, no IAP, no tracking. https://littlecolorworld.app (attach the announcement image)
-- **Sun 4 · numbers:** as in week 1 (owner's numbers).
-- **Mon 5 · teaser:** Tomorrow I'm launching Little Color World on Product Hunt 🚀 An ad-free coloring app I built for my two kids: 10 activities, 600+ pictures, works offline. If you've got little ones, I'd love your honest feedback there. (No upvote asks: Product Hunt's rules.)
-- **Tue 6 · live:** We're live on Product Hunt 👋 [link]. Built for my two kids: no ads, no subscriptions, nothing to unlock. Feedback very welcome, especially from parents.
+- **Sun 3 · announcement (pin it):** New in Little Color World 🎨 My kids asked to draw their own pictures, so I built Free Drawing: draw lines and shapes, tap ✓, then color it. Plus Word Search with pictures, and tracing that colors itself. Now 10 activities, 600+ pictures. Still no ads, no IAP, no tracking. https://littlecolorworld.app (attach the announcement image)
+- **Mon 4 · numbers:** as in week 1 (owner's numbers).
+- **Tue 5 · teaser:** Tomorrow I'm launching Little Color World on Product Hunt 🚀 An ad-free coloring app I built for my two kids: 10 activities, 600+ pictures, works offline. If you've got little ones, I'd love your honest feedback there. (No upvote asks: Product Hunt's rules.)
+- **Wed 6 · live:** We're live on Product Hunt 👋 [link]. Built for my two kids: no ads, no subscriptions, nothing to unlock. Feedback very welcome, especially from parents.
 
 **Assets (Claude):** `store/social/clip-draw`, `clip-words`, `clip-trace` (ready); the "What's new" carousel (1080 × 1350) and Story frames (1080 × 1920); the X announcement image (1600 × 900); new App Store screenshots; Product Hunt: gallery with the new screenshots first, description and first comment "10 activities" (with the owner's OK, before 6 Jan); website: "10 activities" in every language and the new screenshots, on release day.
 
+### Posting checklist (Claude checks this first in every session on or after each date)
+Tick an item (`[x]` + who/when) once it is done. If a day has passed with an item open, Claude raises it first thing in the next session and does what it can at once. Instagram items need the owner (Meta Business Suite has no file field Claude can use); Claude reminds, then checks Content › Scheduled.
+
+- [ ] **Now, before 2 Jan (owner):** schedule the four Instagram Reels with Create reel at 08:30: clip-draw 3 Jan, clip-words 4 Jan, clip-trace 5 Jan, clip-story-10 7 Jan (captions as TikTok, "(link in bio)"). Claude then checks the dates and captions.
+- [ ] **Sat 2 Jan (owner):** release 1.1.1; tell Claude it's live. Then Claude: website "10 activities" (tools/site/build.py), re-stage the Product Hunt draw image, apply the Product Hunt gallery, description and first comment (with the owner's OK on the preview).
+- [ ] **Sun 3 Jan:** Instagram clip-draw Reel live (owner, if not scheduled); "What's new" Story frames `whatsnew-story-*` (owner); Claude pins the X announcement once it's live, and checks that TikTok, YouTube and X went out.
+- [ ] **Mon 4 Jan:** Instagram clip-words Reel + "What's new" carousel `whatsnew-1…5-1080x1350.png` (owner); X week-1 numbers post (owner's numbers, Claude posts); check TikTok/YouTube went out.
+- [ ] **Tue 5 Jan:** Instagram clip-trace Reel + Story "Tomorrow on Product Hunt" (owner); check the X teaser, TikTok and YouTube went out.
+- [ ] **Wed 6 Jan, 16:01 Singapore:** Product Hunt live. Claude posts "We're live on Product Hunt" on X with the link; owner: Instagram Story with the link sticker; owner replies to every Product Hunt comment (Claude watches, read only).
+- [ ] **Thu 7 Jan:** Instagram clip-story-10 Reel (owner); X Product Hunt results post (Claude drafts from the real numbers); check TikTok/YouTube went out.
+
 ### Product Hunt changes for release day (owner approved 2026-12-29; apply once 1.1.1 is live, not before)
 Editing a scheduled launch can change the public product page, so "10 activities" goes on only when the update is in the App Store.
-- **Gallery:** new images staged (asset IDs, iPad 13" screenshots from tools/store/compose.py): `6e16fc47-9a3c-4d3c-b9a3-ff95dd02bcc8` (10 activities), `a98043f2-6e48-4983-99f5-b3caab516e72` (Free Drawing), `94dcfa23-36ab-4e1d-9d8e-7328a85b5b4b` (Word Search), `9cccbb59-8c47-48ed-97c2-56138546fd87` (Trace colors itself). Order: these four first, then the existing tap-to-color and the rest; drop the old "8 activities" and old Trace screenshots.
+- **Gallery:** new images staged (asset IDs, iPad 13" screenshots from tools/store/compose.py): `6e16fc47-9a3c-4d3c-b9a3-ff95dd02bcc8` (10 activities), `a98043f2-6e48-4983-99f5-b3caab516e72` (Free Drawing: old drawing, re-stage from the new 04-draw.png first), `94dcfa23-36ab-4e1d-9d8e-7328a85b5b4b` (Word Search), `9cccbb59-8c47-48ed-97c2-56138546fd87` (Trace colors itself). Order: these four first, then the existing tap-to-color and the rest; drop the old "8 activities" and old Trace screenshots.
 - **Description:** Little Color World is a calm coloring and early-learning app for ages 2–5. 600+ pictures and 10 activities: coloring, free drawing, word search, color by number, dot to dot, tracing, puzzles and more. No ads, no in-app purchases, no tracking. Works offline. iPhone and iPad. Free until Jan 15.
 - **First comment:** the "8 activities" bullet becomes: **10 activities:** tap to color, free drawing (draw anything, then color it), word search with pictures, color by number, magic reveal, dot to dot, tracing, picture puzzles, memory pairs and shadow match. Everything else stays in the owner's words.
 
@@ -213,6 +224,24 @@ Editing a scheduled launch can change the public product page, so "10 activities
 **Videos to make next (Claude):** the four clips run out on Thu 31. New vertical clips from the app: Trace, Picture
 Puzzle, Memory Pairs, Shadow Match, the theme library scroll, and the new colour picker and arrows once build 10 is
 live. Same style as `store/social/` (tools/store/story.py).
+
+## Review quotes (made and posted 2026-12-29)
+
+From the first two App Store reviews, in the parents' own words (also on the website, docs/ASO.md). Remake with
+`tools/store/review.py` (usage in the file). Posted at once instead of waiting for a free slot (owner). The Instagram image and Reel are the owner's to post. After 15 Jan swap "Free until Jan 15." for "$0.99 once, everything included."
+
+| Where | File |
+|---|---|
+| TikTok, YouTube Shorts, Instagram Reel | `store/social/clip-review-1080x1920.mp4` (11.2 s) |
+| Instagram post | `store/social/reviews/review-no-ads-1080x1350.png` |
+| X | `store/social/reviews/review-no-ads-x-1600x900.png` |
+
+- **TikTok:** "Finally an app with no ads, purchases or subscription!" 🥹 I built this for my own two kids, so reading that from another parent made my week. Search Little Color World on the App Store. Free until Jan 15. #toddleractivities #kidsapps #coloringforkids #preschoolactivities #toddlermom
+- **Instagram:** "Finally an app with no ads, purchases or subscription!" 🥹 I built Little Color World for my own two kids because I couldn't find that app either. Reading this from another parent made my week. Thank you 💛 Free until Jan 15 (link in bio). #toddleractivities #kidsapps #coloringforkids #preschoolactivities #toddlermom
+- **YouTube Shorts, title:** "Finally an app with no ads" 🥹 A parent's review of our coloring app #Shorts
+  **Description:** Real App Store reviews of Little Color World, the coloring app I built for my own two kids. No ads, no subscriptions, no in-app purchases, works offline. Ages 2 to 5, iPhone and iPad. FREE until Jan 15: https://littlecolorworld.app #toddleractivities #kidsapps #coloringforkids #Shorts
+- **X:** "Finally an app with no ads, purchases or subscription!" I built Little Color World for my two kids because I couldn't find that app either. Reviews like this make the late nights worth it 💛 Free until Jan 15: https://littlecolorworld.app
+  **Alt text:** Five stars and an App Store review by shala14: "Finally an app with no ads, purchases or subscription!" beside a colorful unicorn from Little Color World.
 
 ## Campaign links
 
@@ -240,7 +269,40 @@ the phone app; the website can't edit links). TikTok has no bio link until the a
 
 ## Log
 
+- 2026-12-29, about 21:00 Singapore (Claude in Chrome, owner approved): **review quote posted** outside the calendar.
+  X: the image with alt text, https://x.com/littlecolorwld/status/2137894694520578326. YouTube Short: https://www.youtube.com/shorts/CD3XCWfqn0A, in the
+  playlist, not Made for Kids. TikTok: clip-review, public after about two minutes
+  of "Content under review" (shown as "Only me" until that ends). **Instagram: owner** (clip-review as a Reel).
+
 What was posted and how it did, newest first. The owner shares numbers; Claude records them and adjusts.
+
+- 2026-12-29, evening Singapore (Claude in Chrome, owner approved the release-week plan): **release week scheduled**,
+  all at 08:30 Singapore unless noted.
+  - **New draw picture** (owner: the old one was "not very cute"): option A, the sunny house, in the thin pen (chosen
+    from three scenes at two pen sizes). Rebuilt the carousel, Story frames, X image and the 04-draw App Store
+    screenshots (iPad 13", iPhone 6.9" and 6.3"). The clip-draw video still shows the old drawing being made.
+  - **TikTok:** the 3 Jan clip-story ("8 calm activities") was deleted. Scheduled clip-draw 3 Jan, clip-words 4 Jan,
+    the "What's new" carousel as a photo post 4 Jan **18:30** (so it doesn't go out with clip-words), clip-trace 5 Jan,
+    clip-story-10 7 Jan ("Thank you for a lovely first week of the update 💛 …").
+  - **YouTube Shorts:** the 3 Jan clip-story was deleted (unpublished, 0 views). Scheduled clip-draw 3 Jan,
+    clip-words 4 Jan, clip-trace 5 Jan and clip-story-10 7 Jan, all in the playlist "Little Color World clips", not
+    Made for Kids, descriptions ending "FREE until Jan 15" and the website.
+  - **X:** the 3 Jan post was rewritten as the announcement with `whatsnew-0-x-1600x900.png` and alt text (pin it once
+    it is live). Mon 5 teaser scheduled as "On Wednesday, Jan 6, I'm launching…" (at 08:30 Singapore it is still 4 Jan
+    in the US, so "tomorrow" would be wrong there). Mon 4 numbers post still needs the owner's numbers; Wed 6 "live"
+    post goes out by hand once the launch is live.
+  - **Instagram (unconfirmed):** Create reel opens the Mac's file picker, which Claude can't use, but Content ›
+    Create post ▾ › **Bulk upload reels** has a real upload field (one video per visit). Through it Claude submitted
+    clip-draw 3 Jan, clip-words 4 Jan, clip-trace 5 Jan and clip-story-10 7 Jan, 08:30 Asia/Shanghai (= Singapore),
+    captions as TikTok with "(link in bio)". None arrived: Bulk upload reels' "Share to" lists no account (it only
+    serves Facebook Pages, and this business has only the Instagram account), so the uploads went nowhere. **Owner
+    schedules the four Reels with Create reel.** The old 3 Jan clip-story Reel **was** there (the planner's week view
+    hid it); it is now a draft ("Draft scheduled for 3 January" on the planner), so it won't post. Still for the
+    owner as well: the carousel (`store/social/whatsnew/whatsnew-1…5-1080x1350.png`) 4 Jan and the
+    "What's new" Story frames (`whatsnew-story-*`) 3 Jan.
+  - **Weekday names fixed:** 2 Jan 2027 is a Saturday and 3 Jan a Sunday (the table had them a day early).
+  - **Product Hunt:** the staged Free Drawing image `a98043f2-…` shows the old drawing; stage the new
+    `store/ios/ipad-13-1.1.1/04-draw.png` before applying the gallery on release day.
 
 - 2026-12-29, 00:15 Singapore (Claude in Chrome, owner approved): **extra build-in-public post on X**, outside the
   calendar: "Spent the day chasing a bug in my kids' coloring app: drawing felt jumpy on a real iPad, perfect on the

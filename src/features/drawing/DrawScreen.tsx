@@ -12,7 +12,7 @@ import { fingerToShape, SHAPES, shapeStroke, type ShapeId } from '@/engine/drawi
 import { ColoringCanvas } from '@/features/coloring/ColoringCanvas';
 import { BUTTON_EDGE, RAIL, RAIL_W, RingButton, SIZE_DOT, TOOL_PICTURES } from '@/features/coloring/Palette';
 import { RAIL_BASE } from '@/features/coloring/railFit';
-import { DONE_D, railLayout, RING_GROW } from './railLayout';
+import { railLayout, RING_GROW } from './railLayout';
 import { ResetSheet } from '@/features/coloring/ResetSheet';
 import { useColoringSession } from '@/features/coloring/useColoringSession';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
@@ -23,9 +23,10 @@ import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
 import { Screen } from '@/ui/Screen';
 import { SIDE_RAIL_GAP } from '@/ui/SideRail';
-import { colors, radius, roundedFont, size } from '@/ui/tokens';
+import { colors, radius, roundedFont, size, tones } from '@/ui/tokens';
 import { ToyButton } from '@/ui/ToyButton';
 
+import { cuteDemo, DEMO_LINES } from './demoDrawing';
 import { finishDrawing } from './drawings';
 
 /** Free form, one of the five shapes, or the eraser (owner 2026-12-28: every shape its own button). */
@@ -72,8 +73,9 @@ export function DrawScreen() {
   };
   const canFinish = ready && !working && hasInk(state.strokes);
 
-  // Development builds only: `?demo=1` draws a house and a sun, as a child might, for simulator checks; `?demo=shapes`
-  // places one of each shape. Release builds ignore it. The tick is then tapped by hand, or by `?demo=finish`.
+  // Development builds only: `?demo=1` draws a house and a sun, as a child might, for simulator checks; `?demo=cute` a
+  // fuller scene for the store and social pictures (demoDrawing.ts), and `?demo=cutecolor` the same, finished and colored;
+  // `?demo=shapes` places one of each shape. Release builds ignore it. The tick is then tapped by hand, or by `?demo=finish`.
   const { demo } = useLocalSearchParams<{ demo?: string }>();
   useEffect(() => {
     if (!__DEV__ || !demo || !ready) return;
@@ -82,6 +84,11 @@ export function DrawScreen() {
       if (demo === 'shapes') {
         setTool('star');
         SHAPES.forEach((id, i) => dispatch({ type: 'stroke', stroke: shapeStroke(id, 130 + i * 190, 300 + (i % 2) * 220, 85, base) }));
+        return;
+      }
+      if (demo === 'cute' || demo === 'cutecolor') {
+        // The thin pen (owner 2026-12-29: neater than medium at store-screenshot size).
+        for (const stroke of cuteDemo({ ...base, width: PEN_WIDTH.thin })) dispatch({ type: 'stroke', stroke });
         return;
       }
       for (const points of DEMO_LINES) dispatch({ type: 'stroke', stroke: { ...base, points } });
@@ -97,7 +104,8 @@ export function DrawScreen() {
       finishDrawing(db, state.strokes)
         .then((pageId) => {
           dispatch({ type: 'reset' });
-          router.replace({ pathname: '/color/[pageId]', params: { pageId } });
+          // A dev demo drawing opens already colored (ColoringScreen `?demo=cute`).
+          router.replace({ pathname: '/color/[pageId]', params: __DEV__ && demo === 'cutecolor' ? { pageId, demo: 'cute' } : { pageId } });
         })
         .catch((e: unknown) => {
           console.warn('Could not finish the drawing', e);
@@ -107,7 +115,7 @@ export function DrawScreen() {
   };
 
   useEffect(() => {
-    if (!__DEV__ || demo !== 'finish' || !canFinish) return;
+    if (!__DEV__ || (demo !== 'finish' && demo !== 'cutecolor') || !canFinish) return;
     const timer = setTimeout(finish, 400);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once the demo lines are in
@@ -124,6 +132,24 @@ export function DrawScreen() {
   );
   const reset = (
     <IconButton icon="reset" tone="teal" diameter={TOP_BUTTON} compactDiameter={RAIL_BUTTON} accessibilityLabel={S.say.startOver} disabled={isBlank(state)} onPress={() => setConfirmingReset(true)} />
+  );
+  // "Color it!" as in Trace and Dot to Dot (owner 2026-12-29: a child didn't know the plain ✓ meant "now colour it"). It
+  // appears once there is something to colour, like theirs appear when the picture is done.
+  const colorIt = canFinish && (
+    <ToyButton
+      tone="green"
+      accessibilityLabel={S.say.nowColorIt}
+      lip={8}
+      onPress={finish}
+      style={styles.colorIt}
+      contentStyle={styles.colorItFace}
+    >
+      <Icon name="palette" size={36} color={tones.green.icon} strokeWidth={4.5} />
+      <Text style={styles.colorItText}>{S.play.colorIt}</Text>
+    </ToyButton>
+  );
+  const colorItCompact = canFinish && (
+    <IconButton icon="palette" tone="green" compactDiameter={RAIL_BUTTON} accessibilityLabel={S.say.nowColorIt} onPress={finish} />
   );
   const canvas = (
     <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
@@ -146,7 +172,6 @@ export function DrawScreen() {
   // One column of buttons, or two on a small screen, scaled so the rail and the tick fit the panel exactly.
   const layout = railLayout(panelH, compact ? COMPACT_SCALE : 1, compact ? 6 : 12, compact ? 4 : size.lip);
   const k = layout.scale;
-  const doneD = Math.round(DONE_D * k);
   const sizeD = Math.round(SIZE_D * k);
   const circle = (d: number) => ({ width: d, height: d, borderRadius: d / 2 });
   const tools = (
@@ -188,16 +213,6 @@ export function DrawScreen() {
           </View>
         </RingButton>
       </View>
-      <View style={styles.flex} />
-      <ToyButton
-        tone="green"
-        accessibilityLabel={S.say.nowColorIt}
-        disabled={!canFinish}
-        onPress={finish}
-        style={{ width: doneD, height: doneD + (compact ? 4 : size.lip) }}
-      >
-        <Icon name="check" size={doneD * 0.52} color="#FFFFFF" strokeWidth={7} />
-      </ToyButton>
     </View>
   );
   const overlay = working && (
@@ -226,6 +241,7 @@ export function DrawScreen() {
         <View style={styles.compactBody}>
           <View style={styles.compactRail}>
             {back}
+            {colorItCompact}
             {undo}
             {redo}
             {reset}
@@ -247,6 +263,7 @@ export function DrawScreen() {
           <RainbowTitle title={S.pick.draw} />
         </View>
         <View style={styles.topActions}>
+          {colorIt}
           {undo}
           {redo}
           {reset}
@@ -277,20 +294,14 @@ function ShapeGlyph({ shape, size: d, color }: { shape: ShapeId; size: number; c
   );
 }
 
-/** The demo drawing (dev only): a wobbly house with a door, a sun, and a line of ground, in page units. */
-const DEMO_LINES: number[][] = [
-  [260, 380, 420, 230, 580, 380, 260, 384],
-  [290, 380, 286, 600, 556, 604, 552, 386],
-  [390, 600, 392, 500, 460, 498, 462, 600],
-  ...[0].map(() => Array.from({ length: 33 }, (_, i) => [800 + 80 * Math.cos((i / 32) * 2 * Math.PI), 180 + 80 * Math.sin((i / 32) * 2 * Math.PI)]).flat().map(Math.round)),
-  [40, 640, 300, 630, 600, 645, 990, 635],
-];
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 24, marginBottom: 16 },
   title: { flex: 1, minWidth: 0 },
-  topActions: { flexDirection: 'row', gap: 20 },
+  topActions: { flexDirection: 'row', alignItems: 'center', gap: 20 },
+  colorIt: { height: size.touchPrimary },
+  colorItFace: { flexDirection: 'row', gap: 10, paddingHorizontal: 26 },
+  colorItText: { fontFamily: roundedFont, fontSize: 28, fontWeight: '900', color: colors.bgCard },
   body: { flex: 1, flexDirection: 'row', gap: 12 },
   canvasCard: {
     flex: 1,
