@@ -2454,3 +2454,4 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 
 ## 2026-12-29: TestFlight 1.1.1 (15)
 - **What:** main with the drawing brush fix, archived as 1.1.1 build 15 and uploaded as before. This is the build to submit (see docs/ASO.md "Release plan for 1.1.1").
+- **Owner tested build 15** (2026-12-29): "it looks good" (drawing brush and pencil, tracing).
