@@ -2461,3 +2461,6 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Change:** Draw peek: lines 6 (was 9) in charcoal `#4A4458` on a pale sky `#EAF6FF`; Dot to Dot peek: `soft` look (thin warm `#F08A5D` line, grey-violet `#7A7088` dots and numbers; the game and its list keep full ink); Word Search peek: letters `#5E5670`, weight 800.
 - **Verified:** typecheck, lint, tests; iPad simulator before/after screenshots of Home.
 - **Puzzle tile** (owner: its pieces were not the new ones): the peek is now a 2 × 2 jigsaw of the same pig (the game's `JigsawPiece`, fixed knobs), the last piece popped out with a white edge and shadow. Checked on the iPad simulator.
+
+## 2026-12-29: TestFlight 1.1.1 (16)
+- **What:** main with the Home tile polish, archived as 1.1.1 build 16 and uploaded as before. This is now the build to submit.
