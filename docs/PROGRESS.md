@@ -2470,3 +2470,6 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **What:** `FinishedPicture` in src/features/puzzle/PuzzleScreen.tsx: the picture starts exactly over the board (the seams fade) and grows to the card's full 4:3 box, centred; above the pieces (zIndex 50, a dragged piece lifts to 10) and below the ✓; the board and pieces are removed once it covers them. Reduce Motion: a fade at full size.
 - **Verified:** typecheck, lint, tests. iPad simulator with Reduce Motion off: the Puzzle demo with three pieces placed, the last dragged in; frames every 0.25 s show the snap, the confetti, the seams fading, the picture growing to full size and nothing left over. Reduce Motion put back on. Not checked: iPhone.
 - **✓ beside the picture** (owner: the check overlapped the picture): the finished picture fits the card less a column on the right for the ✓ (its size plus 32 each side), centred in the rest. Checked on the iPad simulator.
+
+## 2026-12-29: TestFlight 1.1.1 (17)
+- **What:** main with the Picture Puzzle finish, archived as 1.1.1 build 17 and uploaded as before. This is now the build to submit.
