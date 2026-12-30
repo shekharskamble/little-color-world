@@ -1,5 +1,7 @@
 # Roadmap and Milestones
 
+**Six-month goal (owner 2026-12-30): the #1 coloring app for kids by end of June 2027.** The plan, release rhythm and scoreboards are in docs/GROWTH_PLAN.md; the releases below follow its section 3.
+
 Each milestone ends with: `npm run typecheck && npm run lint && npm test` all green, a manual check on the iPad simulator (and on a real iPad once available), and PROGRESS.md updated. Nothing counts as done without verification.
 
 ## v1 scope (decided 2026-11-03, owner)

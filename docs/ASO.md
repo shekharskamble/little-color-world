@@ -424,13 +424,22 @@ It has 600+ hand-checked pictures in 18 themes and eight gentle activities: tap 
 It's built around trust. There are no ads, accounts or in-app purchases, and App Privacy is "Data Not Collected". It works fully offline, and new pictures and seasonal looks arrive as signed data, with no tracking. It respects Reduce Motion, speaks eight languages and works on both iPhone and iPad from one download.
 ```
 
-### 2. Lunar New Year (send by early January)
-- **Name:** Little Color World: Lunar New Year · **Type:** New Content · **Date:** 3 February 2027 (Lantern Sky starts, `content/seasons/lunar-new-year.json`; the holiday is 6 February) · **Countries:** all, especially China, Taiwan, Hong Kong, Singapore, Malaysia, Korea
-- **Supporting material:** the Lantern Sky screenshots in `store/ios/season-lunar-new-year-ipad/` and `-iphone/`, plus the website
+### 2. Lunar New Year (redrafted 2026-12-30; send by 3 January)
+- **Name:** Little Color World: Lunar New Year
+- **Type:** New Content
+- **Date:** 3 February 2027 (Lantern Sky shows 3–20 February, `content/seasons/lunar-new-year.json`; New Year is 6 February, the Lantern Festival 20 February)
+- **Countries:** all, especially Singapore, Malaysia, Taiwan, Hong Kong, Korea, Vietnam and the U.S.
+- **Supporting link:** https://littlecolorworld.app
+- **Supporting material:** the Lantern Sky screenshots in `store/ios/season-lunar-new-year-ipad/` and `-iphone/`
+- **Only claims what will be true on 3 February:** ten activities (1.1.1, released 2 January) and the Lantern Sky look. No Lunar New Year pictures exist yet; if a licensed pack goes out on the CDN before the date, add one sentence for it (it makes the nomination stronger as New Content).
 ```
-For Lunar New Year, Little Color World, an ad-free coloring app for ages 2 to 5, changes its whole look to "Lantern Sky": red lanterns, festive decorations and a warm night sky across every screen, arriving automatically with no update needed.
+Little Color World is a calm coloring and early-learning app for children aged 2 to 5, made by an independent developer who couldn't find a coloring app without ads or paywalls for their own two kids.
 
-It's a gentle way for young children to join in the celebration, with no ads, accounts or in-app purchases, and "Data Not Collected". The app speaks Traditional Chinese, Korean and six other languages, works offline, and runs on iPhone and iPad from one download.
+From 3 February to the Lantern Festival on 20 February, the whole app turns into "Lantern Sky": red lanterns hanging and floating up into a warm night sky, a plum-blossom branch and a mandarin tree, on every screen. It arrives by itself, with no update needed, and works offline.
+
+Inside are 600+ pictures in 18 themes and ten gentle activities, including tap to color, free drawing, word search with pictures, color by number and tracing. There are no timers, scores or ways to fail, and every finished picture ends in confetti.
+
+There are no ads, accounts or in-app purchases, and App Privacy is "Data Not Collected". The app speaks Traditional Chinese, Korean, Japanese and five other languages, and runs on iPhone and iPad from one download.
 ```
 Made 2026-12-26 with `SEASON=lunar-new-year LANGS=en-US` (and `PHONE=1`) in tools/store/shots.sh, which launches development builds with `-LCWSeason <id>` (src/ui/SeasonArt.tsx) and writes to `store/ios/season-<id>-<device>/`. After a simulator restart, check its rotation first: it may come up turned the other way, so the shots need `ROT=270` (this set was flipped by 180° after shooting). If Lunar New Year pictures go out on the CDN before the date, add a line for them (stronger as "new content" than the look alone).
 
