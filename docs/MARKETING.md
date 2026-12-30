@@ -182,7 +182,7 @@ Pitch (personalise the first line for each):
 | Thu 7 Jan | clip-story (ten), "Thank you" | Product Hunt results | | |
 
 **Captions (same on TikTok, Reels and Shorts; last line per platform as before; tags `#toddleractivities #kidsapps #coloringforkids #preschoolactivities #toddlermom`, YouTube also `#Shorts`):**
-- **Sun 3 · clip-draw:** My kids asked for one thing: "Can we draw our own?" So now they can ✏️ Draw anything with lines and shapes, tap the tick, and it turns into a page to color. New in Little Color World. Still no ads, nothing to unlock.
+- **Sun 3 · clip-draw:** My kids asked for one thing: "Can we draw our own?" So now they can ✏️ Draw anything with lines and shapes, tap "Color it!", and it turns into a page to color. New in Little Color World. Still no ads, nothing to unlock.
 - **Mon 4 · clip-words:** New: Word Search with pictures 🔎 Find the words and each picture fills with color. Big letters, no timer, no wrong answers. In 6 languages.
 - **Tue 5 · clip-trace:** Trace the dotted outline… and the picture colors itself 🐟✨ A little surprise at the end of every trace. New in Little Color World, made for ages 2 to 5.
 
@@ -197,7 +197,7 @@ Pitch (personalise the first line for each):
 ### Posting checklist (Claude checks this first in every session on or after each date)
 Tick an item (`[x]` + who/when) once it is done. If a day has passed with an item open, Claude raises it first thing in the next session and does what it can at once. Instagram items need the owner (Meta Business Suite has no file field Claude can use); Claude reminds, then checks Content › Scheduled.
 
-- [ ] **Now, before 2 Jan (owner):** schedule the four Instagram Reels with Create reel at 08:30: clip-draw 3 Jan, clip-words 4 Jan, clip-trace 5 Jan, clip-story-10 7 Jan (captions as TikTok, "(link in bio)"). Claude then checks the dates and captions.
+- [ ] **Now, before 2 Jan (owner):** schedule the four Instagram Reels with Create reel at 08:30: clip-draw-v2 (the new version, not clip-draw) 3 Jan, clip-words 4 Jan, clip-trace 5 Jan, clip-story-10 7 Jan (captions as TikTok, "(link in bio)"). Claude then checks the dates and captions.
 - [ ] **Sat 2 Jan (owner):** release 1.1.1; tell Claude it's live. Then Claude: website "10 activities" (tools/site/build.py), re-stage the Product Hunt draw image, apply the Product Hunt gallery, description and first comment (with the owner's OK on the preview).
 - [ ] **Sun 3 Jan:** Instagram clip-draw Reel live (owner, if not scheduled); "What's new" Story frames `whatsnew-story-*` (owner); Claude pins the X announcement once it's live, and checks that TikTok, YouTube and X went out.
 - [ ] **Mon 4 Jan:** Instagram clip-words Reel + "What's new" carousel `whatsnew-1…5-1080x1350.png` (owner); X week-1 numbers post (owner's numbers, Claude posts); check TikTok/YouTube went out.
@@ -261,7 +261,7 @@ drag rubs the picture; do it twice, the first rub after opening stutters. Then `
 
 `store/social/clip-draw-v2-1080x1920.mp4`, 16.3 s, with music. Opens on the finished picture instead of a blank page, shows
 the cute house scene (demoDrawing.ts) drawn line by line, then colored part by part, then the confetti. YouTube
-only: Sun 3 Jan 08:30 Singapore, in place of the old clip-draw. The old file stays: TikTok has it scheduled.
+and TikTok: Sun 3 Jan 08:30 Singapore, in place of the old clip-draw. Use it for the Instagram Reel too (owner).
 
 - **Title:** My kids asked, "Can we draw our own?" ✏️ Now they can! #Shorts
 - **Description:** What would your little one draw first? 👇 Draw anything with one finger, tap "Color it!" and your drawing becomes a coloring page. New in Little Color World, the calm coloring app I built for my two kids. No ads, no subscriptions, no in-app purchases. Ages 2 to 5, iPhone and iPad. FREE until Jan 15: https://littlecolorworld.app #toddleractivities #kidsapps #coloringforkids #Shorts
@@ -296,11 +296,13 @@ the phone app; the website can't edit links). TikTok has no bio link until the a
 
 ## Log
 
+- 2026-12-30, about 09:15 Singapore (Claude in Chrome, owner approved), **TikTok:** clip-draw-v2 scheduled for 3 Jan
+  08:30 with the caption corrected to 'tap "Color it!"' (checks clean); the old scheduled clip-draw post deleted (never
+  public, 0 views). If 1.1.1 slips, move TikTok's 3, 4 (both), 5 and 7 Jan posts too.
 - 2026-12-30, just after midnight Singapore (Claude in Chrome, owner approved), **YouTube:** clip-draw-v2 scheduled for
   3 Jan 08:30 (https://youtube.com/shorts/ijD9Eoimp0U, in the playlist, not Made for Kids, checks clean); the old scheduled
   clip-draw Short deleted (never public, 0 views). It needs 1.1.1 live on 2 Jan: if the release slips, move this Short,
-  Word Search (4 Jan), Trace (5 Jan) and the two kids story (7 Jan). TikTok still has the old clip, with "tap the tick" in its caption (the button
-  now says "Color it!").
+  Word Search (4 Jan), Trace (5 Jan) and the two kids story (7 Jan).
 - 2026-12-29, about 23:55 Singapore (Claude in Chrome, owner approved), **YouTube schedule changed:** clip-hiding
   scheduled for 31 Dec 08:30 (https://youtube.com/shorts/NOcpncARxbc, in the playlist, not Made for Kids, checks clean);
   clip-pictures (-1VIUAZogJI) moved from 31 Dec to 8 Jan 08:30. TikTok and Instagram keep clip-pictures on 31 Dec.
