@@ -188,8 +188,8 @@ Pitch (personalise the first line for each):
 
 **Captions (same on TikTok, Reels and Shorts; last line per platform as before; tags `#toddleractivities #kidsapps #coloringforkids #preschoolactivities #toddlermom`, YouTube also `#Shorts`):**
 - **Sun 3 · clip-draw:** My kids asked for one thing: "Can we draw our own?" So now they can ✏️ Draw anything with lines and shapes, tap "Color it!", and it turns into a page to color. New in Little Color World. Still no ads, nothing to unlock.
-- **Mon 4 · clip-words:** New: Word Search with pictures 🔎 Find the words and each picture fills with color. Big letters, no timer, no wrong answers. In 6 languages.
-- **Tue 5 · clip-trace:** Trace the dotted outline… and the picture colors itself 🐟✨ A little surprise at the end of every trace. New in Little Color World, made for ages 2 to 5.
+- **Mon 4 · clip-words** (replaced by clip-words-v2, caption in its section below)**:** New: Word Search with pictures 🔎 Find the words and each picture fills with color. Big letters, no timer, no wrong answers. In 6 languages.
+- **Tue 5 · clip-trace** (replaced by clip-trace-v2, caption in its section below)**:** Trace the dotted outline… and the picture colors itself 🐟✨ A little surprise at the end of every trace. New in Little Color World, made for ages 2 to 5.
 
 **X** (from 30 Dec: two tags on every post, no more; maker posts #buildinpublic #indiedev; end with a question where it fits):
 - **Sun 3 · announcement (pin it):** New in Little Color World 🎨 My kids asked to draw their own pictures, so I built Free Drawing: draw lines and shapes, tap "Color it!", then color it. Plus Word Search with pictures, and tracing that colors itself. Now 10 activities, 600+ pictures. Still no ads, no IAP, no tracking. https://littlecolorworld.app (attach the announcement image)
@@ -205,8 +205,8 @@ Tick an item (`[x]` + who/when) once it is done. If a day has passed with an ite
 - [x] **Done 30 Dec (Claude):** the four Instagram Reels are scheduled at 08:30: clip-draw-v2 3 Jan, clip-words 4 Jan, clip-trace 5 Jan, clip-story-10 7 Jan (captions as TikTok, "(link in bio)").
 - [ ] **Sat 2 Jan (owner):** release 1.1.1; tell Claude it's live. Then Claude: website "10 activities" (tools/site/build.py), re-stage the Product Hunt draw image, apply the Product Hunt gallery, description and first comment (with the owner's OK on the preview).
 - [ ] **Sun 3 Jan:** Instagram clip-draw-v2 Reel live (scheduled; check); "What's new" Story frames `whatsnew-story-*` (owner); Claude pins the X announcement once it's live, and checks that TikTok, YouTube and X went out.
-- [ ] **Mon 4 Jan:** Instagram clip-words Reel (scheduled; check) + "What's new" carousel `whatsnew-1…5-1080x1350.png` (owner); X week-1 numbers post (owner's numbers, Claude posts); check TikTok/YouTube went out.
-- [ ] **Tue 5 Jan:** Instagram clip-trace Reel (scheduled; check) + Story "Tomorrow on Product Hunt" (owner); check the X teaser, TikTok and YouTube went out.
+- [ ] **Mon 4 Jan:** Instagram clip-words-v2 Reel (scheduled; check) + "What's new" carousel `whatsnew-1…5-1080x1350.png` (owner); X week-1 numbers post (owner's numbers, Claude posts); check TikTok/YouTube went out.
+- [ ] **Tue 5 Jan:** Instagram clip-trace-v2 Reel (scheduled; check) + Story "Tomorrow on Product Hunt" (owner); check the X teaser, TikTok and YouTube went out.
 - [ ] **Wed 6 Jan, 16:01 Singapore:** Product Hunt live. Claude posts "We're live on Product Hunt" on X with the link; owner: Instagram Story with the link sticker; owner replies to every Product Hunt comment (Claude watches, read only).
 - [ ] **Thu 7 Jan:** Instagram clip-story-10 Reel (scheduled; check); X Product Hunt results post (Claude drafts from the real numbers); check TikTok/YouTube went out.
 
@@ -278,6 +278,27 @@ To remake: record the iPad 13" simulator (Reduce Motion off) on `littlecolorworl
 drag rubs the picture; do it twice, the first rub after opening stutters. Then `story.py clip-hiding
 "1.0-10.3#C,9.85-12.4#C" <dir>` with C = `0.0560/0.1473/0.8067/0.8067`, and `preview story` without `PREVIEW_TURN`.
 
+## Word Search and Trace clips, reworked (made and scheduled 2026-12-31)
+
+Owner 2026-12-30: "remake both", because the old ones open slowly on small details, like the weak Color by number Short.
+**Swapped 2026-12-31, about 00:30 Singapore (Claude in Chrome, owner: "Swap both"):** the new clips are scheduled on YouTube, TikTok
+and Instagram, Word Search Mon 4 Jan and Trace Tue 5 Jan, both 08:30 Singapore; platform checks clean. The six old scheduled posts
+were deleted after the new ones showed in each list (never public, 0 views; the old files are still in store/social). YouTube IDs:
+Word Search `8GYgJFuNMMc`, Trace `6r5CXGo6W18`. If 1.1.1 slips, move these six too.
+
+- `store/social/clip-words-v2-1080x1920.mp4`, 9.3 s: "Find the CAKE!" with the swipe under way in the first frame, a close-up
+  of the cake colored in after about a second, then GLUE, KOI and confetti.
+  - **Title:** Can you find the CAKE? 🍰 #Shorts
+  - **Caption (TikTok; Instagram adds "(link in bio)"):** Can you find the CAKE? 🍰 Did you spot it before the swipe? 👇 New: Word Search with pictures. Find a word and its picture fills with color. Big letters, no timer, no wrong answers. No ads, nothing to unlock. Search Little Color World on the App Store. Free until Jan 15. + the usual five tags
+- `store/social/clip-trace-v2-1080x1920.mp4`, 10.1 s: "What is it?" close on a tail being traced, then a fin, then the whole
+  koi coloring itself.
+  - **Title:** What is it? 🤔 Guess before it colors itself! #Shorts
+  - **Caption (as above):** What is it? 🤔 Guess before it colors itself! Tell me when you got it 👇 Trace the dotted outline and the picture fills with color. New in the calm coloring app I built for my two kids. No ads, nothing to unlock. Search Little Color World on the App Store. Free until Jan 15. + the usual five tags
+
+To remake (`PREVIEW_TURN=left`, C = `0.01/0.112/0.885/0.885`): words, from the iPad update take,
+`40.8-42.1#C,41.65-43.5#0/0.13/0.44/0.44,43.3-45.4#C,45.9-47.6#C,47.15-50.0#C`; trace, from the koi take,
+`3.0-5.6#0.60/0.27/0.36/0.36,5.15-7.6#0.38/0.50/0.36/0.36,12.6-17.2#0/0/1/1`.
+
 ## Free Drawing clip, reworked (made 2026-12-30, on YouTube 3 Jan)
 
 `store/social/clip-draw-v2-1080x1920.mp4`, 16.3 s, with music. Opens on the finished picture instead of a blank page, shows
@@ -320,7 +341,17 @@ the phone app; the website can't edit links). TikTok has no bio link until the a
 Small, active makers of kids' or family apps. Follow about 8 a day, reply to their posts, no app link in replies.
 
 - **First 8 (followed 2026-12-30, 0 followers at the time):** @ghz86, @patriciamcedro, @collinskreation, @scottyfost, @billfree2027, @NextPulseGames, @phonepageme, @ObietekStudios
-- **Next 8 (from 2026-12-31, ask the owner first):** @DonumLabsAPK, @Kieferbuilds, @iamademyuksel, @paul_ryu_dev, @sarathkumar__g, @pavanpatel4770, @sam_willii, @korymath
+- **Approved by the owner 2026-12-30, for Thu 31 Dec about 09:10 Singapore (not done yet):** follow @driftanddande,
+  @paul_ryu_dev, @Kieferbuilds, @falchook, @sam_willii, @iamademyuksel, @pavanpatel4770, @DonumLabsAPK; and post these replies:
+  1. https://x.com/driftanddande/status/2137914809672749524
+     "Honeypot ants for maths is such a fun idea. Storing and sharing food sounds perfect for division! Are your kids helping to design it, or is it a surprise?"
+  2. https://x.com/paul_ryu_dev/status/2137969096809664855
+     ""The kid plays the director" is a lovely way to put it. I make a coloring app for my two kids and keep relearning the same thing: do less, let them do more. What was the hardest thing to leave out?"
+  3. https://x.com/Kieferbuilds/status/2136886023720210445
+     "Good to see another calm one with no ads and no tracking. How did you decide which seven games made the cut?"
+  4. https://x.com/falchook/status/2138283427136733585
+     "I like the idea of a handheld with no app store. I make a kids' app, and working offline with nothing popping up seems to matter to parents. Would you want the AI to run on the device, or only help a parent build the games?"
+- **Left out for now:** @sarathkumar__g (quiet since 22 Dec), @korymath (mostly AI research). **Next list needed from 1 Jan.**
 - **Owner decides:** @L_Bridgeford3 (kids' app, but mostly religious posts), @MaximLevoshin (kids' app, 226K followers, swears in the pinned post)
 
 ## TikTok: accounts to follow (checked 2026-12-30)
@@ -404,6 +435,20 @@ new-account credit) until Apple confirms more. Spend past the credit, and any ta
 - 2026-12-29, about 23:55 Singapore (Claude in Chrome, owner approved), **YouTube schedule changed:** clip-hiding
   scheduled for 31 Dec 08:30 (https://youtube.com/shorts/NOcpncARxbc, in the playlist, not Made for Kids, checks clean);
   clip-pictures (-1VIUAZogJI) moved from 31 Dec to 8 Jan 08:30. TikTok and Instagram keep clip-pictures on 31 Dec.
+
+- 2026-12-30, 23:56 Singapore, YouTube (Claude read Studio; owner asked why today's Short is slow):
+
+  | Short | Age | Views | Stayed to watch | Likes |
+  |---|---|---|---|---|
+  | clip-magic (Rub to reveal) | 39 h | 1,012 | 40.3% | 5 |
+  | clip-color (Tap to color) | 82 h | 540 | 13.6% | 4 |
+  | clip-review | 27 h | 9 | 50.0% (a handful of people) | 0 |
+  | clip-number (Color by number) | 15 h | 9 | 23.1% (a handful of people) | 0 |
+
+  clip-magic was flat for about 12 h, got nearly all its views in about 5 h, then stopped. clip-number has had no such
+  test yet; judge it on 1 Jan 08:30 (48 h). Its settings match clip-magic's (public, not Made for Kids, playlist, no notices).
+  Weak points in the clip: it opens on a nearly finished rocket, so nothing is left to wonder about; only the flames
+  change; about 2 s in the middle barely move. Idea for a remake: open on the blank picture, fill big parts from the first second.
 
 - 2026-12-29, 23:11 Singapore, YouTube, **clip-magic**: 585 views (200 in the last hour, was 269), 240 engaged, 41.0%
   stayed, 0:09 average view, +1 subscriber, 0 shares, no comments but our own; likes 4 on the Short, 2 in Studio. 97.3% Shorts feed.

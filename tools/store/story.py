@@ -133,12 +133,18 @@ STORIES = {
         ([('Then ', INK), ('color it!', GREEN)], 'Your drawing becomes a coloring page', None),
     ],
     'clip-words': [
-        ([('Find the ', INK), ('words', PINK)], 'Drag across the letters', None),
-        ([('Pictures come ', INK), ('alive', GREEN)], 'Each word found colors its picture', None),
+        # Reworked 2026-12-31 (owner: "remake both"): the first word is already being found in the first second.
+        ([('Find the ', INK), ('CAKE!', PINK)], 'Each word you find colors its picture', None),
+        SAME,
+        ([('Now the ', INK), ('GLUE', BLUE)], 'Each word you find colors its picture', None),
+        ([('And the ', INK), ('KOI…', ORANGE)], 'Each word you find colors its picture', None),
+        ([('All ', INK), ('colored in!', GREEN)], '3 words, 3 pictures', None),
     ],
     'clip-trace': [
-        ([('Trace the ', INK), ('outline', BLUE)], 'Follow the dots with one finger', None),
-        ([('It colors ', INK), ('itself!', PINK)], 'A little surprise for every picture', None),
+        # Reworked 2026-12-31: close on the tail, then a fin; the whole fish only at the end.
+        ([('What ', INK), ('is it?', BLUE)], 'Guess before it colors itself!', None),
+        SAME,
+        ([('A ', INK), ('koi fish!', ORANGE)], 'Trace it, and it colors itself', None),
     ],
     # One hidden picture for the whole clip, its face last (the raccoon with the cupcake, Magic Reveal, animal-10).
     'clip-hiding': [
@@ -277,7 +283,7 @@ def end_card() -> Image.Image:
 
 def main(video: str, cuts: str, out: str) -> None:
     global L
-    L = LAYOUTS['phone' if video.startswith('phone') else 'mystery' if video in ('clip-hiding', 'clip-draw') else 'vertical' if video.startswith('clip') else 'ipad']
+    L = LAYOUTS['phone' if video.startswith('phone') else 'mystery' if video in ('clip-hiding', 'clip-draw', 'clip-words', 'clip-trace') else 'vertical' if video.startswith('clip') else 'ipad']
     story = STORIES[video]
     # "from-to[@take][#x/y/w/h]": a second take, and a crop of the screen (shares of the landscape take).
     parts = [c.split('#', 1) for c in cuts.split(',')]
