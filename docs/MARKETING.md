@@ -313,6 +313,9 @@ color by number 56, review 32). @littlecolorworld is **someone else**, a colorin
 
 ## Log
 
+- 2026-12-30, about 19:00 Singapore (Claude in Chrome, wording approved by the owner), **X:** first 4 replies, no app name or
+  link: @patriciamcedro (what makes an app a keeper), @billfree2027 (pinned intro; also makes a kids' coloring app),
+  @collinskreation (what brings kids back), @ghz86 (pinned intro). 0 followers at the time. Check for answers on 31 Dec.
 - 2026-12-30, about 10:00 Singapore (Claude in Chrome, owner asked), **X:** the scheduled 3 Jan announcement now says 'tap
   "Color it!"' instead of "tap ✓" (still 08:30). Views are near zero (review post: 4 views in 13 h) and the account has 0
   followers and follows 0; no post has a tag. X's help page recommends at most two tags per post. A comparable kids' app
