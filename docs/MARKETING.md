@@ -248,7 +248,7 @@ From the first two App Store reviews, in the parents' own words (also on the web
 `store/social/clip-hiding-1080x1920.mp4`, 12.7 s, with music. Made because "Rub to reveal" held about three times the share
 of viewers "Tap to color" did. One picture (Raccoon Treat, animal-10, Magic Reveal) rubbed out tail, cupcake, then face; the
 question on screen from the first frame; "No ads" large throughout; a 1.8 s end card with no activity count (true before and
-after 1.1.1). YouTube only: Thu 31 Dec 08:30 Singapore, in place of clip-pictures (moved to Fri 8 Jan 08:30).
+after 1.1.1). YouTube and TikTok: Thu 31 Dec 08:30 Singapore, in place of clip-pictures (moved to Fri 8 Jan 08:30).
 
 - **Title:** What's hiding? 🤔 Guess before the face appears! #Shorts
 - **Description:** Did you guess it before the end? Tell me when you got it 👇 Rub the page and a hidden picture appears: Magic Reveal in Little Color World, the calm coloring app I built for my two kids. No ads, no subscriptions, no in-app purchases. Ages 2 to 5, iPhone and iPad. FREE until Jan 15: https://littlecolorworld.app #toddleractivities #kidsapps #coloringforkids #Shorts
@@ -302,6 +302,15 @@ Small, active makers of kids' or family apps. Follow about 8 a day, reply to the
 - **Next 8 (from 2026-12-31, ask the owner first):** @DonumLabsAPK, @Kieferbuilds, @iamademyuksel, @paul_ryu_dev, @sarathkumar__g, @pavanpatel4770, @sam_willii, @korymath
 - **Owner decides:** @L_Bridgeford3 (kids' app, but mostly religious posts), @MaximLevoshin (kids' app, 226K followers, swears in the pinned post)
 
+## TikTok: accounts to follow (checked 2026-12-30)
+
+Account: @littlecolorworld.app (0 followers, 0 following, 6 likes; views per video: rub to reveal 83, tap to color 69,
+color by number 56, review 32). @littlecolorworld is **someone else**, a coloring book seller. Follow about 8 a day, leave
+3 to 5 friendly comments, no app link or pitch.
+
+- **First 8 (followed 2026-12-30, 0 followers at the time):** @tinkertaps, @toddlertimewithtay, @aninditamomlife, @momlife.withlay, @thewiredadhddad, @blockbuddiesapp, @jukebugapp, @developerdadjake
+- Skipped: big accounts (@lucasandfriends, @rosamariasmum, @bylannii) and several small parent accounts that mostly post for one app (Lingokids, Speech Blubs).
+
 ## Log
 
 - 2026-12-30, about 10:00 Singapore (Claude in Chrome, owner asked), **X:** the scheduled 3 Jan announcement now says 'tap
@@ -315,6 +324,12 @@ Small, active makers of kids' or family apps. Follow about 8 a day, reply to the
   Content › Scheduled, copyright checks clean. How: "Add video" makes its file field only when pressed, so a small page
   script keeps that field on the page instead of opening the Mac's file window, and Claude fills it. If 1.1.1 slips,
   move these four too.
+- 2026-12-30, about 14:45 Singapore (Claude in Chrome, owner approved), **TikTok:** clip-hiding scheduled for 31 Dec 08:30
+  (checks clean); clip-pictures uploaded again for 8 Jan 08:30 with the same caption, because TikTok can't change a
+  scheduled date. The old 31 Dec clip-pictures post was deleted with the owner's OK (never public, 0 views). Caption:
+  "What's hiding? 🤔 Did you guess it before the face appears? Tell me when you got it 👇 Rub the page and a hidden picture
+  appears: Magic Reveal, in the calm coloring app I built for my two kids. No ads, nothing to unlock. Search Little Color
+  World on the App Store. Free until Jan 15." + the usual five tags. Instagram keeps clip-pictures on 31 Dec.
 - 2026-12-30, about 09:15 Singapore (Claude in Chrome, owner approved), **TikTok:** clip-draw-v2 scheduled for 3 Jan
   08:30 with the caption corrected to 'tap "Color it!"' (checks clean); the old scheduled clip-draw post deleted (never
   public, 0 views). If 1.1.1 slips, move TikTok's 3, 4 (both), 5 and 7 Jan posts too.
