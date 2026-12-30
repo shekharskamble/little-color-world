@@ -186,8 +186,8 @@ Pitch (personalise the first line for each):
 - **Mon 4 · clip-words:** New: Word Search with pictures 🔎 Find the words and each picture fills with color. Big letters, no timer, no wrong answers. In 6 languages.
 - **Tue 5 · clip-trace:** Trace the dotted outline… and the picture colors itself 🐟✨ A little surprise at the end of every trace. New in Little Color World, made for ages 2 to 5.
 
-**X:**
-- **Sun 3 · announcement (pin it):** New in Little Color World 🎨 My kids asked to draw their own pictures, so I built Free Drawing: draw lines and shapes, tap ✓, then color it. Plus Word Search with pictures, and tracing that colors itself. Now 10 activities, 600+ pictures. Still no ads, no IAP, no tracking. https://littlecolorworld.app (attach the announcement image)
+**X** (from 30 Dec: two tags on every post, no more; maker posts #buildinpublic #indiedev; end with a question where it fits):
+- **Sun 3 · announcement (pin it):** New in Little Color World 🎨 My kids asked to draw their own pictures, so I built Free Drawing: draw lines and shapes, tap "Color it!", then color it. Plus Word Search with pictures, and tracing that colors itself. Now 10 activities, 600+ pictures. Still no ads, no IAP, no tracking. https://littlecolorworld.app (attach the announcement image)
 - **Mon 4 · numbers:** as in week 1 (owner's numbers).
 - **Tue 5 · teaser:** Tomorrow I'm launching Little Color World on Product Hunt 🚀 An ad-free coloring app I built for my two kids: 10 activities, 600+ pictures, works offline. If you've got little ones, I'd love your honest feedback there. (No upvote asks: Product Hunt's rules.)
 - **Wed 6 · live:** We're live on Product Hunt 👋 [link]. Built for my two kids: no ads, no subscriptions, nothing to unlock. Feedback very welcome, especially from parents.
@@ -197,13 +197,13 @@ Pitch (personalise the first line for each):
 ### Posting checklist (Claude checks this first in every session on or after each date)
 Tick an item (`[x]` + who/when) once it is done. If a day has passed with an item open, Claude raises it first thing in the next session and does what it can at once. Instagram items need the owner (Meta Business Suite has no file field Claude can use); Claude reminds, then checks Content › Scheduled.
 
-- [ ] **Now, before 2 Jan (owner):** schedule the four Instagram Reels with Create reel at 08:30: clip-draw-v2 (the new version, not clip-draw) 3 Jan, clip-words 4 Jan, clip-trace 5 Jan, clip-story-10 7 Jan (captions as TikTok, "(link in bio)"). Claude then checks the dates and captions.
+- [x] **Done 30 Dec (Claude):** the four Instagram Reels are scheduled at 08:30: clip-draw-v2 3 Jan, clip-words 4 Jan, clip-trace 5 Jan, clip-story-10 7 Jan (captions as TikTok, "(link in bio)").
 - [ ] **Sat 2 Jan (owner):** release 1.1.1; tell Claude it's live. Then Claude: website "10 activities" (tools/site/build.py), re-stage the Product Hunt draw image, apply the Product Hunt gallery, description and first comment (with the owner's OK on the preview).
-- [ ] **Sun 3 Jan:** Instagram clip-draw Reel live (owner, if not scheduled); "What's new" Story frames `whatsnew-story-*` (owner); Claude pins the X announcement once it's live, and checks that TikTok, YouTube and X went out.
-- [ ] **Mon 4 Jan:** Instagram clip-words Reel + "What's new" carousel `whatsnew-1…5-1080x1350.png` (owner); X week-1 numbers post (owner's numbers, Claude posts); check TikTok/YouTube went out.
-- [ ] **Tue 5 Jan:** Instagram clip-trace Reel + Story "Tomorrow on Product Hunt" (owner); check the X teaser, TikTok and YouTube went out.
+- [ ] **Sun 3 Jan:** Instagram clip-draw-v2 Reel live (scheduled; check); "What's new" Story frames `whatsnew-story-*` (owner); Claude pins the X announcement once it's live, and checks that TikTok, YouTube and X went out.
+- [ ] **Mon 4 Jan:** Instagram clip-words Reel (scheduled; check) + "What's new" carousel `whatsnew-1…5-1080x1350.png` (owner); X week-1 numbers post (owner's numbers, Claude posts); check TikTok/YouTube went out.
+- [ ] **Tue 5 Jan:** Instagram clip-trace Reel (scheduled; check) + Story "Tomorrow on Product Hunt" (owner); check the X teaser, TikTok and YouTube went out.
 - [ ] **Wed 6 Jan, 16:01 Singapore:** Product Hunt live. Claude posts "We're live on Product Hunt" on X with the link; owner: Instagram Story with the link sticker; owner replies to every Product Hunt comment (Claude watches, read only).
-- [ ] **Thu 7 Jan:** Instagram clip-story-10 Reel (owner); X Product Hunt results post (Claude drafts from the real numbers); check TikTok/YouTube went out.
+- [ ] **Thu 7 Jan:** Instagram clip-story-10 Reel (scheduled; check); X Product Hunt results post (Claude drafts from the real numbers); check TikTok/YouTube went out.
 
 ### Product Hunt changes for release day (owner approved 2026-12-29; apply once 1.1.1 is live, not before)
 Editing a scheduled launch can change the public product page, so "10 activities" goes on only when the update is in the App Store.
@@ -294,8 +294,27 @@ ct=youtube, then the website), website download button (ct=website, `tools/site/
 Product Hunt launch 1383731 additional link (ct=producthunt), Instagram bio link (ct=instagram, set by the owner in
 the phone app; the website can't edit links). TikTok has no bio link until the account qualifies.
 
+## X: accounts to follow (checked 2026-12-30)
+
+Small, active makers of kids' or family apps. Follow about 8 a day, reply to their posts, no app link in replies.
+
+- **First 8 (followed 2026-12-30, 0 followers at the time):** @ghz86, @patriciamcedro, @collinskreation, @scottyfost, @billfree2027, @NextPulseGames, @phonepageme, @ObietekStudios
+- **Next 8 (from 2026-12-31, ask the owner first):** @DonumLabsAPK, @Kieferbuilds, @iamademyuksel, @paul_ryu_dev, @sarathkumar__g, @pavanpatel4770, @sam_willii, @korymath
+- **Owner decides:** @L_Bridgeford3 (kids' app, but mostly religious posts), @MaximLevoshin (kids' app, 226K followers, swears in the pinned post)
+
 ## Log
 
+- 2026-12-30, about 10:00 Singapore (Claude in Chrome, owner asked), **X:** the scheduled 3 Jan announcement now says 'tap
+  "Color it!"' instead of "tap ✓" (still 08:30). Views are near zero (review post: 4 views in 13 h) and the account has 0
+  followers and follows 0; no post has a tag. X's help page recommends at most two tags per post. A comparable kids' app
+  maker's post (29 Dec, #BuildInPublic #indiedev, ends in a question) had 12 replies and 12 likes. Tags added to
+  all five scheduled posts (owner approved): 31 Dec #TravelWithKids #parenting; 1, 2, 3 and 5 Jan #buildinpublic #indiedev.
+  1 Jan now ends "What's on yours?"; 2 Jan lost "Parents never have to update."; 3 Jan ends "10 activities, still no ads."
+- 2026-12-30, about 09:45 Singapore (Claude in Chrome, owner asked), **Instagram:** all four release-week Reels scheduled in
+  Meta Business Suite for 08:30: clip-draw-v2 3 Jan, clip-words 4 Jan, clip-trace 5 Jan, clip-story-10 7 Jan; seen in
+  Content › Scheduled, copyright checks clean. How: "Add video" makes its file field only when pressed, so a small page
+  script keeps that field on the page instead of opening the Mac's file window, and Claude fills it. If 1.1.1 slips,
+  move these four too.
 - 2026-12-30, about 09:15 Singapore (Claude in Chrome, owner approved), **TikTok:** clip-draw-v2 scheduled for 3 Jan
   08:30 with the caption corrected to 'tap "Color it!"' (checks clean); the old scheduled clip-draw post deleted (never
   public, 0 views). If 1.1.1 slips, move TikTok's 3, 4 (both), 5 and 7 Jan posts too.
