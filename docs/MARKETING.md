@@ -311,6 +311,43 @@ color by number 56, review 32). @littlecolorworld is **someone else**, a colorin
 - **First 8 (followed 2026-12-30, 0 followers at the time):** @tinkertaps, @toddlertimewithtay, @aninditamomlife, @momlife.withlay, @thewiredadhddad, @blockbuddiesapp, @jukebugapp, @developerdadjake
 - Skipped: big accounts (@lucasandfriends, @rosamariasmum, @bylannii) and several small parent accounts that mostly post for one app (Lingokids, Speech Blubs).
 
+## Apple Ads test (planned 2026-12-30, revised the same day after a competitor check; not created yet)
+
+**On hold (owner, 2026-12-30): spend the credit once the app has U.S. ratings.** Start when it has at least 5 U.S. ratings
+and the in-app "For grown-ups" card is live (docs/ASO.md "Ratings"), or earlier if the credit is about to expire (ask Apple for the amount and expiry date).
+Run it during a short free period if possible: a $0.99 price means fewer downloads per tap. The dates below are the old
+ones; keep the 12-day length and set new dates then.
+
+New account, one promo credit applied 2026-12-30. The account doesn't show the amount: **plan for $100** (Apple's standard
+new-account credit) until Apple confirms more. Spend past the credit, and any tax, goes to the owner's card.
+
+| Setting | Value |
+|---|---|
+| Campaign | `US toddler coloring exact`, Advanced, Search Results |
+| Country | United States |
+| Dates | Sun 3 Jan to Thu 14 Jan 2027, end date set at creation (the app is $0.99 from the 15th) |
+| Daily budget | $7.50 (12 days, about $90) |
+| Bid | Manual, max **$1.50** a tap (was $0.75, half the going rate) |
+| Search Match | Off: the budget is too small to explore |
+| Keywords, all exact match | toddler coloring, toddler coloring no ads, ad free toddler coloring, offline coloring for kids, calm toddler games, dot to dot for kids |
+
+- Start only when 1.1.1 is live. The daily budget is an average, not a cap: **pause at $90 spent**, whatever the date.
+- Before starting, check each keyword's popularity and suggested bid in Apple Ads; swap out any with no searches.
+- Check spend every day. After 3 days: no impressions, raise that bid by $0.25; 10 taps and no download, pause it.
+- Expect about 60 taps and 20 to 30 downloads. It is a test of which searches work, not growth.
+- The owner approves the finished settings before the campaign is started.
+
+**What the check found (2026-12-30; public iTunes search API, which can differ from the App Store app)**
+- U.S.: not in the first 100 results for any of about 30 searches tried except our own name (1st). 0 U.S. ratings
+  (2 in Singapore). Also absent for 3 searches each in Singapore, the U.K. and Australia.
+- Top rivals: Bimi Boo Drawing 639K ratings (4.3), Bimi Boo Coloring 468K (4.2), Kidlo Coloring 237K (4.3), Todli 38K (4.5),
+  Pinksy 37K (4.6). 7 of the 8 checked are free with in-app purchases.
+- Apple's ad library (Germany and Ireland, last 90 days; no U.S. data exists): Bimi Boo 289 ads, Kidlo Coloring 42,
+  Sago Mini World 24, Bebi 1, Todli and Pinksy 0. So apps for this age group do get ads accepted.
+- U.S. medians (AppTweak, 2025 data): Education $1.52 a tap, 56.4% of taps download, $2.91 a download. A $0.99 sale can't
+  pay that back, so no paid ads after the 15th without a new reason.
+- Dropped as too crowded: coloring games for kids, coloring games for toddlers, preschool coloring, kids coloring book.
+
 ## Log
 
 - 2026-12-30, about 19:00 Singapore (Claude in Chrome, wording approved by the owner), **X:** first 4 replies, no app name or
