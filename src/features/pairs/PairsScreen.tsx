@@ -11,6 +11,7 @@ import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { colouredPicture, picturePool } from '@/features/games/pictures';
 import { PictureView } from '@/features/games/PictureViews';
+import { noteFinished } from '@/features/settings/grownUps';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
@@ -101,6 +102,7 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
     setPops((p) => [...p, { key: nextKey++, stars: popStars(x, y, still), duration: POP_MS }]);
     if (isMemoryDone(next)) {
       haptic.success();
+      noteFinished();
       if (!still) setConfetti(nextKey++);
     }
   };

@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { S } from '@/i18n';
@@ -17,6 +17,7 @@ import { Screen } from '@/ui/Screen';
 import { colors, roundedFont, tones } from '@/ui/tokens';
 import { ToyButton } from '@/ui/ToyButton';
 
+import { askForRating } from './askForRating';
 import { APP_STORE_ID, reviewUrl } from './storeLinks';
 import { HeaderSpacer } from '@/ui/HeaderSpacer';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
@@ -24,7 +25,8 @@ import { SideRail } from '@/ui/SideRail';
 
 /**
  * Settings for grown-ups (owner 2026-12-05), behind the parental gate on Home. Sound: the menu music and the button
- * sounds, each saved on the device. A link to write an App Store review. The menu music keeps playing here, so turning
+ * sounds, each saved on the device. A note from the maker with a link to write an App Store review, and, for a family that
+ * has settled in, Apple's own rating prompt a moment after arriving. The menu music keeps playing here, so turning
  * it on is heard at once.
  */
 export function SettingsScreen() {
@@ -49,6 +51,12 @@ export function SettingsScreen() {
   };
 
   const version = Constants.expoConfig?.version;
+  useEffect(() => {
+    if (!version) return;
+    // A moment to look around first; leaving Settings cancels it.
+    const timer = setTimeout(() => void askForRating(version), RATING_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [version]);
   // A phone in landscape (docs/IPHONE.md): back in a left column, no title, phone-sized cards, so it all fits without
   // scrolling (owner 2026-12-24). The iPad keeps its title bar and sizes.
   const compact = useCompact();
@@ -122,6 +130,8 @@ export function SettingsScreen() {
     </Screen>
   );
 }
+
+const RATING_DELAY_MS = 4000;
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   const compact = useCompact();

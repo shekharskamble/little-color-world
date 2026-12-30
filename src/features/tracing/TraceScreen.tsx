@@ -17,6 +17,7 @@ import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { loadTrace, saveTrace } from '@/persistence/tracingRepository';
 import { Icon } from '@/ui/Icon';
+import { noteFinished } from '@/features/settings/grownUps';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
@@ -156,6 +157,7 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
     // The same finish as the other activities: confetti over the screen (owner 2026-11-29: the old star shower).
     if (!still) setConfetti(nextKey++);
     haptic.success();
+    noteFinished();
     // Saved straight away, so the picker's check is there even if they leave at once.
     void saver.flush();
   };

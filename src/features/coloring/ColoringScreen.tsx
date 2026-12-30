@@ -44,6 +44,7 @@ import { CUTE_PAINT } from "@/features/drawing/demoDrawing";
 import { ResetSheet } from "./ResetSheet";
 import { SnapshotSheet } from "./SnapshotSheet";
 import { useColoringSession } from "./useColoringSession";
+import { useCountColored } from "./useCountColored";
 import { useActivityMusic } from "@/features/music/useMenuMusic";
 
 /** The card's 3D lip, the same as the palette panel's so their bottoms line up. */
@@ -79,6 +80,7 @@ const strokeStarFill = (stroke: Stroke): FillStyle =>
 export function ColoringScreen({ page }: { page: ColoringPage }) {
   useActivityMusic();
   const { state, dispatch, ready } = useColoringSession(page);
+  useCountColored(page, state);
   const compact = useCompact();
   const [tool, setTool] = useState<Tool>(INITIAL_TOOL);
   const [confirmingReset, setConfirmingReset] = useState(false);

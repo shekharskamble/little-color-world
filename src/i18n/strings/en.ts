@@ -108,6 +108,12 @@ export const en = {
     cancel: 'Cancel',
     delete: 'Delete',
   },
+  /** Home's quiet card for grown-ups (docs/UX.md). It must never mention reviews (App Review 5.6.1). */
+  grownUps: {
+    title: 'For grown-ups',
+    detail: 'Sound settings and a note from the maker',
+    hide: 'Hide this card',
+  },
   settings: {
     title: 'Settings',
     sound: 'Sound',
@@ -116,8 +122,8 @@ export const en = {
     sounds: 'Button sounds',
     soundsDetail: 'The soft tap on every button and the ta-da when a picture is finished.',
     silent: 'Silent mode turns all sound off too.',
-    reviewTitle: 'Enjoying Little Color World?',
-    reviewBody: 'A short review helps other families find the app, and helps us keep making new pictures.',
+    reviewTitle: 'A note from the maker',
+    reviewBody: 'I made Little Color World for my two kids. If your family enjoys it, an honest review helps other parents find it.',
     review: 'Write a review',
     reviewSay: 'Write a review on the App Store',
     promise: 'No ads, no tracking, nothing to buy.',

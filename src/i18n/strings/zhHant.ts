@@ -103,6 +103,11 @@ export const zhHant: Strings = {
     cancel: '取消',
     delete: '刪除',
   },
+  grownUps: {
+    title: '給家長',
+    detail: '聲音設定與開發者的話',
+    hide: '隱藏這張卡片',
+  },
   settings: {
     title: '設定',
     sound: '聲音',
@@ -111,8 +116,8 @@ export const zhHant: Strings = {
     sounds: '按鈕音效',
     soundsDetail: '每個按鈕的輕柔音效，以及完成一張畫時的歡呼聲。',
     silent: '靜音模式也會關閉所有聲音。',
-    reviewTitle: '喜歡 Little Color World 嗎？',
-    reviewBody: '一則簡短的評論能幫助其他家庭找到這個 App，也讓我們能繼續製作新圖片。',
+    reviewTitle: '開發者的話',
+    reviewBody: '我為自己的兩個孩子做了 Little Color World。如果您的家人喜歡，一則真實的評論能幫助其他家長找到它。',
     review: '撰寫評論',
     reviewSay: '在 App Store 撰寫評論',
     promise: '沒有廣告、沒有追蹤、不用另外購買。',

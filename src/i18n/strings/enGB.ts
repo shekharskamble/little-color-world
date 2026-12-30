@@ -23,5 +23,4 @@ export const enGB: Strings = {
     useColor: 'Paint with this colour',
     closeColors: 'Close the colours',
   },
-  settings: { ...en.settings, reviewTitle: 'Enjoying Little Color World?' },
 };

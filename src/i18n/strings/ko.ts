@@ -100,6 +100,11 @@ export const ko: Strings = {
     cancel: '취소',
     delete: '지우기',
   },
+  grownUps: {
+    title: '보호자용',
+    detail: '소리 설정과 만든 사람의 한마디',
+    hide: '이 카드 숨기기',
+  },
   settings: {
     title: '설정',
     sound: '소리',
@@ -108,8 +113,8 @@ export const ko: Strings = {
     sounds: '버튼 소리',
     soundsDetail: '버튼을 누를 때 나는 부드러운 소리와 그림을 완성했을 때의 축하 소리예요.',
     silent: '무음 모드에서도 모든 소리가 꺼져요.',
-    reviewTitle: 'Little Color World가 마음에 드시나요?',
-    reviewBody: '짧은 리뷰가 다른 가족들이 앱을 찾는 데 도움이 되고, 새 그림을 계속 만드는 데 힘이 돼요.',
+    reviewTitle: '만든 사람의 한마디',
+    reviewBody: 'Little Color World는 저의 두 아이를 위해 만들었어요. 가족이 즐겁게 쓰고 있다면, 솔직한 리뷰가 다른 부모님들이 앱을 찾는 데 도움이 돼요.',
     review: '리뷰 쓰기',
     reviewSay: 'App Store에 리뷰 쓰기',
     promise: '광고 없음, 추적 없음, 추가 구매 없음.',

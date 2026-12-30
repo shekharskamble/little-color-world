@@ -13,6 +13,7 @@ import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { Draggable } from '@/features/games/Draggable';
 import { colouredPicture, shadowPool } from '@/features/games/pictures';
 import { PictureView, ShadowView } from '@/features/games/PictureViews';
+import { noteFinished } from '@/features/settings/grownUps';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
@@ -82,6 +83,7 @@ export function ShadowScreen() {
     setPops((p) => [...p, { key: nextKey++, stars: popStars(centre.x, centre.y, still), duration: POP_MS }]);
     if (next.size === round.shadows.length) {
       haptic.success();
+      noteFinished();
       if (!still) setConfetti(nextKey++);
     } else {
       haptic.light();

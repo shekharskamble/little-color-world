@@ -103,6 +103,11 @@ export const ja: Strings = {
     cancel: 'キャンセル',
     delete: '消す',
   },
+  grownUps: {
+    title: '保護者の方へ',
+    detail: '音の設定と、作者からのメッセージ',
+    hide: 'このカードをかくす',
+  },
   settings: {
     title: 'せってい',
     sound: 'サウンド',
@@ -111,8 +116,8 @@ export const ja: Strings = {
     sounds: 'ボタンの音',
     soundsDetail: 'ボタンを押したときのやさしい音と、絵ができたときのファンファーレ。',
     silent: '消音モードでも、すべての音が止まります。',
-    reviewTitle: 'Little Color World を楽しんでいますか？',
-    reviewBody: '短いレビューが、ほかのご家族がアプリを見つける助けになり、新しい絵づくりの励みになります。',
+    reviewTitle: '作者からのメッセージ',
+    reviewBody: 'Little Color World は、ふたりのわが子のために作りました。ご家族で楽しんでいただけたら、率直なレビューがほかの保護者の方の参考になります。',
     review: 'レビューを書く',
     reviewSay: 'App Store でレビューを書く',
     promise: '広告なし、トラッキングなし、追加購入なし。',

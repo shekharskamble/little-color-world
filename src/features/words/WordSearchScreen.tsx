@@ -13,6 +13,7 @@ import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
 import { PageThumbnail } from '@/render/PageThumbnail';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
+import { noteFinished } from '@/features/settings/grownUps';
 import { finishFeedback } from '@/ui/feedback';
 import { Icon } from '@/ui/Icon';
 import { IconButton } from '@/ui/IconButton';
@@ -116,6 +117,7 @@ export function WordSearchScreen({ lang }: { lang: WordLang }) {
     if (next.size === puzzle.placements.length) {
       setConfetti(Date.now());
       finishFeedback();
+      noteFinished();
     } else {
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
     }

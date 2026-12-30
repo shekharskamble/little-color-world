@@ -439,6 +439,8 @@ Made 2026-12-26 with `SEASON=lunar-new-year LANGS=en-US` (and `PHONE=1`) in tool
 - **Custom product pages:** for example a "Dinosaurs" page that leads with the dinosaur screenshots, for any links or Apple Search Ads.
 - **Apple Search Ads:** its keyword tool shows real search popularity. Use it to check the keyword choices above, which are based on competitor listings and ASO practice, not on measured search volume.
 - **Ratings:** ratings drive ranking. A Kids-category app may not show a rating prompt to children (guideline 1.3), so ask for a rating only behind the parental gate, once a Parents area exists (Phase 4 onward).
+  - **No review card of our own (checked 2026-12-30):** guideline 5.6.1 disallows custom review prompts; use Apple's API (at most three times in 365 days, iOS decides whether it shows). A "Write a review" button a grown-up chooses to tap is fine (Apple's own sample has one).
+  - **Built 2026-12-30 for the update after 1.1.1:** Home's "For grown-ups" card leads to Settings, where Apple's rating prompt can appear (docs/UX.md "Parental gate").
 - **Updates:** each new theme is a reason to update the promotional text (no new review needed) and the What's New text.
 
 ## Notes for App Review (second resubmission after the 4.3 rejection, drafted 2026-11-29)

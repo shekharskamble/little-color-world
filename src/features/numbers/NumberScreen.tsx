@@ -16,6 +16,7 @@ import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { ResetSheet } from '@/features/coloring/ResetSheet';
 import { useColoringSession } from '@/features/coloring/useColoringSession';
 import { PageThumbnail } from '@/render/PageThumbnail';
+import { noteFinished } from '@/features/settings/grownUps';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
@@ -83,6 +84,7 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
       if (!reduceMotion) setConfetti(nextKey++);
       setFinished(true);
       haptic.success();
+      noteFinished();
     } else {
       haptic.light();
     }

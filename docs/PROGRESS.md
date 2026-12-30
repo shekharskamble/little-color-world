@@ -2501,3 +2501,17 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Verified:** typecheck, lint, tests; both videos checked frame by frame (contact sheets every 0.5–1 s): each activity completes on screen, no notch, no caption from the old videos, under 30 s. Both simulators restored afterwards (dev apps, their databases, Reduce Motion on).
 - **TestFlight 1.1.1 (19):** archived and uploaded 2026-12-29 ("Upload succeeded"), main at 9d0dccd. Same app as 18 for users (the store-capture deal only acts in local capture builds). This is now the build to submit.
 - **Submitted 1.1.1 (19) for App Review** (owner, 2026-12-29): new description, What's New, promotional text, keywords ("kids" swapped for "drawing"), the 1.1.1 screenshot sets and only the two new previews (poster frame: Word Search finished), "Manually release this version". Release planned for Sat 2 Jan 2027.
+
+## 2026-12-30: "For grown-ups" card and Apple's rating prompt (for the update after 1.1.1)
+- **Why:** 0 U.S. ratings, and the only review button sat in Settings where few parents go. Owner approved the design and "Build it". Rules and wording: docs/UX.md "For grown-ups card".
+- **What:** `src/engine/grownUpsCard.ts` (when it shows), `src/features/settings/grownUps.ts` (the count, saved on the device), `src/features/home/GrownUpsCard.tsx` (iPad card, phone tag), `askForRating.ts` (Apple's prompt), `useCountColored.ts` (Color and Draw). Every activity's ending counts one. Settings' review card is now "A note from the maker". Words in all languages; the translations are Claude's drafts and need a native reader.
+- **New dependency:** `expo-store-review`, because Apple allows no other rating prompt. No tracking. It needs a new build.
+- **Verified:** typecheck, lint, 1,849 tests. iPad Pro 13" simulator: colouring a picture counted once; with 5 finished on 3 days the card appeared by itself; card, sum, Settings, then Apple's prompt; ✕ hid it for 14 days. iPhone 16 Pro Max: the tag opens the sum and closing it hides the tag. Layout also seen on iPad mini and iPhone SE, and Settings in German on the SE.
+- **Not tried by hand:** each activity's ending (the count is one line beside the ta-da), a drawing, and a real iPad.
+- **Next:** owner tries it on a device; then a TestFlight build after 1.1.1 is out.
+
+## 2026-12-30: Home's Memory Pairs and Word Search pictures fit every tile
+- **Seen while checking the card:** Memory Pairs showed two cards instead of four on iPad mini, and Word Search's letters were cut on iPhone SE. Both used fixed sizes.
+- **Change:** src/features/home/GamePeeks.tsx: the four cards are two rows sharing the space; the letters are sized from their box, at most as before.
+- **Verified:** Home on the iPad Pro 13", iPad mini, iPhone 16 Pro Max and iPhone SE simulators; typecheck, lint and tests.
+- **Watch for:** Home's gear icon was blank once on the iPhone 16 Pro Max simulator (the teal button was there), on a launch with four simulators starting together; it did not recur in 11 more launches. Cause unknown, not seen on a device.

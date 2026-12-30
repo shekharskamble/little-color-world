@@ -18,6 +18,7 @@ import type { ColouredPicture } from '@/features/games/pictures';
 import { PictureView } from '@/features/games/PictureViews';
 import { savePuzzleDone } from '@/persistence/activityRepository';
 import { JigsawGuide, JigsawPiece, useBoardArt } from './JigsawPiece';
+import { noteFinished } from '@/features/settings/grownUps';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
@@ -136,6 +137,7 @@ export function PuzzleScreen({
     setPops((p) => [...p, { key: nextKey++, stars: popStars(centre.x, centre.y, still), duration: POP_MS }]);
     if (next.size === pieces) {
       haptic.success();
+      noteFinished();
       if (!still) setConfetti(nextKey++);
       savePuzzleDone(db, item.id, item.version, pieces).catch((e: unknown) => console.warn('Could not save puzzle', e));
     } else {

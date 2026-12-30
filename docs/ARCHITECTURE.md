@@ -240,6 +240,8 @@ Navigation depth is at most 3 taps from Home to a canvas.
 
 ## 13. Verified API notes (SDK 58, checked against installed types 2026-10-17)
 - **TypeScript 6.0** no longer auto-includes `@types/*`, so `tsconfig.json` lists `"types": ["jest", "node"]`.
+- **`pod install` after an App Store archive (found 2026-12-30):** the archive leaves React Native's prebuilt parts in their Release flavour, and `pod install` removes the note of that, so the next Debug build fails to link ("vtable for facebook::react::…") or closes at launch ("Symbol not found … hermes::cdp"). Fix: write `Release` into `.last_build_configuration` in `ios/Pods/React-Core-prebuilt`, `hermes-engine` and `ReactNativeDependencies`; the build scripts then swap in the Debug copies.
+- **Store Review (`expo-store-review` 58):** Apple's rating prompt, the only kind App Review allows (5.6.1). `isAvailableAsync()` is false in TestFlight; a development build always shows the prompt but sends nothing.
 - **Gesture Handler 3.3:** hook API: `useTapGesture({ maxDistance, runOnJS: true, onActivate: (e) => e.x/e.y/e.numberOfPointers })` plus `<GestureDetector gesture={…}>`. Callbacks are worklets unless `runOnJS: true`.
 - **Skia 2.14:** `SkPath` is immutable (no `setFillType`, `moveTo` or `lineTo`); build paths with `Skia.PathBuilder.Make()` and finish with `.detach()`. Pass `fillType="evenOdd"` on `<Path>`. `Skia.Path.MakeFromSVGString` returns `null` on bad input.
 - **Skia canvases and animation on an iPad (found 2026-12-28, owner's iPad Pro 11", 120 Hz):**

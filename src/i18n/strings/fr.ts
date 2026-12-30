@@ -104,6 +104,11 @@ export const fr: Strings = {
     cancel: 'Annuler',
     delete: 'Effacer',
   },
+  grownUps: {
+    title: 'Pour les parents',
+    detail: 'Réglages du son et un petit mot',
+    hide: 'Masquer cette carte',
+  },
   settings: {
     title: 'Réglages',
     sound: 'Son',
@@ -112,8 +117,8 @@ export const fr: Strings = {
     sounds: 'Sons des boutons',
     soundsDetail: 'Le petit son de chaque bouton et la fanfare quand un dessin est fini.',
     silent: 'Le mode silencieux coupe aussi tous les sons.',
-    reviewTitle: 'Vous aimez Little Color World ?',
-    reviewBody: 'Un petit avis aide d’autres familles à trouver l’app et nous aide à créer de nouvelles images.',
+    reviewTitle: 'Un petit mot pour vous',
+    reviewBody: 'J’ai créé Little Color World pour mes deux enfants. Si votre famille l’aime, un avis sincère aide d’autres parents à la trouver.',
     review: 'Écrire un avis',
     reviewSay: 'Écrire un avis sur l’App Store',
     promise: 'Pas de pub, pas de pistage, rien à acheter.',

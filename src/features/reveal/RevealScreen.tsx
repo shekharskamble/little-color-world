@@ -15,6 +15,7 @@ import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebrat
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { loadReveal, saveReveal } from '@/persistence/activityRepository';
+import { noteFinished } from '@/features/settings/grownUps';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
@@ -120,6 +121,7 @@ export function RevealScreen({ item, page }: { item: RevealItem; page: ColoringP
     setPops((p) => [...p, { key: nextKey++, stars: popStars(at.x, at.y, still), duration: POP_MS }]);
     if (!still) setConfetti(nextKey++);
     haptic.success();
+    noteFinished();
   };
 
   const again = () => {

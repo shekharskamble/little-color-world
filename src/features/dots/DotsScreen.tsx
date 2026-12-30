@@ -18,6 +18,7 @@ import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
 import { loadDots, saveDots } from '@/persistence/activityRepository';
 import { Icon } from '@/ui/Icon';
+import { noteFinished } from '@/features/settings/grownUps';
 import { finishFeedback } from '@/ui/feedback';
 import { IconButton } from '@/ui/IconButton';
 import { RainbowTitle } from '@/ui/RainbowTitle';
@@ -117,6 +118,7 @@ export function DotsScreen({
     // Confetti is all motion, so with reduced motion the finish is the fade, the ta-da and the haptic.
     if (!still) setConfetti(nextKey++);
     haptic.success();
+    noteFinished();
   };
 
   const again = () => {

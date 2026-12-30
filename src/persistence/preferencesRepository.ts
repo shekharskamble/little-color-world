@@ -1,7 +1,7 @@
 import type { SqlDatabase } from './sql';
 
 /** Small settings kept on the device, in the `preferences` table (key → text). */
-export type PreferenceKey = 'music' | 'sounds';
+export type PreferenceKey = 'music' | 'sounds' | 'grownUps';
 
 export async function getPreference(db: SqlDatabase, key: PreferenceKey): Promise<string | null> {
   const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM preferences WHERE key = ?', key);

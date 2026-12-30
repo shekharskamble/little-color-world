@@ -100,6 +100,11 @@ export const ptBR: Strings = {
     cancel: 'Cancelar',
     delete: 'Apagar',
   },
+  grownUps: {
+    title: 'Para adultos',
+    detail: 'Ajustes de som e um recado de quem criou o app',
+    hide: 'Ocultar este cartão',
+  },
   settings: {
     title: 'Ajustes',
     sound: 'Som',
@@ -108,8 +113,8 @@ export const ptBR: Strings = {
     sounds: 'Sons dos botões',
     soundsDetail: 'O toque suave de cada botão e a fanfarra quando um desenho fica pronto.',
     silent: 'O modo silencioso também desliga todos os sons.',
-    reviewTitle: 'Gostou do Little Color World?',
-    reviewBody: 'Uma avaliação curta ajuda outras famílias a encontrar o app e nos ajuda a continuar criando desenhos novos.',
+    reviewTitle: 'Um recado de quem criou o app',
+    reviewBody: 'Fiz o Little Color World para os meus dois filhos. Se a sua família gosta, uma avaliação sincera ajuda outros pais a encontrar o app.',
     review: 'Escrever uma avaliação',
     reviewSay: 'Escrever uma avaliação na App Store',
     promise: 'Sem anúncios, sem rastreamento, nada para comprar.',

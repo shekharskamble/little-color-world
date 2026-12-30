@@ -3,11 +3,12 @@ import * as ScreenOrientation from 'expo-screen-orientation';
 import { SQLiteProvider, useSQLiteContext } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 import { Suspense, useEffect, useRef } from 'react';
-import { LogBox, Platform, Settings, useWindowDimensions, View } from 'react-native';
+import { AppState, LogBox, Platform, Settings, useWindowDimensions, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { loadInstalledContent, startContentUpdateCheck } from '@/features/content-updates/contentUpdates';
 import { loadDrawings } from '@/features/drawing/drawings';
+import { loadGrownUps, noteDay } from '@/features/settings/grownUps';
 import { loadSettings } from '@/features/settings/loadSettings';
 import { migrate } from '@/persistence/migrations';
 import { preloadPageList, preloadPages } from '@/render/preloadPages';
@@ -32,6 +33,14 @@ export default function RootLayout() {
   const { width, height } = useWindowDimensions();
   const portrait = height > width;
 
+  // An iPad app can stay open for days, so each return to the front counts the day too.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (next) => {
+      if (next === 'active') noteDay();
+    });
+    return () => sub.remove();
+  }, []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.bgApp }}>
       <StatusBar hidden />
@@ -42,6 +51,8 @@ export default function RootLayout() {
             await migrate(db);
             // The child's finished drawings (Free Drawing, docs/UX.md).
             await loadDrawings(db).catch((e: unknown) => console.warn('Could not load drawings', e));
+            // How much the app has been used, for Home's grown-ups card.
+            await loadGrownUps(db).catch((e: unknown) => console.warn('Could not load the grown-ups card', e));
             // Pictures downloaded on earlier launches. A failure here must not stop the app: bundled content still shows.
             await loadInstalledContent(db).catch((e: unknown) => console.warn('Could not load downloaded pictures', e));
           }}
