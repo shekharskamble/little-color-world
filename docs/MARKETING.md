@@ -5,6 +5,10 @@ and videos. Claude cannot log in or post, so the owner schedules each week's pos
 and replies to comments daily (about 10 minutes). Store-listing work stays in docs/ASO.md; this file is for getting the
 word out. Update the calendar every week and log what worked at the bottom.
 
+**The 6-month goal and gates are in docs/GROWTH_PLAN.md** (Move 4 is this file's part). Numbers per platform go in the
+log at the bottom here; search positions, ratings and chart rank go in that file's log every Monday. Price, free days, ad
+spend, creator gifting and outreach wait for the owner's approval.
+
 ## The message
 
 What Reddit confirmed (2026-12-27): **no ads, no subscriptions, works offline** is the attractive part. Lead with it
@@ -22,16 +26,17 @@ everywhere.
 
 ## Zero-budget strategies, by expected return
 
-1. **Short videos every day, made once, posted three times.** One vertical clip goes to TikTok, Instagram Reels (also
+1. **Three good short videos a week (from the week of 11 January; what is already scheduled stays), made once, posted
+   three times.** Repeat what holds viewers: a satisfying action and a finished picture in the first second. One vertical clip goes to TikTok, Instagram Reels (also
    shows on Facebook) and YouTube Shorts. Short video is the only free channel where a stranger can see the app working
    in ten seconds. Hooks that work for parent apps: the payoff first (confetti), "POV" lines, the problem ("every kids'
    app has ads").
-2. **The maker's story.** People follow a person more readily than a brand. A 15–20 second "why I built it" video of the owner
-   talking, and build-in-public posts on X and Threads (decisions, mistakes, numbers). The maker audience shares, and
-   some of them are parents.
+2. **The maker's story.** People follow a person more readily than a brand. Text stories and screen recordings only: the
+   owner never appears, no face or voice. X is low priority (near zero views so far).
 3. **Pinterest, slowly.** Parents search Pinterest for "toddler activities", "rainy day ideas", "screen time". Pins keep
    bringing visitors for months. One pin a day from the stock in `store/social/pinterest/`.
-4. **Reddit and communities, value first.** Never drop links into parenting subs. Story posts where self-promotion is
+4. **Reddit and communities, value first.** The clearest download signal so far (26 Dec: 30 first-time downloads, not all
+   proven to be Reddit). The owner posts; Claude drafts. Never drop links into parenting subs. Story posts where self-promotion is
    allowed (r/SideProject, r/iosapps, r/AppHookup during the free period, r/ipad weekly threads), and helpful replies
    when someone asks for ad-free apps. Honest reviews only; no review swaps (Apple's rules on manipulating ratings).
 5. **Product Hunt, Wednesday 6 January.** Booked (docs/ASO.md). Tell followers the day before and on the day; never ask
@@ -41,7 +46,7 @@ everywhere.
    text updates for each new theme, Product Page Optimization tests.
 7. **Press and review sites, by email.** Kids'-app reviewers and "best ad-free apps for toddlers" lists. A short,
    personal pitch with the story, the three promises, a link and screenshots. After 15 January, offer codes let
-   reviewers download it free.
+   reviewers download it free (check Apple's rules for a paid app first, and whether code users can rate).
 8. **Small parent and teacher creators.** Accounts with 2,000–20,000 followers that post toddler activities. Offer the
    app free (offer codes after the 15th), nothing in return but an honest look. No payment, so no ad disclosure
    problems, but they decide whether to post.
@@ -216,7 +221,8 @@ Editing a scheduled launch can change the public product page, so "10 activities
 - **Week 2 (4–10 Jan):** Product Hunt teaser (Tue 5), launch day (Wed 6) on every channel, the new-clip set (see
   below), five more review-site emails, find ten small parent creators.
 - **Week 3 (11–17 Jan):** "Last days free" (11–14), price change on the 15th (update captions, the website wording,
-  docs/ASO.md), r/AppGiveaway giveaway with offer codes, creator outreach with codes.
+  docs/ASO.md), r/AppGiveaway giveaway and creator outreach with codes, only if the owner approves and Apple's code rules
+  allow it; never ask for a review in return.
 - **Week 4+ (18 Jan →):** Lunar New Year build-up (Lantern Sky from 3 Feb, In-App Event, nomination), then Valentine's.
 
 **Update clips, ready (2026-12-29):** `store/social/clip-draw`, `clip-words`, `clip-trace` (1080 × 1920, docs/ASO.md "Social clips"). Post them only once 1.1.1 is live in the App Store (Free Drawing, Word Search and the Trace colour reveal are TestFlight-only until then); their brand line says 10 activities.
@@ -242,6 +248,21 @@ From the first two App Store reviews, in the parents' own words (also on the web
   **Description:** Real App Store reviews of Little Color World, the coloring app I built for my own two kids. No ads, no subscriptions, no in-app purchases, works offline. Ages 2 to 5, iPhone and iPad. FREE until Jan 15: https://littlecolorworld.app #toddleractivities #kidsapps #coloringforkids #Shorts
 - **X:** "Finally an app with no ads, purchases or subscription!" I built Little Color World for my two kids because I couldn't find that app either. Reviews like this make the late nights worth it 💛 Free until Jan 15: https://littlecolorworld.app
   **Alt text:** Five stars and an App Store review by shala14: "Finally an app with no ads, purchases or subscription!" beside a colorful unicorn from Little Color World.
+
+## Thank you for 50+ downloads (scheduled on X and Instagram for 31 Dec, 20:00 Singapore)
+
+Owner's idea: humble and happy. 54 first-time downloads by 29 Dec (App Store Connect), no paid ads. Say "50+", never more
+than the real number. Remake with `tools/store/thanks.py`.
+Owner approved both images 2026-12-30; both seen in each site's scheduled list. The clip is not scheduled anywhere.
+
+| Where | File |
+|---|---|
+| X | `store/social/thanks/thanks-50-x-1600x900.png` |
+| Instagram post | `store/social/thanks/thanks-50-1080x1350.png` |
+| TikTok, YouTube Shorts, Instagram Reel (optional) | `store/social/clip-thanks-1080x1920.mp4` (12.8 s, with music) |
+
+- **X:** 50+ people have downloaded the little coloring app I built for my two kids. No paid ads, just people giving it a chance. It's a small number on the internet, but it's huge at our kitchen table. Thank you 💛 #buildinpublic #indiedev
+- **Instagram:** 50+ downloads 💛 I made Little Color World for my two kids because I couldn't find a coloring app without ads or paywalls. I honestly didn't know if anyone else would want it. To everyone who tried it, shared it or left a kind review: thank you. It means more than you know. Free until Jan 15, link in bio.
 
 ## "What's hiding?" clip (made 2026-12-29, on YouTube 31 Dec)
 

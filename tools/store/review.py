@@ -207,7 +207,8 @@ def clip():
     print(f"{sum(s['to'] - s['from'] - FADE for s in shots) + END:.2f}")
 
 
-OUT.mkdir(parents=True, exist_ok=True)
-instagram()
-x_post()
-clip()
+if __name__ == '__main__':
+    OUT.mkdir(parents=True, exist_ok=True)
+    instagram()
+    x_post()
+    clip()
