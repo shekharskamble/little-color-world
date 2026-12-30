@@ -26,7 +26,7 @@ everywhere.
 
 ## Zero-budget strategies, by expected return
 
-1. **Three good short videos a week (from the week of 11 January; what is already scheduled stays), made once, posted
+1. **Three good short videos a week (owner decided 2026-12-30; from the week of 11 January; what is already scheduled stays), made once, posted
    three times.** Repeat what holds viewers: a satisfying action and a finished picture in the first second. One vertical clip goes to TikTok, Instagram Reels (also
    shows on Facebook) and YouTube Shorts. Short video is the only free channel where a stranger can see the app working
    in ten seconds. Hooks that work for parent apps: the payoff first (confetti), "POV" lines, the problem ("every kids'
@@ -35,8 +35,8 @@ everywhere.
    owner never appears, no face or voice. X is low priority (near zero views so far).
 3. **Pinterest, slowly.** Parents search Pinterest for "toddler activities", "rainy day ideas", "screen time". Pins keep
    bringing visitors for months. One pin a day from the stock in `store/social/pinterest/`.
-4. **Reddit and communities, value first.** The clearest download signal so far (26 Dec: 30 first-time downloads, not all
-   proven to be Reddit). The owner posts; Claude drafts. Never drop links into parenting subs. Story posts where self-promotion is
+4. **Reddit and communities, value first.** The best download day so far (26 Dec: 20 first-time downloads, not
+   proven to be Reddit; an earlier note said 30, which was the running total). The owner posts; Claude drafts. Never drop links into parenting subs. Story posts where self-promotion is
    allowed (r/SideProject, r/iosapps, r/AppHookup during the free period, r/ipad weekly threads), and helpful replies
    when someone asks for ad-free apps. Honest reviews only; no review swaps (Apple's rules on manipulating ratings).
 5. **Product Hunt, Wednesday 6 January.** Booked (docs/ASO.md). Tell followers the day before and on the day; never ask
@@ -374,6 +374,9 @@ new-account credit) until Apple confirms more. Spend past the credit, and any ta
 - 2026-12-30, about 19:00 Singapore (Claude in Chrome, wording approved by the owner), **X:** first 4 replies, no app name or
   link: @patriciamcedro (what makes an app a keeper), @billfree2027 (pinned intro; also makes a kids' coloring app),
   @collinskreation (what brings kids back), @ghz86 (pinned intro). 0 followers at the time. Check for answers on 31 Dec.
+  **Answers, same evening:** @patriciamcedro (no Wi-Fi is underrated) and @jonnii (liked the confetti, made a game for
+  their own kids; new contact, came through the reply to @collinskreation). The owner replied to both, liked both and
+  followed @jonnii. Two of the four replies started a conversation.
 - 2026-12-30, about 10:00 Singapore (Claude in Chrome, owner asked), **X:** the scheduled 3 Jan announcement now says 'tap
   "Color it!"' instead of "tap ✓" (still 08:30). Views are near zero (review post: 4 views in 13 h) and the account has 0
   followers and follows 0; no post has a tag. X's help page recommends at most two tags per post. A comparable kids' app
@@ -466,7 +469,22 @@ What was posted and how it did, newest first. The owner shares numbers; Claude r
   Stories, because the website can't upload a cover; the made covers (`highlight-*-1080x1920.png`) can be set in the
   phone app: hold the highlight › Edit highlight › Edit cover.
 
-- 2026-12-26 App Store Connect (one day, the Reddit day): 219 impressions, 114 product page views, 30 first-time
+- 2026-12-30 App Store Connect, launch to 29 Dec (Apple's days are UTC and arrive about a day late; 30 Dec not in yet):
+  **54 first-time downloads**, 4 redownloads, 436 impressions, 207 product page views, 21.6% average daily conversion.
+
+  | | 24 Dec | 25 | 26 | 27 | 28 | 29 |
+  |---|---|---|---|---|---|---|
+  | First-time downloads | 9 | 1 | 20 | 8 | 11 | 5 |
+  | Product page views | 39 | 10 | 52 | 28 | 49 | 16 |
+
+  - Downloads by source: **App Store Search 19**, App Referrer 17 (WhatsApp 5; other apps not named), Web Referrer 17
+    (littlecolorworld.app 6, from 13 page views), Browse 1 (from 44 page views).
+  - By country: **U.S. 18** (41 page views), Singapore 10 (102 page views, probably many by the owner and friends),
+    Germany 7, 15 other countries 1 or 2 each. By device: iPhone 26, iPad 24, Mac 4.
+  - Search downloads may be people typing the name after seeing it elsewhere; Apple's page doesn't show the words.
+- 2026-12-26 App Store Connect (**corrected 2026-12-30: these are running totals from launch to 26 Dec, not one day**;
+  the day itself had 20 first-time downloads and 52 page views. The line below that calls search "nothing" is also out of
+  date: it counted page views, and search downloads can happen without one): 219 impressions, 114 product page views, 30 first-time
   downloads, 3 redownloads, 4 updates, conversion 25.2%. The $1 proceeds is the owner's own test purchase, so real
   revenue is $0 (the app is free until 15 Jan). Read: views/impressions ≈ 52% means most visitors came with intent
   from outside the App Store (links), not from search; page → download ≈ 26% is normal for a free app. Baseline to
