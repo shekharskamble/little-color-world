@@ -77,7 +77,7 @@ function PuzzlePieces({ picture, w, h }: { picture: ColouredPicture; w: number; 
 
 /** Memory Pairs' peek: two matching cards face up, two face down. */
 export function PairsPeek() {
-  // Smaller Home tiles on a phone (src/ui/compact.ts): tighter spacing so the four cards stay two by two.
+  // Smaller Home tiles on a phone (src/ui/compact.ts): tighter spacing.
   const compact = useCompact();
   const picture = colouredPicture(PAIRS_PEEK);
   if (!picture) return null;
@@ -89,9 +89,14 @@ export function PairsPeek() {
   );
   return (
     <View style={[styles.cards, compact && styles.cardsCompact]}>
-      {[face, back, back, face].map((side, i) => (
-        <View key={i} style={[styles.card, compact && styles.cardCompact]}>
-          {side}
+      {/* Two rows that share the space, so the four cards stay two by two on a tile of any size. */}
+      {[[face, back], [back, face]].map((row, r) => (
+        <View key={r} style={[styles.cardRow, compact && styles.cardRowCompact]}>
+          {row.map((side, c) => (
+            <View key={c} style={[styles.card, compact && styles.cardCompact]}>
+              {side}
+            </View>
+          ))}
         </View>
       ))}
     </View>
@@ -154,12 +159,16 @@ const WORD_PEEK_PAINT = ['#FF6FB1', '#FFC93C', '#3DBE6B', '#3A7BEB', '#8A5CE6'];
 export function WordPeek() {
   const compact = useCompact();
   const puzzle = useMemo(() => wordPeekPuzzle(compact), [compact]);
+  const [height, setHeight] = useState(0);
   if (!puzzle) return null;
   const painted = new Map(cellsOf(puzzle.placements[0]!).map((c, i) => [`${c.row},${c.col}`, WORD_PEEK_PAINT[i % WORD_PEEK_PAINT.length]!]));
-  const font = compact ? 22 : 20;
+  // A letter as tall as its box allows, so none is cut off on a small tile (an iPhone SE's).
+  const rows = puzzle.grid.length;
+  const box = (height - (compact ? 6 : 8) * 2 - 4 * (rows - 1)) / rows - 4;
+  const font = Math.max(1, Math.min(compact ? 22 : 20, Math.floor(box * 0.82)));
   return (
-    <View style={[styles.wordGrid, compact && styles.wordGridCompact]}>
-      {puzzle.grid.map((row, r) => (
+    <View style={[styles.wordGrid, compact && styles.wordGridCompact]} onLayout={(e) => setHeight(e.nativeEvent.layout.height)}>
+      {height > 0 && puzzle.grid.map((row, r) => (
         <View key={r} style={[styles.wordRow, compact && styles.wordRowCompact]}>
           {row.map((letter, c) => {
             const paint = painted.get(`${r},${c}`);
@@ -199,9 +208,11 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   row: { flex: 1, flexDirection: 'row', padding: 8, gap: 8 },
   half: { flex: 1 },
-  cards: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', padding: 8, gap: 8 },
-  card: { width: '47%', height: '46%', borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: '#F3E4BF' },
+  cards: { flex: 1, padding: 8, gap: 8 },
+  cardRow: { flex: 1, flexDirection: 'row', gap: 8 },
+  cardRowCompact: { gap: 4 },
+  card: { flex: 1, borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: '#F3E4BF' },
   cardsCompact: { padding: 4, gap: 4 },
-  cardCompact: { width: '44%', height: '43%', borderRadius: 6 },
+  cardCompact: { borderRadius: 6 },
   back: { backgroundColor: CARD_BACK, alignItems: 'center', justifyContent: 'center' },
 });
