@@ -55,6 +55,9 @@ everywhere.
 10. **Word of mouth.** Ask happy parents (Reddit commenters, friends) to share it with one other parent and, if they
     want, leave an honest review. A What's New line ("Know a parent who'd like it? Share it!") costs nothing.
 
+**Who runs this (owner, 2026-12-31):** the Claude in the desktop app is the marketer and does the daily work in this file.
+The Claude in VS Code hands marketing over; product and app work (docs/GROWTH_PLAN.md) stays there unless the owner says otherwise.
+
 ## Weekly routine
 
 - **Sunday (owner, 30–45 min):** Claude has written the week's pack in this file. Schedule it:
@@ -179,7 +182,7 @@ Pitch (personalise the first line for each):
 
 | Day (Singapore, 08:30 = 7:30 pm US Eastern the evening before) | TikTok · Reels · Shorts | X | Instagram extras | Owner |
 |---|---|---|---|---|
-| Sat 2 Jan | (POV clip-color, already scheduled) | (How pictures arrive, already scheduled) | | **Release 1.1.1** in the morning; check the App Store page shows it; tell Claude |
+| Sat 2 Jan | (POV clip-color, already scheduled; TikTok: clip-dino instead) | (How pictures arrive, already scheduled) | | **Release 1.1.1** in the morning; check the App Store page shows it; tell Claude |
 | Sun 3 Jan | **clip-draw**: Free Drawing | Announcement + image, pinned in place of the old pinned post | "What's new" Story (3 frames), added to the Activities highlight | Reply to comments |
 | Mon 4 Jan | **clip-words**: Word Search | Week 1 numbers (owner's numbers) | **"What's new" carousel** (also TikTok photo mode) | Share the week's numbers |
 | Tue 5 Jan | **clip-trace**: Trace colors itself | "Launching on Product Hunt tomorrow" | Story: "Tomorrow on Product Hunt" | |
@@ -278,6 +281,19 @@ To remake: record the iPad 13" simulator (Reduce Motion off) on `littlecolorworl
 drag rubs the picture; do it twice, the first rub after opening stutters. Then `story.py clip-hiding
 "1.0-10.3#C,9.85-12.4#C" <dir>` with C = `0.0560/0.1473/0.8067/0.8067`, and `preview story` without `PREVIEW_TURN`.
 
+## "Who's hiding?" TikTok test clip (made 2026-12-31, on TikTok Sat 2 Jan 08:30)
+
+`store/social/clip-dino-1080x1920.mp4`, 10.1 s, with music. The first in a TikTok-only full-screen style: the app's white page
+fills the screen, color is moving from the first frame, one question, the app's name only on the end card. Baby Dino (Magic
+Reveal, dino-01), face last. Nothing from 1.1.1 in it. **Scheduled 2026-12-31 (owner: "Replace it")** in place of TikTok's POV
+clip-color, deleted after the new one showed in the list; YouTube and Instagram keep the POV clip. Text and picture stay about
+90 px clear of each side: TikTok trims the sides on tall phones. Judge it against "What's hiding?" on TikTok (69 views, yellow card).
+
+- **Caption:** Who's hiding? 🤔 Did you guess it from the tail? 👇 Rub the page and a hidden picture appears. A calm coloring app I built for my two kids: no ads, nothing to unlock. Search Little Color World on the App Store. Free until Jan 15. + the usual five tags
+
+To remake: rub `reveal/reveal-dino-01` on the iPad 13" simulator, then `story.py clip-dino "1.93-8.5#C,9.12-11.4#C" <dir>`
+with C = `0.2077/0.1415/0.5832/0.8217`, and `preview story` with `PREVIEW_TURN=left PREVIEW_SIZE=1080,1920`.
+
 ## Word Search and Trace clips, reworked (made and scheduled 2026-12-31)
 
 Owner 2026-12-30: "remake both", because the old ones open slowly on small details, like the weak Color by number Short.
@@ -341,7 +357,7 @@ the phone app; the website can't edit links). TikTok has no bio link until the a
 Small, active makers of kids' or family apps. Follow about 8 a day, reply to their posts, no app link in replies.
 
 - **First 8 (followed 2026-12-30, 0 followers at the time):** @ghz86, @patriciamcedro, @collinskreation, @scottyfost, @billfree2027, @NextPulseGames, @phonepageme, @ObietekStudios
-- **Approved by the owner 2026-12-30, for Thu 31 Dec about 09:10 Singapore (not done yet):** follow @driftanddande,
+- **Approved by the owner 2026-12-30, for Thu 31 Dec (done 2026-12-31, 09:25 to 09:32 Singapore: all 8 followed, all 4 replies live):** follow @driftanddande,
   @paul_ryu_dev, @Kieferbuilds, @falchook, @sam_willii, @iamademyuksel, @pavanpatel4770, @DonumLabsAPK; and post these replies:
   1. https://x.com/driftanddande/status/2137914809672749524
      "Honeypot ants for maths is such a fun idea. Storing and sharing food sounds perfect for division! Are your kids helping to design it, or is it a surprise?"
@@ -402,6 +418,9 @@ new-account credit) until Apple confirms more. Spend past the credit, and any ta
 
 ## Log
 
+- 2026-12-31, 09:25 to 09:32 Singapore (Claude in Chrome, batch approved by the owner 2026-12-30), **X:** 8 accounts followed and
+  4 replies posted, word for word, no link: @driftanddande, @paul_ryu_dev, @Kieferbuilds, @falchook (list above). Nothing skipped.
+  Notifications: @NextPulseGames followed us, @collinskreation liked our reply; no new answers yet.
 - 2026-12-30, about 19:00 Singapore (Claude in Chrome, wording approved by the owner), **X:** first 4 replies, no app name or
   link: @patriciamcedro (what makes an app a keeper), @billfree2027 (pinned intro; also makes a kids' coloring app),
   @collinskreation (what brings kids back), @ghz86 (pinned intro). 0 followers at the time. Check for answers on 31 Dec.
@@ -468,6 +487,28 @@ new-account credit) until Apple confirms more. Spend past the credit, and any ta
   of "Content under review" (shown as "Only me" until that ends). Instagram: Reel posted by the owner the same evening.
 
 What was posted and how it did, newest first. The owner shares numbers; Claude records them and adjusts.
+
+- 2026-12-31, 18:00 Singapore (Claude in Chrome), **numbers:** YouTube "What's hiding?" **742 views in its first 9 h 25 min**, average
+  111.5% viewed, 3 likes, first of 5 Shorts by views; "Rub to reveal" at 57 h: 1,008 views in 48 h, 40.3% stayed, 98% from the Shorts
+  feed, +1 subscriber; views stopped after the first burst. Top countries Uzbekistan 10%, Iraq 5%, Kazakhstan 5% (not the U.S.). 4
+  subscribers. TikTok: What's hiding? 69 views, 4 likes (the most likes so far, same ceiling); color by number 86, tap to
+  color 71, review 73. Instagram: 600+ pictures 15 views, color by number 48, review 30, rub to reveal 39. X: 2 followers
+  (@NextPulseGames, Harley Ihrig); @collinskreation answered (waiting for a reply). All of the day's 08:30 posts went out.
+  Reading: the guessing format works on YouTube; make more of it.
+
+- 2026-12-31, about 00:45 Singapore (Claude in Chrome, owner asked why views are low), **TikTok numbers:**
+
+  | Video | Views | Average watch | Watched to the end | Likes |
+  |---|---|---|---|---|
+  | Rub to reveal (29 Dec) | 84 | 3.8 s of 12 | 2.9% | 3 |
+  | Color by number (30 Dec) | 79 | 1.9 s of 9 | 1.8% | 0 |
+  | Parent's review (29 Dec evening) | 73 | 1.6 s of 11 | 2.6% | 0 |
+  | Tap to color (27 Dec) | 69 | 3.1 s of 12 | 5.5% | 3 |
+
+  "Most viewers stopped watching at 0:01" on all four. Account (28-29 Dec data): 96% of views from For You; viewers Singapore
+  30%, Malaysia 17%, U.S. 3.4%; 0 followers, 0 profile views; one search, "Kids colouring app". Reading: TikTok shows each video
+  to a first group of about 70-85 people, they leave after a second, and it stops there. Idea put to the owner: a TikTok-only
+  full-screen version (no yellow card, moving from the first frame) as a test.
 
 - 2026-12-29, evening Singapore (Claude in Chrome, owner approved the release-week plan): **release week scheduled**,
   all at 08:30 Singapore unless noted.

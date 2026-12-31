@@ -44,6 +44,13 @@ LAYOUTS = {
 LAYOUTS['mystery'] = {**LAYOUTS['vertical'], 'frame': (40, 490, 1000, 750), 'head': (124, 180), 'sub': (54, 340),
                       'brand_y': 1295, 'brand_big': True, 'end_seconds': 1.8,
                       'line': '600+ pictures · made for ages 2 to 5'}
+# TikTok's own full-screen style (owner 2026-12-31, a test: the yellow-card clips lost most viewers after a second): the
+# app's white page fills the whole screen, so there is no card and no brand line; the name comes on the end card only.
+# Tall phones trim about 90 px off each side of a 9:16 video there, so text and picture keep clear of the edges.
+LAYOUTS['full'] = {**LAYOUTS['vertical'], 'frame': (0, 420, 1080, 1142), 'radius': 0, 'plain': '#FFFFFF',
+                   'head': (118, 260), 'end_seconds': 1.6, 'fade': 0.15, 'line': '600+ pictures · made for ages 2 to 5'}
+del LAYOUTS['full']['brand_y']
+FULL = ('clip-dino',)
 L = LAYOUTS['ipad']
 FADE = 0.45
 
@@ -151,6 +158,12 @@ STORIES = {
         ([('What’s ', INK), ('hiding?', PURPLE)], 'Guess before you see the face!', None),
         ([('A ', INK), ('raccoon!', PINK)], 'Did you guess it?', None),
     ],
+    # TikTok only, full screen: Baby Dino (Magic Reveal, dino-01), tail first and face last. The last shot's third value
+    # is the page's own colour once it is finished, carried on above and below the picture.
+    'clip-dino': [
+        ([('Who’s ', INK), ('hiding?', PURPLE)], None, None),
+        ([('A baby ', INK), ('dino!', GREEN)], None, None, '#CFE8FF'),
+    ],
     # The maker's story without a face or voice (owner 2026-12-27: "I don't want to expose myself"), in place of the
     # week-1 talking-head video: text over the app, the same takes as the clips above.
     'clip-story': [
@@ -191,6 +204,8 @@ def frame_box() -> list[int]:
 
 def background() -> Image.Image:
     """The sky with a soft shadow and a white rim where the app's screen goes."""
+    if 'plain' in L:
+        return Image.new('RGB', (L['W'], L['H']), L['plain'])
     r = L['radius']
     bg = sky().convert('RGBA')
     shadow = Image.new('RGBA', bg.size, (0, 0, 0, 0))
@@ -232,9 +247,21 @@ def centered(d: ImageDraw.ImageDraw, segs, f, y: int) -> None:
         x += w
 
 
-def caption(segs, sub) -> Image.Image:
+def caption(segs, sub, page=None) -> Image.Image:
     img = Image.new('RGBA', (L['W'], L['H']), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
+    if page:
+        x0, y0, x1, y1 = frame_box()
+        d.rectangle([0, 0, L['W'], y0], fill=page)
+        d.rectangle([0, y1, L['W'], L['H']], fill=page)
+    if 'plain' in L:
+        if not page:
+            # The rubbed colour glows a little past the page's bottom edge: fade it into the white below.
+            y1 = frame_box()[3]
+            for i in range(48):
+                d.line([(0, y1 - i), (L['W'], y1 - i)], fill=(255, 255, 255, round(255 * (1 - i / 48))))
+        centered(d, segs, font(L['head'][0], 'Heavy'), L['head'][1])
+        return img
     if sub:
         centered(d, segs, font(L['head'][0], 'Heavy'), L['head'][1])
         centered(d, [(sub, SOFT)], font(L['sub'][0], 'Semibold'), L['sub'][1])
@@ -283,7 +310,7 @@ def end_card() -> Image.Image:
 
 def main(video: str, cuts: str, out: str) -> None:
     global L
-    L = LAYOUTS['phone' if video.startswith('phone') else 'mystery' if video in ('clip-hiding', 'clip-draw', 'clip-words', 'clip-trace') else 'vertical' if video.startswith('clip') else 'ipad']
+    L = LAYOUTS['full' if video in FULL else 'phone' if video.startswith('phone') else 'mystery' if video in ('clip-hiding', 'clip-draw', 'clip-words', 'clip-trace') else 'vertical' if video.startswith('clip') else 'ipad']
     story = STORIES[video]
     # "from-to[@take][#x/y/w/h]": a second take, and a crop of the screen (shares of the landscape take).
     parts = [c.split('#', 1) for c in cuts.split(',')]
@@ -298,14 +325,15 @@ def main(video: str, cuts: str, out: str) -> None:
     mask().save(o / 'mask.png')
     end_card().save(o / 'end.png')
     end_seconds = L.get('end_seconds') or END_SECONDS[L is LAYOUTS['vertical']]
+    fade = L.get('fade', FADE)
     shots = []
     path = ''
     for k, (entry, (a, b), take, crop) in enumerate(zip(story, spans, takes, crops)):
         zoom = None
         if entry is not SAME:
-            segs, sub, zoom = entry
+            segs, sub, zoom, *page = entry
             path = str(o / f'caption-{k + 1}.png')
-            caption(segs, sub).save(path)
+            caption(segs, sub, *page).save(path)
         shot = {'from': a, 'to': b, 'caption': path}
         if take:
             shot['take'] = str(Path(take).resolve())
@@ -315,11 +343,11 @@ def main(video: str, cuts: str, out: str) -> None:
             shot['zoom'] = list(zoom)
         shots.append(shot)
     plan = {
-        'background': str(o / 'background.png'), 'mask': str(o / 'mask.png'), 'frame': list(L['frame']), 'fade': FADE,
+        'background': str(o / 'background.png'), 'mask': str(o / 'mask.png'), 'frame': list(L['frame']), 'fade': fade,
         'shots': shots, 'end': {'image': str(o / 'end.png'), 'seconds': end_seconds},
     }
     (o / 'plan.json').write_text(json.dumps(plan, indent=1))
-    length = sum(b - a - FADE for a, b in spans) + end_seconds
+    length = sum(b - a - fade for a, b in spans) + end_seconds
     print(f'wrote {o}/plan.json: {length:.2f} s')
 
 
