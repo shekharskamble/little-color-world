@@ -49,6 +49,7 @@ export const en = {
     undo: 'Undo',
     redo: 'Redo',
     startOver: 'Start over',
+    wholePicture: 'Show the whole picture',
     startAgain: 'Start again',
     allDone: 'All done',
     nowColorIt: 'Now color it',

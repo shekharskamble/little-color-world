@@ -1,4 +1,4 @@
-import { fitContain, fitContainRect, pageToScreen, viewRectInPage, zoomAbout } from './viewTransform';
+import { clampZoom, fitContain, fitContainRect, fitCover, isZoomed, MAX_ZOOM, pageToScreen, pinchView, viewRectInPage, zoomAbout } from './viewTransform';
 
 describe('zoomAbout', () => {
   it('keeps the zoom point fixed and scales distances from it', () => {
@@ -34,5 +34,48 @@ describe('viewRectInPage', () => {
     const r = viewRectInPage(t, 300, 200);
     expect(pageToScreen(t, { x: r.x, y: r.y })).toEqual({ x: 0, y: 0 });
     expect(pageToScreen(t, { x: r.x + r.width, y: r.y + r.height })).toEqual({ x: 300, y: 200 });
+  });
+});
+
+describe('pinch to zoom', () => {
+  const page = { w: 1024, h: 768 };
+  const view = { w: 800, h: 500 };
+  const fit = fitCover(page.w, page.h, view.w, view.h);
+
+  it('zooms about the fingers: the page point under them stays put', () => {
+    const focal = { x: 300, y: 200 };
+    const before = { x: (focal.x - fit.tx) / fit.scale, y: (focal.y - fit.ty) / fit.scale };
+    const z = pinchView(fit, fit, 2, focal, 0, 0, page, view);
+    expect(z.scale).toBeCloseTo(fit.scale * 2);
+    const after = pageToScreen(z, before);
+    expect(after.x).toBeCloseTo(focal.x);
+    expect(after.y).toBeCloseTo(focal.y);
+    expect(isZoomed(z, fit)).toBe(true);
+  });
+
+  it('never zooms out past the whole picture, and stops at MAX_ZOOM', () => {
+    const out = pinchView(fit, fit, 0.3, { x: 400, y: 250 }, 0, 0, page, view);
+    expect(out).toEqual(clampZoom(fit, fit, page.w, page.h, view.w, view.h));
+    expect(out.scale).toBeCloseTo(fit.scale);
+    expect(isZoomed(out, fit)).toBe(false);
+    const inn = pinchView(fit, fit, 10, { x: 400, y: 250 }, 0, 0, page, view);
+    expect(inn.scale).toBeCloseTo(fit.scale * MAX_ZOOM);
+  });
+
+  it('moves with two fingers but never past the page edges', () => {
+    const z = pinchView(fit, fit, 2, { x: 400, y: 250 }, 0, 0, page, view);
+    const far = pinchView(z, fit, 1, { x: 400, y: 250 }, 5000, 5000, page, view);
+    expect(far.tx).toBeCloseTo(0);
+    expect(far.ty).toBeCloseTo(0);
+    const other = pinchView(z, fit, 1, { x: 400, y: 250 }, -5000, -5000, page, view);
+    expect(other.tx).toBeCloseTo(view.w - page.w * other.scale);
+    expect(other.ty).toBeCloseTo(view.h - page.h * other.scale);
+  });
+
+  it('keeps the whole-picture view unchanged when clamped', () => {
+    const c = clampZoom(fit, fit, page.w, page.h, view.w, view.h);
+    expect(c.scale).toBeCloseTo(fit.scale);
+    expect(c.tx).toBeCloseTo(fit.tx);
+    expect(c.ty).toBeCloseTo(fit.ty);
   });
 });

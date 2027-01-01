@@ -46,6 +46,7 @@ export const fr: Strings = {
     undo: 'Annuler',
     redo: 'Rétablir',
     startOver: 'Tout recommencer',
+    wholePicture: 'Voir tout le dessin',
     startAgain: 'Recommencer',
     allDone: 'Terminé',
     nowColorIt: 'Maintenant, colorie-le',

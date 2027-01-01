@@ -2515,3 +2515,27 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Change:** src/features/home/GamePeeks.tsx: the four cards are two rows sharing the space; the letters are sized from their box, at most as before.
 - **Verified:** Home on the iPad Pro 13", iPad mini, iPhone 16 Pro Max and iPhone SE simulators; typecheck, lint and tests.
 - **Watch for:** Home's gear icon was blank once on the iPhone 16 Pro Max simulator (the teal button was there), on a launch with four simulators starting together; it did not recur in 11 more launches. Cause unknown, not seen on a device.
+
+## 2027-01-01: Pinch to zoom while colouring (branch `feature/zoom`, for 1.2)
+- **Why:** two parent requests reached the owner (zoom, and a reward system); owner decided zoom in 1.2 and stickers in 1.3 (ROADMAP D20, docs/GROWTH_PLAN.md log has both briefs).
+- **Change:** src/engine/geometry/viewTransform.ts gains `pinchView`, `clampZoom`, `isZoomed` and `MAX_ZOOM` (3×), pure with tests. src/features/coloring/ColoringCanvas.tsx takes `zoomable`: a pinch and a two-finger pan run alongside the one-finger tap, brush or eraser; during the gesture the drawn canvas is scaled on the UI thread (Reanimated), and the new view is drawn sharp on lift. Taps and strokes use the zoomed view, so they land where the child sees. A "whole picture" button (new `wholePicture` icon, `S.say.wholePicture` in every language) shows while zoomed. On in ColoringScreen and NumberScreen. docs/UX.md "Zoom". tools/store/tap.swift gains `pinch` (Option-drag in the Simulator).
+- **Verified:** typecheck, lint, 1,853 tests (4 of them new, for the zoom maths). The colouring page still opens and draws normally in the iPad simulator. **Not yet verified: the pinch itself, the two-finger move, the button, and that one finger still paints after zooming.** The Mac screen was locked, so no simulated pinch could be sent. Needs a hands-on check (Simulator: hold Option and drag; or a TestFlight build on a real iPad and iPhone).
+- **Next:** that check, then merge into main for 1.2 when the owner says. Stickers (1.3) after.
+
+
+## 2027-01-01: TestFlight 1.2.0 (20) from `feature/zoom`
+- **What:** the zoom branch (main's grown-ups card + pinch to zoom) archived as 1.2.0 build 20 (`app.json` version 1.2.0, buildNumber 20; Xcode `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION`) and uploaded: "Upload succeeded". For the owner's hands-on zoom check only; 1.1.1 (19) stays the build in review.
+- **Simulator check before it:** pinch zooms to 3× with sharp outlines, pinching in stops at the whole picture, one finger fills the right part while zoomed, filling unzoomed still works, the purple "whole picture" button shows. Not checked in the Simulator: the two-finger move (its Shift+Option moves the pretend fingers without touching) and the button's tap (the tap tool left Option held after a pinch, so clicks stopped landing). The canvas now also treats a touch on the button's spot as "whole picture", so the button works whichever view gets the touch.
+- **Next (owner):** on a real iPad and iPhone: pinch, two-finger move, one-finger paint while zoomed, the purple button, and Color by Number.
+
+## 2027-01-01: One finger slides the zoomed picture (`feature/zoom`)
+- **Owner test of build 20:** pinch works; they wanted to move around with one finger (press, then move), not two.
+- **Change:** src/features/coloring/ColoringCanvas.tsx: zoomed in, a bucket drag slides the picture (`slideOne`, starts past the tap's 24-point limit so a touch never both fills and slides); with the brush, pencil or eraser a press held still for `HOLD_MS` (0.4 s) then moved slides instead of painting (a timer marks the press as held; the stroke stays hidden until the finger moves, then shows if it paints). docs/UX.md "Zoom".
+- **Verified in the iPad simulator:** pinch in; bucket one-finger drag slides the picture the right way; the purple button goes back to the whole picture; brush quick drag paints; brush press-hold-drag slides with nothing painted. Typecheck, lint, 1,853 tests. (Simulator gotcha: it loses keyboard focus, then simulated clicks vanish; activate it before each batch.)
+
+
+## 2027-01-01: TestFlight 1.2.0 (21) and (22), `feature/zoom`
+- **21:** the one-finger slide; "Upload succeeded". Its zoom limit may be 3× or 5× (MAX_ZOOM changed while it was archiving), so it is skipped.
+- **22:** the one-finger slide and zoom up to 5× (owner 2027-01-01, was 3×); "Upload succeeded". The one to test.
+- **Next (owner):** on iPad and iPhone: pinch to 5×, slide with one finger (bucket drag; press-hold-drag with brush, pencil, eraser), quick brush drag still paints, the purple button, Color by Number.
+- **23:** zoom up to 8× (owner 2027-01-01 after trying 22: "max zoom still feels less"); "Upload succeeded". The one to test now.

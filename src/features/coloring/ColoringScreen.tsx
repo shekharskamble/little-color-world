@@ -242,6 +242,7 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
         eraser={tool.tool === "eraser"}
         onRegionTap={onRegionTap}
         onStroke={onStroke}
+        zoomable
       />
       <CelebrationLayer items={pops} onDone={donePop} />
       <Animated.View
