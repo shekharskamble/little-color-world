@@ -2557,3 +2557,9 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 ## 2027-01-01: TestFlight 1.2.0 (24) from `feature/small-spaces`
 - main's zoom (8×, one-finger slide) plus smooth drawing lines and tiny colourable spaces; "Upload succeeded".
 - **Next (owner):** the betta's space by the fin takes colour when zoomed; a new drawing's lines look smooth when zoomed.
+
+## 2027-01-01: Sliding the zoomed picture follows the finger smoothly (branch `feature/small-spaces`)
+- **Owner report (build 24):** zooming felt smooth, but sliding the zoomed picture with a finger was jerky.
+- **Why:** every move went through the JavaScript thread before the picture moved; when a finger lifted, the picture could jump back for a moment while the new view was drawn; a drag started by jumping the distance already moved (24 points with the bucket); and the canvas ended at the card's edges, so a slide showed empty card until the finger lifted.
+- **Change (src/features/coloring/ColoringCanvas.tsx):** pinch, two-finger move and the bucket's one-finger slide now run on the UI thread (worklets; `zoomAbout`, `clampZoom`, `pinchView`, `isZoomed` carry a `'worklet'` directive, the engine stays pure TS). The picture shows the live view (`sLive`) against the drawn one (`sDrawn`) until the canvas has drawn the new view, so nothing jumps on lift. Drags count from where they start moving the picture. Zoomed in, the page canvas reaches a quarter of the card past each edge. The brush and eraser still decide on the JS thread whether a press paints or slides.
+- **Verified (iPad simulator, dev build):** pinch to zoom; a bucket drag slides the picture with the newly shown edge already drawn mid-drag (screenshot during the drag) and it stays put after the lift; a bucket tap then fills the right part. Typecheck, lint, 1,858 tests. Not checked: the brush's press-and-hold slide (my simulated taps did not reach the tool rail) and how smooth it feels on a real iPad.

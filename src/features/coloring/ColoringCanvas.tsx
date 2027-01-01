@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { S, pageTitle } from '@/i18n';
 import type { ColoringPage } from '@/content/schema/page';
@@ -76,13 +77,33 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
   const [zoom, setZoom] = useState<{ key: string; t: ViewTransform } | null>(null);
   const transform = zoomable && zoom?.key === viewKey ? zoom.t : fit;
   const zoomed = isZoomed(transform, fit);
-  // While the fingers move, the drawn canvas is only scaled and shifted (cheap, on the UI thread); the new view is drawn
-  // sharp when they lift. `k`, `ox`, `oy` map the drawn view to the live one: screen = k · drawn + o.
-  const k = useSharedValue(1);
-  const ox = useSharedValue(0);
-  const oy = useSharedValue(0);
-  const liveStyle = useAnimatedStyle(() => ({ transform: [{ translateX: ox.get() }, { translateY: oy.get() }, { scale: k.get() }] }));
-  const pinching = useRef({ active: 0, start: fit, focal: { x: 0, y: 0 }, factor: 1, dx: 0, dy: 0 });
+  // While the fingers move, the drawn canvas is only scaled and shifted on the UI thread, so it follows the fingers
+  // even when JavaScript is busy (owner 2027-01-01, build 24: sliding was jerky); the new view is drawn sharp when they
+  // lift. `sLive` is the view the child sees, `sDrawn` the one the canvas has drawn; the canvas is moved from one to the
+  // other. After a lift `sLive` keeps the new view until the canvas has drawn it, so the picture never jumps back.
+  const sDrawn = useSharedValue<ViewTransform>(transform);
+  const sLive = useSharedValue<ViewTransform>(transform);
+  const sGeom = useSharedValue({ fit, page: { w: pw, h: ph }, view: { w: box.w, h: box.h } });
+  const sActive = useSharedValue(0);
+  const sStart = useSharedValue<ViewTransform>(transform);
+  const sFocal = useSharedValue({ x: 0, y: 0 });
+  const sFactor = useSharedValue(1);
+  const sDx = useSharedValue(0);
+  const sDy = useSharedValue(0);
+  /** Where a drag's movement is counted from (its movement when it started moving the picture), so it never jumps. */
+  const sFrom = useSharedValue({ x: 0, y: 0 });
+  const sSliding = useSharedValue(false);
+  useLayoutEffect(() => {
+    sDrawn.set(transform);
+    sGeom.set({ fit, page: { w: pw, h: ph }, view: { w: box.w, h: box.h } });
+    if (sActive.get() === 0) sLive.set(transform);
+  }, [transform, fit, pw, ph, box, sDrawn, sGeom, sActive, sLive]);
+  const liveStyle = useAnimatedStyle(() => {
+    const d = sDrawn.get();
+    const l = sLive.get();
+    const f = l.scale / d.scale;
+    return { transform: [{ translateX: l.tx - d.tx * f }, { translateY: l.ty - d.ty * f }, { scale: f }] };
+  });
   /** The stroke being drawn right now, shown live and saved when the finger lifts. */
   const [live, setLive] = useState<Stroke | null>(null);
   const drawing = useRef<Stroke | null>(null);
@@ -152,14 +173,19 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
     if (p.mode !== 'wait') return p.mode;
     if (Math.hypot(x - p.x, y - p.y) < HOLD_SLOP) return 'wait';
     p.mode = latest.current.zoomed && p.held ? 'slide' : 'paint';
-    if (p.mode === 'slide') beginTwo();
+    if (p.mode === 'slide') {
+      // The slide is counted from here, so the picture does not jump by the distance already moved.
+      p.x = x;
+      p.y = y;
+      beginTwo();
+    }
     return p.mode;
   };
   const slideTo = (x: number, y: number) => {
     const p = press.current;
     if (!p) return;
-    pinching.current.dx = x - p.x;
-    pinching.current.dy = y - p.y;
+    sDx.set(x - p.x);
+    sDy.set(y - p.y);
     showLive();
   };
   /** Ends a press; true if it had been sliding the picture. */
@@ -241,61 +267,77 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
     },
   });
 
+  // Pinch, two-finger move and the bucket's slide run on the UI thread (worklets); the brush and eraser decide on the JS
+  // thread whether a press paints or slides, and then move the same shared values.
   // Two fingers: a pinch zooms about where they are, a drag moves the zoomed picture. Either may start first.
-  const liveView = () => {
-    const g = pinching.current;
-    return pinchView(g.start, latest.current.fit, g.factor, g.focal, g.dx, g.dy, { w: pw, h: ph }, { w: box.w, h: box.h });
-  };
+  const commitView = (t: ViewTransform) => setZoom({ key: latest.current.viewKey, t });
   const showLive = () => {
-    const drawn = latest.current.transform;
-    const v = liveView();
-    const f = v.scale / drawn.scale;
-    k.set(f);
-    ox.set(v.tx - drawn.tx * f);
-    oy.set(v.ty - drawn.ty * f);
+    'worklet';
+    const g = sGeom.get();
+    sLive.set(pinchView(sStart.get(), g.fit, sFactor.get(), sFocal.get(), sDx.get(), sDy.get(), g.page, g.view));
   };
   const beginTwo = () => {
-    const g = pinching.current;
-    if (g.active === 0) Object.assign(g, { start: latest.current.transform, factor: 1, dx: 0, dy: 0, focal: { x: box.w / 2, y: box.h / 2 } });
-    g.active += 1;
+    'worklet';
+    if (sActive.get() === 0) {
+      sStart.set(sLive.get());
+      sFactor.set(1);
+      sDx.set(0);
+      sDy.set(0);
+      const v = sGeom.get().view;
+      sFocal.set({ x: v.w / 2, y: v.h / 2 });
+    }
+    sActive.set(sActive.get() + 1);
+  };
+  /** One finger set lifted; when the last has, returns the view to draw. */
+  const endTwoView = (): ViewTransform | null => {
+    'worklet';
+    const n = sActive.get();
+    if (n === 0) return null;
+    sActive.set(n - 1);
+    return n === 1 ? sLive.get() : null;
+  };
+  const endTwoUI = () => {
+    'worklet';
+    const v = endTwoView();
+    if (v) scheduleOnRN(commitView, v);
   };
   const endTwo = () => {
-    const g = pinching.current;
-    if (g.active === 0) return;
-    g.active -= 1;
-    if (g.active > 0) return;
-    setZoom({ key: latest.current.viewKey, t: liveView() });
-    k.set(1);
-    ox.set(0);
-    oy.set(0);
+    const v = endTwoView();
+    if (v) commitView(v);
   };
   const pinch = usePinchGesture({
     enabled: zoomable,
-    runOnJS: true,
     onActivate: (e) => {
+      'worklet';
       beginTwo();
-      const g = pinching.current;
       // Where the fingers are, in the view the gesture started from.
-      g.focal = { x: e.focalX - g.dx, y: e.focalY - g.dy };
+      sFocal.set({ x: e.focalX - sDx.get(), y: e.focalY - sDy.get() });
     },
     onUpdate: (e) => {
-      pinching.current.factor = e.scale;
+      'worklet';
+      sFactor.set(e.scale);
       showLive();
     },
-    onDeactivate: endTwo,
+    onDeactivate: endTwoUI,
   });
+  const sMoveFrom = useSharedValue({ x: 0, y: 0 });
   const move = usePanGesture({
     enabled: zoomable,
     minPointers: 2,
     minDistance: 8,
-    runOnJS: true,
-    onActivate: beginTwo,
+    onActivate: (e) => {
+      'worklet';
+      beginTwo();
+      sMoveFrom.set({ x: e.translationX - sDx.get(), y: e.translationY - sDy.get() });
+    },
     onUpdate: (e) => {
-      pinching.current.dx = e.translationX;
-      pinching.current.dy = e.translationY;
+      'worklet';
+      const from = sMoveFrom.get();
+      sDx.set(e.translationX - from.x);
+      sDy.set(e.translationY - from.y);
       showLive();
     },
-    onDeactivate: endTwo,
+    onDeactivate: endTwoUI,
   });
 
   // With the bucket, a one-finger drag slides the zoomed picture straight away (a drag never filled anything). It starts
@@ -304,16 +346,27 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
     enabled: zoomable && !brush && !eraser,
     minDistance: 24,
     maxPointers: 1,
-    runOnJS: true,
     onActivate: (e) => {
-      if (!latest.current.zoomed || e.numberOfPointers !== 1) return;
-      press.current = { x: e.x - e.translationX, y: e.y - e.translationY, held: true, mode: 'slide' };
+      'worklet';
+      if (e.numberOfPointers !== 1 || !isZoomed(sLive.get(), sGeom.get().fit)) return;
       beginTwo();
-      slideTo(e.x, e.y);
+      sSliding.set(true);
+      // Counted from here, so the picture starts moving smoothly instead of jumping the 24 points already moved.
+      sFrom.set({ x: e.translationX, y: e.translationY });
     },
-    onUpdate: (e) => slideTo(e.x, e.y),
+    onUpdate: (e) => {
+      'worklet';
+      if (!sSliding.get()) return;
+      const from = sFrom.get();
+      sDx.set(e.translationX - from.x);
+      sDy.set(e.translationY - from.y);
+      showLive();
+    },
     onFinalize: () => {
-      pressEnded();
+      'worklet';
+      if (!sSliding.get()) return;
+      sSliding.set(false);
+      endTwoUI();
     },
   });
 
@@ -366,15 +419,25 @@ export function ColoringCanvas({ page, fills, strokes, enabled, brush, eraser, o
   const liveShape = live && shapeStroke ? shapeStroke(live, false) : live;
   const onTop = liveShape ?? held;
   const shown = useMemo(() => (liveShape && !liveLayer ? [...strokes, liveShape] : strokes), [strokes, liveShape, liveLayer]);
+  // Zoomed in, the page canvas reaches a quarter of the card past each edge, so a slide or a pinch out shows picture at
+  // the edges straight away instead of empty card until the finger lifts. Only when zoomed: it costs memory.
+  const margin = zoomable && zoomed ? Math.round(Math.max(box.w, box.h) / 4) : 0;
   // The page canvas is kept as one element, so the live stroke changing does not redraw it.
   const base = useMemo(
     () =>
       box.w > 0 ? (
-        <Canvas style={{ width: box.w, height: box.h }}>
-          <PageArtwork page={page} skia={skia} fills={fills} strokes={shown} transform={transform} overlay={overlay} />
+        <Canvas style={{ position: 'absolute', left: -margin, top: -margin, width: box.w + margin * 2, height: box.h + margin * 2 }}>
+          <PageArtwork
+            page={page}
+            skia={skia}
+            fills={fills}
+            strokes={shown}
+            transform={{ scale: transform.scale, tx: transform.tx + margin, ty: transform.ty + margin }}
+            overlay={overlay}
+          />
         </Canvas>
       ) : null,
-    [box, page, skia, fills, shown, transform, overlay],
+    [box, margin, page, skia, fills, shown, transform, overlay],
   );
 
   const canvas = (
