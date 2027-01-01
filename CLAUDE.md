@@ -18,7 +18,7 @@ Read before non-trivial work, and update when requirements, architecture, or sta
 ## Commands
 - `npm run typecheck`, `npm run lint`, `npm test`: run all three after every change
 - `npx expo start --port 8082`: dev server (8081 is often used by another local project); `i` for the iOS simulator (choose an iPad)
-- `npm run lcw -- page import <file.svg> --theme <id>`: turn an Inkscape SVG into a page (docs/ARTWORK_PIPELINE.md). `page validate`, `page preview <id>`, `page export-svg <id>`, `index`.
+- `npm run lcw -- page import <file.svg> --theme <id>`: turn an Inkscape SVG into a page (docs/ARTWORK_PIPELINE.md). `page validate`, `page preview <id>`, `page export-svg <id>`, `page open-holes [id]` (tiny spaces between lines become tiny parts; run after every import), `index`.
 - `npm run lcw -- number candidates | pick <pageId> | add <file.json> | validate | labels`: Color by Number pictures (`labels` re-saves number spots after a page's artwork changes) (tools/lcw/number.ts)
 - `npm run lcw -- dots add <numberItemId> [count] | redo | validate`: Dot to Dot pictures, dots traced from the page's silhouette (`redo` re-traces after a page's artwork changes) (tools/lcw/dots.ts)
 - `npm run lcw -- trace add <pageId...> | redo`: Trace pictures, the page's outer outline as 2–5 strokes (tools/lcw/trace.ts). `tools/tracing/generate.ts` (letters) keeps them when it rewrites content/trace.json

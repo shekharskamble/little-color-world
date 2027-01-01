@@ -1,3 +1,4 @@
+import { TINY_PREFIX } from '../coloring/smallHoles';
 import type { FillStyle } from '../../content/schema/fill';
 import type { NumberItem } from '../../content/schema/number';
 import type { ColoringPage } from '../../content/schema/page';
@@ -108,9 +109,12 @@ export function mixWithWhite(hex: string, amount: number): string {
   return `#${ch(16)}${ch(8)}${ch(0)}`;
 }
 
-/** The parts a page leaves to the child (everything not locked). */
+/**
+ * The parts a page leaves to the child (everything not locked), apart from tiny parts: spaces between lines, opened for
+ * zoom (engine/coloring/smallHoles.ts), which activities leave white as they always were.
+ */
 export function colourableIds(page: ColoringPage): string[] {
-  return page.regions.filter((r) => !r.locked).map((r) => r.id);
+  return page.regions.filter((r) => !r.locked && !r.id.startsWith(TINY_PREFIX)).map((r) => r.id);
 }
 
 /**

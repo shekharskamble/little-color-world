@@ -12,6 +12,7 @@
 //   npm run lcw -- pack deploy                                   checks the signature, then deploys content/cdn to Firebase Hosting
 // Built files go to content/cdn/v1/ (committed) and are never overwritten: a change is a new version.
 
+import { closeSmallHoles } from '../../src/engine/coloring/smallHoles';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -189,7 +190,9 @@ function build(packId: string | undefined, flags: Flags): number {
   const files: PackFile[] = [];
   const out: { path: string; text: string }[] = [];
   for (const raw of chosen) {
-    const checked = validatePage(raw);
+    // Apps before 1.2 reject tiny parts (their validator has no floor for them), so a pack folds them back into the
+    // locked white shape they came from.
+    const checked = validatePage(closeSmallHoles(raw as ColoringPage));
     if (!checked.ok) throw new PackUsageError(`${raw.id}: ${checked.issues.map((i) => i.message).join('; ')}`);
     const text = JSON.stringify(checked.page satisfies ColoringPage);
     const path = `pages/${raw.id}.json`;

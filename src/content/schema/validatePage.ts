@@ -1,5 +1,6 @@
 import { flattenPath, PathParseError, type Subpath } from '../../engine/geometry/path';
 import { area, boundsOf } from '../../engine/geometry/polygon';
+import { TINY_MIN_AREA, TINY_PREFIX } from '../../engine/coloring/smallHoles';
 import { ColoringPage } from './page';
 
 export type Issue = { severity: 'error' | 'warning'; path: string; message: string };
@@ -64,7 +65,10 @@ export function validatePage(input: unknown): PageValidationResult {
     if (!region.locked) {
       const fraction = area(subpaths) / pageArea;
       const min = region.small ? SMALL_MIN_AREA : MIN_AREA[page.ageBand];
-      if (fraction < min / 2) {
+      // A tiny part (a space between lines, opened since zoom, engine/coloring/smallHoles.ts) only has a floor.
+      if (region.small && region.id.startsWith(TINY_PREFIX)) {
+        if (fraction < TINY_MIN_AREA * 0.9) issues.push({ severity: 'error', path: at, message: `Tiny region too small (${pct(fraction)} < ${pct(TINY_MIN_AREA)})` });
+      } else if (fraction < min / 2) {
         issues.push({ severity: 'error', path: at, message: `Region too small (${pct(fraction)} < ${pct(min / 2)})` });
       } else if (fraction < min) {
         issues.push({ severity: 'warning', path: at, message: `Small region (${pct(fraction)} < ${pct(min)})` });
@@ -74,7 +78,8 @@ export function validatePage(input: unknown): PageValidationResult {
 
   const fillable = page.regions.filter((r) => !r.locked).length;
   if (fillable === 0) issues.push({ severity: 'error', path: 'regions', message: 'No fillable regions' });
-  if (page.regions.length > MAX_REGIONS[page.ageBand]) {
+  // Tiny parts (spaces between lines, opened for zoom) are not counted: they add nothing a child must colour.
+  if (page.regions.filter((r) => !r.id.startsWith(TINY_PREFIX)).length > MAX_REGIONS[page.ageBand]) {
     issues.push({ severity: 'warning', path: 'regions', message: `Many regions for age ${page.ageBand}` });
   }
 

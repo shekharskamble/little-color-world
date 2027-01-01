@@ -1,3 +1,4 @@
+import { TINY_PREFIX } from '@/engine/coloring/smallHoles';
 import { getNumberItem } from '@/content/numbers';
 import { pictureColors } from '@/content/pictureColors';
 import { getPage } from '@/content/registry';
@@ -25,7 +26,8 @@ export function pictureFills(pageId: string, numberItemId?: string): FillMap {
   if (!page) return {};
   const out: Record<string, FillStyle> = {};
   page.regions
-    .filter((r) => !r.locked && r.id !== 'background')
+    // Tiny parts (spaces between lines, opened for zoom) stay white, as they always were.
+    .filter((r) => !r.locked && r.id !== 'background' && !r.id.startsWith(TINY_PREFIX))
     .forEach((r, i) => (out[r.id] = { type: 'solid', color: CHEERFUL[i % CHEERFUL.length]! }));
   return out;
 }

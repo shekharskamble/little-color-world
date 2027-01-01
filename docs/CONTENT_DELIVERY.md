@@ -46,6 +46,10 @@ One-time setup: `npm run lcw -- pack keygen` stores the private key in the login
 - **pack.json**: `{ schemaVersion: 1, id, version, theme?, pages: [{ id, path, sha256, bytes }], modes? }`. `theme` (a full themes.json entry) is present only when the pack brings a new theme. Page paths are relative to pack.json. `pages` may be empty when `modes` has entries.
 - **modes** (added 2026-12-08): `{ numbers, dots, reveal, puzzle, trace }`, each a list of that activity's entries exactly as in `content/numbers.json` and the rest, pointing at a page in the pack or one the app already has. Builds from before then ignore it.
 
+**Tiny parts in packs (2027-01-01):** apps before 1.2 reject `tiny-N` parts (their validator has no floor for them), so
+`pack build` folds them back into the locked white `small-hole` (`closeSmallHoles`, src/engine/coloring/smallHoles.ts).
+Drop that step once nearly everyone has 1.2 or later.
+
 ## Client (`src/features/content-updates/`)
 | Rule | Value |
 |---|---|

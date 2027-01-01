@@ -2539,3 +2539,17 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **22:** the one-finger slide and zoom up to 5× (owner 2027-01-01, was 3×); "Upload succeeded". The one to test.
 - **Next (owner):** on iPad and iPhone: pinch to 5×, slide with one finger (bucket drag; press-hold-drag with brush, pencil, eraser), quick brush drag still paints, the purple button, Color by Number.
 - **23:** zoom up to 8× (owner 2027-01-01 after trying 22: "max zoom still feels less"); "Upload succeeded". The one to test now.
+
+## 2027-01-01: A drawing's lines stay smooth when zoomed in
+- **Owner report:** after drawing and colouring, zooming in showed the lines "not smooth at all".
+- **Why:** the drawing becomes a page through a 1000-pixel mask, and its lines were traced tightly (0.54 pixel), keeping every pixel step; at 8× each step is about 10 points.
+- **Change:** `linesToPage` takes `lineTolerance` and `underLines`; Free Drawing traces its lines at 1.4 pixels (`LINE_TOLERANCE`, src/engine/drawing/drawingPage.ts) and grows each part 2 pixel rings under the lines (was 1), so the looser line edge never uncovers paper between paint and line. Photos unchanged. Same mask size, so no extra conversion time (the demo drawing: 192 ms in Node, 13 parts as before).
+- **Verified:** rendered crops of the demo drawing at about 8× with every part coloured, compared with 2000- and 3000-pixel masks at several tolerances (resolution mattered far less than tolerance); smooth curves, no white slivers. Typecheck, lint, tests.
+- **Note:** drawings finished before this keep their old lines (their pages are saved); new drawings get the smooth ones.
+
+## 2027-01-01: Tiny spaces between lines can be coloured (branch `feature/small-spaces`)
+- **Owner report:** on the betta, zoomed in, a small space beside the fin could not be coloured though its edges were closed.
+- **Why:** the importers lock every space under about 7×7 units into one white `small-hole` shape (too small for a finger before zoom). 516 of 793 pages had 3,085 such spaces.
+- **Change:** `openSmallHoles` (src/engine/coloring/smallHoles.ts) and `npm run lcw -- page open-holes`: each space of at least about 2×2 units becomes a `tiny-N` part (`small: true`) in `small-hole`'s place; eye shines and specks stay white. Run on every page: **204 pages, 630 tiny parts**; 2,446 spaces left white (1,587 specks under 2×2 units, the rest eye shines, checked on renders). Old ids and page versions unchanged. validatePage lets `tiny-` parts down to `TINY_MIN_AREA` and leaves them out of the region limit; hitTest picks a bigger part before a tiny one for a tap on a line; Color by Number's and Magic Reveal's part lists (`colourableIds`) and the games' picture colours leave them out (white, as before); completion already ignored small parts; the SVG importer keeps `tiny-` as small; `pack build` folds them back for apps before 1.2 (docs/CONTENT_DELIVERY.md). docs/ARTWORK_PIPELINE.md, CLAUDE.md.
+- **Verified:** renders of the betta (fin space now a part, eye shine white), a pig, a cauldron and a bird (only eye shines left white), the flower, space and unicorn pages with the most new parts; hitTest on the real betta (inside the space: `tiny-1`; on the line beside it: the big fin part); 793/793 pages valid; typecheck, lint, 1,858 tests. Simulator taps were too imprecise near the spot to count as a check.
+
