@@ -45,6 +45,7 @@ export const de: Strings = {
     undo: 'Rückgängig',
     redo: 'Wiederholen',
     startOver: 'Neu anfangen',
+    wholePicture: 'Ganzes Bild zeigen',
     startAgain: 'Noch einmal',
     allDone: 'Fertig',
     nowColorIt: 'Jetzt ausmalen',

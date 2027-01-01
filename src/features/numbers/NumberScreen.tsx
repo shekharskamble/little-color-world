@@ -128,6 +128,7 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
         onRegionTap={onRegionTap}
         onStroke={() => {}}
         overlay={<NumberLabels item={item} labels={labels} fills={state.fills} />}
+        zoomable
       />
       <CelebrationLayer items={pops} onDone={donePop} />
     </View>

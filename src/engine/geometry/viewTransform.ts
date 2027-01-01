@@ -42,3 +42,57 @@ export function pageToScreen(t: ViewTransform, p: Point): Point {
 export function viewRectInPage(t: ViewTransform, viewW: number, viewH: number): { x: number; y: number; width: number; height: number } {
   return { x: -t.tx / t.scale, y: -t.ty / t.scale, width: viewW / t.scale, height: viewH / t.scale };
 }
+
+/** The most a child can zoom in while colouring, as a multiple of the whole-picture view. */
+export const MAX_ZOOM = 8;
+
+/**
+ * Keeps a zoomed view inside the page: never smaller than the whole-picture view `fit`, never more than `maxZoom` times
+ * it, and never showing past the page's edges (a side smaller than the view stays centred).
+ */
+export function clampZoom(
+  t: ViewTransform,
+  fit: ViewTransform,
+  pageW: number,
+  pageH: number,
+  viewW: number,
+  viewH: number,
+  maxZoom = MAX_ZOOM,
+): ViewTransform {
+  const scale = Math.min(Math.max(t.scale, fit.scale), fit.scale * maxZoom);
+  // Re-scale about the view centre if the scale had to change, so the clamp never jumps.
+  const k = scale / t.scale;
+  let tx = viewW / 2 - (viewW / 2 - t.tx) * k;
+  let ty = viewH / 2 - (viewH / 2 - t.ty) * k;
+  const w = pageW * scale;
+  const h = pageH * scale;
+  tx = w >= viewW ? Math.min(0, Math.max(viewW - w, tx)) : (viewW - w) / 2;
+  ty = h >= viewH ? Math.min(0, Math.max(viewH - h, ty)) : (viewH - h) / 2;
+  return { scale, tx, ty };
+}
+
+/**
+ * A two-finger gesture: from the view `start`, zoom by `factor` about `focal` (view points, where the fingers began),
+ * then move by (`dx`, `dy`), kept inside the page by clampZoom.
+ */
+export function pinchView(
+  start: ViewTransform,
+  fit: ViewTransform,
+  factor: number,
+  focal: { x: number; y: number },
+  dx: number,
+  dy: number,
+  page: { w: number; h: number },
+  view: { w: number; h: number },
+  maxZoom = MAX_ZOOM,
+): ViewTransform {
+  const lo = fit.scale / start.scale;
+  const hi = (fit.scale * maxZoom) / start.scale;
+  const z = zoomAbout(start, Math.min(Math.max(factor, lo), hi), focal.x, focal.y);
+  return clampZoom({ scale: z.scale, tx: z.tx + dx, ty: z.ty + dy }, fit, page.w, page.h, view.w, view.h, maxZoom);
+}
+
+/** True when the view is zoomed in past the whole picture (with a little tolerance for rounding). */
+export function isZoomed(t: ViewTransform, fit: ViewTransform): boolean {
+  return t.scale > fit.scale * 1.01;
+}

@@ -408,7 +408,7 @@ A "Follow along" section above Help on every language page (a tile per profile: 
 - **During the free period:** r/iosapps; then r/SideProject, r/reactnative, r/daddit (story, no link unless asked); parent subs only by replying to "ad-free app" threads or with the mods' OK. TikTok (personal account: "search Little Color World" in bio and pinned comment), Instagram and Facebook with the clips in `store/social/`, the date in the caption only.
 - **On 15 January:** the price goes to $0.99 (scheduled in App Store Connect); switch the website's "Free, with everything included" back to pay-once wording (tools/site/build.py, all eight languages) and republish.
 - **After 15 January:** r/AppGiveaway giveaway with download codes (check App Store Connect for promo or offer codes for a paid app), title like `[iOS] [Giveaway] Little Color World: 50 codes`, entry by commenting; ask winners for an honest review.
-- **Featuring:** nomination 1 (iPhone launch) now; nomination 2 (Lunar New Year) by 3 January.
+- **Featuring:** nomination 1 (iPhone launch) now; nomination 2 (Lunar New Year) submitted 2026-12-30.
 
 ## Featuring nominations (drafted 2026-12-26)
 In App Store Connect → the app → **Featuring → Nominations → Create Nomination**. Apple wants them early (ideally 2–3 months, at least a few weeks). Only claim what is really in the app on the date.
@@ -424,7 +424,7 @@ It has 600+ hand-checked pictures in 18 themes and eight gentle activities: tap 
 It's built around trust. There are no ads, accounts or in-app purchases, and App Privacy is "Data Not Collected". It works fully offline, and new pictures and seasonal looks arrive as signed data, with no tracking. It respects Reduce Motion, speaks eight languages and works on both iPhone and iPad from one download.
 ```
 
-### 2. Lunar New Year (redrafted 2026-12-30; send by 3 January)
+### 2. Lunar New Year (redrafted 2026-12-30; **submitted by the owner 2026-12-30**)
 - **Name:** Little Color World: Lunar New Year
 - **Type:** New Content
 - **Date:** 3 February 2027 (Lantern Sky shows 3–20 February, `content/seasons/lunar-new-year.json`; New Year is 6 February, the Lantern Festival 20 February)

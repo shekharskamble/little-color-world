@@ -45,6 +45,7 @@ export const zhHant: Strings = {
     undo: '復原',
     redo: '重做',
     startOver: '從頭開始',
+    wholePicture: '看整張圖',
     startAgain: '再玩一次',
     allDone: '完成了',
     nowColorIt: '現在來著色',

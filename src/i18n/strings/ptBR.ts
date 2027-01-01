@@ -42,6 +42,7 @@ export const ptBR: Strings = {
     undo: 'Desfazer',
     redo: 'Refazer',
     startOver: 'Recomeçar',
+    wholePicture: 'Ver o desenho inteiro',
     startAgain: 'De novo',
     allDone: 'Pronto',
     nowColorIt: 'Agora pinte',

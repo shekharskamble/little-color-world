@@ -38,6 +38,8 @@ export const ICONS = {
   /** Start over: redo's arrowhead and shaft at the top, with the loop carried three-quarters of the way round. */
   reset: [{ d: 'M34 12 H24 A15 15 0 1 0 39 27' }, { d: 'M26 4 L34 12 L26 20' }],
   close: [{ d: 'M14 14 L34 34 M34 14 L14 34' }],
+  // Four corners: back to the whole picture after zooming in.
+  wholePicture: [{ d: 'M8 19 V8 H19 M29 8 H40 V19 M40 29 V40 H29 M19 40 H8 V29' }],
   check: [{ d: 'M10 25 L20 35 L38 14' }],
   plus: [{ d: 'M24 9 V39 M9 24 H39' }],
   lock: [{ d: 'M12 22 H36 V39 H12 Z' }, { d: 'M17 22 V17 A7 7 0 0 1 31 17 V22' }],

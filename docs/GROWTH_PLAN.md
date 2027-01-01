@@ -26,14 +26,18 @@ We will measure the real threshold: in mid-January, note the daily downloads of 
 Kids 5 & Under paid chart from a free tracker (Appfigures' public top charts), and set the download target from that.
 
 **Downloads behind the goal (to be corrected in January):** unknown until we see how many U.S. downloaders rate once
-the prompt is live. Our best day so far is 30 downloads worldwide (26 Dec, the Reddit day).
+the prompt is live. Our best day so far is 20 first-time downloads worldwide (26 Dec, the Reddit day; 54 in all to
+29 Dec).
 
 ## 2. Where we stand (30 Dec 2026)
 
 - **The product is strong; nobody knows it yet.** 49 first-time downloads in the launch week, 24% daily conversion
   from product page views (very high: the page sells). 10 activities, 600+ pictures, no ads, offline, 8 languages.
-- **Traffic is all ours.** Product page views a day (22–28 Dec): App Referrer 8 (TikTok, YouTube, Instagram, X),
-  Web Referrer 5 (site, Product Hunt), App Store Browse 3, App Store Search 1. Search is the gap.
+- **Search brings downloads, not yet discovery.** First-time downloads by source (launch to 29 Dec): App Store Search
+  19 of 54, App Referrer 17 (TikTok, YouTube, Instagram, X), Web Referrer 17 (site, Product Hunt), Browse 1. Page
+  views understate Search, but many of those searches are probably for the app's name, so it doesn't show we rank
+  for general words. That is still the gap. By country: U.S. 18 downloads from 41 page views, Singapore 10 (102 of 207
+  page views, many likely the owner and friends, so overall conversion is understated), Germany 7.
 - **Ratings are the bottleneck.** 0 U.S. ratings. Apple publishes only broad search factors (relevance of the name,
   subtitle and keywords; user behaviour such as downloads and ratings). That ratings, conversion, retention and
   download velocity weigh heavily is an **assumption** from ASO vendors (AppTweak, Appradar), not Apple. Either way,
@@ -76,12 +80,12 @@ Each release has **one headline feature** that makes a 10-second clip and a reas
 | When (2027) | Release | Headline (the clip) | Also in it |
 |---|---|---|---|
 | **2 Jan** | **1.1.1** | Free Drawing + Word Search (10 activities) | Trace colors itself |
-| **mid Jan** | **1.2** | "For grown-ups" + rating prompt (quiet, no clip) | Print a drawing (branch `feature/print-drawings`), subtitle test |
+| **mid Jan** | **1.2** | **Pinch to zoom while colouring** (parents asked, 2027-01-01; branch `feature/zoom`): "tiny parts, little fingers" | "For grown-ups" + rating prompt, Print a drawing (branch `feature/print-drawings`), subtitle test |
 | **6 Feb** | pack | **Lunar New Year** pictures + Lantern Sky look (CDN), **In-App Event** | Valentine's pack 7 Feb |
-| **late Feb** | **1.3** | **My Pages: a photo becomes a coloring page** (branch `feature/my-pages`): the most shareable feature ("my dog as a coloring page") | My Pages migration renumbered to 6; first check Kids Category rules for photos, the permission wording and "Data Not Collected" |
+| **late Feb** | **1.3** | **Stickers** (parents asked, 2027-01-01): every finished picture becomes a sticker in a "My Stickers" album | The best moment for Apple's rating prompt |
 | **March** | pack | Spring + **Easter** pictures, In-App Event | Word Search 5×5 |
-| **April** | **1.4** | **"What they made" for parents**: a gallery of the week's pictures to save or share (word of mouth from grandparents) | Harder levels for Puzzle and Memory |
-| **May** | pack + **1.5** | **Mother's Day card**: color it, print it or save it | Spoken letter names in Trace |
+| **April** | **1.4** | **My Pages: a photo becomes a coloring page** (branch `feature/my-pages`): the most shareable feature ("my dog as a coloring page") | My Pages migration renumbered to 6 (or later); first check Kids Category rules for photos, the permission wording and "Data Not Collected". Harder levels for Puzzle and Memory |
+| **May** | pack + **1.5** | **Mother's Day card**: color it, print it or save it | "What they made" gallery for parents, spoken letter names in Trace |
 | **June** | pack | **Summer travel**: "works on a plane" pack, In-App Event | Plan the back-to-school release |
 
 Product rules for every release: one clear story; kids-first (no reading, no failing); the 10-second clip is drafted
@@ -90,7 +94,7 @@ what's built is measured (did downloads or ratings move?).
 
 ### Move 4 · Be seen for free: the content engine
 Run by the marketer (docs/MARKETING.md), with these priorities. What has worked so far (one to three days each, small
-numbers): **Reddit** gave the clearest download signal (26 Dec: 114 product page views, 30 first-time downloads, though
+numbers): **Reddit** gave the clearest download signal (26 Dec: 52 product page views, 20 first-time downloads, though
 not all proven to be Reddit); **YouTube Shorts** the most reach ("Rub to reveal" 585 views, 41% stayed; "Tap to color"
 532, 13%); TikTok 37–83 views a video; X near zero. Views have not yet been shown to become downloads: read App Store
 Connect › Campaigns (the `ct` links) before crediting a channel.
@@ -107,8 +111,8 @@ Connect › Campaigns (the `ct` links) before crediting a channel.
 3. **Small creators** (owner to approve; 2,000–20,000 followers, toddler activities, Montessori, homeschool, travel with kids):
    offer codes and an honest look, nothing paid. 10 a month from February. Pok Pok's lesson: one framing word
    ("Montessori") changed their marketing; test ours ("screen time you don't feel bad about", "calm", "no ads").
-4. **Apple featuring nominations** (App Store Connect › Featuring), each **6–8 weeks ahead**: Lunar New Year (already
-   late: send by 3 January), Mother's Day (by mid March), Summer travel (by mid April). **Never nominate a feature
+4. **Apple featuring nominations** (App Store Connect › Featuring), each **6–8 weeks ahead**: Lunar New Year (submitted
+   2026-12-30), Mother's Day (by mid March), Summer travel (by mid April). **Never nominate a feature
    that isn't built and dated.** My Pages (1.3) only once it is built and its date is set, and only after checking
    Apple's Kids Category rules for a child's or family's photos, the photo permission wording, and that "Data Not
    Collected" stays true (photos never leave the device). The story Apple
@@ -163,7 +167,7 @@ Connect › Campaigns (the `ct` links) before crediting a channel.
 1. Approve the scoreboards and the January and March gates above (June stays the ambition).
 2. 1.2's subtitle test: `Ad-Free Coloring for Kids`?
 3. Free days: up to 3 a quarter, around launches?
-4. Order of the big features: My Pages (1.3) before "What they made" (1.4)?
+4. ~~Order of the big features~~ decided 2027-01-01: zoom in 1.2, stickers in 1.3, My Pages in 1.4.
 
 ## Log
 - 2026-12-30: plan written (Claude as PM). Baseline in section 1. Marketer (Claude Desktop) reviewed it the same day:
@@ -172,4 +176,18 @@ Connect › Campaigns (the `ct` links) before crediting a channel.
 - 2026-12-30: six corrections from the marketer applied (the reveal-format figure, the February warning sign, ranking
   factors labelled an assumption, the review rule as built, who sends outreach and Reddit posts, no nomination for
   My Pages before it's built and checked); 1.2's mid-January date is a target. docs/MARKETING.md now matches Move 4.
+- 2026-12-30: Lunar New Year featuring nomination submitted by the owner (New Content, 3 February, all countries).
+- 2026-12-30: figures corrected from App Store Connect (data to 29 Dec, read by the marketer): 26 Dec was 52 page
+  views and 20 downloads (114/30 were running totals); downloads by source and country added to section 2.
+- 2027-01-01: two parent requests, owner decided: **zoom in 1.2, stickers in 1.3**; My Pages moves to 1.4 and
+  "What they made" joins 1.5. Briefs below.
+  - **Zoom (1.2):** two fingers pinch and move, one finger paints or slides; 1× to 8×, never smaller than the whole
+    picture; a big "whole picture" button when zoomed; every picture opens at 1×; in Color, Color by Number, a
+    drawing's colour step and Magic Reveal's colour step. Story "Tiny parts, little fingers: pinch to zoom". Clip:
+    zoom into an eye, tap, zoom out. Metric: fewer "hard to colour" comments.
+  - **Stickers (1.3):** finishing any picture in any activity gives a sticker of that picture, flying into a "My
+    Stickers" album (Home tile). Never withheld, never random, never tied to days; the album shows only stickers
+    earned, no empty slots or counts; offline, no data. Story "Every finished picture becomes a sticker". Clip:
+    confetti, sticker flies to the album. Metric: reviews and parents' comments (no analytics); ratings after the
+    prompt moves to this moment.
 - Note: any fix for 1.1.1 must be built from `9d0dccd` (build 19), not main (main has the unreleased grown-ups card).

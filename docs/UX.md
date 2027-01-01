@@ -29,6 +29,14 @@
 - The selected swatch grows 1.1× (with clear space between it and its neighbours) and gets a white ring plus a drop shadow (selection must never be shown by color alone).
 - Phase 1 shows only solid colors and the eraser. The fill-type rail appears in Phase 2.
 
+## Zoom (owner decision 2027-01-01, parents asked; 1.2)
+- **Two fingers zoom, one finger paints.** A pinch zooms about the fingers and a two-finger drag moves the zoomed picture; a single finger always fills or paints, so a child never moves the picture by accident. A second finger (or a palm) cancels the stroke it lands on, as before.
+- **One finger slides the zoomed picture** (owner 2027-01-01 after trying build 20: "when the finger is pressed and then moved the drawing should be moved"). With the paint bucket, any one-finger drag slides it (a drag never filled anything; a tap still fills). With the brush, pencil or eraser, the finger presses and stays still for 0.4 s, then drags: the picture slides and nothing is painted; a quick drag still paints or rubs as before. Only while zoomed in.
+- **Limits:** from the whole picture (never smaller) up to 8× (`MAX_ZOOM`, src/engine/geometry/viewTransform.ts; 3× in builds 20–21, 5× in 22, 8× per owner 2027-01-01 after trying 22); the picture never slides past its edges.
+- **Back to the whole picture:** while zoomed in, a round purple button with four corners sits at the picture's bottom left; one tap shows the whole picture. Every picture opens whole, and the view goes back to whole if the card changes size.
+- **Where:** Color (including a Free Drawing being coloured) and Color by Number. Not on Free Drawing's paper, Magic Reveal's rubbing or the games.
+- **While the fingers move** the drawn picture is only scaled (slightly soft for a moment); it is redrawn sharp when they lift. Outlines and patterns stay crisp at any zoom.
+
 ## Reset confirmation
 Tapping ⟲ opens an in-app sheet (not a system alert) with a large picture of the blank page and a big green ✓ that clears the picture on a **single tap** (owner decision 2026-11-02; it was press-and-hold for 1.5 s, which read as broken), plus an ✕. Reset is also undoable, so an accidental reset can be recovered.
 

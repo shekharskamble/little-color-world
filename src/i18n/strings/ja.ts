@@ -45,6 +45,7 @@ export const ja: Strings = {
     undo: '取り消す',
     redo: 'やり直す',
     startOver: '最初からやり直す',
+    wholePicture: 'えを ぜんぶ みる',
     startAgain: 'もういちど',
     allDone: 'できた',
     nowColorIt: 'つぎは ぬりえ',
