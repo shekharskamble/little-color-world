@@ -147,7 +147,18 @@ export function photoToPage(
 export function linesToPage(
   drawn: Mask,
   meta: { id: string; title: string; themeId: string },
-  options: { gap?: number; edgeAreas?: boolean; hollow?: boolean } = {},
+  options: {
+    gap?: number;
+    edgeAreas?: boolean;
+    hollow?: boolean;
+    /**
+     * How loosely the lines are traced, in pixels. Looser is smoother when zoomed in (a tight trace keeps every pixel
+     * step); `underLines` should then be at least as much, so no paper shows between a part's paint and its line.
+     */
+    lineTolerance?: number;
+    /** How many pixel rings each part reaches under the lines (default 1). */
+    underLines?: number;
+  } = {},
 ): PhotoPageResult {
   const started = Date.now();
   const timings: Record<string, number> = {};
@@ -166,7 +177,7 @@ export function linesToPage(
   // a drawing can skip this.
   if (options.hollow ?? true) lines = hollow(lines, Math.round(THICK * long), Math.max(2, Math.round(DEFAULT_OPTIONS.minLine * long)));
   lap('hollow');
-  const built = buildPage(lines, meta, options.edgeAreas ?? true, lap);
+  const built = buildPage(lines, meta, options.edgeAreas ?? true, lap, options.lineTolerance, options.underLines);
   return {
     page: built.page,
     lines: built.lines,
@@ -180,6 +191,8 @@ function buildPage(
   meta: { id: string; title: string; themeId: string },
   edgeAreas: boolean,
   lap: (name: string) => void,
+  lineTolerance?: number,
+  underLines = 1,
 ): { page: ColoringPage; lines: Mask; regions: number; small: number; merged: number } {
   const { width: w, height: h } = lines;
   // Enclosed areas.
@@ -239,7 +252,8 @@ function buildPage(
       for (let x = 0; x < cw; x++) if (areas.labels[(y + cy) * w + x + cx] === r.label) m.data[y * cw + x] = 1;
     }
     // Grow one pixel ring (the 8 neighbours) under the lines only, never into a neighbouring area or the paper outside.
-    const grown = growUnderLines(m, lines.data, w, cx, cy);
+    let grown = growUnderLines(m, lines.data, w, cx, cy);
+    for (let ring = 1; ring < underLines; ring++) grown = growUnderLines(grown, lines.data, w, cx, cy);
     const loops = boundaryLoops(grown).map((loop) => simplifyLoop(loop, tolerance).map((p) => ({ x: p.x + cx, y: p.y + cy })));
     const isSmall = r.size < SMALL * pageArea;
     if (isSmall) small++;
@@ -254,7 +268,7 @@ function buildPage(
   lap('trace parts');
   out.push({
     id: 'artwork',
-    d: loopsToPath(boundaryLoops(lines).map((loop) => simplifyLoop(loop, tolerance * 0.6)), scale),
+    d: loopsToPath(boundaryLoops(lines).map((loop) => simplifyLoop(loop, lineTolerance ?? tolerance * 0.6)), scale),
     fillRule: 'evenodd',
     defaultFill: { type: 'solid', color: INK },
     locked: true,
