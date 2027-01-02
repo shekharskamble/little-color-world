@@ -56,11 +56,9 @@ REVIEWS = [
     (5, 'Exactly what I’ve been looking for', 'One time download, no additional or hidden fees. My kids are loving it! Thanks for developing this.', 'Timodej', '2026-12-26'),
 ]
 
-
 def socials() -> list:
     """The profiles that have a handle: (name, colour, url, handle, svg path)."""
     return [(name, colour, url.format(h=HANDLES[key]), HANDLES[key], path) for key, name, colour, url, path in SOCIAL if HANDLES[key]]
-
 
 def logo(colour: str, path: str, size: int) -> str:
     return f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" aria-hidden="true" focusable="false"><path fill="{colour}" d="{path}"/></svg>'
@@ -82,6 +80,7 @@ SHOTS = ['01-eight-activities', '02-for-parents', '03-tap-to-color', '04-library
 # colouring first and tracing with the drawing activities).
 GALLERY = ['03-tap-to-color', '04-library', '05-color-by-number', '06-magic-reveal', '07-dot-to-dot', '10-trace',
            '08-puzzles', '09-memory']
+TITLE_COLORS = ['#EF4F4F', '#F7A531', '#F5C518', '#6CC04A', '#4AA3EE', '#9A6FE0', '#F2709C']
 EMOJI = ['🎨', '✏️', '🔢', '✨', '⭐', '🌑', '🧩', '🃏']
 THEME_EMOJI = ['🎃', '🐘', '🦕', '🦄', '🐞', '🐬', '🚀', '🎄', '👾', '🚗', '🍩', '🌷', '🏠', '🐦', '🚧', '🎵', '🎒', '👶']
 
@@ -97,7 +96,6 @@ T['en'] = {
     'store': 'Download on the App Store',
     'promises': ['No ads', 'No subscriptions', 'No in-app purchases', 'No data collected', 'Works offline'],
     'act_h': '8 activities in one app',
-    'act_sub': 'Each one is gentle, joyful and made for little fingers. No reading needed.',
     'acts': [
         ('Color', 'Tap a part and it fills with color. No lines to stay inside, no way to get it wrong.'),
         ('Trace', 'Follow a dotted line with a finger. A friendly arrow shows where to start.'),
@@ -109,14 +107,10 @@ T['en'] = {
         ('Memory Pairs', 'Turn over two cards at a time and find the pictures that match.'),
     ],
     'look_h': 'Take a look',
-    'gallery_label': 'App screenshots, scroll sideways for more',
     'alts': ['Tapping a part of a dinosaur fills it with color', 'The picture library with themes like Animals, Dinosaurs and Space',
              'Color by Number with a numbered picture and matching paints', 'Magic Reveal: rubbing uncovers a hidden picture',
              'Dot to Dot: joining numbered dots', 'Tracing a dotted outline with a finger', 'Picture Puzzle with big pieces',
              'Memory Pairs card game'],
-    'hint': 'Swipe or scroll sideways for more →',
-    'videos_h': 'See it in action',
-    'captions': ['Color by number, magic reveal, dot to dot and trace', 'Picture puzzles, memory pairs and shadow match', 'On iPhone: 600+ pictures and 8 activities'],
     'themes_h': '600+ pictures in 18 themes',
     'themes_sub': 'Big, friendly drawings with chunky outlines that are easy to tap. New pictures arrive in free updates.',
     'themes': ['Halloween', 'Animals', 'Dinosaurs', 'Unicorns', 'Insects', 'Sea Animals', 'Space', 'Christmas', 'Monsters',
@@ -134,6 +128,9 @@ T['en'] = {
     'parents_alt': 'Made for parents: no ads, no in-app purchases, no data collected',
     'reviews_h': 'What parents say',
     'reviews_sub': 'Reviews from the App Store',
+    'kids_h': 'Made by little artists',
+    'kids_sub': 'Pictures colored in the app and shared by their parents',
+    'kids_alt': 'A picture colored by a child in Little Color World',
     'follow_h': 'Follow along',
     'follow_sub': 'New pictures, tips and short clips from the app',
     'help_h': 'Need help?',
@@ -167,7 +164,6 @@ T['es'] = {
     'store': 'Descárgala en el App Store',
     'promises': ['Sin anuncios', 'Sin suscripciones', 'Sin compras en la app', 'Sin recopilar datos', 'Funciona sin conexión'],
     'act_h': '8 actividades en una app',
-    'act_sub': 'Cada una es tranquila, alegre y hecha para deditos pequeños. No hace falta saber leer.',
     'acts': [
         ('Colorear', 'Toca una parte y se llena de color. Sin líneas que respetar y sin forma de equivocarse.'),
         ('Repasar', 'Sigue una línea punteada con el dedo. Una flecha amable muestra dónde empezar.'),
@@ -179,14 +175,10 @@ T['es'] = {
         ('Parejas', 'Voltea dos cartas a la vez y encuentra los dibujos iguales.'),
     ],
     'look_h': 'Échale un vistazo',
-    'gallery_label': 'Capturas de la app, desliza para ver más',
     'alts': ['Al tocar una parte del dinosaurio se llena de color', 'La colección de dibujos con temas como Animales, Dinosaurios y Espacio',
              'Colorear por números con un dibujo numerado y pinturas que coinciden', 'Imagen mágica: al frotar aparece un dibujo escondido',
              'Unir los puntos: uniendo puntos numerados', 'Repasando un contorno punteado con el dedo', 'Rompecabezas con piezas grandes',
              'Juego de parejas con cartas'],
-    'hint': 'Desliza o desplázate de lado para ver más →',
-    'videos_h': 'Míralo en acción',
-    'captions': ['Colorear por números, imagen mágica, unir los puntos y repasar (video en inglés)', 'Rompecabezas, parejas y sombras (video en inglés)', 'En iPhone: más de 600 dibujos y 8 actividades (video en inglés)'],
     'themes_h': 'Más de 600 dibujos en 18 temas',
     'themes_sub': 'Dibujos grandes y amables con contornos gruesos, fáciles de tocar. Llegan dibujos nuevos en actualizaciones gratuitas.',
     'themes': ['Halloween', 'Animales', 'Dinosaurios', 'Unicornios', 'Insectos', 'Animales marinos', 'Espacio', 'Navidad', 'Monstruos',
@@ -204,6 +196,9 @@ T['es'] = {
     'parents_alt': 'Pensada para los padres: sin anuncios, sin compras en la app, sin recopilar datos',
     'reviews_h': 'Lo que dicen los padres',
     'reviews_sub': 'Reseñas del App Store, en inglés',
+    'kids_h': 'Hechos por pequeños artistas',
+    'kids_sub': 'Dibujos coloreados en la app y compartidos por sus padres',
+    'kids_alt': 'Un dibujo coloreado por un niño en Little Color World',
     'follow_h': 'Síguenos',
     'follow_sub': 'Dibujos nuevos, ideas y videos cortos de la app',
     'help_h': '¿Necesitas ayuda?',
@@ -237,7 +232,6 @@ T['de'] = {
     'store': 'Laden im App Store',
     'promises': ['Keine Werbung', 'Kein Abo', 'Keine In-App-Käufe', 'Keine Datenerfassung', 'Funktioniert offline'],
     'act_h': '8 Spiele in einer App',
-    'act_sub': 'Jedes ist sanft, fröhlich und für kleine Finger gemacht. Lesen ist nicht nötig.',
     'acts': [
         ('Ausmalen', 'Tippe auf eine Fläche und sie füllt sich mit Farbe. Kein Übermalen, nichts kann falsch sein.'),
         ('Nachspuren', 'Mit dem Finger einer gepunkteten Linie folgen. Ein freundlicher Pfeil zeigt, wo es losgeht.'),
@@ -249,14 +243,10 @@ T['de'] = {
         ('Paare finden', 'Immer zwei Karten umdrehen und die gleichen Bilder finden.'),
     ],
     'look_h': 'Schau mal rein',
-    'gallery_label': 'Bildschirmfotos der App, zur Seite wischen für mehr',
     'alts': ['Tippen auf einen Teil des Dinosauriers füllt ihn mit Farbe', 'Die Bildersammlung mit Themen wie Tiere, Dinosaurier und Weltraum',
              'Malen nach Zahlen mit nummeriertem Bild und passenden Farben', 'Zauberbild: Reiben deckt ein verstecktes Bild auf',
              'Punkte verbinden: nummerierte Punkte werden verbunden', 'Eine gepunktete Linie mit dem Finger nachspuren', 'Bilder-Puzzle mit großen Teilen',
              'Paare finden mit Karten'],
-    'hint': 'Zur Seite wischen oder scrollen für mehr →',
-    'videos_h': 'So sieht es aus',
-    'captions': ['Malen nach Zahlen, Zauberbild, Punkte verbinden und Nachspuren (Video auf Englisch)', 'Puzzle, Paare finden und Schattenspiel (Video auf Englisch)', 'Auf dem iPhone: über 600 Bilder und 8 Spiele (Video auf Englisch)'],
     'themes_h': 'Über 600 Bilder in 18 Themen',
     'themes_sub': 'Große, freundliche Bilder mit dicken Linien, leicht zu treffen. Neue Bilder kommen mit kostenlosen Updates.',
     'themes': ['Halloween', 'Tiere', 'Dinosaurier', 'Einhörner', 'Insekten', 'Meerestiere', 'Weltraum', 'Weihnachten', 'Monster',
@@ -274,6 +264,9 @@ T['de'] = {
     'parents_alt': 'Für Eltern gemacht: keine Werbung, keine In-App-Käufe, keine Datenerfassung',
     'reviews_h': 'Das sagen Eltern',
     'reviews_sub': 'Rezensionen aus dem App Store, auf Englisch',
+    'kids_h': 'Von kleinen Künstlern',
+    'kids_sub': 'In der App ausgemalt und von ihren Eltern geteilt',
+    'kids_alt': 'Ein Bild, das ein Kind in Little Color World ausgemalt hat',
     'follow_h': 'Folge uns',
     'follow_sub': 'Neue Bilder, Tipps und kurze Clips aus der App',
     'help_h': 'Brauchst du Hilfe?',
@@ -307,7 +300,6 @@ T['fr'] = {
     'store': 'Télécharger dans l’App Store',
     'promises': ['Sans pub', 'Sans abonnement', 'Sans achat intégré', 'Aucune donnée collectée', 'Fonctionne hors ligne'],
     'act_h': '8 activités dans une seule app',
-    'act_sub': 'Chacune est douce, joyeuse et pensée pour les petits doigts. Pas besoin de savoir lire.',
     'acts': [
         ('Coloriage', 'Touche une zone et elle se remplit de couleur. Pas de dépassement, pas d’erreur possible.'),
         ('Tracer', 'Suis une ligne pointillée du doigt. Une petite flèche montre où commencer.'),
@@ -319,13 +311,9 @@ T['fr'] = {
         ('Jeu des paires', 'Retourne deux cartes à la fois et trouve les images identiques.'),
     ],
     'look_h': 'Un aperçu',
-    'gallery_label': 'Captures de l’app, faites défiler sur le côté',
     'alts': ['Toucher une partie du dinosaure la remplit de couleur', 'La collection d’images avec des thèmes comme Animaux, Dinosaures et Espace',
              'Coloriage magique avec une image numérotée et les couleurs correspondantes', 'Image magique : frotter révèle une image cachée',
              'Relier les points numérotés', 'Tracer un contour pointillé du doigt', 'Puzzle avec de grosses pièces', 'Jeu des paires avec des cartes'],
-    'hint': 'Faites glisser sur le côté pour en voir plus →',
-    'videos_h': 'En vidéo',
-    'captions': ['Coloriage magique, image magique, relier les points et tracer (vidéo en anglais)', 'Puzzles, jeu des paires et jeu des ombres (vidéo en anglais)', 'Sur iPhone : plus de 600 images et 8 activités (vidéo en anglais)'],
     'themes_h': 'Plus de 600 images en 18 thèmes',
     'themes_sub': 'De grands dessins sympathiques aux contours épais, faciles à toucher. De nouvelles images arrivent avec les mises à jour gratuites.',
     'themes': ['Halloween', 'Animaux', 'Dinosaures', 'Licornes', 'Insectes', 'Animaux marins', 'Espace', 'Noël', 'Monstres',
@@ -343,6 +331,9 @@ T['fr'] = {
     'parents_alt': 'Pensé pour les parents : sans pub, sans achat intégré, aucune donnée collectée',
     'reviews_h': 'Ce que disent les parents',
     'reviews_sub': 'Avis de l’App Store, en anglais',
+    'kids_h': 'Par de petits artistes',
+    'kids_sub': 'Coloriés dans l’app et partagés par leurs parents',
+    'kids_alt': 'Un dessin colorié par un enfant dans Little Color World',
     'follow_h': 'Suivez-nous',
     'follow_sub': 'Nouveaux dessins, astuces et petites vidéos de l’app',
     'help_h': 'Besoin d’aide ?',
@@ -376,7 +367,6 @@ T['pt'] = {
     'store': 'Baixar na App Store',
     'promises': ['Sem anúncios', 'Sem assinatura', 'Sem compras no app', 'Nenhum dado coletado', 'Funciona offline'],
     'act_h': '8 atividades em um app',
-    'act_sub': 'Cada uma é calma, alegre e feita para dedinhos pequenos. Não precisa saber ler.',
     'acts': [
         ('Colorir', 'Toque em uma parte e ela se enche de cor. Sem sair da linha, sem errar.'),
         ('Cobrir o traço', 'Siga uma linha pontilhada com o dedo. Uma setinha mostra onde começar.'),
@@ -388,13 +378,9 @@ T['pt'] = {
         ('Jogo da memória', 'Vire duas cartas de cada vez e encontre os desenhos iguais.'),
     ],
     'look_h': 'Dê uma olhada',
-    'gallery_label': 'Telas do app, deslize para o lado para ver mais',
     'alts': ['Tocar em uma parte do dinossauro enche de cor', 'A coleção de desenhos com temas como Animais, Dinossauros e Espaço',
              'Colorir por números com um desenho numerado e as tintas certas', 'Imagem mágica: esfregar revela um desenho escondido',
              'Ligue os pontos numerados', 'Cobrindo um contorno pontilhado com o dedo', 'Quebra-cabeça com peças grandes', 'Jogo da memória com cartas'],
-    'hint': 'Deslize para o lado para ver mais →',
-    'videos_h': 'Veja como funciona',
-    'captions': ['Colorir por números, imagem mágica, ligue os pontos e cobrir o traço (vídeo em inglês)', 'Quebra-cabeça, jogo da memória e jogo das sombras (vídeo em inglês)', 'No iPhone: mais de 600 desenhos e 8 atividades (vídeo em inglês)'],
     'themes_h': 'Mais de 600 desenhos em 18 temas',
     'themes_sub': 'Desenhos grandes e simpáticos com contornos grossos, fáceis de tocar. Desenhos novos chegam em atualizações gratuitas.',
     'themes': ['Halloween', 'Animais', 'Dinossauros', 'Unicórnios', 'Insetos', 'Animais marinhos', 'Espaço', 'Natal', 'Monstros',
@@ -412,6 +398,9 @@ T['pt'] = {
     'parents_alt': 'Feito para os pais: sem anúncios, sem compras no app, nenhum dado coletado',
     'reviews_h': 'O que dizem os pais',
     'reviews_sub': 'Avaliações da App Store, em inglês',
+    'kids_h': 'Feitos por pequenos artistas',
+    'kids_sub': 'Desenhos coloridos no app e compartilhados pelos pais',
+    'kids_alt': 'Um desenho colorido por uma criança no Little Color World',
     'follow_h': 'Acompanhe',
     'follow_sub': 'Desenhos novos, dicas e vídeos curtos do app',
     'help_h': 'Precisa de ajuda?',
@@ -445,7 +434,6 @@ T['ja'] = {
     'store': 'App Store からダウンロード',
     'promises': ['広告なし', 'サブスクなし', 'アプリ内課金なし', 'データ収集なし', 'オフラインで使える'],
     'act_h': '8つのあそびが1つに',
-    'act_sub': 'どれもやさしく楽しく、小さな指のために作りました。文字が読めなくても大丈夫。',
     'acts': [
         ('ぬりえ', 'タップするとその部分に色がつきます。はみ出しも、失敗もありません。'),
         ('なぞりがき', '点線を指でなぞります。やさしい矢印がスタート地点を教えてくれます。'),
@@ -457,13 +445,9 @@ T['ja'] = {
         ('ペアさがし', 'カードを2まいずつめくって、おなじ絵をさがします。'),
     ],
     'look_h': 'アプリの画面',
-    'gallery_label': 'アプリの画面。横にスクロールすると続きが見られます',
     'alts': ['恐竜の一部をタップすると色がつく', 'どうぶつ、きょうりゅう、うちゅうなどのテーマがある絵のコレクション',
              '番号つきの絵と同じ色の絵の具で遊ぶすうじぬりえ', 'まほうのえ：こすると、かくれた絵があらわれる',
              'てんつなぎ：番号の点をつなぐ', '点線の輪郭を指でなぞる', '大きなピースのパズル', 'カードのペアさがし'],
-    'hint': '横にスワイプすると続きが見られます →',
-    'videos_h': '動画で見る',
-    'captions': ['すうじぬりえ、まほうのえ、てんつなぎ、なぞりがき（英語版の動画）', 'パズル、ペアさがし、かげあわせ（英語版の動画）', 'iPhone 版：600まい以上の絵と8つのあそび（英語版の動画）'],
     'themes_h': '18のテーマ、600まい以上の絵',
     'themes_sub': '太い線の大きくてやさしい絵で、タップしやすくなっています。新しい絵は無料アップデートで追加されます。',
     'themes': ['ハロウィン', 'どうぶつ', 'きょうりゅう', 'ユニコーン', 'むし', 'うみの いきもの', 'うちゅう', 'クリスマス', 'モンスター',
@@ -481,6 +465,9 @@ T['ja'] = {
     'parents_alt': '保護者のために：広告なし、アプリ内課金なし、データ収集なし',
     'reviews_h': '保護者の声',
     'reviews_sub': 'App Storeのレビュー（英語）',
+    'kids_h': 'ちいさなアーティストの作品',
+    'kids_sub': 'アプリでぬって、保護者の方がシェアしてくれた絵',
+    'kids_alt': 'Little Color Worldで子どもがぬった絵',
     'follow_h': 'フォローしてね',
     'follow_sub': '新しいぬりえ、ヒント、アプリの短い動画',
     'help_h': 'お困りですか？',
@@ -514,7 +501,6 @@ T['ko'] = {
     'store': 'App Store에서 다운로드',
     'promises': ['광고 없음', '구독 없음', '앱 내 구매 없음', '데이터 수집 없음', '오프라인 사용'],
     'act_h': '앱 하나에 8가지 놀이',
-    'act_sub': '모두 차분하고 즐겁게, 작은 손가락을 위해 만들었어요. 글을 몰라도 괜찮아요.',
     'acts': [
         ('색칠하기', '한 곳을 누르면 색이 채워져요. 선 밖으로 나갈 걱정도, 틀릴 일도 없어요.'),
         ('따라 그리기', '점선을 손가락으로 따라가요. 친절한 화살표가 시작할 곳을 알려 줘요.'),
@@ -526,12 +512,8 @@ T['ko'] = {
         ('짝 맞추기', '카드를 두 장씩 뒤집어 같은 그림을 찾아요.'),
     ],
     'look_h': '미리 보기',
-    'gallery_label': '앱 화면, 옆으로 넘기면 더 볼 수 있어요',
     'alts': ['공룡의 한 부분을 누르면 색이 채워져요', '동물, 공룡, 우주 같은 주제가 있는 그림 모음', '번호 그림과 같은 색 물감으로 하는 숫자 색칠',
              '마법 그림: 문지르면 숨은 그림이 나타나요', '점 잇기: 번호 점을 이어요', '점선 윤곽을 손가락으로 따라 그리기', '큰 조각 퍼즐', '카드 짝 맞추기'],
-    'hint': '옆으로 밀어서 더 보기 →',
-    'videos_h': '영상으로 보기',
-    'captions': ['숫자 색칠, 마법 그림, 점 잇기, 따라 그리기 (영어 영상)', '퍼즐, 짝 맞추기, 그림자 맞추기 (영어 영상)', 'iPhone에서: 600장이 넘는 그림과 8가지 놀이 (영어 영상)'],
     'themes_h': '18가지 주제, 600장이 넘는 그림',
     'themes_sub': '굵은 선의 크고 친근한 그림이라 누르기 쉬워요. 새 그림은 무료 업데이트로 추가돼요.',
     'themes': ['핼러윈', '동물', '공룡', '유니콘', '곤충', '바다 동물', '우주', '크리스마스', '몬스터',
@@ -549,6 +531,9 @@ T['ko'] = {
     'parents_alt': '부모님을 위해: 광고 없음, 앱 내 구매 없음, 데이터 수집 없음',
     'reviews_h': '부모님들의 후기',
     'reviews_sub': 'App Store 리뷰 (영어)',
+    'kids_h': '꼬마 화가들의 작품',
+    'kids_sub': '앱에서 색칠하고 부모님이 보내 준 그림',
+    'kids_alt': 'Little Color World에서 아이가 색칠한 그림',
     'follow_h': '팔로우하기',
     'follow_sub': '새 그림, 팁, 앱의 짧은 영상',
     'help_h': '도움이 필요하신가요?',
@@ -582,7 +567,6 @@ T['zh'] = {
     'store': '在 App Store 下載',
     'promises': ['沒有廣告', '沒有訂閱', '沒有 App 內購買', '不收集資料', '可離線使用'],
     'act_h': '一個 App，8 種遊戲',
-    'act_sub': '每一種都溫和、快樂，為小小手指設計。不需要識字。',
     'acts': [
         ('著色', '點一下，那個區塊就填滿顏色。不會塗出線，也不會塗錯。'),
         ('描描看', '用手指沿著虛線描。親切的箭頭會告訴你從哪裡開始。'),
@@ -594,12 +578,8 @@ T['zh'] = {
         ('翻牌配對', '一次翻兩張卡片，找出一樣的圖。'),
     ],
     'look_h': '看看畫面',
-    'gallery_label': 'App 畫面，左右滑動看更多',
     'alts': ['點一下恐龍的一部分就填滿顏色', '有動物、恐龍、太空等主題的圖畫收藏', '用編號圖畫和相同顏色進行的數字著色',
              '魔法圖畫：擦一擦就出現隱藏的圖', '連點成畫：把編號的點連起來', '用手指描虛線輪廓', '大片拼圖', '翻牌配對遊戲'],
-    'hint': '左右滑動看更多 →',
-    'videos_h': '影片介紹',
-    'captions': ['數字著色、魔法圖畫、連點成畫和描描看（英文版影片）', '拼圖、翻牌配對和影子配對（英文版影片）', 'iPhone 版：600 多張圖畫和 8 種遊戲（英文版影片）'],
     'themes_h': '18 個主題、600 多張圖畫',
     'themes_sub': '線條粗、尺寸大又可愛的圖畫，很容易點選。新圖畫會透過免費更新加入。',
     'themes': ['萬聖節', '動物', '恐龍', '獨角獸', '昆蟲', '海洋動物', '太空', '聖誕節', '小怪獸',
@@ -617,6 +597,9 @@ T['zh'] = {
     'parents_alt': '為家長設計：沒有廣告、沒有 App 內購買、不收集資料',
     'reviews_h': '家長怎麼說',
     'reviews_sub': 'App Store 評論（英文）',
+    'kids_h': '小小畫家的作品',
+    'kids_sub': '在 App 裡塗色、由家長分享的圖',
+    'kids_alt': '孩子在 Little Color World 裡塗色的圖',
     'follow_h': '追蹤我們',
     'follow_sub': '新圖案、小提示和 App 短片',
     'help_h': '需要幫忙嗎？',
@@ -640,16 +623,13 @@ T['zh'] = {
     'languages': '語言',
 }
 
-
 def e(s: str) -> str:
     return html.escape(s, quote=True)
-
 
 def alternates() -> str:
     lines = [f'    <link rel="alternate" hreflang="{hl}" href="{BASE}{folder}" />' for _, hl, folder, _, _ in LANGS]
     lines.append(f'    <link rel="alternate" hreflang="x-default" href="{BASE}" />')
     return '\n'.join(lines)
-
 
 def structured_data(t: dict, code: str, folder: str) -> str:
     """The app described for search engines (schema.org MobileApplication), with its App Store link. No price or rating."""
@@ -671,17 +651,47 @@ def structured_data(t: dict, code: str, folder: str) -> str:
     }
     return json.dumps(data, ensure_ascii=False, indent=2).replace('\n', '\n    ')
 
-
 def page(code: str, hl: str, folder: str, email: str) -> str:
     t = T[code]
     up = '../' if folder else ''
     media = f'{up}media/{code}/'
-    h1 = ' '.join(''.join(f'<span>{c}</span>' for c in word) for word in 'Little Color World'.split())
-    acts = '\n'.join(f'          <li><b>{EMOJI[i]} {e(n)}</b>{e(d)}</li>' for i, (n, d) in enumerate(t['acts']))
+    # The app's Home title (src/ui/RainbowTitle.tsx): its seven letter colours, counted on across the spaces.
+    letters = [c for c in 'Little Color World' if c != ' ']
+    h1 = ' '.join(''.join(f'<span style="color:{TITLE_COLORS[(sum(len(w) for w in words[:k]) + j) % 7]}">{c}</span>'
+                          for j, c in enumerate(word))
+                  for words in ['Little Color World'.split()] for k, word in enumerate(words))
+    # "Take a look" (owner 2027-01-03, after littlelinesapp.com): one screenshot at a time, with its
+    # activity's name and line beside it, moving on as the page scrolls (site/backdrop.js). Without the script, or with
+    # Reduce Motion, the steps simply stack.
+    story_text = [(EMOJI[0], t['acts'][0]), ('📚', (t['themes_h'], t['themes_sub'])), (EMOJI[2], t['acts'][2]),
+                  (EMOJI[3], t['acts'][3]), (EMOJI[4], t['acts'][4]), (EMOJI[1], t['acts'][1]), (EMOJI[6], t['acts'][6]),
+                  (EMOJI[7], t['acts'][7])]
+    assert len(story_text) == len(GALLERY) == len(t['alts'])
     gallery = '\n'.join(
-        f'          <img src="{media}{GALLERY[i]}.jpg" alt="{e(a)}" width="1100" height="825" loading="lazy" />'
-        for i, a in enumerate(t['alts']))
+        f'''          <li class="story-step">
+            <div class="story-words"><h3><span aria-hidden="true">{emo}</span> {e(name)}</h3><p>{e(line)}</p></div>
+            <div class="story-frame"><img src="{media}{GALLERY[i]}.jpg" alt="{e(t['alts'][i])}" width="1100" height="825" loading="lazy" /></div>
+          </li>'''
+        for i, (emo, (name, line)) in enumerate(story_text))
     themes = '\n'.join(f'          <li>{THEME_EMOJI[i]} {e(n)}</li>' for i, n in enumerate(t['themes']))
+    # Two slowly drifting rows (owner 2027-01-03), each its pictures twice so the loop is seamless; the copies are hidden
+    # from screen readers and, with Reduce Motion, from view (style.css .kids-strip).
+    dup_attr = ' class="dup" aria-hidden="true"'
+    alt = e(t['kids_alt'])
+
+    def kid_row(nums: list) -> str:
+        cards = []
+        for dup in (False, True):
+            for n in nums:
+                cards.append(f'            <li{dup_attr if dup else ""}><img src="{up}media/ugc/{n:02d}.jpg" alt="{"" if dup else alt}" '
+                             f'width="600" height="450" loading="lazy" /></li>')
+        return '\n'.join(cards)
+    half = (len(UGC) + 1) // 2
+    nl = '\n'
+    kids = (f'        <div class="kids-strip">{nl}          <ul class="kids-track">{nl}{kid_row(list(range(1, half + 1)))}{nl}'
+            f'          </ul>{nl}        </div>{nl}'
+            f'        <div class="kids-strip reverse">{nl}          <ul class="kids-track">{nl}{kid_row(list(range(half + 1, len(UGC) + 1)))}{nl}'
+            f'          </ul>{nl}        </div>')
     checks = '\n'.join(f'            <li><b>{e(b)}</b> {e(r)}</li>' for b, r in t['checks'])
     faq = '\n'.join(f'        <details>\n          <summary>{e(q)}</summary>\n          <p>{a}</p>\n        </details>' for q, a in t['faq'])
     promises = '\n'.join(f'          <li>{e(p)}</li>' for p in t['promises'])
@@ -762,42 +772,18 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
       </section>
 
       <section class="block">
-        <h2>{e(t['act_h'])}</h2>
-        <p class="sub">{e(t['act_sub'])}</p>
-        <ul class="activities">
-{acts}
-        </ul>
+        <h2>{e(t['kids_h'])}</h2>
+        <p class="sub">{e(t['kids_sub'])}</p>
+{kids}
       </section>
 
       <section class="block">
         <h2>{e(t['look_h'])}</h2>
-        <div class="gallery" tabindex="0" aria-label="{e(t['gallery_label'])}">
+        <div class="story">
+          <ol class="story-steps">
 {gallery}
-        </div>
-        <p class="hint">{e(t['hint'])}</p>
-      </section>
-
-      <section class="block">
-        <h2>{e(t['videos_h'])}</h2>
-        <div class="videos">
-          <figure>
-            <video controls playsinline preload="none" poster="{up}media/2-activities.jpg" width="960" height="720">
-              <source src="{up}media/2-activities.mp4" type="video/mp4" />
-            </video>
-            <figcaption>{e(t['captions'][0])}</figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="none" poster="{up}media/3-games.jpg" width="960" height="720">
-              <source src="{up}media/3-games.mp4" type="video/mp4" />
-            </video>
-            <figcaption>{e(t['captions'][1])}</figcaption>
-          </figure>
-          <figure>
-            <video controls playsinline preload="none" poster="{up}media/4-iphone.jpg" width="960" height="443">
-              <source src="{up}media/4-iphone.mp4" type="video/mp4" />
-            </video>
-            <figcaption>{e(t['captions'][2])}</figcaption>
-          </figure>
+          </ol>
+          <div class="story-dots" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -835,11 +821,11 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
         <p class="langs" aria-label="{e(t['languages'])}">{langs}</p>
       </footer>
     </main>
+    <script src="{up}backdrop.js" defer></script>
     {ANALYTICS}
   </body>
 </html>
 '''
-
 
 def sitemap() -> str:
     alts = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{hl}" href="{BASE}{f}" />' for _, hl, f, _, _ in LANGS)
@@ -854,6 +840,36 @@ def sitemap() -> str:
 </urlset>
 '''
 
+# Pictures parents sent in, colored in the app (owner 2027-01-03: every parent said yes to sharing). The originals stay
+# in store/ugc/ (git-ignored); `--ugc` writes small copies with no photo data to site/media/ugc/01.jpg, 02.jpg, ...
+# Rules: only pictures from the app's camera button, never a child's face, name, age or school.
+UGC = [
+    '12857b62-8144-483a-891f-09981d310d07.JPG', '65f2e91d-0bdc-45bd-b490-00e7491491c1.JPG',
+    'a27d9f29-2a24-4ea0-8489-be2576323f25.JPG', 'little-color-world-1793714411390.PNG',
+    'little-color-world-1793714641336.PNG', 'little-color-world-1793715856427.PNG',
+    'little-color-world-1793719863244.PNG', 'little-color-world-1793801922347.PNG',
+    'little-color-world-1793889567058.PNG', 'little-color-world-1793890633551.PNG',
+    'little-color-world-1794197755159.PNG', 'little-color-world-1795940590737.PNG',
+    '72c0ec84-6dd1-423e-a614-995751600a37.JPG', '8915f600-0515-4561-8c40-5ca5e3bbd446.JPG',
+    'little-color-world-1793714937559.PNG', 'little-color-world-1793715065892.PNG',
+    'little-color-world-1793801535491.PNG', 'little-color-world-1794107116262.PNG',
+    'little-color-world-1795788773165.PNG', 'little-color-world-1795789652148.PNG',
+]
+
+def ugc_media() -> None:
+    """Web copies (600 × 450 JPEG, no metadata) of the parents' pictures in UGC."""
+    from PIL import Image, ImageOps
+
+    out = os.path.join(SITE, 'media', 'ugc')
+    os.makedirs(out, exist_ok=True)
+    for i, name in enumerate(UGC, 1):
+        img = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, 'store', 'ugc', name))).convert('RGB')
+        img = ImageOps.fit(img, (600, 450), Image.LANCZOS)
+        # A fresh image, so nothing from the original file (EXIF, location, ICC notes) is carried over.
+        clean = Image.new('RGB', img.size)
+        clean.paste(img)
+        clean.save(os.path.join(out, f'{i:02d}.jpg'), quality=82, optimize=True, progressive=True)
+    print(f'media/ugc: {len(UGC)} pictures')
 
 def media() -> None:
     """Web copies (1100 × 825 JPEG) of each language's App Store screenshots."""
@@ -867,6 +883,28 @@ def media() -> None:
             img.resize((1100, 825), Image.LANCZOS).save(os.path.join(out, f'{name}.jpg'), quality=82, optimize=True, progressive=True)
         print(f'media/{code}: {len(SHOTS)} screenshots')
 
+def backdrop() -> str:
+    """site/backdrop.js: the Sunny Meadow drawing (tools/site/backdrop.template.js) with the app's seasons
+    (content/seasons/*.json), keeping only the date windows that have not ended yet."""
+    import datetime
+    import glob
+    import json
+
+    day = datetime.date.today().isoformat()
+    seasons = []
+    for path in sorted(glob.glob(os.path.join(ROOT, 'content', 'seasons', '*.json'))):
+        with open(path, encoding='utf-8') as fh:
+            d = json.load(fh)
+        dates = [w for w in d['dates'] if w['to'] >= day]
+        if not dates:
+            continue
+        art = [{k: a[k] for k in ('viewBox', 'shapes', 'at', 'x', 'y', 'size', 'behind') if k in a} for a in d['art']]
+        seasons.append({'id': d['id'], 'dates': dates, 'sky': d['sky'], 'hills': d['hills'],
+                        'hillLine': d.get('hillLine'), 'keep': d['keep'], 'art': art,
+                        'titleArt': d.get('titleArt')})
+    with open(os.path.join(ROOT, 'tools', 'site', 'backdrop.template.js'), encoding='utf-8') as fh:
+        js = fh.read()
+    return js.replace('/*SEASONS*/ []', json.dumps(seasons, separators=(',', ':')), 1)
 
 def check() -> None:
     en = T['en']
@@ -876,7 +914,6 @@ def check() -> None:
             if isinstance(v, list):
                 assert len(t[k]) == len(v), (code, k)
 
-
 if __name__ == '__main__':
     check()
     contact = os.environ.get('LCW_CONTACT_EMAIL', '').strip()
@@ -885,12 +922,17 @@ if __name__ == '__main__':
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else SITE
     if '--media' in sys.argv:
         media()
+    if '--ugc' in sys.argv:
+        ugc_media()
     for code, hl, folder, _, _ in LANGS:
         path = os.path.join(out, folder, 'index.html')
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w', encoding='utf-8') as f:
             f.write(page(code, hl, folder, contact))
         print(f'{folder or "/"}index.html')
+    with open(os.path.join(out, 'backdrop.js'), 'w', encoding='utf-8') as f:
+        f.write(backdrop())
+    print('backdrop.js')
     with open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write(sitemap())
     with open(os.path.join(out, 'robots.txt'), 'w', encoding='utf-8') as f:

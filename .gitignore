@@ -49,3 +49,6 @@ art/number-picker/
 
 # Throwaway key that signs test manifests for development builds (localhost only)
 .lcw-dev-signing-key
+
+# Parents' pictures (owner 2027-01-03): originals stay local; only cleaned web copies go in site/media/ugc/
+store/ugc/

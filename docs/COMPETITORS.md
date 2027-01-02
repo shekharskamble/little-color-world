@@ -28,6 +28,12 @@ on improving". Read from public App Store listings only (never by name in our ow
 ## Little Lines: Kids Coloring (id 6819855872)
 Closest competitor. Seller Lukas Volprecht; launched 2026-11-04; 1.3.1 on 2026-12-01; 4+, Education; 187 MB;
 iOS 17+; 15 languages; optimised for a folding iPhone.
+- **Website (littlelinesapp.com, read 2027-01-03):** English and Czech; also on **Android**; US$4.99 (local prices per
+  country). One long page: hero with store buttons, a seasonal section (free Advent calendar, letter to Santa), ten
+  numbered features, one hook explained with before/after pictures (colour never spills), an Apple Pencil demo you
+  scroll, age modes, pictures by category, the parent lock as a feature, a promise list, free vs full, an FAQ. A
+  public **changelog** and an **ideas form**; a support page where "a real person answers". No reviews, press,
+  founder story, video, printables, email signup or social links.
 - **Has:** scribble that stays in the part where it started; tap or scribble to fill; ten brushes (pencil to oil,
   glitter, rainbow); Apple Pencil pressure; 500 pictures from easy to hard (mandalas and stained glass for grown-ups);
   six ways to colour; dot to dot (72, up to 600 dots); colour by number; "finish the picture" (27, read aloud); letter
@@ -54,5 +60,8 @@ scenes, one-time unlock). Not a competitor for parents; watched only because its
 part of why App Store Connect refuses our localised names, docs/GROWTH_PLAN.md Move 6).
 
 ## Log
+- 2027-01-03: Little Lines' website read (above). Ideas for ours proposed to the owner: a public "What's new" page with
+  an ideas link, a tap-to-colour demo on the home page, one hook with before/after pictures, the grown-up gate shown as a
+  feature, a seasonal section, free printables (only after checking the artwork licences).
 - 2027-01-02: first saved check (`competitors.py --save`): Little Lines 1.3.1 (0 ratings), Kritzel 1.2 (0 ratings),
   Little Colour Worlds 1.0.7 (0 ratings). Next check: with the next train, or Mon 11 Jan.

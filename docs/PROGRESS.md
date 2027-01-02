@@ -2588,3 +2588,9 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 ## 2027-01-02: Plan: two-week release train, localisation; new name for 1.2
 - Owner: a **two-week release train** (docs/GROWTH_PLAN.md Move 3, D23) and **localise the store and add languages** (Move 6: the 9 ready listings once Apple fixes the name error, the owner contacts Apple; six new app languages in 1.5).
 - Owner: 1.2's store name becomes **"Little Color World: Coloring"**, subtitle **"Kids & Toddler Games, No Ads"**, new keywords (docs/ASO.md).
+
+## 2027-01-03: Website refresh (committed, not published)
+- After reading littlelinesapp.com (docs/COMPETITORS.md): **"Made by little artists"**, two slowly drifting rows of 20 pictures parents shared with their yes (originals stay local in `store/ugc/`, gitignored; web copies carry no photo data); the app's **Sunny Meadow backdrop** behind the page with the app's **seasons** on their dates (`tools/site/backdrop.template.js` → `site/backdrop.js`, `?season=<id>|none` to preview); the **title** in the app's letter colours and outline, with the season's touch; **"Take a look"** now steps through one screenshot at a time as the page scrolls, instead of a sideways scrollbar; **Nunito** (OFL, self-hosted, 39 KB Latin subset) for browsers without Apple's rounded font.
+- Removed the "8 activities in one app" and "See it in action" sections (owner); the video files stay in `site/media/`.
+- Verified in Chrome at desktop and 500 px widths: each season forced, the strip drifting, steps changing on scroll and on dot taps, Nunito loaded, no console errors. **Not yet checked:** a real iPhone; Reduce Motion; hover pause on touch.
+- **Next:** owner's OK to publish (copy `site/` to the GitHub Pages site).
