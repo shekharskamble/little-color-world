@@ -124,10 +124,17 @@ video, .hero-video img, .gallery img, .parents img {
 .story-dots b { margin-left: 10px; font-size: 15px; color: var(--ink); }
 @media (max-width: 760px) {
   .story-step { grid-template-columns: 1fr; gap: 16px; text-align: center; }
-  .story-on .story-steps { top: 80px; height: min(560px, calc(100vh - 150px)); height: min(560px, calc(100svh - 150px)); }
+  /* Phones: the stage is as tall as its tallest step (site/backdrop.js sets --stage-h), centred under the bar, with
+     the dots right below the picture rather than at the bottom of the screen. */
+  .story-on .story { --top: max(84px, calc((100vh - var(--stage-h, 480px) - 40px) / 2 + 36px)); }
+  @supports (height: 100svh) {
+    .story-on .story { --top: max(84px, calc((100svh - var(--stage-h, 480px) - 40px) / 2 + 36px)); }
+  }
+  .story-on .story-steps { top: var(--top); height: var(--stage-h, 480px); }
+  .story-on .story-step { bottom: auto; }
   .story-on .story-step { align-content: start; }
   .story-on .story-words .theme-names { display: none; }
-  .story-on .story-dots { top: calc(100vh - 70px); top: calc(100svh - 56px); width: 100%; justify-content: center; margin-top: 0; }
+  .story-on .story-dots { top: calc(var(--top) + var(--stage-h, 480px) + 14px); width: 100%; justify-content: center; margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .story-on .story-step, .story-on .story-step .story-frame, .story-dots button { transition: none; }

@@ -197,8 +197,16 @@
       var p = room > 0 ? -r.top / room : 0;
       show(Math.max(0, Math.min(n - 1, Math.floor(p * n))));
     };
+    // Phones size the stage to its tallest step (style.css --stage-h), so the dots sit right under the picture.
+    var fit = function () {
+      var most = 0;
+      for (var k = 0; k < n; k++) most = Math.max(most, steps[k].offsetHeight);
+      if (most) story.style.setProperty('--stage-h', most + 'px');
+    };
+    fit();
+    window.addEventListener('load', fit);
     step();
     window.addEventListener('scroll', step, { passive: true });
-    window.addEventListener('resize', step);
+    window.addEventListener('resize', function () { fit(); step(); });
   }
 })();
