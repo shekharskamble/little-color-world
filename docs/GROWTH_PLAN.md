@@ -143,7 +143,9 @@ that language, and Apple also reads a second listing in some stores (in the U.S.
 as well as English), so each localisation adds search words. The texts and screenshots for 9 listings are ready
 (docs/ASO_LOCALIZED.md, `store/ios/*-<code>/`); only App Store Connect's "name already being used" error blocks them.
 1. **Unblock (owner):** contact Apple Developer Support (App Store Connect › App Information) with the error; Claude
-   drafts the message. One try after 1.1.1 is live, with the planned names, not new guesses.
+   drafts the message. **Sent by the owner 2027-01-03** (developer.apple.com/contact › App Setup › Metadata, Screenshots
+   and App Previews › Email; it also asks whether the 1.2 name "Little Color World: Coloring" would be blocked). Reply
+   comes by email with a case ID. One try after 1.1.1 is live, with the planned names, not new guesses.
 2. **Ship the 9 listings** with the first train after Apple fixes it: English (U.K., Australia), Spanish (Mexico),
    German, French, Portuguese (Brazil), Japanese, Korean, Chinese (Traditional). Never Chinese (Simplified).
 3. **New app languages, first wave (1.5):** Italian, Dutch, Polish, Swedish, Turkish and Indonesian: big iPad
