@@ -1,3 +1,4 @@
+import { TINY_PREFIX } from './smallHoles';
 import type { ColoringPage } from '../../content/schema/page';
 import { flattenPath, type Point, type Subpath } from '../geometry/path';
 import { boundsContain, boundsOf, containsPoint, distanceToEdges, type Bounds, type FillRule } from '../geometry/polygon';
@@ -33,15 +34,24 @@ export function hitTest(regions: readonly PreparedRegion[], p: Point, tolerance:
     if (containsPoint(r.subpaths, p, r.fillRule)) return r.id;
   }
 
+  // A touch on a line goes to the nearest part. A tiny part (a space between lines, opened for zoom) is chosen only when
+  // no other part is in reach, so a tap on a line at normal size still fills the big part beside it.
   let bestId: string | null = null;
   let bestDist = tolerance;
+  let tinyId: string | null = null;
+  let tinyDist = tolerance;
   for (const r of regions) {
     if (r.locked || !boundsContain(r.bounds, p, tolerance)) continue;
     const d = distanceToEdges(r.subpaths, p);
-    if (d <= bestDist) {
+    if (r.id.startsWith(TINY_PREFIX)) {
+      if (d <= tinyDist) {
+        tinyDist = d;
+        tinyId = r.id;
+      }
+    } else if (d <= bestDist) {
       bestDist = d;
       bestId = r.id;
     }
   }
-  return bestId;
+  return bestId ?? tinyId;
 }

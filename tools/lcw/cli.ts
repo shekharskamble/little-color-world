@@ -3,6 +3,7 @@
 //   npm run lcw -- page validate [content/pages/x.json ...]
 //   npm run lcw -- page preview <id|file.json>
 //   npm run lcw -- page export-svg <id|file.json> [--out file.svg]
+//   npm run lcw -- page open-holes [id ...]   (tiny spaces between lines become tiny parts, src/engine/coloring/smallHoles.ts)
 //   npm run lcw -- index
 //   npm run lcw -- number pick <pageId> | add <file.json> | validate | candidates   (Color by Number, tools/lcw/number.ts)
 //   npm run lcw -- dots add <numberItemId> [count] | redo | validate   (Dot to Dot, tools/lcw/dots.ts)
@@ -14,6 +15,7 @@ import { basename, dirname, join, relative, resolve } from 'node:path';
 import { AgeBand, ColoringPage, Theme } from '../../src/content/schema/page';
 import { validatePage, type Issue } from '../../src/content/schema/validatePage';
 
+import { openSmallHoles } from '../../src/engine/coloring/smallHoles';
 import { dotsCommand, DotsUsageError } from './dots';
 import { numberCommand, NumberUsageError } from './number';
 import { packCommand, PackUsageError } from './pack';
@@ -47,6 +49,8 @@ async function main(argv: string[]): Promise<number> {
       return previewCommand(required(target, 'page id or JSON file'));
     case 'export-svg':
       return exportCommand(required(target, 'page id or JSON file'), flags);
+    case 'open-holes':
+      return openHolesCommand(positional.slice(2));
     default:
       throw new UsageError('Unknown page command');
   }
@@ -117,6 +121,44 @@ function validateCommand(files: string[]): number {
     if (issues.some((i) => i.severity === 'error')) failed++;
   }
   console.log(`\n${targets.length - failed}/${targets.length} pages valid.`);
+  return failed > 0 ? 1 : 0;
+}
+
+/**
+ * Tiny spaces between lines (the locked white `small-hole`) become tiny parts to colour, now that a child can zoom in.
+ * Eye shines and specks stay white. Existing region ids are kept, so saved colouring still fits; the page version stays.
+ * With no ids, every page.
+ */
+function openHolesCommand(ids: string[]): number {
+  const targets = ids.length > 0 ? ids.map((id) => join(PAGES_DIR, `${id}.json`)) : pageFiles();
+  let changed = 0;
+  let opened = 0;
+  let kept = 0;
+  let failed = 0;
+  for (const file of targets) {
+    const before = validatePage(JSON.parse(readFileSync(file, 'utf8')));
+    if (!before.ok) {
+      report(relative(ROOT, file), before.issues);
+      failed++;
+      continue;
+    }
+    const result = openSmallHoles(before.page);
+    kept += result.kept;
+    if (result.opened === 0) continue;
+    // The version stays: the drawing is unchanged and every old id is kept, and Dot to Dot, Color by Number and the
+    // other activities are pinned to the page's version.
+    const after = validatePage(result.page);
+    if (!after.ok || after.issues.some((i) => i.severity === 'error')) {
+      report(relative(ROOT, file), after.issues);
+      failed++;
+      continue;
+    }
+    writeFileSync(file, formatPage(after.page));
+    changed++;
+    opened += result.opened;
+  }
+  if (changed > 0) writeIndex(true);
+  console.log(`\n${changed} pages changed: ${opened} tiny parts opened, ${kept} spaces left white (eye shines and specks). ${failed} failed.`);
   return failed > 0 ? 1 : 0;
 }
 

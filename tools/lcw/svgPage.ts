@@ -10,6 +10,7 @@
 
 import { DOMParser } from '@xmldom/xmldom';
 
+import { TINY_PREFIX } from '../../src/engine/coloring/smallHoles';
 import { fillBaseColor } from '../../src/content/schema/fill';
 import type { Issue } from '../../src/content/schema/validatePage';
 import type { ColoringPage } from '../../src/content/schema/page';
@@ -232,7 +233,7 @@ export function importSvg(svgText: string, meta: PageMeta): ImportResult {
       d: r.parts.join(' '),
       fillRule: r.fillRule === 'evenodd' ? 'evenodd' : 'nonzero',
       locked: r.locked,
-      ...(!r.locked && r.id.startsWith('small-') ? { small: true } : {}),
+      ...(!r.locked && (r.id.startsWith('small-') || r.id.startsWith(TINY_PREFIX)) ? { small: true } : {}),
       ...(r.fill ? { defaultFill: { type: 'solid' as const, color: r.fill } } : {}),
       ...(r.label ? { label: r.label } : {}),
     })),

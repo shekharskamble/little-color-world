@@ -27,6 +27,7 @@ export function fitContainRect(rect: { x: number; y: number; width: number; heig
 
 /** Scales a transform by `factor` about the view point (`cx`, `cy`), e.g. to enlarge a thumbnail around its centre. */
 export function zoomAbout(t: ViewTransform, factor: number, cx: number, cy: number): ViewTransform {
+  'worklet';
   return { scale: t.scale * factor, tx: cx - (cx - t.tx) * factor, ty: cy - (cy - t.ty) * factor };
 }
 
@@ -43,6 +44,9 @@ export function viewRectInPage(t: ViewTransform, viewW: number, viewH: number): 
   return { x: -t.tx / t.scale, y: -t.ty / t.scale, width: viewW / t.scale, height: viewH / t.scale };
 }
 
+// zoomAbout, clampZoom, pinchView and isZoomed are marked 'worklet' so the colouring canvas can run them on the UI
+// thread while fingers move (a plain string, so this file stays pure TS).
+
 /** The most a child can zoom in while colouring, as a multiple of the whole-picture view. */
 export const MAX_ZOOM = 8;
 
@@ -57,9 +61,12 @@ export function clampZoom(
   pageH: number,
   viewW: number,
   viewH: number,
-  maxZoom = MAX_ZOOM,
+  maxZoom?: number,
 ): ViewTransform {
-  const scale = Math.min(Math.max(t.scale, fit.scale), fit.scale * maxZoom);
+  'worklet';
+  // In the body, not a default parameter: a worklet only brings along constants its body names.
+  const most = maxZoom ?? MAX_ZOOM;
+  const scale = Math.min(Math.max(t.scale, fit.scale), fit.scale * most);
   // Re-scale about the view centre if the scale had to change, so the clamp never jumps.
   const k = scale / t.scale;
   let tx = viewW / 2 - (viewW / 2 - t.tx) * k;
@@ -84,15 +91,19 @@ export function pinchView(
   dy: number,
   page: { w: number; h: number },
   view: { w: number; h: number },
-  maxZoom = MAX_ZOOM,
+  maxZoom?: number,
 ): ViewTransform {
+  'worklet';
+  // In the body, not a default parameter: a worklet only brings along constants its body names.
+  const most = maxZoom ?? MAX_ZOOM;
   const lo = fit.scale / start.scale;
-  const hi = (fit.scale * maxZoom) / start.scale;
+  const hi = (fit.scale * most) / start.scale;
   const z = zoomAbout(start, Math.min(Math.max(factor, lo), hi), focal.x, focal.y);
-  return clampZoom({ scale: z.scale, tx: z.tx + dx, ty: z.ty + dy }, fit, page.w, page.h, view.w, view.h, maxZoom);
+  return clampZoom({ scale: z.scale, tx: z.tx + dx, ty: z.ty + dy }, fit, page.w, page.h, view.w, view.h, most);
 }
 
 /** True when the view is zoomed in past the whole picture (with a little tolerance for rounding). */
 export function isZoomed(t: ViewTransform, fit: ViewTransform): boolean {
+  'worklet';
   return t.scale > fit.scale * 1.01;
 }

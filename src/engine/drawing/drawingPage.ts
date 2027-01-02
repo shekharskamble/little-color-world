@@ -46,6 +46,9 @@ export function hasInk(strokes: readonly Stroke[]): boolean {
  */
 export const DRAWING_GAP = 26;
 
+/** How loosely a drawing's lines are traced, in pixels of the 1000-pixel mask (see drawingToPage). */
+export const LINE_TOLERANCE = 1.4;
+
 /**
  * The drawing as a page: its lines (at about 1000 pixels, plenty for finger lines) become one locked line layer, every
  * shape they close a part, and the paper round them a part too, so the sky can be painted. Solid scribbles stay solid.
@@ -56,5 +59,11 @@ export const DRAWING_GAP = 26;
  */
 export function drawingToPage(strokes: readonly Stroke[], id: string): PhotoPageResult {
   const lines = rasterizeStrokes([...strokes, ...gapBridges(strokes, DRAWING_GAP)], DRAW_CANVAS.viewBox, 1000);
-  return linesToPage(lines, { id, title: 'My drawing', themeId: 'drawings' }, { edgeAreas: true, gap: 0, hollow: false });
+  // Lines traced loosely (1.4 pixels) so they stay smooth when zoomed in to 8× (owner 2027-01-01: "the lines are not
+  // smooth at all"); a tight trace kept every pixel step. Parts reach 2 pixels under the lines to stay covered.
+  return linesToPage(
+    lines,
+    { id, title: 'My drawing', themeId: 'drawings' },
+    { edgeAreas: true, gap: 0, hollow: false, lineTolerance: LINE_TOLERANCE, underLines: 2 },
+  );
 }

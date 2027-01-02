@@ -69,3 +69,19 @@ describe('hitTest tolerance', () => {
     expect(hitTest(boxes, { x: 150, y: 50 }, 12)).toBeNull();
   });
 });
+
+describe('hitTest and tiny parts (spaces between lines, opened for zoom)', () => {
+  // The betta's space beside its fin that a child could not colour (owner report 2027-01-01).
+  const betta = ColoringPage.parse(require('../../../content/pages/ocean-betta.json'));
+  const regions = prepareRegions(betta);
+
+  it('a tap inside the space colours the tiny part', () => {
+    expect(hitTest(regions, { x: 612, y: 475 }, 12)).toBe('tiny-1');
+  });
+
+  it('a tap on the line beside it still goes to a big part', () => {
+    const id = hitTest(regions, { x: 603, y: 475 }, 12);
+    expect(id).not.toBeNull();
+    expect(id).not.toBe('tiny-1');
+  });
+});

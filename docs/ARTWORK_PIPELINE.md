@@ -116,6 +116,14 @@ clipart's holes:
   its old edge and kept inside the drawing's outline; tiny loops drawn inside a ridge are filled in. Each opened shape of
   at least 0.006% of the page is its own region named `small-N`. The importer marks ids starting with `small-` as
   `small: true`, and the validator then allows them down to 0.006% (`SMALL_MIN_AREA`) instead of the age band minimum.
+- **Tiny parts (since zoom, owner 2027-01-01).** The importers still lock every space under 0.006% into one white
+  `small-hole` shape. `npm run lcw -- page open-holes [id ...]` (src/engine/coloring/smallHoles.ts) then turns each such
+  space of at least 0.0005% (about 2×2 units, `TINY_MIN_AREA`) into a part named `tiny-N` (`small: true`), in the
+  `small-hole`'s place under the lines. Eye shines (a space in a solid black shape under 1.5% of the page, the space at
+  most 30% of it) and specks stay in `small-hole`. Old ids and the page version are kept, so saved colouring and the
+  activities pinned to the version still fit. Tiny parts are optional for completion, left white in the activities'
+  reference colours, not counted in the region limit, and a tap on a line picks a bigger part before a tiny one. Run
+  it after importing or re-importing a page. Content packs fold them back into `small-hole` for apps before 1.2.
 
 **Applied to all 25 dinosaurs (2026-11-01).** Each page in `tools/dinosaurs/generate.ts` lists its `close` lines (hips,
 shoulders, a neck or frill line, a wing root) and, where needed, `spots` (highlighted spots that are not eyes). Rules

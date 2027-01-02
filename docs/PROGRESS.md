@@ -2539,3 +2539,31 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **22:** the one-finger slide and zoom up to 5× (owner 2027-01-01, was 3×); "Upload succeeded". The one to test.
 - **Next (owner):** on iPad and iPhone: pinch to 5×, slide with one finger (bucket drag; press-hold-drag with brush, pencil, eraser), quick brush drag still paints, the purple button, Color by Number.
 - **23:** zoom up to 8× (owner 2027-01-01 after trying 22: "max zoom still feels less"); "Upload succeeded". The one to test now.
+
+## 2027-01-01: A drawing's lines stay smooth when zoomed in
+- **Owner report:** after drawing and colouring, zooming in showed the lines "not smooth at all".
+- **Why:** the drawing becomes a page through a 1000-pixel mask, and its lines were traced tightly (0.54 pixel), keeping every pixel step; at 8× each step is about 10 points.
+- **Change:** `linesToPage` takes `lineTolerance` and `underLines`; Free Drawing traces its lines at 1.4 pixels (`LINE_TOLERANCE`, src/engine/drawing/drawingPage.ts) and grows each part 2 pixel rings under the lines (was 1), so the looser line edge never uncovers paper between paint and line. Photos unchanged. Same mask size, so no extra conversion time (the demo drawing: 192 ms in Node, 13 parts as before).
+- **Verified:** rendered crops of the demo drawing at about 8× with every part coloured, compared with 2000- and 3000-pixel masks at several tolerances (resolution mattered far less than tolerance); smooth curves, no white slivers. Typecheck, lint, tests.
+- **Note:** drawings finished before this keep their old lines (their pages are saved); new drawings get the smooth ones.
+
+## 2027-01-01: Tiny spaces between lines can be coloured (branch `feature/small-spaces`)
+- **Owner report:** on the betta, zoomed in, a small space beside the fin could not be coloured though its edges were closed.
+- **Why:** the importers lock every space under about 7×7 units into one white `small-hole` shape (too small for a finger before zoom). 516 of 793 pages had 3,085 such spaces.
+- **Change:** `openSmallHoles` (src/engine/coloring/smallHoles.ts) and `npm run lcw -- page open-holes`: each space of at least about 2×2 units becomes a `tiny-N` part (`small: true`) in `small-hole`'s place; eye shines and specks stay white. Run on every page: **204 pages, 630 tiny parts**; 2,446 spaces left white (1,587 specks under 2×2 units, the rest eye shines, checked on renders). Old ids and page versions unchanged. validatePage lets `tiny-` parts down to `TINY_MIN_AREA` and leaves them out of the region limit; hitTest picks a bigger part before a tiny one for a tap on a line; Color by Number's and Magic Reveal's part lists (`colourableIds`) and the games' picture colours leave them out (white, as before); completion already ignored small parts; the SVG importer keeps `tiny-` as small; `pack build` folds them back for apps before 1.2 (docs/CONTENT_DELIVERY.md). docs/ARTWORK_PIPELINE.md, CLAUDE.md.
+- **Verified:** renders of the betta (fin space now a part, eye shine white), a pig, a cauldron and a bird (only eye shines left white), the flower, space and unicorn pages with the most new parts; hitTest on the real betta (inside the space: `tiny-1`; on the line beside it: the big fin part); 793/793 pages valid; typecheck, lint, 1,858 tests. Simulator taps were too imprecise near the spot to count as a check.
+
+
+## 2027-01-01: TestFlight 1.2.0 (24) from `feature/small-spaces`
+- main's zoom (8×, one-finger slide) plus smooth drawing lines and tiny colourable spaces; "Upload succeeded".
+- **Next (owner):** the betta's space by the fin takes colour when zoomed; a new drawing's lines look smooth when zoomed.
+
+## 2027-01-01: Sliding the zoomed picture follows the finger smoothly (branch `feature/small-spaces`)
+- **Owner report (build 24):** zooming felt smooth, but sliding the zoomed picture with a finger was jerky.
+- **Why:** every move went through the JavaScript thread before the picture moved; when a finger lifted, the picture could jump back for a moment while the new view was drawn; a drag started by jumping the distance already moved (24 points with the bucket); and the canvas ended at the card's edges, so a slide showed empty card until the finger lifted.
+- **Change (src/features/coloring/ColoringCanvas.tsx):** pinch, two-finger move and the bucket's one-finger slide now run on the UI thread (worklets; `zoomAbout`, `clampZoom`, `pinchView`, `isZoomed` carry a `'worklet'` directive, the engine stays pure TS). The picture shows the live view (`sLive`) against the drawn one (`sDrawn`) until the canvas has drawn the new view, so nothing jumps on lift. Drags count from where they start moving the picture. Zoomed in, the page canvas reaches a quarter of the card past each edge. The brush and eraser still decide on the JS thread whether a press paints or slides.
+- **Verified (iPad simulator, dev build):** pinch to zoom; a bucket drag slides the picture with the newly shown edge already drawn mid-drag (screenshot during the drag) and it stays put after the lift; a bucket tap then fills the right part. Typecheck, lint, 1,858 tests. Not checked: the brush's press-and-hold slide (my simulated taps did not reach the tool rail) and how smooth it feels on a real iPad.
+
+## 2027-01-01: TestFlight 1.2.0 (25) from `feature/small-spaces`
+- Build 24 plus the smooth slide; "Upload succeeded". (The first try stopped with a full disk; two of Claude's own build-cache folders were deleted with the owner's OK.)
+- **Next (owner):** zoomed in, a bucket slide follows the finger with no empty edges and no jump on lift; the brush's press-and-hold slide.
