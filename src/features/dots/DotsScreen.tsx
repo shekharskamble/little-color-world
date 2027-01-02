@@ -16,6 +16,7 @@ import { useActivitySaver } from '@/features/activityProgress';
 import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
+import { PictureMotionView, themeMotion } from '@/features/coloring/PictureMotion';
 import { loadDots, saveDots } from '@/persistence/activityRepository';
 import { Icon } from '@/ui/Icon';
 import { noteFinished } from '@/features/settings/grownUps';
@@ -175,7 +176,9 @@ export function DotsScreen({
       </View>
       )}
       <View style={[styles.card, compact && styles.cardCompact]}>
-        <DotsCanvas page={page} dots={dots} joined={joined} fills={fills} shown={shown} onMove={onMove} />
+        <PictureMotionView motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
+          <DotsCanvas page={page} dots={dots} joined={joined} fills={fills} shown={shown} onMove={onMove} />
+        </PictureMotionView>
         <CelebrationLayer items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
@@ -189,6 +192,7 @@ export function DotsScreen({
 }
 
 const styles = StyleSheet.create({
+  moving: { flex: 1 },
   column: { flex: 1 },
   // Phone (compact) layout, docs/IPHONE.md.
   compactBody: { flex: 1, flexDirection: 'row', gap: 8 },

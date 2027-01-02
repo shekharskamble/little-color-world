@@ -10,6 +10,7 @@ import type { Point } from '@/engine/geometry/path';
 import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
+import { PictureMotionView, themeMotion } from '@/features/coloring/PictureMotion';
 import { Draggable } from '@/features/games/Draggable';
 import { colouredPicture, shadowPool } from '@/features/games/pictures';
 import { PictureView, ShadowView } from '@/features/games/PictureViews';
@@ -131,7 +132,12 @@ export function ShadowScreen() {
                   onDrop={(centre) => drop(id, centre)}
                 >
                   <View style={[styles.picture, compact && styles.pictureCompact, placed.has(id) && styles.pictureHome]}>
-                    {picture && <PictureView picture={picture} style={styles.fill} />}
+                    {/* All home: each picture makes its theme's little move in turn, a small wave (docs/UX.md "Picture moves"). */}
+                    {picture && (
+                      <PictureMotionView motion={themeMotion(picture.page.themeId)} playKey={confetti} delayMs={i * 150} style={styles.fill}>
+                        <PictureView picture={picture} style={styles.fill} />
+                      </PictureMotionView>
+                    )}
                   </View>
                 </Draggable>
               );

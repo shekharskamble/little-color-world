@@ -84,6 +84,9 @@ Drop that step once nearly everyone has 1.2 or later.
 - A theme with new pictures goes **first in the theme picker** with a NEW badge (newest arrival first) until every new picture in it has been opened (owner 2026-12-09; it used to clear when the theme opened). The Home tiles show NEW too (docs/UX.md "NEW badges").
 - Inside the theme, each new picture has its own NEW badge until it is opened. Pictures that arrived in the last 14 days stay at the front, so a picture does not jump away the moment a child opens it.
 
+## Picture moves in packs (2027-01-02)
+A theme, bundled (content/themes.json) or brought by a pack (`theme`), may name the move its finished pictures make: `"motion": "swim"`, one of the names in `src/engine/motion/pictureMotion.ts`. It is a plain string, data only; the move itself is app code. A missing or unknown name plays the happy dance, and apps before 1.3 drop the key (zod drops unknown keys), so a pack with it installs everywhere. New pages in an existing theme need nothing. A brand-new kind of move needs an app update; packs can name it once that is out.
+
 ## Seasons (owner 2026-12-08)
 Seasonal backdrops (docs/UX.md "Seasons") ride the same signed manifest as picture packs.
 - **Format:** one JSON file per season (`src/content/schema/season.ts`): id, version, name, date windows, sky and hill colours, meadow parts to keep, art (SVG path data in its own viewBox, pinned to a screen edge), an optional effect and title drawing. Data only: path data is limited to path commands and must parse; colours are `#RRGGBB`; an unknown effect fails the schema, so older apps skip seasons they cannot draw.

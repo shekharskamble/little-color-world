@@ -13,6 +13,7 @@ import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebrat
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ColoringCanvas } from '@/features/coloring/ColoringCanvas';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
+import { PictureMotionView, themeMotion } from '@/features/coloring/PictureMotion';
 import { ResetSheet } from '@/features/coloring/ResetSheet';
 import { useColoringSession } from '@/features/coloring/useColoringSession';
 import { PageThumbnail } from '@/render/PageThumbnail';
@@ -118,18 +119,20 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
 
   const canvasCard = (
     <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
-      <ColoringCanvas
-        page={page}
-        fills={shown}
-        strokes={[]}
-        enabled={ready}
-        brush={null}
-        eraser={false}
-        onRegionTap={onRegionTap}
-        onStroke={() => {}}
-        overlay={<NumberLabels item={item} labels={labels} fills={state.fills} />}
-        zoomable
-      />
+      <PictureMotionView motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
+        <ColoringCanvas
+          page={page}
+          fills={shown}
+          strokes={[]}
+          enabled={ready}
+          brush={null}
+          eraser={false}
+          onRegionTap={onRegionTap}
+          onStroke={() => {}}
+          overlay={<NumberLabels item={item} labels={labels} fills={state.fills} />}
+          zoomable
+        />
+      </PictureMotionView>
       <CelebrationLayer items={pops} onDone={donePop} />
     </View>
   );
@@ -253,6 +256,7 @@ const styles = StyleSheet.create({
   title: { flex: 1, minWidth: 0 },
   topActions: { flexDirection: 'row', gap: 20 },
   body: { flex: 1, flexDirection: 'row', gap: 16 },
+  moving: { flex: 1 },
   canvasCard: {
     flex: 1,
     backgroundColor: colors.bgCard,

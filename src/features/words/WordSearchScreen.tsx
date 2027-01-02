@@ -10,6 +10,7 @@ import type { FillStyle } from '@/content/schema/fill';
 import { DEFAULT_GRID, GRID_SIZES, randomRound, type GridSize, type WordItem, type WordLang } from '@/content/wordSearch';
 import { cellsOf, wordAt, type Cell } from '@/engine/wordSearch/puzzle';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
+import { PictureMotionView, themeMotion } from '@/features/coloring/PictureMotion';
 import { useActivityMusic } from '@/features/music/useMenuMusic';
 import { PageThumbnail } from '@/render/PageThumbnail';
 import { RAIL_BUTTON, useCompact } from '@/ui/compact';
@@ -153,6 +154,8 @@ export function WordSearchScreen({ lang }: { lang: WordLang }) {
           item={item}
           paint={found.has(i) ? paints[i]! : null}
           compact={compact}
+          playKey={confetti}
+          delayMs={i * 150}
           onColor={done ? () => router.push({ pathname: '/color/[pageId]', params: { pageId: item.page } }) : undefined}
         />
       ))}
@@ -212,7 +215,22 @@ export function WordSearchScreen({ lang }: { lang: WordLang }) {
  * A clue: the picture with its word under it; line art until found, then in colour with the word painted. Once the round
  * is done (`onColor`), it is a button: a pink palette badge in its corner and a gentle wiggle say "tap me to colour".
  */
-function Clue({ item, paint, compact, onColor }: { item: WordItem; paint: FillStyle | null; compact: boolean; onColor?: () => void }) {
+function Clue({
+  item,
+  paint,
+  compact,
+  playKey,
+  delayMs,
+  onColor,
+}: {
+  item: WordItem;
+  paint: FillStyle | null;
+  compact: boolean;
+  /** All words found: the clue's picture makes its theme's little move (docs/UX.md "Picture moves"). */
+  playKey: number | null;
+  delayMs: number;
+  onColor?: () => void;
+}) {
   const page = getPage(item.page);
   const fills = useMemo(() => foundFills(item), [item]);
   const reduce = useReducedMotion();
@@ -236,7 +254,13 @@ function Clue({ item, paint, compact, onColor }: { item: WordItem; paint: FillSt
   const tile = Math.min(compact ? 18 : 32, Math.floor((inside - 2 * (letters.length - 1)) / letters.length));
   const card = (pressed: boolean) => (
     <Animated.View style={[styles.clue, compact && styles.clueCompact, onColor && styles.clueChoice, style, pressed && styles.cluePressed]}>
-      <View style={styles.cluePicture}>{page && <PageThumbnail page={page} fills={paint ? fills : undefined} fit="content" style={styles.fill} />}</View>
+      <View style={styles.cluePicture}>
+        {page && (
+          <PictureMotionView motion={themeMotion(page.themeId)} playKey={playKey} delayMs={delayMs} style={styles.fill}>
+            <PageThumbnail page={page} fills={paint ? fills : undefined} fit="content" style={styles.fill} />
+          </PictureMotionView>
+        )}
+      </View>
       <View style={styles.clueWord}>
         {letters.map((l, i) => (
           <View key={i} style={[styles.clueLetter, { width: tile, height: tile, borderRadius: tile * 0.25 }]}>

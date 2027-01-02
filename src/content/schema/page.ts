@@ -63,6 +63,12 @@ export const Theme = z.object({
   hidden: z.boolean().default(false),
   /** Page id shown on the catalog card; defaults to the theme's first page. */
   cover: z.string().min(1).optional(),
+  /**
+   * The move a finished picture of this theme makes (src/engine/motion/pictureMotion.ts: swim, fly, drive...). A plain
+   * string, not an enum: a name this app does not know plays the happy dance instead of failing the theme. Added
+   * 2027-01-02; older apps drop it (zod drops unknown keys).
+   */
+  motion: z.string().min(1).optional(),
 });
 
 export type Region = z.infer<typeof Region>;

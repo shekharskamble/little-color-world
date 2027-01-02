@@ -125,6 +125,15 @@ Radii: cards 36 pt, buttons fully rounded, lip 8 pt (10–12 on large tiles). Ty
 
 Still planned (Phase 4): completion is reached when a configured share of fillable regions, such as 80%, is colored, or when the child taps a ★ "done" button. It triggers a short confetti animation (under 2 s, no strobing), a star, and occasionally a sticker. Rewards are never withheld and never tied to time.
 
+## Picture moves (owner 2027-01-02: "lets do it"; built on `feature/picture-moves`)
+With the confetti at every finish, the finished picture makes one short move (1.6–2 s), then rests. **Option A** (Claude's recommendation; the owner asked for both and did not pick between A and B): the theme's own move where one fits, the happy dance for the rest.
+- **Moves** (`src/engine/motion/pictureMotion.ts`): dance (three hops, wiggling, squash and stretch; the default), swim (Sea Animals), fly (Birds), blastoff (Space), drive (Vehicles, Construction), stomp (Dinosaurs), sway (Flowers, Baby Clothes), buzz (Insects). Everything else dances, Free Drawing included.
+- **Where:** Color, Color by Number, Magic Reveal, Dot to Dot and Trace move the picture with the confetti; Picture Puzzle moves it once it has grown to full size; Shadow Match, Memory Pairs and Word Search move each picture in turn, a small wave.
+- **How:** it only moves the picture already drawn, on the UI thread (`src/features/coloring/PictureMotion.tsx`), so every page works with nothing per picture. Gentle: never turned more than about 6°, squashed more than 10% or moved past 40% of the picture; at rest at both ends.
+- **Reduce Motion:** no move (nothing replaces it yet; the haptic and, where shown, the stars still mark the finish).
+- **Not yet:** tapping the picture to play it again (a tap colours); parts moving on their own (eyes, tails: needs per-picture data).
+- **Content:** a theme names its move as data (`motion` in content/themes.json or a pack's theme, docs/CONTENT_DELIVERY.md); an unknown name dances.
+
 ## Color by Number (planned, owner decisions 2026-11-26)
 A separate activity with its own home tile ("Color by Number", lilac, right of Color and Trace) and its own picture list (`/numbers`). Built 2026-11-26 (`src/features/numbers/NumberScreen.tsx`); one picture so far (the Rocket). The finished picture sits top-right; the paints are big numbered circles under it; the picked one has a thick ink ring.
 - **The page.** The picture, with a plain dark number in each part, like a printed worksheet (owner 2026-11-26: numbers in coloured dots did not look good). The numbers are all one size (owner 2026-11-26). The paints show their number, white with a thin ink outline, on their colour, and the picked number's parts glow, so 2–3-year-olds can still match by colour. Tiny parts (eyes, dots, smiles) come already coloured and have no number. A small coloured reference picture sits in a corner; tapping it shows it big.

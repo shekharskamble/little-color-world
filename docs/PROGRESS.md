@@ -2567,3 +2567,11 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 ## 2027-01-01: TestFlight 1.2.0 (25) from `feature/small-spaces`
 - Build 24 plus the smooth slide; "Upload succeeded". (The first try stopped with a full disk; two of Claude's own build-cache folders were deleted with the owner's OK.)
 - **Next (owner):** zoomed in, a bucket slide follows the finger with no empty edges and no jump on lift; the brush's press-and-hold slide.
+
+## 2027-01-02: Finished pictures make a little move (branch `feature/picture-moves`)
+- **Owner:** "lets do it" (picture animations after a finish, learnt from a drawing app). Built as Option A: the theme's move where one fits, the happy dance for the rest (docs/UX.md "Picture moves").
+- **Change:** `src/engine/motion/pictureMotion.ts` (8 moves, pure maths, worklets), `src/features/coloring/PictureMotion.tsx` (plays a move when the confetti plays), `Theme.motion` (a plain string, unknown names dance) set for 9 themes in content/themes.json; wired into all ten activities (docs/CONTENT_DELIVERY.md for packs).
+- **Verified:** tests for every move (at rest at both ends, gentle, no jumps, under 2 s) and the fallback; typecheck, lint, 1,876 tests. iPad simulator (Reduce Motion switched off for the check, then back on): a Trace finish on the koi swims across and back, tilting, and settles (eight frames over 2 s). Not yet seen on screen: the other seven moves, and the games' wave.
+- **Owner (simulator):** could not see the moves (the simulator had Reduce Motion on, which turns them off by design). The moves were then made about half as big again (the fish swims a fifth of the picture's width, the dance hops higher), still within the tests' limits.
+- **TestFlight 1.2.0 (26)** from this branch, for the owner to try on the iPad.
+- **Next:** owner tries it on a build; tune the size of the moves if they feel too small or too big.
