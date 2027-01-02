@@ -150,7 +150,7 @@ export function RevealScreen({ item, page }: { item: RevealItem; page: ColoringP
       </View>
       )}
       <View style={[styles.card, compact && styles.cardCompact]}>
-        <PictureMotionView motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
+        <PictureMotionView replayable motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
           <RevealCanvas page={page} fills={fills} rubs={rubs} coverOpacity={cover} onMove={onMove} />
         </PictureMotionView>
         <CelebrationLayer items={pops} onDone={donePop} />

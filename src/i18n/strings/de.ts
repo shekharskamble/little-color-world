@@ -46,6 +46,7 @@ export const de: Strings = {
     redo: 'Wiederholen',
     startOver: 'Neu anfangen',
     wholePicture: 'Ganzes Bild zeigen',
+    moveAgain: 'Noch einmal bewegen',
     startAgain: 'Noch einmal',
     allDone: 'Fertig',
     nowColorIt: 'Jetzt ausmalen',

@@ -235,7 +235,7 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
   const canvasCard = (
     <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
       {/* The finished picture makes its theme's little move with the confetti (docs/UX.md "Picture moves"). */}
-      <PictureMotionView motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
+      <PictureMotionView replayable motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
         <ColoringCanvas
           page={page}
           fills={state.fills}

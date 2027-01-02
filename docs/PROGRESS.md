@@ -2575,3 +2575,9 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Owner (simulator):** could not see the moves (the simulator had Reduce Motion on, which turns them off by design). The moves were then made about half as big again (the fish swims a fifth of the picture's width, the dance hops higher), still within the tests' limits.
 - **TestFlight 1.2.0 (26)** from this branch, for the owner to try on the iPad.
 - **Next:** owner tries it on a build; tune the size of the moves if they feel too small or too big.
+
+## 2027-01-02: "Move again" button (branch `feature/picture-moves`)
+- **Owner:** "add a tap button to replay the move". After the first move, a yellow button in the picture's top-left corner plays it again (`replayable` on PictureMotionView; six single-picture activities; a new `moveAgain` icon; `S.say.moveAgain` in 8 languages). Puzzle's finished picture now passes touches to it (`box-none`).
+- **Why the owner saw nothing in the simulator:** it still had Reduce Motion on (the `defaults write` had not reached the app; a debug log showed `reduceMotion: true`), so the finish skipped confetti and the move as designed. Fixed by restarting the simulator.
+- **Verified (iPad simulator, Reduce Motion off after a restart):** a Trace finish on the koi plays the confetti and the swim, the button appears, and a tap on it swims the koi right and left again while the button stays put. Typecheck, lint, 1,876 tests.
+- **TestFlight 1.2.0 (27)** from this branch, with the button.

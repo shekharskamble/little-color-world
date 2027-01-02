@@ -131,7 +131,8 @@ With the confetti at every finish, the finished picture makes one short move (1.
 - **Where:** Color, Color by Number, Magic Reveal, Dot to Dot and Trace move the picture with the confetti; Picture Puzzle moves it once it has grown to full size; Shadow Match, Memory Pairs and Word Search move each picture in turn, a small wave.
 - **How:** it only moves the picture already drawn, on the UI thread (`src/features/coloring/PictureMotion.tsx`), so every page works with nothing per picture. Gentle: never turned more than about 6°, squashed more than 10% or moved past 40% of the picture; at rest at both ends.
 - **Reduce Motion:** no move (nothing replaces it yet; the haptic and, where shown, the stars still mark the finish).
-- **Not yet:** tapping the picture to play it again (a tap colours); parts moving on their own (eyes, tails: needs per-picture data).
+- **Move again** (owner 2027-01-02): after the first move, a yellow button (play symbol with speed lines, "Make it move again") sits in the picture's top-left corner and plays the move again; it stays still while the picture moves. In Color, Color by Number, Magic Reveal, Dot to Dot, Trace and Puzzle; not in the games' wave. Hidden with Reduce Motion. Tapping the picture itself still colours.
+- **Not yet:** parts moving on their own (eyes, tails: needs per-picture data).
 - **Content:** a theme names its move as data (`motion` in content/themes.json or a pack's theme, docs/CONTENT_DELIVERY.md); an unknown name dances.
 
 ## Color by Number (planned, owner decisions 2026-11-26)

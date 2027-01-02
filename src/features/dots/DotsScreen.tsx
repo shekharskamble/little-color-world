@@ -176,7 +176,7 @@ export function DotsScreen({
       </View>
       )}
       <View style={[styles.card, compact && styles.cardCompact]}>
-        <PictureMotionView motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
+        <PictureMotionView replayable motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
           <DotsCanvas page={page} dots={dots} joined={joined} fills={fills} shown={shown} onMove={onMove} />
         </PictureMotionView>
         <CelebrationLayer items={pops} onDone={donePop} />

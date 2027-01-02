@@ -119,7 +119,7 @@ export function NumberScreen({ item, page }: { item: NumberItem; page: ColoringP
 
   const canvasCard = (
     <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
-      <PictureMotionView motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
+      <PictureMotionView replayable motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
         <ColoringCanvas
           page={page}
           fills={shown}

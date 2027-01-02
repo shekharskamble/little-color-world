@@ -266,7 +266,7 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
       </View>
       )}
       <View style={[styles.card, compact && styles.cardCompact]}>
-        <PictureMotionView motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
+        <PictureMotionView replayable motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
           <TraceCanvas item={item} page={page} tracks={tracks} state={state} onMove={onMove} done={done} fills={fills} />
         </PictureMotionView>
         <StrokeStars items={pops} onDone={donePop} />

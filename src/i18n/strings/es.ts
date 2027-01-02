@@ -46,6 +46,7 @@ export const es: Strings = {
     redo: 'Rehacer',
     startOver: 'Empezar de nuevo',
     wholePicture: 'Ver el dibujo entero',
+    moveAgain: 'Que se mueva otra vez',
     startAgain: 'Otra vez',
     allDone: '¡Listo!',
     nowColorIt: 'Ahora coloréalo',
