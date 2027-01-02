@@ -82,7 +82,7 @@ Each release has **one headline feature** that makes a 10-second clip and a reas
 | **2 Jan** | **1.1.1** | Free Drawing + Word Search (10 activities) | Trace colors itself |
 | **mid Jan** | **1.2** | **Pinch to zoom while colouring** (parents asked, 2027-01-01; branch `feature/zoom`): "tiny parts, little fingers" | "For grown-ups" + rating prompt, Print a drawing (branch `feature/print-drawings`), subtitle test |
 | **6 Feb** | pack | **Lunar New Year** pictures + Lantern Sky look (CDN), **In-App Event** | Valentine's pack 7 Feb |
-| **late Feb** | **1.3** | **Stickers** (parents asked, 2027-01-01): every finished picture becomes a sticker in a "My Stickers" album | The best moment for Apple's rating prompt |
+| **late Feb** | **1.3** | **Stickers** (parents asked, 2027-01-01): every finished picture becomes a sticker in a "My Stickers" album; plus **Time to stop** (a grown-up sets 10, 15 or 20 minutes; at the end the crayons get sleepy, the picture is kept and the app says goodbye) and an **"Ask me" line** for the grown-up on finishing a picture ("Ask: why is the fish red?") | The best moment for Apple's rating prompt |
 | **March** | pack | Spring + **Easter** pictures, In-App Event | Word Search 5×5 |
 | **April** | **1.4** | **My Pages: a photo becomes a coloring page** (branch `feature/my-pages`): the most shareable feature ("my dog as a coloring page") | My Pages migration renumbered to 6 (or later); first check Kids Category rules for photos, the permission wording and "Data Not Collected". Harder levels for Puzzle and Memory |
 | **May** | pack + **1.5** | **Mother's Day card**: color it, print it or save it | "What they made" gallery for parents, spoken letter names in Trace |
@@ -170,6 +170,15 @@ Connect › Campaigns (the `ct` links) before crediting a channel.
 4. ~~Order of the big features~~ decided 2027-01-01: zoom in 1.2, stickers in 1.3, My Pages in 1.4.
 
 ## Log
+- 2027-01-02: learnt from a new drawing app's listing (Kritzel, ages 3–8, free with a one-time unlock, 0 ratings; read
+  from its public App Store text only). Owner: "take all the best things that are applicable". Taken:
+  - **Time to stop (1.3):** its headline is ending screen time without a fight; no colouring app says this. Ours: the grown-up
+    picks a time behind the gate; the session ends calmly by itself (never a countdown the child sees, no scores).
+  - **"Ask me" line (1.3):** a question for the grown-up when a picture is finished, to talk about it at the table.
+  - **Description shape:** hook, how it works, promise list, the maker's story; drafted for 1.2 in docs/ASO.md.
+  - **Release notes** in the child's world, concrete and warm; drafted for 1.2 in docs/ASO.md.
+  - Not taken: in-app purchases (we sell once, everything included), a review link (App Review 5.6.1; we use Apple's
+    prompt only). Their edge we can't match yet: a listing in 6 languages (ours blocked, see docs/ASO.md).
 - 2026-12-30: plan written (Claude as PM). Baseline in section 1. Marketer (Claude Desktop) reviewed it the same day:
   staged gates instead of fixed June numbers, narrow search terms first, Reddit as the best signal so far, three good
   clips a week instead of daily, keep the 15 January price, Apple Ads only with ratings. All folded in.

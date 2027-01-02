@@ -387,6 +387,70 @@ Smoother drawing and tracing on iPad, tidier Christmas pictures (every eye stays
 ```
 Promotional text: `600+ pictures to color in 18 themes, all included, with new ones added free. 10 activities, no ads, no subscriptions, nothing to unlock.` The description's "Eight playful activities" / "8 ACTIVITIES IN ONE APP" and the first screenshot (Home with eight tiles) also need updating for ten.
 
+### Description for 1.2 (approved by the owner 2027-01-02; paste when submitting 1.2)
+Shaped after what works in the best listings in the category (owner 2027-01-02: "take all the best things"): a one-line hook about a parent's worry, a numbered "how it works", short activity lines, a plain promise list and the maker's own story (the "two kids" voice, never their ages). Only what 1.2 really has: no stickers or "time to stop" until they ship.
+```
+The coloring app with nothing to buy and no way to get it wrong.
+
+Ten calm activities and 600+ pictures for little hands, made for ages 2 to 5. One small price unlocks everything, forever: every activity, every picture, and every new picture we add. No ads, no subscription, nothing locked.
+
+HOW IT WORKS
+1. Your child picks a picture: a dinosaur, a unicorn, a fire truck, a betta fish.
+2. One tap fills a part with color. A wrong color still fills, so every try is a good one.
+3. Little parts too small for a finger? Pinch to make the picture bigger, up to 8 times, and slide it around with one finger.
+4. The picture is finished with stars and confetti, and it's kept, ready to color again or save to Photos.
+
+10 ACTIVITIES IN ONE APP
+• Color: tap a part and it fills. No lines to stay inside.
+• Draw: draw anything with lines and big shapes, tap Color it!, and every closed shape becomes a part to color.
+• Trace: follow a dotted line with a finger, and the picture colors itself at the end.
+• Color by Number: pick a paint and its parts glow softly, so children who can't read numbers yet can still match.
+• Magic Reveal: rub a blank page and a bright picture appears.
+• Dot to Dot: join 1, 2, 3... and the picture fades in.
+• Shadow Match: drag each picture onto its shadow.
+• Picture Puzzle: 4, 6 or 9 big pieces that snap into place.
+• Memory Pairs: turn over two cards and find the match.
+• Word Search: find short words like CAT and SUN, and each word colors its picture.
+
+600+ PICTURES IN 18 THEMES, MORE ADDED FREE
+Animals, Dinosaurs, Unicorns, Insects, Sea Animals, Birds, Space, Monsters, Vehicles, Construction, Buildings, Food, Flowers, Music, School, Baby Clothes, Christmas and Halloween. Big, friendly drawings with chunky outlines that are easy to tap.
+
+PAINTS THAT FEEL LIKE MAGIC
+69 bright colors, sparkly glitter, 8 patterns (hearts, stars, stripes, dots and more) and 12 rainbow blends. A paint bucket, a brush that stays inside the lines, a pencil for small details, an eraser, undo and redo.
+
+GOOD PRACTICE ALONG THE WAY
+Tapping, rubbing and tracing build finger control. Matching colors, shapes and shadows builds early thinking. Counting dots and numbers makes 1, 2, 3 part of the fun.
+
+OUR PROMISE TO PARENTS
+• No ads. Never.
+• No subscription and no in-app purchases.
+• No account, no tracking, no data collected. Everything stays on your device.
+• No hooks: no timers, no scores, no streaks, no failing.
+• No reading needed: look, tap, drag.
+• Works fully offline, in the car or on a plane.
+• Links out of the app sit behind a grown-up gate.
+• Speaks 8 languages: English, Spanish, German, French, Portuguese, Japanese, Korean and Chinese.
+
+FROM A PARENT OF TWO
+I have two kids, and I couldn't find a coloring app for them that didn't show ads, push a subscription or lock the best pictures. So I made one. They test every picture and every activity, and they find the bugs too: the tiny space beside the betta's fin that wouldn't color is fixed because of them.
+
+Questions or ideas? Write to us from the support page. We answer personally.
+
+For iPad and iPhone.
+```
+(3093 characters of the 4,000 allowed. The support line points at the support page, not an address, so no email is printed in the listing.)
+
+### What's New for 1.2 (approved by the owner 2027-01-02)
+Written the way a parent would tell it: concrete, small, in the child's world.
+```
+New in 1.2
+• Pinch to zoom: two fingers make the picture bigger, up to 8 times, so eyes, fins and tiny dots are easy to color. Slide around with one finger; the purple button shows the whole picture again.
+• The little spaces between lines can be colored now, like the one beside the betta's fin. Eye shines stay white.
+• Drawings you color keep smooth lines, even zoomed right in.
+• For grown-ups: a quiet card on Home leads to the settings, behind the grown-up gate.
+• Small fixes that our two testers at home found.
+```
+
 ## X (Twitter) header (2026-12-27)
 `store/social/x-header-1500x500.png`: the rainbow name, "A calm coloring app for ages 2 to 5", the No ads / No in-app purchases / No tracking pills and the site, with the coloured Sail Dino and unicorn cut from screenshots 3 and 2 as stickers. Text starts 300 px in, clear of the profile picture (bottom left) and of the strips phones crop. Remake: `python3 tools/store/xheader.py . store/social/x-header-1500x500.png` (after a screenshot re-shoot, check the crop boxes).
 
