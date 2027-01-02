@@ -2581,3 +2581,6 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - **Why the owner saw nothing in the simulator:** it still had Reduce Motion on (the `defaults write` had not reached the app; a debug log showed `reduceMotion: true`), so the finish skipped confetti and the move as designed. Fixed by restarting the simulator.
 - **Verified (iPad simulator, Reduce Motion off after a restart):** a Trace finish on the koi plays the confetti and the swim, the button appears, and a tap on it swims the koi right and left again while the button stays put. Typecheck, lint, 1,876 tests.
 - **TestFlight 1.2.0 (27)** from this branch, with the button.
+
+## 2027-01-02: Picture moves ship in 1.2
+- Owner: "ship moves in 1.2". Merged into main (`0a04bb3`) with the move-again button; plan (docs/GROWTH_PLAN.md) and 1.2's What's New (docs/ASO.md) updated. Plan also gained time-lapse, easiest first and a daily time limit for 1.3, a left-handed layout for 1.4 (D22).

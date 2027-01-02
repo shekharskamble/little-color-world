@@ -440,7 +440,7 @@ For iPad and iPhone.
 ```
 (3093 characters of the 4,000 allowed. The support line points at the support page, not an address, so no email is printed in the listing.)
 
-### What's New for 1.2 (approved by the owner 2027-01-02)
+### What's New for 1.2 (approved by the owner 2027-01-02; picture-moves line added the same day, owner: "ship moves in 1.2")
 Written the way a parent would tell it: concrete, small, in the child's world.
 ```
 New in 1.2
@@ -448,6 +448,7 @@ New in 1.2
 • The little spaces between lines can be colored now, like the one beside the betta's fin. Eye shines stay white.
 • Drawings you color keep smooth lines, even zoomed right in.
 • For grown-ups: a quiet card on Home leads to the settings, behind the grown-up gate.
+• Finished pictures come alive: fish swim, rockets blast off, cars drive away and dinosaurs stomp. Tap the yellow button to see it again.
 • Small fixes that our two testers at home found.
 ```
 

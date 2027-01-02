@@ -80,11 +80,11 @@ Each release has **one headline feature** that makes a 10-second clip and a reas
 | When (2027) | Release | Headline (the clip) | Also in it |
 |---|---|---|---|
 | **2 Jan** | **1.1.1** | Free Drawing + Word Search (10 activities) | Trace colors itself |
-| **mid Jan** | **1.2** | **Pinch to zoom while colouring** (parents asked, 2027-01-01; branch `feature/zoom`): "tiny parts, little fingers" | "For grown-ups" + rating prompt, Print a drawing (branch `feature/print-drawings`), subtitle test |
+| **mid Jan** | **1.2** | **Pinch to zoom while colouring** (parents asked, 2027-01-01; branch `feature/zoom`): "tiny parts, little fingers"; **picture moves** (owner 2027-01-02, moved from 1.3 the same day: each finished picture swims, flies, drives or dances, with a "move again" button) | "For grown-ups" + rating prompt, Print a drawing (branch `feature/print-drawings`), subtitle test |
 | **6 Feb** | pack | **Lunar New Year** pictures + Lantern Sky look (CDN), **In-App Event** | Valentine's pack 7 Feb |
-| **late Feb** | **1.3** | **Stickers** (parents asked, 2027-01-01): every finished picture becomes a sticker in a "My Stickers" album; **picture moves** (owner 2027-01-02: each finished picture swims, flies, drives or dances, then becomes its sticker); plus **Time to stop** (a grown-up sets 10, 15 or 20 minutes; at the end the crayons get sleepy, the picture is kept and the app says goodbye) and an **"Ask me" line** for the grown-up on finishing a picture ("Ask: why is the fish red?") | The best moment for Apple's rating prompt |
+| **late Feb** | **1.3** | **Stickers** (parents asked, 2027-01-01): every finished picture becomes a sticker in a "My Stickers" album; plus **Time to stop** with a **daily time limit** (a grown-up sets 10, 15 or 20 minutes a session and, if they like, a daily limit, behind the gate; at the end the crayons get sleepy, the picture is kept and the app says goodbye), an **"Ask me" line** for the grown-up on finishing a picture ("Ask: why is the fish red?"), a **time-lapse** of how the picture was made (played from the saved commands; shareable by a grown-up) and **easiest first** (each theme's pictures ordered by how many parts they have) | The best moment for Apple's rating prompt; the time-lapse is the release clip |
 | **March** | pack | Spring + **Easter** pictures, In-App Event | Word Search 5×5 |
-| **April** | **1.4** | **My Pages: a photo becomes a coloring page** (branch `feature/my-pages`): the most shareable feature ("my dog as a coloring page") | My Pages migration renumbered to 6 (or later); first check Kids Category rules for photos, the permission wording and "Data Not Collected". Harder levels for Puzzle and Memory |
+| **April** | **1.4** | **My Pages: a photo becomes a coloring page** (branch `feature/my-pages`): the most shareable feature ("my dog as a coloring page"); **left-handed layout** (paints and tools on the left, one switch in grown-up settings) | My Pages migration renumbered to 6 (or later); first check Kids Category rules for photos, the permission wording and "Data Not Collected". Harder levels for Puzzle and Memory |
 | **May** | pack + **1.5** | **Mother's Day card**: color it, print it or save it | "What they made" gallery for parents, spoken letter names in Trace |
 | **June** | pack | **Summer travel**: "works on a plane" pack, In-App Event | Plan the back-to-school release |
 
@@ -170,6 +170,16 @@ Connect › Campaigns (the `ct` links) before crediting a channel.
 4. ~~Order of the big features~~ decided 2027-01-01: zoom in 1.2, stickers in 1.3, My Pages in 1.4.
 
 ## Log
+- 2027-01-02: learnt from Little Lines (closest competitor: colouring first with dot to dot, colour by number and
+  tracing; launched 4 Nov 2026, 0 ratings, free with 5 pictures then one purchase, 500 pictures, 15 languages; read from
+  its public App Store text only). Owner added four ideas to the plan:
+  - **Time-lapse (1.3):** replay a finished picture from blank, from the undo history's commands (no bitmaps); a grown-up
+    can save or share it. The release's clip.
+  - **Easiest first (1.3):** order each theme's pictures by their number of colourable parts, simplest first.
+  - **Left-handed layout (1.4):** paints and tools on the left, a switch in grown-up settings.
+  - **Daily time limit (1.3):** folded into Time to stop, behind the grown-up gate.
+  - Later, not planned yet: a spoken voice for instructions; a profile for each child.
+- 2027-01-02: picture moves ship in **1.2** (owner), not 1.3: they are done and on main; one line added to 1.2's What's New.
 - 2027-01-02: learnt from a new drawing app's listing (Kritzel, ages 3–8, free with a one-time unlock, 0 ratings; read
   from its public App Store text only). Owner: "take all the best things that are applicable". Taken:
   - **Time to stop (1.3):** its headline is ending screen time without a fight; no colouring app says this. Ours: the grown-up
