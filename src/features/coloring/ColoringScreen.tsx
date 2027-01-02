@@ -36,6 +36,7 @@ import { colors, radius, size } from "@/ui/tokens";
 import { CelebrationLayer, type Celebration } from "./Celebration";
 import { popStars } from "./celebrationStars";
 import { ConfettiLayer } from "./Confetti";
+import { PictureMotionView, themeMotion } from "./PictureMotion";
 import { ColoringCanvas } from "./ColoringCanvas";
 import { Palette, type Tool } from "./Palette";
 import { PaletteCompact } from "./PaletteCompact";
@@ -233,17 +234,20 @@ export function ColoringScreen({ page }: { page: ColoringPage }) {
   // The card fills the space beside the palette, top to bottom; the page is centred inside it.
   const canvasCard = (
     <View style={[styles.canvasCard, compact && styles.canvasCardCompact]}>
-      <ColoringCanvas
-        page={page}
-        fills={state.fills}
-        strokes={state.strokes}
-        enabled={ready}
-        brush={brush}
-        eraser={tool.tool === "eraser"}
-        onRegionTap={onRegionTap}
-        onStroke={onStroke}
-        zoomable
-      />
+      {/* The finished picture makes its theme's little move with the confetti (docs/UX.md "Picture moves"). */}
+      <PictureMotionView replayable motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
+        <ColoringCanvas
+          page={page}
+          fills={state.fills}
+          strokes={state.strokes}
+          enabled={ready}
+          brush={brush}
+          eraser={tool.tool === "eraser"}
+          onRegionTap={onRegionTap}
+          onStroke={onStroke}
+          zoomable
+        />
+      </PictureMotionView>
       <CelebrationLayer items={pops} onDone={donePop} />
       <Animated.View
         pointerEvents="none"
@@ -341,6 +345,7 @@ const styles = StyleSheet.create({
   // A full-colour picture reads best a little bigger than the line icons.
   cameraPicture: { width: TOP_BUTTON * 0.66, height: TOP_BUTTON * 0.66 },
   body: { flex: 1, flexDirection: "row", gap: 12 },
+  moving: { flex: 1 },
   canvasCard: {
     flex: 1,
     backgroundColor: colors.bgCard,

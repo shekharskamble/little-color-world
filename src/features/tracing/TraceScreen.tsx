@@ -15,6 +15,7 @@ import type { Celebration } from '@/features/coloring/Celebration';
 import { pictureFills } from '@/features/coloring/pictureFills';
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
+import { PictureMotionView, themeMotion } from '@/features/coloring/PictureMotion';
 import { loadTrace, saveTrace } from '@/persistence/tracingRepository';
 import { Icon } from '@/ui/Icon';
 import { noteFinished } from '@/features/settings/grownUps';
@@ -265,7 +266,9 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
       </View>
       )}
       <View style={[styles.card, compact && styles.cardCompact]}>
-        <TraceCanvas item={item} page={page} tracks={tracks} state={state} onMove={onMove} done={done} fills={fills} />
+        <PictureMotionView replayable motion={themeMotion(page.themeId)} playKey={confetti} style={styles.moving}>
+          <TraceCanvas item={item} page={page} tracks={tracks} state={state} onMove={onMove} done={done} fills={fills} />
+        </PictureMotionView>
         <StrokeStars items={pops} onDone={donePop} />
         {done && (
           <View style={styles.finish}>
@@ -287,6 +290,7 @@ export function TraceScreen({ item, page }: { item: TraceItem; page: ColoringPag
 }
 
 const styles = StyleSheet.create({
+  moving: { flex: 1 },
   column: { flex: 1 },
   // Phone (compact) layout, docs/IPHONE.md.
   compactBody: { flex: 1, flexDirection: 'row', gap: 8 },

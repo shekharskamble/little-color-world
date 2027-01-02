@@ -12,6 +12,7 @@ import type { Point } from '@/engine/geometry/path';
 import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
+import { PictureMotionView, themeMotion } from '@/features/coloring/PictureMotion';
 import { Draggable } from '@/features/games/Draggable';
 import { dealRand } from '@/features/games/storeCapture';
 import type { ColouredPicture } from '@/features/games/pictures';
@@ -264,8 +265,12 @@ function FinishedPicture({
     };
   });
   return (
-    <Animated.View pointerEvents="none" style={[styles.board, styles.finished, { left: fx, top: fy, width: fw, height: fh }, style]}>
-      <PictureView picture={picture} full style={styles.fill} />
+    // box-none: the picture takes no touches, but its "move again" button does.
+    <Animated.View pointerEvents="box-none" style={[styles.board, styles.finished, { left: fx, top: fy, width: fw, height: fh }, style]}>
+      {/* Once it has grown to full size, the picture makes its theme's little move (docs/UX.md "Picture moves"). */}
+      <PictureMotionView replayable motion={themeMotion(picture.page.themeId)} playKey={still ? null : 1} delayMs={GROW_DELAY_MS + 150 + GROW_MS} style={styles.fill}>
+        <PictureView picture={picture} full style={styles.fill} />
+      </PictureMotionView>
     </Animated.View>
   );
 }

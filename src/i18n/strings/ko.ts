@@ -43,6 +43,7 @@ export const ko: Strings = {
     redo: '다시 실행',
     startOver: '처음부터 다시',
     wholePicture: '그림 전체 보기',
+    moveAgain: '다시 움직이기',
     startAgain: '다시 하기',
     allDone: '다 했어요',
     nowColorIt: '이제 색칠해요',

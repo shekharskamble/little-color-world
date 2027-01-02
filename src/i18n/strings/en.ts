@@ -50,6 +50,7 @@ export const en = {
     redo: 'Redo',
     startOver: 'Start over',
     wholePicture: 'Show the whole picture',
+    moveAgain: 'Make it move again',
     startAgain: 'Start again',
     allDone: 'All done',
     nowColorIt: 'Now color it',

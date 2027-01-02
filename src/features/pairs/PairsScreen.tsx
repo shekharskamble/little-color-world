@@ -9,6 +9,7 @@ import { dealMemory, flipMemory, isMemoryDone, memoryGrid, settleMemory } from '
 import { CelebrationLayer, type Celebration } from '@/features/coloring/Celebration';
 import { popStars } from '@/features/coloring/celebrationStars';
 import { ConfettiLayer } from '@/features/coloring/Confetti';
+import { PictureMotionView, themeMotion } from '@/features/coloring/PictureMotion';
 import { colouredPicture, picturePool } from '@/features/games/pictures';
 import { PictureView } from '@/features/games/PictureViews';
 import { noteFinished } from '@/features/settings/grownUps';
@@ -141,7 +142,12 @@ export function PairsScreen({ demoFound = null }: { demoFound?: number | null })
                   height: cardH,
                 }}
               >
-                {picture && <PictureView picture={picture} full style={styles.fill} />}
+                {/* All found: each card's picture makes its theme's little move in turn (docs/UX.md "Picture moves"). */}
+                {picture && (
+                  <PictureMotionView motion={themeMotion(picture.page.themeId)} playKey={confetti} delayMs={i * 90} style={styles.fill}>
+                    <PictureView picture={picture} full style={styles.fill} />
+                  </PictureMotionView>
+                )}
               </FlipCard>
             );
           })}

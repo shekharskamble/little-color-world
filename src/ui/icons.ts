@@ -40,6 +40,8 @@ export const ICONS = {
   close: [{ d: 'M14 14 L34 34 M34 14 L14 34' }],
   // Four corners: back to the whole picture after zooming in.
   wholePicture: [{ d: 'M8 19 V8 H19 M29 8 H40 V19 M40 29 V40 H29 M19 40 H8 V29' }],
+  // Play the finished picture's little move again: a play triangle with speed lines.
+  moveAgain: [{ d: 'M17 7 L43 24 L17 41 Z', fill: true }, { d: 'M4 15 H11 M2 24 H11 M4 33 H11' }],
   check: [{ d: 'M10 25 L20 35 L38 14' }],
   plus: [{ d: 'M24 9 V39 M9 24 H39' }],
   lock: [{ d: 'M12 22 H36 V39 H12 Z' }, { d: 'M17 22 V17 A7 7 0 0 1 31 17 V22' }],
