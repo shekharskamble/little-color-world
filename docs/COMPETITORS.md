@@ -42,6 +42,7 @@ iOS 17+; 15 languages; optimised for a folding iPhone.
   video; a profile per child; a left-handed layout; settings behind a lock with a daily time limit; sharing and
   printing for grown-ups only; no ads, no tracking, no accounts.
 - **Taken (D22, owner 2027-01-02):** time-lapse, easiest first, left-handed layout, daily time limit.
+- **Taken (owner 2027-01-03):** Dot to Dot with more dots over the whole picture, as levels for our ages (1.3). **To explore:** a choice of background tunes (theirs rotate, or one is picked in settings).
 - **Later maybe:** a spoken voice, profiles per child.
 - **Not chasing:** Pencil pressure, cursive, notebooks, mandalas, smart colours (older kids and grown-ups).
 
@@ -60,6 +61,7 @@ scenes, one-time unlock). Not a competitor for parents; watched only because its
 part of why App Store Connect refuses our localised names, docs/GROWTH_PLAN.md Move 6).
 
 ## Log
+- 2027-01-03: owner: Little Lines' Dot to Dot (more dots, inner parts too) → **Dot to Dot levels in 1.3**; its music choice → explore a few more tunes of our own.
 - 2027-01-03: Little Lines' website read (above). Ideas for ours proposed to the owner: a public "What's new" page with
   an ideas link, a tap-to-colour demo on the home page, one hook with before/after pictures, the grown-up gate shown as a
   feature, a seasonal section, free printables (only after checking the artwork licences).

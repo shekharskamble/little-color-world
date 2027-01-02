@@ -83,7 +83,7 @@ CDN whenever they are ready. Apple reviews one version at a time, so a train lea
 |---|---|---|---|
 | **2 Jan** | **1.1.1** | Free Drawing + Word Search (10 activities) | Trace colors itself (in review) |
 | **once 1.1.1 is live (aim Mon 11 Jan)** | ★ **1.2** | **Pinch to zoom** (parents asked, 2027-01-01): "tiny parts, little fingers"; **picture moves** (owner 2027-01-02: each finished picture swims, flies, drives or dances, with a "move again" button) | "For grown-ups" + rating prompt, tiny spaces, smooth drawing lines; Print a drawing if ready (branch `feature/print-drawings`), subtitle test |
-| **Mon 25 Jan** | **1.3** | **Stickers** (parents asked, 2027-01-01): every finished picture becomes a sticker in a "My Stickers" album | **Easiest first** (each theme's pictures ordered by their number of parts); **store localisation** if Apple has fixed the name error (Move 6) |
+| **Mon 25 Jan** | **1.3** | **Stickers** (parents asked, 2027-01-01): every finished picture becomes a sticker in a "My Stickers" album | **Dot to Dot levels** (owner 2027-01-03, after Little Lines: Easy 6–14 dots round the edge as today, Medium ~20–30 with a big inner part or two, Big ~40–60 drawing the whole picture part by part; sample picture first); **Easiest first** (each theme's pictures ordered by their number of parts); **store localisation** if Apple has fixed the name error (Move 6) |
 | **6 Feb** | pack | **Lunar New Year** pictures + Lantern Sky look (CDN), **In-App Event** | Valentine's pack 7 Feb |
 | **Mon 8 Feb** | ★ **1.4** | **Time-lapse**: a finished picture replays from blank (from the saved commands; a grown-up can save or share it) | **Time to stop** with a **daily time limit** (behind the gate; the crayons get sleepy, the picture is kept, the app says goodbye), the **"Ask me" line** |
 | **Mon 22 Feb** | **1.5** | **New app languages**, first wave (Move 6) | **Left-handed layout** (paints and tools on the left, a switch in grown-up settings) |
@@ -194,6 +194,12 @@ as well as English), so each localisation adds search words. The texts and scree
 4. ~~Order of the big features~~ decided 2027-01-01: zoom in 1.2, stickers in 1.3, My Pages in 1.4.
 
 ## Log
+- 2027-01-03: from Little Lines (its Dot to Dot has 72 pictures with up to 600 dots, tracing inner parts too; its
+  settings offer several songs): owner put **Dot to Dot levels in 1.3** (build starts 2027-01-04, one sample picture at
+  all three levels first; dots traced from the artwork, numbers counting on from part to part, a green start dot for
+  each part, a 3-button level picker opening on Easy; older apps keep reading today's dots). **Music choices: to
+  explore** (not yet in a train): a few more of our own tunes (tools/sound, no licences; three calmer ones were made
+  and set aside on 2026-12-05) and where to choose them.
 - 2027-01-02: owner: **two-week release train** (Move 3 rewritten: every other Monday, ★ big-story releases every
   4–6 weeks get the full store refresh) and **localise the store and add languages** (Move 6 added).
 - 2027-01-02: learnt from Little Lines (closest competitor: colouring first with dot to dot, colour by number and
