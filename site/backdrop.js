@@ -156,6 +156,14 @@
     h1.appendChild(holder);
   }
 
+  // The top bar turns solid once the page scrolls, so the page never shows through it.
+  var bar = document.querySelector('.topbar');
+  if (bar) {
+    var frost = function () { bar.classList.toggle('scrolled', window.scrollY > 8); };
+    frost();
+    window.addEventListener('scroll', frost, { passive: true });
+  }
+
   // "Take a look": the screenshots step on, one at a time, as the page scrolls past (littlelinesapp.com's way).
   var story = document.querySelector('.story');
   if (story) {

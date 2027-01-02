@@ -80,9 +80,9 @@ SHOTS = ['01-eight-activities', '02-for-parents', '03-tap-to-color', '04-library
 # colouring first and tracing with the drawing activities).
 GALLERY = ['03-tap-to-color', '04-library', '05-color-by-number', '06-magic-reveal', '07-dot-to-dot', '10-trace',
            '08-puzzles', '09-memory']
+LANG_SHORT = {'en': 'EN', 'es': 'ES', 'de': 'DE', 'fr': 'FR', 'pt': 'PT', 'ja': '日本語', 'ko': '한국어', 'zh': '中文'}
 TITLE_COLORS = ['#EF4F4F', '#F7A531', '#F5C518', '#6CC04A', '#4AA3EE', '#9A6FE0', '#F2709C']
 EMOJI = ['🎨', '✏️', '🔢', '✨', '⭐', '🌑', '🧩', '🃏']
-THEME_EMOJI = ['🎃', '🐘', '🦕', '🦄', '🐞', '🐬', '🚀', '🎄', '👾', '🚗', '🍩', '🌷', '🏠', '🐦', '🚧', '🎵', '🎒', '👶']
 
 T: dict[str, dict] = {}
 
@@ -131,6 +131,11 @@ T['en'] = {
     'kids_h': 'Made by little artists',
     'kids_sub': 'Pictures colored in the app and shared by their parents',
     'kids_alt': 'A picture colored by a child in Little Color World',
+    'nav': ['Activities', 'Parents', 'Help'],
+    'download': 'Download',
+    'kick_parents': 'For parents',
+    'kick_kids': 'For little ones',
+    'kids_row_h': 'Calm, gentle and all theirs',
     'follow_h': 'Follow along',
     'follow_sub': 'New pictures, tips and short clips from the app',
     'help_h': 'Need help?',
@@ -199,6 +204,11 @@ T['es'] = {
     'kids_h': 'Hechos por pequeños artistas',
     'kids_sub': 'Dibujos coloreados en la app y compartidos por sus padres',
     'kids_alt': 'Un dibujo coloreado por un niño en Little Color World',
+    'nav': ['Actividades', 'Familias', 'Ayuda'],
+    'download': 'Descargar',
+    'kick_parents': 'Para las familias',
+    'kick_kids': 'Para los peques',
+    'kids_row_h': 'Tranquila, amable y toda suya',
     'follow_h': 'Síguenos',
     'follow_sub': 'Dibujos nuevos, ideas y videos cortos de la app',
     'help_h': '¿Necesitas ayuda?',
@@ -267,6 +277,11 @@ T['de'] = {
     'kids_h': 'Von kleinen Künstlern',
     'kids_sub': 'In der App ausgemalt und von ihren Eltern geteilt',
     'kids_alt': 'Ein Bild, das ein Kind in Little Color World ausgemalt hat',
+    'nav': ['Spiele', 'Eltern', 'Hilfe'],
+    'download': 'Laden',
+    'kick_parents': 'Für Eltern',
+    'kick_kids': 'Für die Kleinen',
+    'kids_row_h': 'Ruhig, sanft und ganz für sie',
     'follow_h': 'Folge uns',
     'follow_sub': 'Neue Bilder, Tipps und kurze Clips aus der App',
     'help_h': 'Brauchst du Hilfe?',
@@ -334,6 +349,11 @@ T['fr'] = {
     'kids_h': 'Par de petits artistes',
     'kids_sub': 'Coloriés dans l’app et partagés par leurs parents',
     'kids_alt': 'Un dessin colorié par un enfant dans Little Color World',
+    'nav': ['Activités', 'Parents', 'Aide'],
+    'download': 'Télécharger',
+    'kick_parents': 'Pour les parents',
+    'kick_kids': 'Pour les petits',
+    'kids_row_h': 'Calme, douce et rien qu’à eux',
     'follow_h': 'Suivez-nous',
     'follow_sub': 'Nouveaux dessins, astuces et petites vidéos de l’app',
     'help_h': 'Besoin d’aide ?',
@@ -401,6 +421,11 @@ T['pt'] = {
     'kids_h': 'Feitos por pequenos artistas',
     'kids_sub': 'Desenhos coloridos no app e compartilhados pelos pais',
     'kids_alt': 'Um desenho colorido por uma criança no Little Color World',
+    'nav': ['Atividades', 'Pais', 'Ajuda'],
+    'download': 'Baixar',
+    'kick_parents': 'Para os pais',
+    'kick_kids': 'Para os pequenos',
+    'kids_row_h': 'Calmo, gentil e todo deles',
     'follow_h': 'Acompanhe',
     'follow_sub': 'Desenhos novos, dicas e vídeos curtos do app',
     'help_h': 'Precisa de ajuda?',
@@ -468,6 +493,11 @@ T['ja'] = {
     'kids_h': 'ちいさなアーティストの作品',
     'kids_sub': 'アプリでぬって、保護者の方がシェアしてくれた絵',
     'kids_alt': 'Little Color Worldで子どもがぬった絵',
+    'nav': ['あそび', '保護者の方へ', 'サポート'],
+    'download': 'ダウンロード',
+    'kick_parents': '保護者の方へ',
+    'kick_kids': '小さな子に',
+    'kids_row_h': 'おだやかで、やさしく、その子だけのもの',
     'follow_h': 'フォローしてね',
     'follow_sub': '新しいぬりえ、ヒント、アプリの短い動画',
     'help_h': 'お困りですか？',
@@ -534,6 +564,11 @@ T['ko'] = {
     'kids_h': '꼬마 화가들의 작품',
     'kids_sub': '앱에서 색칠하고 부모님이 보내 준 그림',
     'kids_alt': 'Little Color World에서 아이가 색칠한 그림',
+    'nav': ['놀이', '부모님께', '도움말'],
+    'download': '다운로드',
+    'kick_parents': '부모님께',
+    'kick_kids': '아이에게',
+    'kids_row_h': '차분하고 다정한, 아이만의 공간',
     'follow_h': '팔로우하기',
     'follow_sub': '새 그림, 팁, 앱의 짧은 영상',
     'help_h': '도움이 필요하신가요?',
@@ -600,6 +635,11 @@ T['zh'] = {
     'kids_h': '小小畫家的作品',
     'kids_sub': '在 App 裡塗色、由家長分享的圖',
     'kids_alt': '孩子在 Little Color World 裡塗色的圖',
+    'nav': ['活動', '給家長', '說明'],
+    'download': '下載',
+    'kick_parents': '給家長',
+    'kick_kids': '給小朋友',
+    'kids_row_h': '安靜、溫柔，完全屬於孩子',
     'follow_h': '追蹤我們',
     'follow_sub': '新圖案、小提示和 App 短片',
     'help_h': '需要幫忙嗎？',
@@ -667,13 +707,15 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
                   (EMOJI[3], t['acts'][3]), (EMOJI[4], t['acts'][4]), (EMOJI[1], t['acts'][1]), (EMOJI[6], t['acts'][6]),
                   (EMOJI[7], t['acts'][7])]
     assert len(story_text) == len(GALLERY) == len(t['alts'])
+    # The theme names, in words, under the pictures step (the themes section was folded in here, owner 2027-01-03).
+    sep = '、' if code in ('ja', 'zh') else ', '
+    theme_line = f'<p class="theme-names">{e(sep.join(t["themes"]))}</p>'
     gallery = '\n'.join(
         f'''          <li class="story-step">
-            <div class="story-words"><h3><span aria-hidden="true">{emo}</span> {e(name)}</h3><p>{e(line)}</p></div>
+            <div class="story-words"><h3><span aria-hidden="true">{emo}</span> {e(name)}</h3><p>{e(line)}</p>{theme_line if i == 1 else ''}</div>
             <div class="story-frame"><img src="{media}{GALLERY[i]}.jpg" alt="{e(t['alts'][i])}" width="1100" height="825" loading="lazy" /></div>
           </li>'''
         for i, (emo, (name, line)) in enumerate(story_text))
-    themes = '\n'.join(f'          <li>{THEME_EMOJI[i]} {e(n)}</li>' for i, n in enumerate(t['themes']))
     # Two slowly drifting rows (owner 2027-01-03), each its pictures twice so the loop is seamless; the copies are hidden
     # from screen readers and, with Reduce Motion, from view (style.css .kids-strip).
     dup_attr = ' class="dup" aria-hidden="true"'
@@ -692,15 +734,16 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
             f'          </ul>{nl}        </div>{nl}'
             f'        <div class="kids-strip reverse">{nl}          <ul class="kids-track">{nl}{kid_row(list(range(half + 1, len(UGC) + 1)))}{nl}'
             f'          </ul>{nl}        </div>')
-    checks = '\n'.join(f'            <li><b>{e(b)}</b> {e(r)}</li>' for b, r in t['checks'])
+    # The parents' reasons as two feature rows (owner 2027-01-03, after littlelinesapp.com): the grown-up promises, then
+    # how it feels for the child.
+    checks_a = '\n'.join(f'              <li><b>{e(b)}</b> {e(r)}</li>' for b, r in t['checks'][:4])
+    checks_b = '\n'.join(f'              <li><b>{e(b)}</b> {e(r)}</li>' for b, r in t['checks'][4:])
+    current = ' aria-current="page"'
+    lang_items = '\n'.join(
+        f'          <li><a href="{up}{f}" hreflang="{h}" lang="{h}"{current if c == code else ""}>{e(name)}</a></li>'
+        for c, h, f, _, name in LANGS)
     faq = '\n'.join(f'        <details>\n          <summary>{e(q)}</summary>\n          <p>{a}</p>\n        </details>' for q, a in t['faq'])
     promises = '\n'.join(f'          <li>{e(p)}</li>' for p in t['promises'])
-    # The hero video's captions are burned in, in English, so other languages lead with their own first screenshot.
-    if code == 'en':
-        hero = (f'          <video controls playsinline preload="none" poster="{up}media/1-color.jpg" width="960" height="720">\n'
-                f'            <source src="{up}media/1-color.mp4" type="video/mp4" />\n          </video>')
-    else:
-        hero = f'          <img src="{media}01-eight-activities.jpg" alt="{e(t["act_h"])}" width="1100" height="825" />'
     langs = ' · '.join(
         f'<a href="{up}{f}" hreflang="{h}" lang="{h}">{e(name)}</a>' if c != code else f'<b lang="{h}">{e(name)}</b>'
         for c, h, f, _, name in LANGS)
@@ -749,18 +792,37 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
     </script>
   </head>
   <body>
-    <main class="wide">
-      <header class="hero">
-        <img class="app-icon" src="{up}icon.png" alt="{e(t['icon_alt'])}" width="112" height="112" />
-        <h1 aria-label="Little Color World">{h1}</h1>
-        <p class="lead">{t['lead']}</p>
-        <a class="store-button" href="{e(STORE_BUTTON_URL)}">{e(t['store'])}</a>
-        <ul class="promises">
-{promises}
+    <nav class="topbar">
+      <a class="brand" href="#top"><img src="{up}icon.png" alt="" width="36" height="36" /><span>Little Color World</span></a>
+      <ul class="links">
+        <li><a href="#look">{e(t['nav'][0])}</a></li>
+        <li><a href="#parents">{e(t['nav'][1])}</a></li>
+        <li><a href="#help">{e(t['nav'][2])}</a></li>
+      </ul>
+      <details class="lang-menu">
+        <summary aria-label="{e(t['languages'])}">{e(LANG_SHORT[code])}</summary>
+        <ul>
+{lang_items}
         </ul>
-        <figure class="hero-video">
-{hero}
-        </figure>
+      </details>
+      <a class="download" href="{e(STORE_BUTTON_URL)}">{e(t['download'])}</a>
+    </nav>
+    <main class="wide" id="top">
+      <header class="hero">
+        <div class="hero-words">
+          <img class="app-icon" src="{up}icon.png" alt="{e(t['icon_alt'])}" width="96" height="96" />
+          <h1 aria-label="Little Color World">{h1}</h1>
+          <p class="lead">{t['lead']}</p>
+          <a class="store-button" href="{e(STORE_BUTTON_URL)}">{e(t['store'])}</a>
+          <ul class="promises">
+{promises}
+          </ul>
+        </div>
+        <div class="devices">
+          <div class="device ipad"><img src="{media}hero-ipad.jpg" alt="{e(t['alts'][0])}" width="1100" height="803" /></div>
+          <div class="device iphone"><img src="{media}hero-iphone.jpg" alt="{e(t['alts'][1])}" width="760" height="350" /></div>
+          <div class="device iphone two"><img src="{media}hero-iphone2.jpg" alt="{e(t['alts'][2])}" width="760" height="350" /></div>
+        </div>
       </header>
 
       <section class="block">
@@ -777,7 +839,7 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
 {kids}
       </section>
 
-      <section class="block">
+      <section class="block" id="look">
         <h2>{e(t['look_h'])}</h2>
         <div class="story">
           <ol class="story-steps">
@@ -787,22 +849,27 @@ def page(code: str, hl: str, folder: str, email: str) -> str:
         </div>
       </section>
 
-      <section class="block">
-        <h2>{e(t['themes_h'])}</h2>
-        <p class="sub">{e(t['themes_sub'])}</p>
-        <ul class="themes">
-{themes}
-        </ul>
-      </section>
-
-      <section class="block parents">
-        <div>
-          <h2>{e(t['parents_h'])}</h2>
-          <ul class="checks">
-{checks}
-          </ul>
+      <section class="block features" id="parents">
+        <div class="feature">
+          <div class="feature-words">
+            <p class="kicker">{e(t['kick_parents'])}</p>
+            <h2>{e(t['parents_h'])}</h2>
+            <ul class="checks">
+{checks_a}
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="{media}02-for-parents.jpg" alt="{e(t['parents_alt'])}" width="1100" height="825" loading="lazy" /></div>
         </div>
-        <img src="{media}02-for-parents.jpg" alt="{e(t['parents_alt'])}" width="1100" height="825" loading="lazy" />
+        <div class="feature flip">
+          <div class="feature-words">
+            <p class="kicker kids">{e(t['kick_kids'])}</p>
+            <h2>{e(t['kids_row_h'])}</h2>
+            <ul class="checks">
+{checks_b}
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="{media}01-eight-activities.jpg" alt="{e(t['act_h'])}" width="1100" height="825" loading="lazy" /></div>
+        </div>
       </section>
 
 {follow}
@@ -883,6 +950,29 @@ def media() -> None:
             img.resize((1100, 825), Image.LANCZOS).save(os.path.join(out, f'{name}.jpg'), quality=82, optimize=True, progressive=True)
         print(f'media/{code}: {len(SHOTS)} screenshots')
 
+# The hero's devices (owner 2027-01-03, after littlelinesapp.com): the app's own screens, cut from inside the device
+# frames of each language's store screenshots and set in CSS frames. The frames sit in the same place in every
+# language (measured 2027-01-03): iPad 13" screen (300, 494)-(2452, 2064), iPhone 6.9" screen (395, 290)-(2473, 1246).
+HERO_IPAD = ('03-tap-to-color', (300, 494, 2452, 2064))
+HERO_IPHONE = ('04-library', (395, 290, 2473, 1246))
+HERO_IPHONE2 = ('05-color-by-number', (395, 290, 2473, 1246))
+
+
+def hero_media() -> None:
+    """Web copies of the hero's iPad and iPhone screens, per language."""
+    from PIL import Image
+
+    for code, _, _, store, _ in LANGS:
+        out = os.path.join(SITE, 'media', code)
+        phone = store.replace('ipad-13', 'iphone-69')
+        for kind, folder, (name, box), width in (('ipad', store, HERO_IPAD, 1100), ('iphone', phone, HERO_IPHONE, 760),
+                                                 ('iphone2', phone, HERO_IPHONE2, 760)):
+            img = Image.open(os.path.join(ROOT, 'store', 'ios', folder, f'{name}.png')).convert('RGB').crop(box)
+            img = img.resize((width, round(img.height * width / img.width)), Image.LANCZOS)
+            img.save(os.path.join(out, f'hero-{kind}.jpg'), quality=84, optimize=True, progressive=True)
+        print(f'media/{code}: hero-ipad.jpg, hero-iphone.jpg, hero-iphone2.jpg')
+
+
 def backdrop() -> str:
     """site/backdrop.js: the Sunny Meadow drawing (tools/site/backdrop.template.js) with the app's seasons
     (content/seasons/*.json), keeping only the date windows that have not ended yet."""
@@ -924,6 +1014,8 @@ if __name__ == '__main__':
         media()
     if '--ugc' in sys.argv:
         ugc_media()
+    if '--hero' in sys.argv:
+        hero_media()
     for code, hl, folder, _, _ in LANGS:
         path = os.path.join(out, folder, 'index.html')
         os.makedirs(os.path.dirname(path), exist_ok=True)

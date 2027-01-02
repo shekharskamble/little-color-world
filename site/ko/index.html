@@ -63,22 +63,48 @@
     </script>
   </head>
   <body>
-    <main class="wide">
+    <nav class="topbar">
+      <a class="brand" href="#top"><img src="../icon.png" alt="" width="36" height="36" /><span>Little Color World</span></a>
+      <ul class="links">
+        <li><a href="#look">놀이</a></li>
+        <li><a href="#parents">부모님께</a></li>
+        <li><a href="#help">도움말</a></li>
+      </ul>
+      <details class="lang-menu">
+        <summary aria-label="언어">한국어</summary>
+        <ul>
+          <li><a href="../" hreflang="en" lang="en">English</a></li>
+          <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+          <li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        </ul>
+      </details>
+      <a class="download" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">다운로드</a>
+    </nav>
+    <main class="wide" id="top">
       <header class="hero">
-        <img class="app-icon" src="../icon.png" alt="Little Color World 앱 아이콘" width="112" height="112" />
-        <h1 aria-label="Little Color World"><span style="color:#EF4F4F">L</span><span style="color:#F7A531">i</span><span style="color:#F5C518">t</span><span style="color:#6CC04A">t</span><span style="color:#4AA3EE">l</span><span style="color:#9A6FE0">e</span> <span style="color:#F2709C">C</span><span style="color:#EF4F4F">o</span><span style="color:#F7A531">l</span><span style="color:#F5C518">o</span><span style="color:#6CC04A">r</span> <span style="color:#4AA3EE">W</span><span style="color:#9A6FE0">o</span><span style="color:#F2709C">r</span><span style="color:#EF4F4F">l</span><span style="color:#F7A531">d</span></h1>
-        <p class="lead">2~5세를 위한 8가지 놀이와 600장이 넘는 그림, iPhone과 iPad에서 즐겨요.<br />무료이고 모든 것이 포함돼요.</p>
-        <a class="store-button" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">App Store에서 다운로드</a>
-        <ul class="promises">
+        <div class="hero-words">
+          <img class="app-icon" src="../icon.png" alt="Little Color World 앱 아이콘" width="96" height="96" />
+          <h1 aria-label="Little Color World"><span style="color:#EF4F4F">L</span><span style="color:#F7A531">i</span><span style="color:#F5C518">t</span><span style="color:#6CC04A">t</span><span style="color:#4AA3EE">l</span><span style="color:#9A6FE0">e</span> <span style="color:#F2709C">C</span><span style="color:#EF4F4F">o</span><span style="color:#F7A531">l</span><span style="color:#F5C518">o</span><span style="color:#6CC04A">r</span> <span style="color:#4AA3EE">W</span><span style="color:#9A6FE0">o</span><span style="color:#F2709C">r</span><span style="color:#EF4F4F">l</span><span style="color:#F7A531">d</span></h1>
+          <p class="lead">2~5세를 위한 8가지 놀이와 600장이 넘는 그림, iPhone과 iPad에서 즐겨요.<br />무료이고 모든 것이 포함돼요.</p>
+          <a class="store-button" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">App Store에서 다운로드</a>
+          <ul class="promises">
           <li>광고 없음</li>
           <li>구독 없음</li>
           <li>앱 내 구매 없음</li>
           <li>데이터 수집 없음</li>
           <li>오프라인 사용</li>
-        </ul>
-        <figure class="hero-video">
-          <img src="../media/ko/01-eight-activities.jpg" alt="앱 하나에 8가지 놀이" width="1100" height="825" />
-        </figure>
+          </ul>
+        </div>
+        <div class="devices">
+          <div class="device ipad"><img src="../media/ko/hero-ipad.jpg" alt="공룡의 한 부분을 누르면 색이 채워져요" width="1100" height="803" /></div>
+          <div class="device iphone"><img src="../media/ko/hero-iphone.jpg" alt="동물, 공룡, 우주 같은 주제가 있는 그림 모음" width="760" height="350" /></div>
+          <div class="device iphone two"><img src="../media/ko/hero-iphone2.jpg" alt="번호 그림과 같은 색 물감으로 하는 숫자 색칠" width="760" height="350" /></div>
+        </div>
       </header>
 
       <section class="block">
@@ -153,7 +179,7 @@
         </div>
       </section>
 
-      <section class="block">
+      <section class="block" id="look">
         <h2>미리 보기</h2>
         <div class="story">
           <ol class="story-steps">
@@ -162,7 +188,7 @@
             <div class="story-frame"><img src="../media/ko/03-tap-to-color.jpg" alt="공룡의 한 부분을 누르면 색이 채워져요" width="1100" height="825" loading="lazy" /></div>
           </li>
           <li class="story-step">
-            <div class="story-words"><h3><span aria-hidden="true">📚</span> 18가지 주제, 600장이 넘는 그림</h3><p>굵은 선의 크고 친근한 그림이라 누르기 쉬워요. 새 그림은 무료 업데이트로 추가돼요.</p></div>
+            <div class="story-words"><h3><span aria-hidden="true">📚</span> 18가지 주제, 600장이 넘는 그림</h3><p>굵은 선의 크고 친근한 그림이라 누르기 쉬워요. 새 그림은 무료 업데이트로 추가돼요.</p><p class="theme-names">핼러윈, 동물, 공룡, 유니콘, 곤충, 바다 동물, 우주, 크리스마스, 몬스터, 탈것, 음식, 꽃, 건물, 새, 공사장, 음악, 학교, 아기 옷</p></div>
             <div class="story-frame"><img src="../media/ko/04-library.jpg" alt="동물, 공룡, 우주 같은 주제가 있는 그림 모음" width="1100" height="825" loading="lazy" /></div>
           </li>
           <li class="story-step">
@@ -194,45 +220,32 @@
         </div>
       </section>
 
-      <section class="block">
-        <h2>18가지 주제, 600장이 넘는 그림</h2>
-        <p class="sub">굵은 선의 크고 친근한 그림이라 누르기 쉬워요. 새 그림은 무료 업데이트로 추가돼요.</p>
-        <ul class="themes">
-          <li>🎃 핼러윈</li>
-          <li>🐘 동물</li>
-          <li>🦕 공룡</li>
-          <li>🦄 유니콘</li>
-          <li>🐞 곤충</li>
-          <li>🐬 바다 동물</li>
-          <li>🚀 우주</li>
-          <li>🎄 크리스마스</li>
-          <li>👾 몬스터</li>
-          <li>🚗 탈것</li>
-          <li>🍩 음식</li>
-          <li>🌷 꽃</li>
-          <li>🏠 건물</li>
-          <li>🐦 새</li>
-          <li>🚧 공사장</li>
-          <li>🎵 음악</li>
-          <li>🎒 학교</li>
-          <li>👶 아기 옷</li>
-        </ul>
-      </section>
-
-      <section class="block parents">
-        <div>
-          <h2>아이를 위해, 부모님도 안심</h2>
-          <ul class="checks">
-            <li><b>광고는 절대 없어요.</b> 갑자기 뜨는 것도, 무언가를 팔려는 것도 없어요.</li>
-            <li><b>모두 포함.</b> 무료예요. 구독도, 앱 내 구매도, 잠긴 것도 없어요.</li>
-            <li><b>데이터 수집 없음.</b> 앱에는 계정도, 추적도, 분석 도구도 없어요.</li>
-            <li><b>완전한 오프라인.</b> 자동차나 비행기 여행에 딱이에요.</li>
-            <li><b>틀린 답은 없어요.</b> 시간 제한도, 점수도, 실패도 없어요. 그림을 완성하면 색종이가 쏟아져요.</li>
-            <li><b>보호자 잠금.</b> 설정과 외부 링크는 어른만 풀 수 있는 계산 문제로 보호돼요.</li>
-            <li><b>작품을 저장해요.</b> 그리던 그림은 남아 있고, 마음에 드는 그림은 사진에 저장할 수 있어요.</li>
-          </ul>
+      <section class="block features" id="parents">
+        <div class="feature">
+          <div class="feature-words">
+            <p class="kicker">부모님께</p>
+            <h2>아이를 위해, 부모님도 안심</h2>
+            <ul class="checks">
+              <li><b>광고는 절대 없어요.</b> 갑자기 뜨는 것도, 무언가를 팔려는 것도 없어요.</li>
+              <li><b>모두 포함.</b> 무료예요. 구독도, 앱 내 구매도, 잠긴 것도 없어요.</li>
+              <li><b>데이터 수집 없음.</b> 앱에는 계정도, 추적도, 분석 도구도 없어요.</li>
+              <li><b>완전한 오프라인.</b> 자동차나 비행기 여행에 딱이에요.</li>
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="../media/ko/02-for-parents.jpg" alt="부모님을 위해: 광고 없음, 앱 내 구매 없음, 데이터 수집 없음" width="1100" height="825" loading="lazy" /></div>
         </div>
-        <img src="../media/ko/02-for-parents.jpg" alt="부모님을 위해: 광고 없음, 앱 내 구매 없음, 데이터 수집 없음" width="1100" height="825" loading="lazy" />
+        <div class="feature flip">
+          <div class="feature-words">
+            <p class="kicker kids">아이에게</p>
+            <h2>차분하고 다정한, 아이만의 공간</h2>
+            <ul class="checks">
+              <li><b>틀린 답은 없어요.</b> 시간 제한도, 점수도, 실패도 없어요. 그림을 완성하면 색종이가 쏟아져요.</li>
+              <li><b>보호자 잠금.</b> 설정과 외부 링크는 어른만 풀 수 있는 계산 문제로 보호돼요.</li>
+              <li><b>작품을 저장해요.</b> 그리던 그림은 남아 있고, 마음에 드는 그림은 사진에 저장할 수 있어요.</li>
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="../media/ko/01-eight-activities.jpg" alt="앱 하나에 8가지 놀이" width="1100" height="825" loading="lazy" /></div>
+        </div>
       </section>
 
       <section class="block follow">

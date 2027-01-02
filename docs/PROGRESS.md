@@ -2594,3 +2594,11 @@ Approved and released: the first version for iPhone. The website for 1.1 was pub
 - Removed the "8 activities in one app" and "See it in action" sections (owner); the video files stay in `site/media/`.
 - Verified in Chrome at desktop and 500 px widths: each season forced, the strip drifting, steps changing on scroll and on dot taps, Nunito loaded, no console errors. **Not yet checked:** a real iPhone; Reduce Motion; hover pause on touch.
 - **Next:** owner's OK to publish (copy `site/` to the GitHub Pages site).
+
+## 2027-01-03: Website layout after littlelinesapp.com, published
+- Top bar that stays while scrolling (icon and name, Activities / Parents / Help, a language menu, Download), see-through at the top and solid once the page moves (always solid on phones).
+- Side-by-side hero: words on the left, the app on the right on an iPad and two iPhones (colouring, the picture library, Color by Number), each language's own screens cut from its store screenshots (`--hero`, `HERO_*` boxes in tools/site/build.py). Promise tags smaller, no ticks, two lines.
+- Parents' reasons as two feature rows ("For parents", "For little ones"); the "600+ pictures in 18 themes" section folded into the pictures step of "Take a look" (theme names as a line there, hidden on phones).
+- Font: **Fredoka** (OFL, self-hosted 29 KB Latin subset) replaces Nunito for browsers without Apple's SF Pro Rounded. New strings in all 8 languages written by Claude (a native check would help).
+- Verified: Chrome at 1512 px and 500 px, and Safari on the iPhone 15 simulator (hero, Take a look, For parents, Help), no console errors.
+

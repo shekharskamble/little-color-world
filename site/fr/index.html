@@ -63,22 +63,48 @@
     </script>
   </head>
   <body>
-    <main class="wide">
+    <nav class="topbar">
+      <a class="brand" href="#top"><img src="../icon.png" alt="" width="36" height="36" /><span>Little Color World</span></a>
+      <ul class="links">
+        <li><a href="#look">Activités</a></li>
+        <li><a href="#parents">Parents</a></li>
+        <li><a href="#help">Aide</a></li>
+      </ul>
+      <details class="lang-menu">
+        <summary aria-label="Langues">FR</summary>
+        <ul>
+          <li><a href="../" hreflang="en" lang="en">English</a></li>
+          <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr" aria-current="page">Français</a></li>
+          <li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        </ul>
+      </details>
+      <a class="download" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">Télécharger</a>
+    </nav>
+    <main class="wide" id="top">
       <header class="hero">
-        <img class="app-icon" src="../icon.png" alt="Icône de l’app Little Color World" width="112" height="112" />
-        <h1 aria-label="Little Color World"><span style="color:#EF4F4F">L</span><span style="color:#F7A531">i</span><span style="color:#F5C518">t</span><span style="color:#6CC04A">t</span><span style="color:#4AA3EE">l</span><span style="color:#9A6FE0">e</span> <span style="color:#F2709C">C</span><span style="color:#EF4F4F">o</span><span style="color:#F7A531">l</span><span style="color:#F5C518">o</span><span style="color:#6CC04A">r</span> <span style="color:#4AA3EE">W</span><span style="color:#9A6FE0">o</span><span style="color:#F2709C">r</span><span style="color:#EF4F4F">l</span><span style="color:#F7A531">d</span></h1>
-        <p class="lead">8 activités joyeuses et plus de 600 images pour les 2 à 5 ans, sur iPhone et iPad.<br />Gratuit, et tout est inclus.</p>
-        <a class="store-button" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">Télécharger dans l’App Store</a>
-        <ul class="promises">
+        <div class="hero-words">
+          <img class="app-icon" src="../icon.png" alt="Icône de l’app Little Color World" width="96" height="96" />
+          <h1 aria-label="Little Color World"><span style="color:#EF4F4F">L</span><span style="color:#F7A531">i</span><span style="color:#F5C518">t</span><span style="color:#6CC04A">t</span><span style="color:#4AA3EE">l</span><span style="color:#9A6FE0">e</span> <span style="color:#F2709C">C</span><span style="color:#EF4F4F">o</span><span style="color:#F7A531">l</span><span style="color:#F5C518">o</span><span style="color:#6CC04A">r</span> <span style="color:#4AA3EE">W</span><span style="color:#9A6FE0">o</span><span style="color:#F2709C">r</span><span style="color:#EF4F4F">l</span><span style="color:#F7A531">d</span></h1>
+          <p class="lead">8 activités joyeuses et plus de 600 images pour les 2 à 5 ans, sur iPhone et iPad.<br />Gratuit, et tout est inclus.</p>
+          <a class="store-button" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">Télécharger dans l’App Store</a>
+          <ul class="promises">
           <li>Sans pub</li>
           <li>Sans abonnement</li>
           <li>Sans achat intégré</li>
           <li>Aucune donnée collectée</li>
           <li>Fonctionne hors ligne</li>
-        </ul>
-        <figure class="hero-video">
-          <img src="../media/fr/01-eight-activities.jpg" alt="8 activités dans une seule app" width="1100" height="825" />
-        </figure>
+          </ul>
+        </div>
+        <div class="devices">
+          <div class="device ipad"><img src="../media/fr/hero-ipad.jpg" alt="Toucher une partie du dinosaure la remplit de couleur" width="1100" height="803" /></div>
+          <div class="device iphone"><img src="../media/fr/hero-iphone.jpg" alt="La collection d’images avec des thèmes comme Animaux, Dinosaures et Espace" width="760" height="350" /></div>
+          <div class="device iphone two"><img src="../media/fr/hero-iphone2.jpg" alt="Coloriage magique avec une image numérotée et les couleurs correspondantes" width="760" height="350" /></div>
+        </div>
       </header>
 
       <section class="block">
@@ -153,7 +179,7 @@
         </div>
       </section>
 
-      <section class="block">
+      <section class="block" id="look">
         <h2>Un aperçu</h2>
         <div class="story">
           <ol class="story-steps">
@@ -162,7 +188,7 @@
             <div class="story-frame"><img src="../media/fr/03-tap-to-color.jpg" alt="Toucher une partie du dinosaure la remplit de couleur" width="1100" height="825" loading="lazy" /></div>
           </li>
           <li class="story-step">
-            <div class="story-words"><h3><span aria-hidden="true">📚</span> Plus de 600 images en 18 thèmes</h3><p>De grands dessins sympathiques aux contours épais, faciles à toucher. De nouvelles images arrivent avec les mises à jour gratuites.</p></div>
+            <div class="story-words"><h3><span aria-hidden="true">📚</span> Plus de 600 images en 18 thèmes</h3><p>De grands dessins sympathiques aux contours épais, faciles à toucher. De nouvelles images arrivent avec les mises à jour gratuites.</p><p class="theme-names">Halloween, Animaux, Dinosaures, Licornes, Insectes, Animaux marins, Espace, Noël, Monstres, Véhicules, Nourriture, Fleurs, Bâtiments, Oiseaux, Chantier, Musique, École, Vêtements de bébé</p></div>
             <div class="story-frame"><img src="../media/fr/04-library.jpg" alt="La collection d’images avec des thèmes comme Animaux, Dinosaures et Espace" width="1100" height="825" loading="lazy" /></div>
           </li>
           <li class="story-step">
@@ -194,45 +220,32 @@
         </div>
       </section>
 
-      <section class="block">
-        <h2>Plus de 600 images en 18 thèmes</h2>
-        <p class="sub">De grands dessins sympathiques aux contours épais, faciles à toucher. De nouvelles images arrivent avec les mises à jour gratuites.</p>
-        <ul class="themes">
-          <li>🎃 Halloween</li>
-          <li>🐘 Animaux</li>
-          <li>🦕 Dinosaures</li>
-          <li>🦄 Licornes</li>
-          <li>🐞 Insectes</li>
-          <li>🐬 Animaux marins</li>
-          <li>🚀 Espace</li>
-          <li>🎄 Noël</li>
-          <li>👾 Monstres</li>
-          <li>🚗 Véhicules</li>
-          <li>🍩 Nourriture</li>
-          <li>🌷 Fleurs</li>
-          <li>🏠 Bâtiments</li>
-          <li>🐦 Oiseaux</li>
-          <li>🚧 Chantier</li>
-          <li>🎵 Musique</li>
-          <li>🎒 École</li>
-          <li>👶 Vêtements de bébé</li>
-        </ul>
-      </section>
-
-      <section class="block parents">
-        <div>
-          <h2>Pour les tout-petits, en toute confiance pour les parents</h2>
-          <ul class="checks">
-            <li><b>Aucune pub, jamais.</b> Rien ne s’affiche par surprise, rien n’essaie de vendre.</li>
-            <li><b>Tout est inclus.</b> Gratuit : ni abonnement ni achat intégré, rien de verrouillé.</li>
-            <li><b>Aucune donnée collectée.</b> Dans l’app : pas de compte, pas de pistage, pas de statistiques.</li>
-            <li><b>Entièrement hors ligne.</b> Idéal en voiture et en avion.</li>
-            <li><b>Pas de mauvaise réponse.</b> Pas de chrono, pas de score, pas d’échec. Chaque dessin terminé se finit en confettis.</li>
-            <li><b>Contrôle parental.</b> Les réglages et les liens vers l’extérieur sont protégés par un calcul que seuls les adultes peuvent faire.</li>
-            <li><b>Leurs dessins sont gardés.</b> Les dessins en cours sont conservés et les plus beaux peuvent être enregistrés dans Photos.</li>
-          </ul>
+      <section class="block features" id="parents">
+        <div class="feature">
+          <div class="feature-words">
+            <p class="kicker">Pour les parents</p>
+            <h2>Pour les tout-petits, en toute confiance pour les parents</h2>
+            <ul class="checks">
+              <li><b>Aucune pub, jamais.</b> Rien ne s’affiche par surprise, rien n’essaie de vendre.</li>
+              <li><b>Tout est inclus.</b> Gratuit : ni abonnement ni achat intégré, rien de verrouillé.</li>
+              <li><b>Aucune donnée collectée.</b> Dans l’app : pas de compte, pas de pistage, pas de statistiques.</li>
+              <li><b>Entièrement hors ligne.</b> Idéal en voiture et en avion.</li>
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="../media/fr/02-for-parents.jpg" alt="Pensé pour les parents : sans pub, sans achat intégré, aucune donnée collectée" width="1100" height="825" loading="lazy" /></div>
         </div>
-        <img src="../media/fr/02-for-parents.jpg" alt="Pensé pour les parents : sans pub, sans achat intégré, aucune donnée collectée" width="1100" height="825" loading="lazy" />
+        <div class="feature flip">
+          <div class="feature-words">
+            <p class="kicker kids">Pour les petits</p>
+            <h2>Calme, douce et rien qu’à eux</h2>
+            <ul class="checks">
+              <li><b>Pas de mauvaise réponse.</b> Pas de chrono, pas de score, pas d’échec. Chaque dessin terminé se finit en confettis.</li>
+              <li><b>Contrôle parental.</b> Les réglages et les liens vers l’extérieur sont protégés par un calcul que seuls les adultes peuvent faire.</li>
+              <li><b>Leurs dessins sont gardés.</b> Les dessins en cours sont conservés et les plus beaux peuvent être enregistrés dans Photos.</li>
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="../media/fr/01-eight-activities.jpg" alt="8 activités dans une seule app" width="1100" height="825" loading="lazy" /></div>
+        </div>
       </section>
 
       <section class="block follow">

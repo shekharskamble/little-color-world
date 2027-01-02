@@ -63,22 +63,48 @@
     </script>
   </head>
   <body>
-    <main class="wide">
+    <nav class="topbar">
+      <a class="brand" href="#top"><img src="../icon.png" alt="" width="36" height="36" /><span>Little Color World</span></a>
+      <ul class="links">
+        <li><a href="#look">あそび</a></li>
+        <li><a href="#parents">保護者の方へ</a></li>
+        <li><a href="#help">サポート</a></li>
+      </ul>
+      <details class="lang-menu">
+        <summary aria-label="言語">日本語</summary>
+        <ul>
+          <li><a href="../" hreflang="en" lang="en">English</a></li>
+          <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        </ul>
+      </details>
+      <a class="download" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">ダウンロード</a>
+    </nav>
+    <main class="wide" id="top">
       <header class="hero">
-        <img class="app-icon" src="../icon.png" alt="Little Color World のアプリアイコン" width="112" height="112" />
-        <h1 aria-label="Little Color World"><span style="color:#EF4F4F">L</span><span style="color:#F7A531">i</span><span style="color:#F5C518">t</span><span style="color:#6CC04A">t</span><span style="color:#4AA3EE">l</span><span style="color:#9A6FE0">e</span> <span style="color:#F2709C">C</span><span style="color:#EF4F4F">o</span><span style="color:#F7A531">l</span><span style="color:#F5C518">o</span><span style="color:#6CC04A">r</span> <span style="color:#4AA3EE">W</span><span style="color:#9A6FE0">o</span><span style="color:#F2709C">r</span><span style="color:#EF4F4F">l</span><span style="color:#F7A531">d</span></h1>
-        <p class="lead">2〜5歳のための8つのあそびと、600まい以上の絵。iPhone と iPad で遊べます。<br />無料で、すべてが入っています。</p>
-        <a class="store-button" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">App Store からダウンロード</a>
-        <ul class="promises">
+        <div class="hero-words">
+          <img class="app-icon" src="../icon.png" alt="Little Color World のアプリアイコン" width="96" height="96" />
+          <h1 aria-label="Little Color World"><span style="color:#EF4F4F">L</span><span style="color:#F7A531">i</span><span style="color:#F5C518">t</span><span style="color:#6CC04A">t</span><span style="color:#4AA3EE">l</span><span style="color:#9A6FE0">e</span> <span style="color:#F2709C">C</span><span style="color:#EF4F4F">o</span><span style="color:#F7A531">l</span><span style="color:#F5C518">o</span><span style="color:#6CC04A">r</span> <span style="color:#4AA3EE">W</span><span style="color:#9A6FE0">o</span><span style="color:#F2709C">r</span><span style="color:#EF4F4F">l</span><span style="color:#F7A531">d</span></h1>
+          <p class="lead">2〜5歳のための8つのあそびと、600まい以上の絵。iPhone と iPad で遊べます。<br />無料で、すべてが入っています。</p>
+          <a class="store-button" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">App Store からダウンロード</a>
+          <ul class="promises">
           <li>広告なし</li>
           <li>サブスクなし</li>
           <li>アプリ内課金なし</li>
           <li>データ収集なし</li>
           <li>オフラインで使える</li>
-        </ul>
-        <figure class="hero-video">
-          <img src="../media/ja/01-eight-activities.jpg" alt="8つのあそびが1つに" width="1100" height="825" />
-        </figure>
+          </ul>
+        </div>
+        <div class="devices">
+          <div class="device ipad"><img src="../media/ja/hero-ipad.jpg" alt="恐竜の一部をタップすると色がつく" width="1100" height="803" /></div>
+          <div class="device iphone"><img src="../media/ja/hero-iphone.jpg" alt="どうぶつ、きょうりゅう、うちゅうなどのテーマがある絵のコレクション" width="760" height="350" /></div>
+          <div class="device iphone two"><img src="../media/ja/hero-iphone2.jpg" alt="番号つきの絵と同じ色の絵の具で遊ぶすうじぬりえ" width="760" height="350" /></div>
+        </div>
       </header>
 
       <section class="block">
@@ -153,7 +179,7 @@
         </div>
       </section>
 
-      <section class="block">
+      <section class="block" id="look">
         <h2>アプリの画面</h2>
         <div class="story">
           <ol class="story-steps">
@@ -162,7 +188,7 @@
             <div class="story-frame"><img src="../media/ja/03-tap-to-color.jpg" alt="恐竜の一部をタップすると色がつく" width="1100" height="825" loading="lazy" /></div>
           </li>
           <li class="story-step">
-            <div class="story-words"><h3><span aria-hidden="true">📚</span> 18のテーマ、600まい以上の絵</h3><p>太い線の大きくてやさしい絵で、タップしやすくなっています。新しい絵は無料アップデートで追加されます。</p></div>
+            <div class="story-words"><h3><span aria-hidden="true">📚</span> 18のテーマ、600まい以上の絵</h3><p>太い線の大きくてやさしい絵で、タップしやすくなっています。新しい絵は無料アップデートで追加されます。</p><p class="theme-names">ハロウィン、どうぶつ、きょうりゅう、ユニコーン、むし、うみの いきもの、うちゅう、クリスマス、モンスター、のりもの、たべもの、おはな、たてもの、とり、こうじの くるま、おんがく、がっこう、ベビーふく</p></div>
             <div class="story-frame"><img src="../media/ja/04-library.jpg" alt="どうぶつ、きょうりゅう、うちゅうなどのテーマがある絵のコレクション" width="1100" height="825" loading="lazy" /></div>
           </li>
           <li class="story-step">
@@ -194,45 +220,32 @@
         </div>
       </section>
 
-      <section class="block">
-        <h2>18のテーマ、600まい以上の絵</h2>
-        <p class="sub">太い線の大きくてやさしい絵で、タップしやすくなっています。新しい絵は無料アップデートで追加されます。</p>
-        <ul class="themes">
-          <li>🎃 ハロウィン</li>
-          <li>🐘 どうぶつ</li>
-          <li>🦕 きょうりゅう</li>
-          <li>🦄 ユニコーン</li>
-          <li>🐞 むし</li>
-          <li>🐬 うみの いきもの</li>
-          <li>🚀 うちゅう</li>
-          <li>🎄 クリスマス</li>
-          <li>👾 モンスター</li>
-          <li>🚗 のりもの</li>
-          <li>🍩 たべもの</li>
-          <li>🌷 おはな</li>
-          <li>🏠 たてもの</li>
-          <li>🐦 とり</li>
-          <li>🚧 こうじの くるま</li>
-          <li>🎵 おんがく</li>
-          <li>🎒 がっこう</li>
-          <li>👶 ベビーふく</li>
-        </ul>
-      </section>
-
-      <section class="block parents">
-        <div>
-          <h2>小さな子どものために、保護者も安心</h2>
-          <ul class="checks">
-            <li><b>広告は一切なし。</b> 何も飛び出さず、何も売りこみません。</li>
-            <li><b>すべて入っています。</b> 無料。サブスクなし、アプリ内課金なし、ロックされたものもありません。</li>
-            <li><b>データ収集なし。</b> アプリにはアカウントも、トラッキングも、分析ツールもありません。</li>
-            <li><b>完全オフライン。</b> 車や飛行機での移動中にもぴったり。</li>
-            <li><b>まちがいはありません。</b> 時間制限も点数も失敗もなし。絵ができると紙ふぶきでお祝いします。</li>
-            <li><b>保護者用ロック。</b> 設定と外部へのリンクは、おとなにしか解けない計算問題で守られています。</li>
-            <li><b>作品を保存。</b> とちゅうの絵は保存され、お気に入りは写真に保存できます。</li>
-          </ul>
+      <section class="block features" id="parents">
+        <div class="feature">
+          <div class="feature-words">
+            <p class="kicker">保護者の方へ</p>
+            <h2>小さな子どものために、保護者も安心</h2>
+            <ul class="checks">
+              <li><b>広告は一切なし。</b> 何も飛び出さず、何も売りこみません。</li>
+              <li><b>すべて入っています。</b> 無料。サブスクなし、アプリ内課金なし、ロックされたものもありません。</li>
+              <li><b>データ収集なし。</b> アプリにはアカウントも、トラッキングも、分析ツールもありません。</li>
+              <li><b>完全オフライン。</b> 車や飛行機での移動中にもぴったり。</li>
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="../media/ja/02-for-parents.jpg" alt="保護者のために：広告なし、アプリ内課金なし、データ収集なし" width="1100" height="825" loading="lazy" /></div>
         </div>
-        <img src="../media/ja/02-for-parents.jpg" alt="保護者のために：広告なし、アプリ内課金なし、データ収集なし" width="1100" height="825" loading="lazy" />
+        <div class="feature flip">
+          <div class="feature-words">
+            <p class="kicker kids">小さな子に</p>
+            <h2>おだやかで、やさしく、その子だけのもの</h2>
+            <ul class="checks">
+              <li><b>まちがいはありません。</b> 時間制限も点数も失敗もなし。絵ができると紙ふぶきでお祝いします。</li>
+              <li><b>保護者用ロック。</b> 設定と外部へのリンクは、おとなにしか解けない計算問題で守られています。</li>
+              <li><b>作品を保存。</b> とちゅうの絵は保存され、お気に入りは写真に保存できます。</li>
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="../media/ja/01-eight-activities.jpg" alt="8つのあそびが1つに" width="1100" height="825" loading="lazy" /></div>
+        </div>
       </section>
 
       <section class="block follow">

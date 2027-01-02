@@ -63,22 +63,48 @@
     </script>
   </head>
   <body>
-    <main class="wide">
+    <nav class="topbar">
+      <a class="brand" href="#top"><img src="../icon.png" alt="" width="36" height="36" /><span>Little Color World</span></a>
+      <ul class="links">
+        <li><a href="#look">活動</a></li>
+        <li><a href="#parents">給家長</a></li>
+        <li><a href="#help">說明</a></li>
+      </ul>
+      <details class="lang-menu">
+        <summary aria-label="語言">中文</summary>
+        <ul>
+          <li><a href="../" hreflang="en" lang="en">English</a></li>
+          <li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+          <li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a></li>
+        </ul>
+      </details>
+      <a class="download" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">下載</a>
+    </nav>
+    <main class="wide" id="top">
       <header class="hero">
-        <img class="app-icon" src="../icon.png" alt="Little Color World App 圖示" width="112" height="112" />
-        <h1 aria-label="Little Color World"><span style="color:#EF4F4F">L</span><span style="color:#F7A531">i</span><span style="color:#F5C518">t</span><span style="color:#6CC04A">t</span><span style="color:#4AA3EE">l</span><span style="color:#9A6FE0">e</span> <span style="color:#F2709C">C</span><span style="color:#EF4F4F">o</span><span style="color:#F7A531">l</span><span style="color:#F5C518">o</span><span style="color:#6CC04A">r</span> <span style="color:#4AA3EE">W</span><span style="color:#9A6FE0">o</span><span style="color:#F2709C">r</span><span style="color:#EF4F4F">l</span><span style="color:#F7A531">d</span></h1>
-        <p class="lead">為 2 到 5 歲孩子準備的 8 種遊戲和 600 多張圖畫，iPhone 和 iPad 都能玩。<br />免費，全部內容都包含在內。</p>
-        <a class="store-button" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">在 App Store 下載</a>
-        <ul class="promises">
+        <div class="hero-words">
+          <img class="app-icon" src="../icon.png" alt="Little Color World App 圖示" width="96" height="96" />
+          <h1 aria-label="Little Color World"><span style="color:#EF4F4F">L</span><span style="color:#F7A531">i</span><span style="color:#F5C518">t</span><span style="color:#6CC04A">t</span><span style="color:#4AA3EE">l</span><span style="color:#9A6FE0">e</span> <span style="color:#F2709C">C</span><span style="color:#EF4F4F">o</span><span style="color:#F7A531">l</span><span style="color:#F5C518">o</span><span style="color:#6CC04A">r</span> <span style="color:#4AA3EE">W</span><span style="color:#9A6FE0">o</span><span style="color:#F2709C">r</span><span style="color:#EF4F4F">l</span><span style="color:#F7A531">d</span></h1>
+          <p class="lead">為 2 到 5 歲孩子準備的 8 種遊戲和 600 多張圖畫，iPhone 和 iPad 都能玩。<br />免費，全部內容都包含在內。</p>
+          <a class="store-button" href="https://apps.apple.com/app/apple-store/id6830079007?pt=117507802&amp;ct=website&amp;mt=8">在 App Store 下載</a>
+          <ul class="promises">
           <li>沒有廣告</li>
           <li>沒有訂閱</li>
           <li>沒有 App 內購買</li>
           <li>不收集資料</li>
           <li>可離線使用</li>
-        </ul>
-        <figure class="hero-video">
-          <img src="../media/zh/01-eight-activities.jpg" alt="一個 App，8 種遊戲" width="1100" height="825" />
-        </figure>
+          </ul>
+        </div>
+        <div class="devices">
+          <div class="device ipad"><img src="../media/zh/hero-ipad.jpg" alt="點一下恐龍的一部分就填滿顏色" width="1100" height="803" /></div>
+          <div class="device iphone"><img src="../media/zh/hero-iphone.jpg" alt="有動物、恐龍、太空等主題的圖畫收藏" width="760" height="350" /></div>
+          <div class="device iphone two"><img src="../media/zh/hero-iphone2.jpg" alt="用編號圖畫和相同顏色進行的數字著色" width="760" height="350" /></div>
+        </div>
       </header>
 
       <section class="block">
@@ -153,7 +179,7 @@
         </div>
       </section>
 
-      <section class="block">
+      <section class="block" id="look">
         <h2>看看畫面</h2>
         <div class="story">
           <ol class="story-steps">
@@ -162,7 +188,7 @@
             <div class="story-frame"><img src="../media/zh/03-tap-to-color.jpg" alt="點一下恐龍的一部分就填滿顏色" width="1100" height="825" loading="lazy" /></div>
           </li>
           <li class="story-step">
-            <div class="story-words"><h3><span aria-hidden="true">📚</span> 18 個主題、600 多張圖畫</h3><p>線條粗、尺寸大又可愛的圖畫，很容易點選。新圖畫會透過免費更新加入。</p></div>
+            <div class="story-words"><h3><span aria-hidden="true">📚</span> 18 個主題、600 多張圖畫</h3><p>線條粗、尺寸大又可愛的圖畫，很容易點選。新圖畫會透過免費更新加入。</p><p class="theme-names">萬聖節、動物、恐龍、獨角獸、昆蟲、海洋動物、太空、聖誕節、小怪獸、交通工具、食物、花朵、建築、鳥類、工程車、音樂、學校、寶寶衣服</p></div>
             <div class="story-frame"><img src="../media/zh/04-library.jpg" alt="有動物、恐龍、太空等主題的圖畫收藏" width="1100" height="825" loading="lazy" /></div>
           </li>
           <li class="story-step">
@@ -194,45 +220,32 @@
         </div>
       </section>
 
-      <section class="block">
-        <h2>18 個主題、600 多張圖畫</h2>
-        <p class="sub">線條粗、尺寸大又可愛的圖畫，很容易點選。新圖畫會透過免費更新加入。</p>
-        <ul class="themes">
-          <li>🎃 萬聖節</li>
-          <li>🐘 動物</li>
-          <li>🦕 恐龍</li>
-          <li>🦄 獨角獸</li>
-          <li>🐞 昆蟲</li>
-          <li>🐬 海洋動物</li>
-          <li>🚀 太空</li>
-          <li>🎄 聖誕節</li>
-          <li>👾 小怪獸</li>
-          <li>🚗 交通工具</li>
-          <li>🍩 食物</li>
-          <li>🌷 花朵</li>
-          <li>🏠 建築</li>
-          <li>🐦 鳥類</li>
-          <li>🚧 工程車</li>
-          <li>🎵 音樂</li>
-          <li>🎒 學校</li>
-          <li>👶 寶寶衣服</li>
-        </ul>
-      </section>
-
-      <section class="block parents">
-        <div>
-          <h2>為小小孩設計，讓家長安心</h2>
-          <ul class="checks">
-            <li><b>永遠沒有廣告。</b> 不會跳出任何東西，也不會推銷。</li>
-            <li><b>全部都包含。</b> 免費：沒有訂閱、沒有 App 內購買、沒有鎖住的內容。</li>
-            <li><b>不收集任何資料。</b> App 裡沒有帳號、沒有追蹤、沒有分析工具。</li>
-            <li><b>完全離線。</b> 開車或搭飛機時都很適合。</li>
-            <li><b>沒有錯誤答案。</b> 沒有計時、沒有分數、不會失敗。每完成一張圖都有彩帶慶祝。</li>
-            <li><b>家長鎖。</b> 設定和外部連結都由只有大人會算的算術題保護。</li>
-            <li><b>保存作品。</b> 沒畫完的圖會保留，喜歡的作品可以存到照片。</li>
-          </ul>
+      <section class="block features" id="parents">
+        <div class="feature">
+          <div class="feature-words">
+            <p class="kicker">給家長</p>
+            <h2>為小小孩設計，讓家長安心</h2>
+            <ul class="checks">
+              <li><b>永遠沒有廣告。</b> 不會跳出任何東西，也不會推銷。</li>
+              <li><b>全部都包含。</b> 免費：沒有訂閱、沒有 App 內購買、沒有鎖住的內容。</li>
+              <li><b>不收集任何資料。</b> App 裡沒有帳號、沒有追蹤、沒有分析工具。</li>
+              <li><b>完全離線。</b> 開車或搭飛機時都很適合。</li>
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="../media/zh/02-for-parents.jpg" alt="為家長設計：沒有廣告、沒有 App 內購買、不收集資料" width="1100" height="825" loading="lazy" /></div>
         </div>
-        <img src="../media/zh/02-for-parents.jpg" alt="為家長設計：沒有廣告、沒有 App 內購買、不收集資料" width="1100" height="825" loading="lazy" />
+        <div class="feature flip">
+          <div class="feature-words">
+            <p class="kicker kids">給小朋友</p>
+            <h2>安靜、溫柔，完全屬於孩子</h2>
+            <ul class="checks">
+              <li><b>沒有錯誤答案。</b> 沒有計時、沒有分數、不會失敗。每完成一張圖都有彩帶慶祝。</li>
+              <li><b>家長鎖。</b> 設定和外部連結都由只有大人會算的算術題保護。</li>
+              <li><b>保存作品。</b> 沒畫完的圖會保留，喜歡的作品可以存到照片。</li>
+            </ul>
+          </div>
+          <div class="feature-shot"><img src="../media/zh/01-eight-activities.jpg" alt="一個 App，8 種遊戲" width="1100" height="825" loading="lazy" /></div>
+        </div>
       </section>
 
       <section class="block follow">

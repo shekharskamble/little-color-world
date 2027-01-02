@@ -10,16 +10,17 @@
   --green: #3dbe6b;
   --link: #2b4bc9;
 }
-/* Nunito (SIL Open Font License, site/fonts/Nunito-OFL.txt), from github.com/googlefonts/nunito, trimmed to Latin
-   letters: a rounded font close to the app's SF Pro Rounded, for browsers that don't offer Apple's (everything but
-   Safari). Served from this site, so no visitor data goes anywhere. Other scripts keep the system font. */
+/* Fredoka (SIL Open Font License, site/fonts/Fredoka-OFL.txt), from github.com/google/fonts (ofl/fredoka), trimmed to
+   Latin letters at normal width (owner 2027-01-03, in place of Nunito): a round, friendly font for browsers that don't
+   offer Apple's SF Pro Rounded (everything but Safari). Served from this site, so no visitor data goes anywhere. Other
+   scripts keep the system font. Weights 300–700; heavier asks show 700. */
 @font-face {
-  font-family: 'Nunito';
-  src: url('fonts/nunito.woff2') format('woff2');
-  font-weight: 200 1000;
+  font-family: 'Fredoka';
+  src: url('fonts/fredoka.woff2') format('woff2');
+  font-weight: 300 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2713;
+  unicode-range: U+0020-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2713;
 }
 * { box-sizing: border-box; }
 html { background: var(--sky-bottom); }
@@ -28,7 +29,7 @@ body {
   min-height: 100vh;
   background: linear-gradient(var(--sky-top), var(--sky-bottom) 480px) no-repeat, var(--sky-bottom);
   color: var(--ink);
-  font: 18px/1.6 ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 18px/1.6 ui-rounded, 'SF Pro Rounded', 'Fredoka', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
 header { text-align: center; margin-bottom: 28px; }
@@ -96,7 +97,7 @@ video, .hero-video img, .gallery img, .parents img {
 }
 .block { background: var(--card); border: 3px solid var(--edge); border-radius: 28px; padding: 28px; margin: 28px 0; }
 .block > h2 { font-size: clamp(24px, 4vw, 32px); text-align: center; }
-.sub { text-align: center; color: var(--soft); font-weight: 700; margin-bottom: 20px; }
+.sub { text-align: center; color: var(--soft); font-weight: 500; margin-bottom: 20px; }
 .activities { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 .activities li { background: var(--sky-bottom); border: 2px solid var(--edge); border-radius: 20px; padding: 14px 16px; font-size: 16px; line-height: 1.45; }
 .activities b { display: block; font-size: 18px; margin-bottom: 4px; }
@@ -109,22 +110,24 @@ video, .hero-video img, .gallery img, .parents img {
 /* The store screenshots already show the device, so they get a card, not a second frame. */
 .story-frame { border: 3px solid var(--edge); border-radius: 26px; overflow: hidden; box-shadow: 0 6px 0 var(--edge), 0 18px 40px rgba(90, 60, 0, 0.18); transform: rotate(1.2deg); }
 .story-frame img { display: block; width: 100%; height: auto; }
+.story-words .theme-names { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.55; color: var(--soft); }
 .story-dots { display: none; }
 .story-on .story { height: calc(var(--n) * 62vh + 70vh); margin-top: 8px; }
-.story-on .story-steps { position: sticky; top: calc(50vh - 260px); height: 520px; margin: 0; display: block; }
+.story-on .story-steps { position: sticky; top: calc(50vh - 230px); height: 520px; margin: 0; display: block; }
 .story-on .story-step { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s, visibility .45s; }
 .story-on .story-step .story-frame { transition: transform .6s; transform: rotate(1.2deg) translateY(18px) scale(.97); }
 .story-on .story-step.on { opacity: 1; visibility: visible; }
 .story-on .story-step.on .story-frame { transform: rotate(1.2deg); }
-.story-on .story-dots { display: flex; gap: 8px; align-items: center; position: sticky; top: calc(50vh + 190px); width: 41%; margin-top: -60px; }
+.story-on .story-dots { display: flex; gap: 8px; align-items: center; position: sticky; top: calc(50vh + 220px); width: 41%; margin-top: -60px; }
 .story-dots button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 999px; background: var(--edge); cursor: pointer; transition: width .3s, background .3s; }
 .story-dots button.on { width: 30px; background: #f2709c; }
 .story-dots b { margin-left: 10px; font-size: 15px; color: var(--ink); }
 @media (max-width: 760px) {
   .story-step { grid-template-columns: 1fr; gap: 16px; text-align: center; }
-  .story-on .story-steps { top: 70px; height: min(560px, calc(100vh - 150px)); }
+  .story-on .story-steps { top: 80px; height: min(560px, calc(100vh - 150px)); height: min(560px, calc(100svh - 150px)); }
   .story-on .story-step { align-content: start; }
-  .story-on .story-dots { top: calc(100vh - 70px); width: 100%; justify-content: center; margin-top: 0; }
+  .story-on .story-words .theme-names { display: none; }
+  .story-on .story-dots { top: calc(100vh - 70px); top: calc(100svh - 56px); width: 100%; justify-content: center; margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .story-on .story-step, .story-on .story-step .story-frame, .story-dots button { transition: none; }
@@ -203,3 +206,75 @@ footer .langs b { color: var(--ink); white-space: nowrap; }
 .meadow { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
 .meadow svg { display: block; width: 100%; height: 100%; }
 html[data-meadow] body { background: transparent; }
+
+/* Home page layout after littlelinesapp.com (owner 2027-01-03): a top bar that stays while scrolling, the hero side by
+   side with the app on an iPad and an iPhone, and the parents' reasons as feature rows. Our own look, words and art. */
+html { scroll-padding-top: 96px; }
+.topbar {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 18px;
+  padding: 12px max(16px, calc((100% - 1080px) / 2));
+  background: transparent; border-bottom: 2px solid transparent;
+  transition: background .25s, border-color .25s, box-shadow .25s;
+}
+/* site/backdrop.js adds .scrolled once the page moves: a solid, softly frosted band, so nothing shows through it. */
+.topbar.scrolled {
+  background: rgba(255, 249, 232, 0.96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom-color: var(--edge); box-shadow: 0 6px 18px rgba(120, 80, 0, 0.08);
+}
+.topbar .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 18px; white-space: nowrap; }
+.topbar .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: none; }
+.topbar .links { display: flex; gap: 4px; list-style: none; margin: 0 auto; padding: 0; }
+.topbar .links a { display: block; padding: 6px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 16px; }
+.topbar .links a:hover { background: var(--sky-bottom); }
+.lang-menu, .lang-menu:last-of-type { position: relative; border: 0; padding: 0; }
+.lang-menu summary { list-style: none; cursor: pointer; padding: 6px 12px; border: 2px solid var(--edge); border-radius: 999px; font-weight: 800; font-size: 14px; background: #fff; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary::after { content: ' ▾'; color: var(--soft); }
+.lang-menu ul { position: absolute; right: 0; top: calc(100% + 8px); margin: 0; padding: 8px; list-style: none; background: #fff; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 10px 24px rgba(120, 80, 0, 0.15); min-width: 160px; }
+.lang-menu li a { display: block; padding: 6px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 16px; }
+.lang-menu li a:hover, .lang-menu li a[aria-current] { background: var(--sky-bottom); }
+.topbar .download { padding: 9px 20px; border-radius: 999px; background: linear-gradient(135deg, #f7a531, #ef4f4f); box-shadow: 0 3px 0 #c93b3b; color: #fff; font-weight: 900; font-size: 16px; text-decoration: none; white-space: nowrap; }
+
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; text-align: left; margin: 36px 0 40px; }
+.hero .app-icon { width: 96px; height: 96px; border-radius: 24px; }
+.hero h1 { margin: 14px 0 6px; font-size: clamp(34px, 4.1vw, 50px); white-space: nowrap; }
+.hero .lead { margin: 6px 0 22px; max-width: none; font-weight: 500; }
+.hero .promises { justify-content: flex-start; gap: 10px; max-width: 540px; }
+.hero .promises li { padding: 6px 16px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); background: #fff; border: 2px solid var(--edge); box-shadow: 0 2px 0 var(--edge); }
+.hero .promises li::before { content: none; }
+.devices { position: relative; padding: 9% 4% 14% 6%; }
+.device { background: #2a2733; box-shadow: 0 24px 50px rgba(80, 50, 0, 0.25); }
+.device img { display: block; width: 100%; height: auto; border: 0; box-shadow: none; }
+.device.ipad { padding: 2.4%; border-radius: 30px; transform: rotate(1.5deg); }
+.device.ipad img { border-radius: 14px; }
+.device.iphone { position: absolute; left: 0; bottom: 0; width: 50%; padding: 1.5%; border-radius: 24px; transform: rotate(-5deg); }
+.device.iphone.two { left: auto; right: 0; bottom: auto; top: 0; width: 46%; transform: rotate(5deg); }
+.device.iphone img { border-radius: 16px; }
+
+.features { display: grid; gap: 48px; }
+.feature { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
+.feature.flip .feature-words { order: 2; }
+.feature h2 { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.15; margin-bottom: 14px; }
+.kicker { display: inline-block; margin: 0 0 10px; padding: 4px 14px; border-radius: 999px; background: #e8f6ee; color: #23864a; font-size: 14px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+.kicker.kids { background: #fde7ef; color: #c2456f; }
+.feature-shot img { display: block; width: 100%; height: auto; border: 3px solid var(--edge); border-radius: 26px; box-shadow: 0 6px 0 var(--edge); transform: rotate(-1.2deg); }
+.feature.flip .feature-shot img { transform: rotate(1.2deg); }
+
+@media (max-width: 860px) {
+  .topbar .links { display: none; }
+  /* Phones: the bar is always solid (the sun sits right behind it), and the bar's icon stands in for the big one. */
+  .topbar { background: rgba(255, 249, 232, 0.96); border-bottom-color: var(--edge); }
+  .hero .app-icon { display: none; }
+  .hero { margin-top: 20px; }
+  .topbar .brand { margin-right: auto; }
+  .hero, .feature { grid-template-columns: 1fr; text-align: center; gap: 28px; }
+  .hero h1 { margin-left: auto; margin-right: auto; }
+  .hero .promises { justify-content: center; }
+  .feature.flip .feature-words { order: 0; }
+  .checks { text-align: left; }
+}
+@media (max-width: 480px) {
+  .topbar { gap: 8px; }
+  .topbar .brand span { display: none; }
+  .topbar .download { padding: 8px 14px; font-size: 15px; }
+}
