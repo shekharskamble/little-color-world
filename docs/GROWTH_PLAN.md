@@ -45,7 +45,7 @@ the prompt is live. Our best day so far is 20 first-time downloads worldwide (26
 - **Rivals:** Bimi Boo, Kidlo, Todli, Pinksy. Almost all free with in-app purchases and ads to parents. Our edge is
   the promise they can't make: **no ads, no subscriptions, nothing to unlock, works offline, made by a parent.**
 
-## 3. The strategy in five moves
+## 3. The strategy in six moves
 
 ### Move 1 · Ratings first (January–February)
 Nothing else compounds until the U.S. listing has ratings.
@@ -73,20 +73,26 @@ Nothing else compounds until the U.S. listing has ratings.
   "drawing" (the Free Drawing clips), "teachers" (classroom posts), "travel" (offline). Apple reports a higher
   conversion when visitors land on a matching page, and they also appear in search.
 
-### Move 3 · A release every 3–4 weeks, each with one story
-Each release has **one headline feature** that makes a 10-second clip and a reason for parents to talk. Content-only
-"releases" (new picture packs over the CDN) fill the weeks between, and need no App Review.
+### Move 3 · A release train every two weeks (owner 2027-01-02; was every 3–4 weeks)
+**Every other Monday, whatever is finished and tested on TestFlight ships**; anything not ready waits for the next train,
+so no release slips. Small trains need only What's New; the **big-story** releases (marked ★) also get new
+screenshots, preview videos and a launch push, about every 4–6 weeks. New pictures need no train: they go out over the
+CDN whenever they are ready. Apple reviews one version at a time, so a train leaves only once the one before is live.
 
-| When (2027) | Release | Headline (the clip) | Also in it |
+| Train (2027) | Release | Headline (the clip) | Also in it |
 |---|---|---|---|
-| **2 Jan** | **1.1.1** | Free Drawing + Word Search (10 activities) | Trace colors itself |
-| **mid Jan** | **1.2** | **Pinch to zoom while colouring** (parents asked, 2027-01-01; branch `feature/zoom`): "tiny parts, little fingers"; **picture moves** (owner 2027-01-02, moved from 1.3 the same day: each finished picture swims, flies, drives or dances, with a "move again" button) | "For grown-ups" + rating prompt, Print a drawing (branch `feature/print-drawings`), subtitle test |
+| **2 Jan** | **1.1.1** | Free Drawing + Word Search (10 activities) | Trace colors itself (in review) |
+| **once 1.1.1 is live (aim Mon 11 Jan)** | ★ **1.2** | **Pinch to zoom** (parents asked, 2027-01-01): "tiny parts, little fingers"; **picture moves** (owner 2027-01-02: each finished picture swims, flies, drives or dances, with a "move again" button) | "For grown-ups" + rating prompt, tiny spaces, smooth drawing lines; Print a drawing if ready (branch `feature/print-drawings`), subtitle test |
+| **Mon 25 Jan** | **1.3** | **Stickers** (parents asked, 2027-01-01): every finished picture becomes a sticker in a "My Stickers" album | **Easiest first** (each theme's pictures ordered by their number of parts); **store localisation** if Apple has fixed the name error (Move 6) |
 | **6 Feb** | pack | **Lunar New Year** pictures + Lantern Sky look (CDN), **In-App Event** | Valentine's pack 7 Feb |
-| **late Feb** | **1.3** | **Stickers** (parents asked, 2027-01-01): every finished picture becomes a sticker in a "My Stickers" album; plus **Time to stop** with a **daily time limit** (a grown-up sets 10, 15 or 20 minutes a session and, if they like, a daily limit, behind the gate; at the end the crayons get sleepy, the picture is kept and the app says goodbye), an **"Ask me" line** for the grown-up on finishing a picture ("Ask: why is the fish red?"), a **time-lapse** of how the picture was made (played from the saved commands; shareable by a grown-up) and **easiest first** (each theme's pictures ordered by how many parts they have) | The best moment for Apple's rating prompt; the time-lapse is the release clip |
-| **March** | pack | Spring + **Easter** pictures, In-App Event | Word Search 5×5 |
-| **April** | **1.4** | **My Pages: a photo becomes a coloring page** (branch `feature/my-pages`): the most shareable feature ("my dog as a coloring page"); **left-handed layout** (paints and tools on the left, one switch in grown-up settings) | My Pages migration renumbered to 6 (or later); first check Kids Category rules for photos, the permission wording and "Data Not Collected". Harder levels for Puzzle and Memory |
-| **May** | pack + **1.5** | **Mother's Day card**: color it, print it or save it | "What they made" gallery for parents, spoken letter names in Trace |
-| **June** | pack | **Summer travel**: "works on a plane" pack, In-App Event | Plan the back-to-school release |
+| **Mon 8 Feb** | ★ **1.4** | **Time-lapse**: a finished picture replays from blank (from the saved commands; a grown-up can save or share it) | **Time to stop** with a **daily time limit** (behind the gate; the crayons get sleepy, the picture is kept, the app says goodbye), the **"Ask me" line** |
+| **Mon 22 Feb** | **1.5** | **New app languages**, first wave (Move 6) | **Left-handed layout** (paints and tools on the left, a switch in grown-up settings) |
+| **March** | pack + 2 trains | Spring + **Easter** pictures, In-App Event | Word Search 5×5; harder levels for Puzzle and Memory |
+| **April** | ★ train | **My Pages: a photo becomes a coloring page** (branch `feature/my-pages`): "my dog as a coloring page" | First check Kids Category rules for photos, the permission wording and "Data Not Collected" |
+| **May** | pack + trains | **Mother's Day card**: color it, print it or save it | "What they made" gallery for parents, spoken letter names in Trace |
+| **June** | pack + trains | **Summer travel**: "works on a plane" pack, In-App Event | Plan the back-to-school release |
+
+Version numbers follow the trains (1.3, 1.4, …); a fix between trains is a 1.x.1.
 
 Product rules for every release: one clear story; kids-first (no reading, no failing); the 10-second clip is drafted
 **before** the feature is built (if it can't be shown in 10 seconds, rethink it); TestFlight with the owner's kids;
@@ -131,6 +137,22 @@ Connect › Campaigns (the `ct` links) before crediting a channel.
   then ratings from the prompt, which lift search for the weeks after. Apple lets prices change on a schedule.
 - No in-app purchases, no subscriptions, ever: it's the brand.
 
+### Move 6 · Speak parents' languages, in the store and in the app (owner 2027-01-02: "we really have to localise")
+**Store first, it is the bigger win.** A parent searching in German or Japanese only finds us through a listing in
+that language, and Apple also reads a second listing in some stores (in the U.S., Spanish (Mexico) keywords count
+as well as English), so each localisation adds search words. The texts and screenshots for 9 listings are ready
+(docs/ASO_LOCALIZED.md, `store/ios/*-<code>/`); only App Store Connect's "name already being used" error blocks them.
+1. **Unblock (owner):** contact Apple Developer Support (App Store Connect › App Information) with the error; Claude
+   drafts the message. One try after 1.1.1 is live, with the planned names, not new guesses.
+2. **Ship the 9 listings** with the first train after Apple fixes it: English (U.K., Australia), Spanish (Mexico),
+   German, French, Portuguese (Brazil), Japanese, Korean, Chinese (Traditional). Never Chinese (Simplified).
+3. **New app languages, first wave (1.5):** Italian, Dutch, Polish, Swedish, Turkish and Indonesian: big iPad
+   markets with Latin letters, so no layout work. Each is about 180 short strings plus theme names, a launch-screen
+   file and a store listing with screenshots (all scripted); Word Search gets word lists only where they read well.
+   Later waves: Danish, Norwegian, Finnish, Vietnamese, Thai; Arabic and Hebrew need right-to-left layout first.
+4. **Native check after shipping** (owner rule 2026-12-14): a parent who speaks it reads the app and the listing;
+   fixes go in the next train.
+
 ## 4. Budget
 
 | Item | Cost |
@@ -170,6 +192,8 @@ Connect › Campaigns (the `ct` links) before crediting a channel.
 4. ~~Order of the big features~~ decided 2027-01-01: zoom in 1.2, stickers in 1.3, My Pages in 1.4.
 
 ## Log
+- 2027-01-02: owner: **two-week release train** (Move 3 rewritten: every other Monday, ★ big-story releases every
+  4–6 weeks get the full store refresh) and **localise the store and add languages** (Move 6 added).
 - 2027-01-02: learnt from Little Lines (closest competitor: colouring first with dot to dot, colour by number and
   tracing; launched 4 Nov 2026, 0 ratings, free with 5 pictures then one purchase, 500 pictures, 15 languages; read from
   its public App Store text only). Owner added four ideas to the plan:

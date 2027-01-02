@@ -387,6 +387,15 @@ Smoother drawing and tracing on iPad, tidier Christmas pictures (every eye stays
 ```
 Promotional text: `600+ pictures to color in 18 themes, all included, with new ones added free. 10 activities, no ads, no subscriptions, nothing to unlock.` The description's "Eight playful activities" / "8 ACTIVITIES IN ONE APP" and the first screenshot (Home with eight tiles) also need updating for ten.
 
+### Name, subtitle and keywords for 1.2 (owner 2027-01-02: "switch to Coloring"; paste when submitting 1.2)
+| Field | Text | Length |
+|---|---|---|
+| Name | `Little Color World: Coloring` (was `Little Color World: Kids Paint`) | 28/30 |
+| Subtitle | `Kids & Toddler Games, No Ads` (was `Coloring Games for Toddlers`; this is also the planned "no ads" subtitle test) | 28/30 |
+| Keywords | `book,pages,baby,preschool,paint,painting,drawing,number,memory,matching,puzzle,dot,unicorn,dinosaur` | 99/100 |
+
+Why: "coloring" is the word parents search and the name weighs most; "paint" in the name drew adult paint-by-number searches. The name and subtitle now cover coloring, kids, toddler, games and "no ads"; "paint", "painting" and "drawing" move to the keywords (no word repeats the name or subtitle). Dropped for room: "learning", "colour", "art". The home-screen name stays "Little Color World". The other languages already use their own "Coloring" word (docs/ASO_LOCALIZED.md: Ausmalen, Coloriage, ぬりえ…). The name changes only with a new version, so it goes in with 1.2; the website and social bios say "Little Color World", so nothing else changes.
+
 ### Description for 1.2 (approved by the owner 2027-01-02; paste when submitting 1.2)
 Shaped after what works in the best listings in the category (owner 2027-01-02: "take all the best things"): a one-line hook about a parent's worry, a numbered "how it works", short activity lines, a plain promise list and the maker's own story (the "two kids" voice, never their ages). Only what 1.2 really has: no stickers or "time to stop" until they ship.
 ```
